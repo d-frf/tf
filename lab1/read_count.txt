@@ -1,0 +1,72 @@
+INFO [2026-10-23 16:21:30,674] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:30,678] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 2]
+INFO [2026-10-23 16:21:30,849] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:30,853] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 2]
+INFO [2026-10-23 16:21:31,121] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:31,125] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 0]
+INFO [2026-10-23 16:21:31,611] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:31,614] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 0]
+INFO [2026-10-23 16:21:31,752] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:31,755] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 0]
+INFO [2026-10-23 16:21:32,110] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:32,111] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 4]
+INFO [2026-10-23 16:21:32,197] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:32,198] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 4]
+INFO [2026-10-23 16:21:32,591] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:32,595] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 0]
+INFO [2026-10-23 16:21:32,673] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:32,676] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 0]
+INFO [2026-10-23 16:21:32,866] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:32,869] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 0]
+INFO [2026-10-23 16:21:32,935] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:32,938] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 0]
+INFO [2026-10-23 16:21:33,421] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:33,424] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 3]
+INFO [2026-10-23 16:21:33,530] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:33,533] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 3]
+INFO [2026-10-23 16:21:33,682] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:33,683] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 3]
+INFO [2026-10-23 16:21:33,758] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:33,760] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 3]
+INFO [2026-10-23 16:21:34,095] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:34,098] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 4]
+INFO [2026-10-23 16:21:34,259] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:34,262] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 4]
+INFO [2026-10-23 16:21:34,557] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:34,560] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 2]
+INFO [2026-10-23 16:21:34,674] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:34,679] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 2]
+INFO [2026-10-23 16:21:34,960] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:34,964] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 2]
+INFO [2026-10-23 16:21:35,170] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:35,173] jepsen worker 0 - jepsen.util 0  :ok     :read   [0 1]
+INFO [2026-10-23 16:21:35,412] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:36,413] jepsen worker 0 - jepsen.util 0  :fail   :read   [0 nil] :net-timeout
+INFO [2026-10-23 16:21:36,478] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:37,479] jepsen worker 0 - jepsen.util 0  :fail   :read   [0 nil] :net-timeout
+INFO [2026-10-23 16:21:37,480] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:38,480] jepsen worker 0 - jepsen.util 0  :fail   :read   [0 nil] :net-timeout
+INFO [2026-10-23 16:21:38,481] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:39,481] jepsen worker 0 - jepsen.util 0  :fail   :read   [0 nil] :net-timeout
+INFO [2026-10-23 16:21:39,482] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:40,482] jepsen worker 0 - jepsen.util 0  :fail   :read   [0 nil] :net-timeout
+INFO [2026-10-23 16:21:40,482] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:41,482] jepsen worker 0 - jepsen.util 0  :fail   :read   [0 nil] :net-timeout
+INFO [2026-10-23 16:21:41,483] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:42,483] jepsen worker 0 - jepsen.util 0  :fail   :read   [0 nil] :net-timeout
+INFO [2026-10-23 16:21:42,484] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:43,484] jepsen worker 0 - jepsen.util 0  :fail   :read   [0 nil] :net-timeout
+INFO [2026-10-23 16:21:43,485] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:44,485] jepsen worker 0 - jepsen.util 0  :fail   :read   [0 nil] :net-timeout
+INFO [2026-10-23 16:21:44,486] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:45,487] jepsen worker 0 - jepsen.util 0  :fail   :read   [0 nil] :net-timeout
+INFO [2026-10-23 16:21:45,491] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:46,491] jepsen worker 0 - jepsen.util 0  :fail   :read   [0 nil] :net-timeout
+INFO [2026-10-23 16:21:46,491] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:47,491] jepsen worker 0 - jepsen.util 0  :fail   :read   [0 nil] :net-timeout
+INFO [2026-10-23 16:21:47,492] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:48,492] jepsen worker 0 - jepsen.util 0  :fail   :read   [0 nil] :net-timeout
+INFO [2026-10-23 16:21:48,492] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:49,493] jepsen worker 0 - jepsen.util 0  :fail   :read   [0 nil] :net-timeout
+INFO [2026-10-23 16:21:49,493] jepsen worker 0 - jepsen.util 0  :invoke :read   [0 nil]
+INFO [2026-10-23 16:21:50,493] jepsen worker 0 - jepsen.util 0  :fail   :read   [0 nil] :net-timeout
