@@ -1,0 +1,625 @@
+INFO [2026-10-25 12:04:45,097] main - jepsen.cli Test options:
+ {:args ["MS_CRASH=n0@5"],
+ :log-net-send false,
+ :node-count 3,
+ :availability nil,
+ :max-txn-length 4,
+ :concurrency 6,
+ :max-writes-per-key 16,
+ :leave-db-running? false,
+ :logging-json? false,
+ :nemesis-interval 10,
+ :log-stderr false,
+ :ssh
+ {:dummy? false,
+  :username "root",
+  :password "root",
+  :strict-host-key-checking false,
+  :private-key-path nil},
+ :rate 10.0,
+ :argv
+ ("test"
+  "-w"
+  "lin-kv"
+  "--bin"
+  "a.py"
+  "--node-count"
+  "3"
+  "--time-limit"
+  "20"
+  "--rate"
+  "10"
+  "--concurrency"
+  "2n"
+  "MS_CRASH=n0@5"),
+ :nemesis #{},
+ :nodes ["n0" "n1" "n2"],
+ :test-count 1,
+ :latency {:mean 0, :dist :constant},
+ :bin "a.py",
+ :log-net-recv false,
+ :time-limit 20,
+ :workload :lin-kv,
+ :consistency-models [:strict-serializable],
+ :topology :grid}
+
+INFO [2026-10-25 12:04:45,122] jepsen test runner - jepsen.core Test version 7b8e2b2fc8aabe00d138a275c53b80ecd409bfdb (plus uncommitted changes)
+INFO [2026-10-25 12:04:45,123] jepsen test runner - jepsen.core Command line:
+lein run test -w lin-kv --bin a.py --node-count 3 --time-limit 20 --rate 10 --concurrency 2n MS_CRASH=n0@5
+INFO [2026-10-25 12:04:45,171] jepsen test runner - jepsen.core Running test:
+{:args ["MS_CRASH=n0@5"]
+ :remote
+ #jepsen.control.retry.Remote{:remote #jepsen.control.scp.Remote{:cmd-remote #jepsen.control.sshj.SSHJRemote{:concurrency-limit 6,
+                                                                                                             :conn-spec nil,
+                                                                                                             :client nil,
+                                                                                                             :semaphore nil},
+                                                                 :conn-spec nil},
+                              :conn nil}
+ :log-net-send false
+ :node-count 3
+ :availability nil
+ :max-txn-length 4
+ :concurrency 6
+ :db
+ #object[maelstrom.db$db$reify__16612
+         "0x6ff5eeed"
+         "maelstrom.db$db$reify__16612@6ff5eeed"]
+ :max-writes-per-key 16
+ :leave-db-running? false
+ :name "lin-kv"
+ :logging-json? false
+ :start-time
+ #object[org.joda.time.DateTime "0x76b49d0" "2026-10-25T12:04:45.104Z"]
+ :nemesis-interval 10
+ :net
+ #object[maelstrom.net$jepsen_net$reify__15721
+         "0x223c42b0"
+         "maelstrom.net$jepsen_net$reify__15721@223c42b0"]
+ :client
+ #object[maelstrom.workload.lin_kv$client$reify__20973
+         "0x6acedf54"
+         "maelstrom.workload.lin_kv$client$reify__20973@6acedf54"]
+ :barrier
+ #object[java.util.concurrent.CyclicBarrier
+         "0x2a0cc666"
+         "java.util.concurrent.CyclicBarrier@2a0cc666"]
+ :log-stderr false
+ :pure-generators true
+ :ssh {:dummy? true}
+ :rate 10.0
+ :checker
+ #object[jepsen.checker$compose$reify__11089
+         "0x77f43f3e"
+         "jepsen.checker$compose$reify__11089@77f43f3e"]
+ :argv
+ ("test"
+  "-w"
+  "lin-kv"
+  "--bin"
+  "a.py"
+  "--node-count"
+  "3"
+  "--time-limit"
+  "20"
+  "--rate"
+  "10"
+  "--concurrency"
+  "2n"
+  "MS_CRASH=n0@5")
+ :nemesis
+ (jepsen.nemesis.ReflCompose
+  {:fm {:start-partition 0,
+        :stop-partition 0,
+        :kill 1,
+        :start 1,
+        :pause 1,
+        :resume 1},
+   :nemeses [#unprintable "jepsen.nemesis.combined$partition_nemesis$reify__16905@379ddab2"
+             #unprintable "jepsen.nemesis.combined$db_nemesis$reify__16886@2b35976a"]})
+ :nodes ["n0" "n1" "n2"]
+ :test-count 1
+ :latency {:mean 0, :dist :constant}
+ :bin "a.py"
+ :generator
+ #object[jepsen.util.Forgettable
+         "0x2a47fb5d"
+         (jepsen.generator.TimeLimit
+          {:limit 20000000000,
+           :cutoff nil,
+           :gen (jepsen.generator.Any
+                 {:gens [(jepsen.generator.OnThreads
+                          {:f #{:nemesis},
+                           :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                                   "0x544ee437"
+                                                   "jepsen.generator.context$make_thread_filter$lazy_filter__12077@544ee437"],
+                           :gen nil})
+                         (jepsen.generator.OnThreads
+                          {:f #jepsen.generator.context.AllBut{:element :nemesis},
+                           :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                                   "0xffd26d1"
+                                                   "jepsen.generator.context$make_thread_filter$lazy_filter__12077@ffd26d1"],
+                           :gen (jepsen.generator.Stagger
+                                 {:dt 200000000,
+                                  :next-time nil,
+                                  :gen (jepsen.generator.OnThreads
+                                        {:f #jepsen.generator.context.AllBut{:element :nemesis},
+                                         :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                                                 "0x7dfc0fda"
+                                                                 "jepsen.generator.context$make_thread_filter$lazy_filter__12077@7dfc0fda"],
+                                         :gen (jepsen.independent.ConcurrentGenerator
+                                               {:n 6,
+                                                :fgen #object[jepsen.tests.linearizable_register$test$fn__17385
+                                                              "0x775c865f"
+                                                              "jepsen.tests.linearizable_register$test$fn__17385@775c865f"],
+                                                :group->threads nil,
+                                                :thread->group nil,
+                                                :group->context-filter nil,
+                                                :keys (0 1 2 3 4 5 6 7 ...),
+                                                :gens nil})})})})]})})]
+ :log-net-recv false
+ :os
+ #object[maelstrom.net$jepsen_os$reify__15724
+         "0x323dd422"
+         "maelstrom.net$jepsen_os$reify__15724@323dd422"]
+ :time-limit 20
+ :workload :lin-kv
+ :consistency-models [:strict-serializable]
+ :topology :grid}
+
+INFO [2026-10-25 12:04:46,013] jepsen node n0 - maelstrom.net Starting Maelstrom network
+INFO [2026-10-25 12:04:46,014] jepsen test runner - jepsen.db Tearing down DB
+INFO [2026-10-25 12:04:46,015] jepsen test runner - jepsen.db Setting up DB
+INFO [2026-10-25 12:04:46,015] jepsen node n1 - maelstrom.db Setting up n1
+INFO [2026-10-25 12:04:46,015] jepsen node n2 - maelstrom.db Setting up n2
+INFO [2026-10-25 12:04:46,016] jepsen node n1 - maelstrom.process launching a.py ["MS_CRASH=n0@5"]
+INFO [2026-10-25 12:04:46,016] jepsen node n2 - maelstrom.process launching a.py ["MS_CRASH=n0@5"]
+INFO [2026-10-25 12:04:46,017] jepsen node n0 - maelstrom.service Starting services: (lin-kv lin-tso lww-kv seq-kv)
+INFO [2026-10-25 12:04:46,018] jepsen node n0 - maelstrom.db Setting up n0
+INFO [2026-10-25 12:04:46,018] jepsen node n0 - maelstrom.process launching a.py ["MS_CRASH=n0@5"]
+INFO [2026-10-25 12:04:46,056] jepsen test runner - jepsen.core Relative time begins now
+INFO [2026-10-25 12:04:46,067] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [3 4]]
+INFO [2026-10-25 12:04:46,075] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [3 4]]	[:key-does-not-exist "key does not exist"]
+INFO [2026-10-25 12:04:46,218] jepsen worker 1 - jepsen.util 1	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:46,223] jepsen worker 1 - jepsen.util 1	:fail	:read	[0 nil]	[:key-does-not-exist "key does not exist"]
+INFO [2026-10-25 12:04:46,248] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 1]
+INFO [2026-10-25 12:04:46,251] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 1]
+INFO [2026-10-25 12:04:46,343] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:46,347] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 1]
+INFO [2026-10-25 12:04:46,474] jepsen worker 4 - jepsen.util 4	:invoke	:cas	[0 [4 2]]
+INFO [2026-10-25 12:04:46,479] jepsen worker 4 - jepsen.util 4	:fail	:cas	[0 [4 2]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:46,508] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:46,512] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 1]
+INFO [2026-10-25 12:04:46,582] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 1]
+INFO [2026-10-25 12:04:46,586] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 1]
+INFO [2026-10-25 12:04:46,617] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [3 2]]
+INFO [2026-10-25 12:04:46,621] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [3 2]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:46,767] jepsen worker 1 - jepsen.util 1	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:46,771] jepsen worker 1 - jepsen.util 1	:ok	:read	[0 1]
+INFO [2026-10-25 12:04:46,830] jepsen worker 2 - jepsen.util 2	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:46,835] jepsen worker 2 - jepsen.util 2	:ok	:read	[0 1]
+INFO [2026-10-25 12:04:46,930] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [2 3]]
+INFO [2026-10-25 12:04:46,935] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [2 3]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:46,944] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:46,946] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 1]
+INFO [2026-10-25 12:04:47,027] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:47,030] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 1]
+INFO [2026-10-25 12:04:47,194] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [3 0]]
+INFO [2026-10-25 12:04:47,198] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [3 0]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:47,388] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [1 4]]
+INFO [2026-10-25 12:04:47,391] jepsen worker 3 - jepsen.util 3	:ok	:cas	[0 [1 4]]
+INFO [2026-10-25 12:04:47,457] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [3 3]]
+INFO [2026-10-25 12:04:47,461] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [3 3]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:47,534] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [3 0]]
+INFO [2026-10-25 12:04:47,539] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [3 0]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:47,680] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:47,684] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 4]
+INFO [2026-10-25 12:04:47,685] jepsen worker 4 - jepsen.util 4	:invoke	:write	[0 0]
+INFO [2026-10-25 12:04:47,688] jepsen worker 4 - jepsen.util 4	:ok	:write	[0 0]
+INFO [2026-10-25 12:04:47,796] jepsen worker 5 - jepsen.util 5	:invoke	:write	[0 0]
+INFO [2026-10-25 12:04:47,800] jepsen worker 5 - jepsen.util 5	:ok	:write	[0 0]
+INFO [2026-10-25 12:04:47,966] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:47,969] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 0]
+INFO [2026-10-25 12:04:48,038] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 1]
+INFO [2026-10-25 12:04:48,042] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 1]
+INFO [2026-10-25 12:04:48,182] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [4 3]]
+INFO [2026-10-25 12:04:48,185] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [4 3]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:48,212] jepsen worker 2 - jepsen.util 2	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:48,215] jepsen worker 2 - jepsen.util 2	:ok	:read	[0 1]
+INFO [2026-10-25 12:04:48,297] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:48,300] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 1]
+INFO [2026-10-25 12:04:48,441] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:48,444] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 1]
+INFO [2026-10-25 12:04:48,553] jepsen worker 5 - jepsen.util 5	:invoke	:write	[0 4]
+INFO [2026-10-25 12:04:48,554] jepsen worker 5 - jepsen.util 5	:ok	:write	[0 4]
+INFO [2026-10-25 12:04:48,574] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:48,576] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 4]
+INFO [2026-10-25 12:04:48,740] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 4]
+INFO [2026-10-25 12:04:48,743] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 4]
+INFO [2026-10-25 12:04:48,883] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [1 1]]
+INFO [2026-10-25 12:04:48,886] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [1 1]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:49,053] jepsen worker 2 - jepsen.util 2	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:49,057] jepsen worker 2 - jepsen.util 2	:ok	:read	[0 4]
+INFO [2026-10-25 12:04:49,193] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 3]
+INFO [2026-10-25 12:04:49,195] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 3]
+INFO [2026-10-25 12:04:49,368] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:49,372] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 3]
+INFO [2026-10-25 12:04:49,479] jepsen worker 5 - jepsen.util 5	:invoke	:cas	[0 [3 2]]
+INFO [2026-10-25 12:04:49,482] jepsen worker 5 - jepsen.util 5	:ok	:cas	[0 [3 2]]
+INFO [2026-10-25 12:04:49,557] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:49,560] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:49,616] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 3]
+INFO [2026-10-25 12:04:49,620] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 3]
+INFO [2026-10-25 12:04:49,657] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 1]
+INFO [2026-10-25 12:04:49,660] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 1]
+INFO [2026-10-25 12:04:49,833] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 1]
+INFO [2026-10-25 12:04:49,837] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 1]
+INFO [2026-10-25 12:04:49,943] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:49,947] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 1]
+INFO [2026-10-25 12:04:50,065] jepsen worker 4 - jepsen.util 4	:invoke	:write	[0 2]
+INFO [2026-10-25 12:04:50,068] jepsen worker 4 - jepsen.util 4	:ok	:write	[0 2]
+INFO [2026-10-25 12:04:50,097] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:50,100] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:50,126] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:50,129] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:50,304] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:50,308] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:50,483] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [3 0]]
+INFO [2026-10-25 12:04:50,486] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [3 0]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:50,505] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [0 4]]
+INFO [2026-10-25 12:04:50,509] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [0 4]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:50,527] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:50,529] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:50,575] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:50,577] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:50,718] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:50,721] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:50,839] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [1 1]]
+INFO [2026-10-25 12:04:50,843] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [1 1]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:50,989] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:50,990] jepsen worker 1 - jepsen.util 1	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:50,992] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:50,993] jepsen worker 1 - jepsen.util 1	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:51,044] jepsen worker 2 - jepsen.util 2	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:51,047] jepsen worker 2 - jepsen.util 2	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:51,160] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:51,163] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:51,236] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:51,239] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:51,258] jepsen worker 5 - jepsen.util 5	:invoke	:cas	[0 [3 3]]
+INFO [2026-10-25 12:04:51,261] jepsen worker 5 - jepsen.util 5	:fail	:cas	[0 [3 3]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:51,272] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [2 0]]
+INFO [2026-10-25 12:04:51,274] jepsen worker 3 - jepsen.util 3	:ok	:cas	[0 [2 0]]
+INFO [2026-10-25 12:04:51,439] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 2]
+INFO [2026-10-25 12:04:51,442] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 2]
+INFO [2026-10-25 12:04:51,536] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [1 1]]
+INFO [2026-10-25 12:04:51,540] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [1 1]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:51,735] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [4 0]]
+INFO [2026-10-25 12:04:51,739] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [4 0]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:51,920] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:51,924] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:52,104] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:52,108] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:52,265] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:52,268] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:52,461] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 2]
+INFO [2026-10-25 12:04:52,463] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 2]
+INFO [2026-10-25 12:04:52,647] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [3 0]]
+INFO [2026-10-25 12:04:52,648] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [3 0]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:52,797] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [2 0]]
+INFO [2026-10-25 12:04:52,799] jepsen worker 3 - jepsen.util 3	:ok	:cas	[0 [2 0]]
+INFO [2026-10-25 12:04:52,871] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 1]
+INFO [2026-10-25 12:04:52,874] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 1]
+INFO [2026-10-25 12:04:53,057] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 3]
+INFO [2026-10-25 12:04:53,060] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 3]
+INFO [2026-10-25 12:04:53,223] jepsen worker 4 - jepsen.util 4	:invoke	:cas	[0 [0 4]]
+INFO [2026-10-25 12:04:53,226] jepsen worker 4 - jepsen.util 4	:fail	:cas	[0 [0 4]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:53,232] jepsen worker 5 - jepsen.util 5	:invoke	:cas	[0 [2 0]]
+INFO [2026-10-25 12:04:53,235] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 1]
+INFO [2026-10-25 12:04:53,236] jepsen worker 5 - jepsen.util 5	:fail	:cas	[0 [2 0]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:53,237] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 1]
+INFO [2026-10-25 12:04:53,436] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 4]
+INFO [2026-10-25 12:04:53,441] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 4]
+INFO [2026-10-25 12:04:53,594] jepsen worker 1 - jepsen.util 1	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:53,597] jepsen worker 1 - jepsen.util 1	:ok	:read	[0 4]
+INFO [2026-10-25 12:04:53,743] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 0]
+INFO [2026-10-25 12:04:53,746] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 0]
+INFO [2026-10-25 12:04:53,801] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:53,804] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 0]
+INFO [2026-10-25 12:04:53,990] jepsen worker 4 - jepsen.util 4	:invoke	:cas	[0 [4 0]]
+INFO [2026-10-25 12:04:53,993] jepsen worker 4 - jepsen.util 4	:fail	:cas	[0 [4 0]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:54,175] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:54,177] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 0]
+INFO [2026-10-25 12:04:54,303] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 4]
+INFO [2026-10-25 12:04:54,305] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 4]
+INFO [2026-10-25 12:04:54,458] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [1 2]]
+INFO [2026-10-25 12:04:54,460] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [1 2]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:54,579] jepsen worker 1 - jepsen.util 1	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:54,582] jepsen worker 1 - jepsen.util 1	:ok	:read	[0 4]
+INFO [2026-10-25 12:04:54,647] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 1]
+INFO [2026-10-25 12:04:54,649] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 1]
+INFO [2026-10-25 12:04:54,845] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 2]
+INFO [2026-10-25 12:04:54,847] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 2]
+INFO [2026-10-25 12:04:54,973] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:54,976] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:55,020] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:55,023] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:55,155] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [4 1]]
+INFO [2026-10-25 12:04:55,158] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [4 1]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:55,191] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [3 2]]
+INFO [2026-10-25 12:04:55,193] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [3 2]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:55,202] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [4 1]]
+INFO [2026-10-25 12:04:55,205] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [4 1]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:55,259] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [2 1]]
+INFO [2026-10-25 12:04:55,262] jepsen worker 3 - jepsen.util 3	:ok	:cas	[0 [2 1]]
+INFO [2026-10-25 12:04:55,455] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:55,457] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 1]
+INFO [2026-10-25 12:04:55,583] jepsen worker 4 - jepsen.util 4	:invoke	:cas	[0 [3 3]]
+INFO [2026-10-25 12:04:55,587] jepsen worker 4 - jepsen.util 4	:fail	:cas	[0 [3 3]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:55,681] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:55,684] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 1]
+INFO [2026-10-25 12:04:55,802] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:55,805] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 1]
+INFO [2026-10-25 12:04:55,898] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 1]
+INFO [2026-10-25 12:04:55,901] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 1]
+INFO [2026-10-25 12:04:55,908] jepsen worker 1 - jepsen.util 1	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:55,910] jepsen worker 1 - jepsen.util 1	:ok	:read	[0 1]
+INFO [2026-10-25 12:04:55,957] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [1 1]]
+INFO [2026-10-25 12:04:55,959] jepsen worker 3 - jepsen.util 3	:ok	:cas	[0 [1 1]]
+INFO [2026-10-25 12:04:56,076] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 1]
+INFO [2026-10-25 12:04:56,078] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 1]
+INFO [2026-10-25 12:04:56,211] jepsen worker 4 - jepsen.util 4	:invoke	:cas	[0 [3 1]]
+INFO [2026-10-25 12:04:56,214] jepsen worker 4 - jepsen.util 4	:fail	:cas	[0 [3 1]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:56,392] jepsen worker 5 - jepsen.util 5	:invoke	:write	[0 4]
+INFO [2026-10-25 12:04:56,395] jepsen worker 5 - jepsen.util 5	:ok	:write	[0 4]
+INFO [2026-10-25 12:04:56,403] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:56,406] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 4]
+INFO [2026-10-25 12:04:56,534] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 0]
+INFO [2026-10-25 12:04:56,536] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 0]
+INFO [2026-10-25 12:04:56,688] jepsen worker 1 - jepsen.util 1	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:56,690] jepsen worker 1 - jepsen.util 1	:ok	:read	[0 0]
+INFO [2026-10-25 12:04:56,692] jepsen worker 2 - jepsen.util 2	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:56,694] jepsen worker 2 - jepsen.util 2	:ok	:read	[0 0]
+INFO [2026-10-25 12:04:56,816] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:56,819] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 0]
+INFO [2026-10-25 12:04:56,948] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:56,950] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 0]
+INFO [2026-10-25 12:04:57,010] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:57,012] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 0]
+INFO [2026-10-25 12:04:57,179] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [4 4]]
+INFO [2026-10-25 12:04:57,182] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [4 4]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:57,219] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:57,221] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 0]
+INFO [2026-10-25 12:04:57,327] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [0 2]]
+INFO [2026-10-25 12:04:57,330] jepsen worker 3 - jepsen.util 3	:ok	:cas	[0 [0 2]]
+INFO [2026-10-25 12:04:57,420] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [0 1]]
+INFO [2026-10-25 12:04:57,422] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [0 1]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:57,543] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:57,546] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:57,652] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:57,655] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:04:57,711] jepsen worker 5 - jepsen.util 5	:invoke	:write	[0 1]
+INFO [2026-10-25 12:04:57,713] jepsen worker 5 - jepsen.util 5	:ok	:write	[0 1]
+INFO [2026-10-25 12:04:57,803] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [1 0]]
+INFO [2026-10-25 12:04:57,806] jepsen worker 3 - jepsen.util 3	:ok	:cas	[0 [1 0]]
+INFO [2026-10-25 12:04:57,920] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [3 1]]
+INFO [2026-10-25 12:04:57,921] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [3 1]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:58,039] jepsen worker 1 - jepsen.util 1	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:58,041] jepsen worker 1 - jepsen.util 1	:ok	:read	[0 0]
+INFO [2026-10-25 12:04:58,114] jepsen worker 2 - jepsen.util 2	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:58,117] jepsen worker 2 - jepsen.util 2	:ok	:read	[0 0]
+INFO [2026-10-25 12:04:58,214] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 0]
+INFO [2026-10-25 12:04:58,217] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 0]
+INFO [2026-10-25 12:04:58,222] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:58,224] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 0]
+INFO [2026-10-25 12:04:58,376] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:58,377] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 0]
+INFO [2026-10-25 12:04:58,423] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:58,425] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 0]
+INFO [2026-10-25 12:04:58,595] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:58,598] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 0]
+INFO [2026-10-25 12:04:58,686] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [4 2]]
+INFO [2026-10-25 12:04:58,687] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [4 2]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:58,871] jepsen worker 2 - jepsen.util 2	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:58,873] jepsen worker 2 - jepsen.util 2	:ok	:read	[0 0]
+INFO [2026-10-25 12:04:58,984] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 3]
+INFO [2026-10-25 12:04:58,984] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:58,986] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 0]
+INFO [2026-10-25 12:04:58,986] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 3]
+INFO [2026-10-25 12:04:59,072] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:59,074] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 3]
+INFO [2026-10-25 12:04:59,110] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [0 3]]
+INFO [2026-10-25 12:04:59,113] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [0 3]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:04:59,297] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:04:59,299] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 3]
+INFO [2026-10-25 12:04:59,495] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [3 0]]
+INFO [2026-10-25 12:04:59,498] jepsen worker 3 - jepsen.util 3	:ok	:cas	[0 [3 0]]
+INFO [2026-10-25 12:04:59,659] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 3]
+INFO [2026-10-25 12:04:59,661] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 3]
+INFO [2026-10-25 12:04:59,747] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [3 4]]
+INFO [2026-10-25 12:04:59,749] jepsen worker 3 - jepsen.util 3	:ok	:cas	[0 [3 4]]
+INFO [2026-10-25 12:04:59,936] jepsen worker 4 - jepsen.util 4	:invoke	:cas	[0 [2 4]]
+INFO [2026-10-25 12:04:59,939] jepsen worker 4 - jepsen.util 4	:fail	:cas	[0 [2 4]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:00,059] jepsen worker 5 - jepsen.util 5	:invoke	:cas	[0 [3 2]]
+INFO [2026-10-25 12:05:00,062] jepsen worker 5 - jepsen.util 5	:fail	:cas	[0 [3 2]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:00,221] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:00,223] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 4]
+INFO [2026-10-25 12:05:00,395] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:00,398] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 4]
+INFO [2026-10-25 12:05:00,485] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 4]
+INFO [2026-10-25 12:05:00,488] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 4]
+INFO [2026-10-25 12:05:00,655] jepsen worker 2 - jepsen.util 2	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:00,658] jepsen worker 2 - jepsen.util 2	:ok	:read	[0 4]
+INFO [2026-10-25 12:05:00,705] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:00,707] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 4]
+INFO [2026-10-25 12:05:00,830] jepsen worker 4 - jepsen.util 4	:invoke	:write	[0 4]
+INFO [2026-10-25 12:05:00,833] jepsen worker 4 - jepsen.util 4	:ok	:write	[0 4]
+INFO [2026-10-25 12:05:00,834] jepsen worker 5 - jepsen.util 5	:invoke	:cas	[0 [3 4]]
+INFO [2026-10-25 12:05:00,836] jepsen worker 5 - jepsen.util 5	:fail	:cas	[0 [3 4]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:00,846] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:00,848] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 4]
+INFO [2026-10-25 12:05:00,889] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 3]
+INFO [2026-10-25 12:05:00,891] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 3]
+INFO [2026-10-25 12:05:00,913] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [4 0]]
+INFO [2026-10-25 12:05:00,915] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [4 0]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:01,106] jepsen worker 2 - jepsen.util 2	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:01,108] jepsen worker 2 - jepsen.util 2	:ok	:read	[0 3]
+INFO [2026-10-25 12:05:01,230] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 2]
+INFO [2026-10-25 12:05:01,232] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 2]
+INFO [2026-10-25 12:05:01,233] jepsen worker 4 - jepsen.util 4	:invoke	:write	[0 1]
+INFO [2026-10-25 12:05:01,235] jepsen worker 4 - jepsen.util 4	:ok	:write	[0 1]
+INFO [2026-10-25 12:05:01,290] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:01,293] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 1]
+INFO [2026-10-25 12:05:01,336] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:01,339] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 1]
+INFO [2026-10-25 12:05:01,429] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [0 2]]
+INFO [2026-10-25 12:05:01,431] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [0 2]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:01,573] jepsen worker 1 - jepsen.util 1	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:01,575] jepsen worker 1 - jepsen.util 1	:ok	:read	[0 1]
+INFO [2026-10-25 12:05:01,579] jepsen worker 2 - jepsen.util 2	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:01,581] jepsen worker 2 - jepsen.util 2	:ok	:read	[0 1]
+INFO [2026-10-25 12:05:01,621] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [1 3]]
+INFO [2026-10-25 12:05:01,623] jepsen worker 3 - jepsen.util 3	:ok	:cas	[0 [1 3]]
+INFO [2026-10-25 12:05:01,744] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:01,745] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 3]
+INFO [2026-10-25 12:05:01,788] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:01,791] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 3]
+INFO [2026-10-25 12:05:01,854] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [4 4]]
+INFO [2026-10-25 12:05:01,857] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [4 4]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:01,996] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [0 1]]
+INFO [2026-10-25 12:05:01,998] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [0 1]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:02,130] jepsen worker 1 - jepsen.util 1	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:02,132] jepsen worker 1 - jepsen.util 1	:ok	:read	[0 3]
+INFO [2026-10-25 12:05:02,162] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 4]
+INFO [2026-10-25 12:05:02,165] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 4]
+INFO [2026-10-25 12:05:02,357] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:02,359] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 4]
+INFO [2026-10-25 12:05:02,450] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:02,453] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 4]
+INFO [2026-10-25 12:05:02,575] jepsen worker 5 - jepsen.util 5	:invoke	:write	[0 0]
+INFO [2026-10-25 12:05:02,577] jepsen worker 5 - jepsen.util 5	:ok	:write	[0 0]
+INFO [2026-10-25 12:05:02,612] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [3 0]]
+INFO [2026-10-25 12:05:02,614] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [3 0]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:02,753] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:02,755] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 0]
+INFO [2026-10-25 12:05:02,947] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 2]
+INFO [2026-10-25 12:05:02,949] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 2]
+INFO [2026-10-25 12:05:02,995] jepsen worker 2 - jepsen.util 2	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:02,997] jepsen worker 2 - jepsen.util 2	:ok	:read	[0 2]
+INFO [2026-10-25 12:05:03,131] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [0 1]]
+INFO [2026-10-25 12:05:03,133] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [0 1]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:03,284] jepsen worker 4 - jepsen.util 4	:invoke	:cas	[0 [0 0]]
+INFO [2026-10-25 12:05:03,286] jepsen worker 4 - jepsen.util 4	:fail	:cas	[0 [0 0]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:03,343] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:03,345] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:05:03,537] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:03,540] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:05:03,573] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:03,575] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 2]
+INFO [2026-10-25 12:05:03,678] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 4]
+INFO [2026-10-25 12:05:03,681] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 4]
+INFO [2026-10-25 12:05:03,724] jepsen worker 2 - jepsen.util 2	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:03,726] jepsen worker 2 - jepsen.util 2	:ok	:read	[0 4]
+INFO [2026-10-25 12:05:03,828] jepsen worker 3 - jepsen.util 3	:invoke	:write	[0 0]
+INFO [2026-10-25 12:05:03,829] jepsen worker 3 - jepsen.util 3	:ok	:write	[0 0]
+INFO [2026-10-25 12:05:03,990] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:03,993] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 0]
+INFO [2026-10-25 12:05:04,086] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:04,088] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 0]
+INFO [2026-10-25 12:05:04,166] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [1 3]]
+INFO [2026-10-25 12:05:04,169] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [1 3]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:04,305] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [4 3]]
+INFO [2026-10-25 12:05:04,308] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [4 3]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:04,356] jepsen worker 1 - jepsen.util 1	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:04,357] jepsen worker 1 - jepsen.util 1	:ok	:read	[0 0]
+INFO [2026-10-25 12:05:04,544] jepsen worker 2 - jepsen.util 2	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:04,547] jepsen worker 2 - jepsen.util 2	:ok	:read	[0 0]
+INFO [2026-10-25 12:05:04,742] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [3 2]]
+INFO [2026-10-25 12:05:04,760] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [3 2]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:04,905] jepsen worker 4 - jepsen.util 4	:invoke	:cas	[0 [3 1]]
+INFO [2026-10-25 12:05:04,907] jepsen worker 4 - jepsen.util 4	:fail	:cas	[0 [3 1]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:04,955] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:04,956] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 0]
+INFO [2026-10-25 12:05:05,149] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [0 1]]
+INFO [2026-10-25 12:05:05,152] jepsen worker 3 - jepsen.util 3	:ok	:cas	[0 [0 1]]
+INFO [2026-10-25 12:05:05,306] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [1 4]]
+INFO [2026-10-25 12:05:05,308] jepsen worker 3 - jepsen.util 3	:ok	:cas	[0 [1 4]]
+INFO [2026-10-25 12:05:05,348] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [0 3]]
+INFO [2026-10-25 12:05:05,351] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [0 3]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:05,520] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [0 4]]
+INFO [2026-10-25 12:05:05,523] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [0 4]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:05,572] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:05,574] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 4]
+INFO [2026-10-25 12:05:05,605] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:05,607] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 4]
+INFO [2026-10-25 12:05:05,671] jepsen worker 5 - jepsen.util 5	:invoke	:cas	[0 [1 0]]
+INFO [2026-10-25 12:05:05,674] jepsen worker 5 - jepsen.util 5	:fail	:cas	[0 [1 0]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:05,738] jepsen worker 3 - jepsen.util 3	:invoke	:cas	[0 [0 1]]
+INFO [2026-10-25 12:05:05,740] jepsen worker 3 - jepsen.util 3	:fail	:cas	[0 [0 1]]	[:precondition-failed "precondition failed"]
+INFO [2026-10-25 12:05:05,866] jepsen worker 0 - jepsen.util 0	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:05,868] jepsen worker 0 - jepsen.util 0	:ok	:read	[0 4]
+INFO [2026-10-25 12:05:06,035] jepsen worker 1 - jepsen.util 1	:invoke	:read	[0 nil]
+INFO [2026-10-25 12:05:06,037] jepsen worker 1 - jepsen.util 1	:ok	:read	[0 4]
+INFO [2026-10-25 12:05:06,054] jepsen test runner - jepsen.core Run complete, writing
+INFO [2026-10-25 12:05:06,089] jepsen node n1 - maelstrom.db Tearing down n1
+INFO [2026-10-25 12:05:06,089] jepsen node n0 - maelstrom.db Tearing down n0
+INFO [2026-10-25 12:05:06,089] jepsen node n2 - maelstrom.db Tearing down n2
+INFO [2026-10-25 12:05:07,038] jepsen node n0 - maelstrom.net Shutting down Maelstrom network
+INFO [2026-10-25 12:05:07,039] jepsen test runner - jepsen.core Analyzing...
+INFO [2026-10-25 12:05:07,144] clojure-agent-send-pool-0 - jepsen.independent Wrote /home/retr0/Documents/mestrado/1sem/tf/lab1/kit/store/lin-kv/20261025T120445.104Z/independent/0/results.edn
+INFO [2026-10-25 12:05:07,149] clojure-agent-send-pool-0 - jepsen.independent Wrote /home/retr0/Documents/mestrado/1sem/tf/lab1/kit/store/lin-kv/20261025T120445.104Z/independent/0/history.edn
+INFO [2026-10-25 12:05:07,232] jepsen test runner - jepsen.core Analysis complete
+INFO [2026-10-25 12:05:07,239] jepsen results - jepsen.store Wrote /home/retr0/Documents/mestrado/1sem/tf/lab1/kit/store/lin-kv/20261025T120445.104Z/results.edn
+INFO [2026-10-25 12:05:07,251] jepsen test runner - jepsen.core {:perf {:latency-graph {:valid? true},
+        :rate-graph {:valid? true},
+        :valid? true},
+ :timeline {:valid? true},
+ :exceptions {:valid? true},
+ :stats {:valid? true,
+         :count 191,
+         :ok-count 142,
+         :fail-count 49,
+         :info-count 0,
+         :by-f {:cas {:valid? true,
+                      :count 61,
+                      :ok-count 13,
+                      :fail-count 48,
+                      :info-count 0},
+                :read {:valid? true,
+                       :count 90,
+                       :ok-count 89,
+                       :fail-count 1,
+                       :info-count 0},
+                :write {:valid? true,
+                        :count 40,
+                        :ok-count 40,
+                        :fail-count 0,
+                        :info-count 0}}},
+ :availability {:valid? true, :ok-fraction 0.74345547},
+ :net {:all {:send-count 494,
+             :recv-count 494,
+             :msg-count 494,
+             :msgs-per-op 2.5863874},
+       :clients {:send-count 388, :recv-count 388, :msg-count 388},
+       :servers {:send-count 106,
+                 :recv-count 106,
+                 :msg-count 106,
+                 :msgs-per-op 0.55497384},
+       :valid? true},
+ :workload {:valid? true,
+            :results {0 {:linearizable {:valid? true,
+                                        :configs ({:model #knossos.model.CASRegister{:value 4},
+                                                   :last-op {:process 1,
+                                                             :type :ok,
+                                                             :f :read,
+                                                             :value 4,
+                                                             :index 381,
+                                                             :time 19981606080},
+                                                   :pending []}),
+                                        :final-paths ()},
+                         :timeline {:valid? true},
+                         :valid? true}},
+            :failures []},
+ :valid? true}
+
+
+Everything looks good! ヽ(‘ー`)ノ
