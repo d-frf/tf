@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import logging
 import time
-from ms import run, reply, send
+from ms import run, reply, send, trace
 
 # In-memory store for key-value pairs
 # Structure: store[key] = {"value": v, "timestamp": t, "writer": node_id}
@@ -34,14 +34,17 @@ def handle(msg):
         
         # Update local store
         store[key] = {"value": val, "timestamp": ts, "writer": node_id}
+        trace("Update - Write")
         
         # Reply to client
         reply(msg, type='write_ok')
+        trace("Reply - Write")
         
         # Propagate asynchronously
         for dest in node_ids:
             if dest != node_id:
                 send(node_id, dest, type="replicate_update", key=key, value=val, timestamp=ts, writer_node=node_id)
+                trace("Propagate - Write")
                 
     elif mtype == 'cas':
         key = body.key
@@ -54,14 +57,17 @@ def handle(msg):
             ts = time.time()
             # Update local store
             store[key] = {"value": new_val, "timestamp": ts, "writer": node_id}
-            
+            trace("Update - cas")
+
             # Reply to client
             reply(msg, type='cas_ok')
+            trace("Reply - cas")
             
             # Propagate asynchronously
             for dest in node_ids:
                 if dest != node_id:
                     send(node_id, dest, type="replicate_update", key=key, value=new_val, timestamp=ts, writer_node=node_id)
+                    trace("Propagate - cas")
         else:
             # Error code 22: precondition failed (CAS mismatch)
             reply(msg, type='error', code=22, text="precondition failed")
@@ -74,6 +80,7 @@ def handle(msg):
         
         if key not in store:
             store[key] = {"value": req_val, "timestamp": req_ts, "writer": req_writer}
+            # trace("Replicate")
         else:
             local_ts = store[key]["timestamp"]
             local_writer = store[key]["writer"]

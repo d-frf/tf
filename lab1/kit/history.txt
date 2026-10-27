@@ -1,0 +1,1570 @@
+    0.000  p3       invoke           write [0 1] -> n0
+    0.003  n0       Update - Write   
+    0.003  n0       Reply - Write    
+    0.003  n0       Propagate - Write 
+    0.003  n0       Propagate - Write 
+    0.003  p3       ok               write [0 1]
+    0.021  p3       invoke           cas [0 [2 0]] -> n0
+    0.029  p3       fail             cas [0 [2 0]] [:precondition-failed "precondition failed"]
+    0.031  p3       invoke           write [0 4] -> n0
+    0.033  n0       Update - Write   
+    0.033  n0       Reply - Write    
+    0.033  n0       Propagate - Write 
+    0.033  n0       Propagate - Write 
+    0.033  p3       ok               write [0 4]
+    0.071  p3       invoke           cas [0 [0 2]] -> n0
+    0.073  p3       fail             cas [0 [0 2]] [:precondition-failed "precondition failed"]
+    0.106  n2       Update - cas     
+    0.106  n2       Reply - cas      
+    0.106  n2       Propagate - cas  
+    0.106  n2       Propagate - cas  
+    0.118  p3       invoke           write [0 4] -> n0
+    0.143  n2       Update - cas     
+    0.143  n2       Reply - cas      
+    0.143  n2       Propagate - cas  
+    0.143  n2       Propagate - cas  
+    0.156  n0       Update - Write   
+    0.157  n0       Reply - Write    
+    0.157  n0       Propagate - Write 
+    0.157  n0       Propagate - Write 
+    0.157  p3       ok               write [0 4]
+    0.210  p3       invoke           cas [0 [3 4]] -> n0
+    0.213  p3       fail             cas [0 [3 4]] [:precondition-failed "precondition failed"]
+    0.278  p3       invoke           cas [0 [4 4]] -> n0
+    0.281  n0       Update - cas     
+    0.281  n0       Reply - cas      
+    0.281  n0       Propagate - cas  
+    0.281  n0       Propagate - cas  
+    0.282  p3       ok               cas [0 [4 4]]
+    0.400  p3       invoke           write [0 0] -> n0
+    0.402  n0       Update - Write   
+    0.402  n0       Reply - Write    
+    0.402  n0       Propagate - Write 
+    0.402  n0       Propagate - Write 
+    0.403  p3       ok               write [0 0]
+    0.454  n1       Update - Write   
+    0.454  n1       Reply - Write    
+    0.454  n1       Propagate - Write 
+    0.454  n1       Propagate - Write 
+    0.486  p3       invoke           write [0 3] -> n0
+    0.505  n0       Update - Write   
+    0.505  n0       Reply - Write    
+    0.505  n0       Propagate - Write 
+    0.505  n0       Propagate - Write 
+    0.506  n2       Update - Write   
+    0.507  n2       Reply - Write    
+    0.507  n2       Propagate - Write 
+    0.507  n2       Propagate - Write 
+    0.506  p3       ok               write [0 3]
+    0.552  p3       invoke           write [0 0] -> n0
+    0.559  n0       Update - Write   
+    0.559  n0       Reply - Write    
+    0.559  n0       Propagate - Write 
+    0.559  n0       Propagate - Write 
+    0.560  p3       ok               write [0 0]
+    0.577  p3       invoke           write [0 2] -> n0
+    0.580  n0       Update - Write   
+    0.580  n0       Reply - Write    
+    0.580  n0       Propagate - Write 
+    0.580  n0       Propagate - Write 
+    0.580  p3       ok               write [0 2]
+    0.612  n2       Update - Write   
+    0.612  n2       Reply - Write    
+    0.612  n2       Propagate - Write 
+    0.612  n2       Propagate - Write 
+    0.624  p3       invoke           write [0 3] -> n0
+    0.662  n0       Update - Write   
+    0.663  n0       Reply - Write    
+    0.663  n0       Propagate - Write 
+    0.663  n0       Propagate - Write 
+    0.666  p3       ok               write [0 3]
+    0.701  p3       invoke           cas [0 [1 2]] -> n0
+    0.703  p3       fail             cas [0 [1 2]] [:precondition-failed "precondition failed"]
+    0.716  n1       Update - cas     
+    0.716  n1       Reply - cas      
+    0.716  n1       Propagate - cas  
+    0.716  n1       Propagate - cas  
+    0.723  p3       invoke           write [0 0] -> n0
+    0.766  n0       Update - Write   
+    0.766  n0       Reply - Write    
+    0.766  n0       Propagate - Write 
+    0.766  n0       Propagate - Write 
+    0.767  p3       ok               write [0 0]
+    0.833  p3       invoke           cas [0 [1 4]] -> n0
+    0.836  n1       Update - Write   
+    0.836  n1       Reply - Write    
+    0.836  n1       Propagate - Write 
+    0.836  n1       Propagate - Write 
+    0.836  p3       fail             cas [0 [1 4]] [:precondition-failed "precondition failed"]
+    0.844  p3       invoke           cas [0 [1 0]] -> n0
+    0.889  p3       fail             cas [0 [1 0]] [:precondition-failed "precondition failed"]
+    0.933  n2       Update - cas     
+    0.933  n2       Reply - cas      
+    0.933  n2       Propagate - cas  
+    0.933  n2       Propagate - cas  
+    0.965  p3       invoke           cas [0 [4 3]] -> n0
+    0.983  n1       Update - cas     
+    0.983  n1       Reply - cas      
+    0.983  n1       Propagate - cas  
+    0.983  n1       Propagate - cas  
+    0.984  n0       Update - cas     
+    0.984  n0       Reply - cas      
+    0.984  n0       Propagate - cas  
+    0.984  n0       Propagate - cas  
+    0.984  p3       ok               cas [0 [4 3]]
+    1.007  p3       invoke           write [0 4] -> n0
+    1.034  n0       Update - Write   
+    1.034  n0       Reply - Write    
+    1.034  n0       Propagate - Write 
+    1.034  n0       Propagate - Write 
+    1.035  n1       Update - Write   
+    1.035  n1       Reply - Write    
+    1.035  n1       Propagate - Write 
+    1.035  n1       Propagate - Write 
+    1.035  p3       ok               write [0 4]
+    1.065  p3       invoke           cas [0 [1 3]] -> n0
+    1.088  p3       fail             cas [0 [1 3]] [:precondition-failed "precondition failed"]
+    1.098  p3       invoke           cas [0 [1 4]] -> n0
+    1.101  p3       fail             cas [0 [1 4]] [:precondition-failed "precondition failed"]
+    1.180  n2       Update - Write   
+    1.180  n2       Reply - Write    
+    1.180  n2       Propagate - Write 
+    1.180  n2       Propagate - Write 
+    1.244  p3       invoke           write [0 4] -> n0
+    1.246  n0       Update - Write   
+    1.246  n0       Reply - Write    
+    1.246  n0       Propagate - Write 
+    1.246  n0       Propagate - Write 
+    1.247  p3       ok               write [0 4]
+    1.283  p3       invoke           cas [0 [2 0]] -> n0
+    1.286  p3       fail             cas [0 [2 0]] [:precondition-failed "precondition failed"]
+    1.307  p3       invoke           cas [0 [1 1]] -> n0
+    1.311  p3       fail             cas [0 [1 1]] [:precondition-failed "precondition failed"]
+    1.379  p3       invoke           write [0 3] -> n0
+    1.382  n0       Update - Write   
+    1.382  n0       Reply - Write    
+    1.382  n0       Propagate - Write 
+    1.382  n0       Propagate - Write 
+    1.383  p3       ok               write [0 3]
+    1.427  p3       invoke           cas [0 [0 2]] -> n0
+    1.429  p3       fail             cas [0 [0 2]] [:precondition-failed "precondition failed"]
+    1.526  n2       Update - cas     
+    1.526  n2       Reply - cas      
+    1.526  n2       Propagate - cas  
+    1.526  n2       Propagate - cas  
+    1.534  p3       invoke           write [0 1] -> n0
+    1.578  n0       Update - Write   
+    1.578  n0       Reply - Write    
+    1.578  n0       Propagate - Write 
+    1.578  n0       Propagate - Write 
+    1.578  p3       ok               write [0 1]
+    1.816  p3       invoke           cas [0 [0 4]] -> n0
+    1.819  p3       fail             cas [0 [0 4]] [:precondition-failed "precondition failed"]
+    1.863  n2       Update - Write   
+    1.863  n2       Reply - Write    
+    1.864  n2       Propagate - Write 
+    1.864  n2       Propagate - Write 
+    1.878  p3       invoke           write [0 3] -> n0
+    1.911  n2       Update - Write   
+    1.911  n2       Reply - Write    
+    1.911  n2       Propagate - Write 
+    1.911  n2       Propagate - Write 
+    1.914  n0       Update - Write   
+    1.914  n0       Reply - Write    
+    1.914  n0       Propagate - Write 
+    1.915  n0       Propagate - Write 
+    1.914  p3       ok               write [0 3]
+    1.977  p3       invoke           cas [0 [3 4]] -> n0
+    1.979  n0       Update - cas     
+    1.979  n0       Reply - cas      
+    1.979  n0       Propagate - cas  
+    1.979  n0       Propagate - cas  
+    1.979  p3       ok               cas [0 [3 4]]
+    1.999  p3       invoke           cas [0 [3 2]] -> n0
+    2.002  p3       fail             cas [0 [3 2]] [:precondition-failed "precondition failed"]
+    2.007  p3       invoke           cas [0 [4 0]] -> n0
+    2.009  n0       Update - cas     
+    2.009  n0       Reply - cas      
+    2.009  n0       Propagate - cas  
+    2.010  n0       Propagate - cas  
+    2.010  p3       ok               cas [0 [4 0]]
+    2.063  p3       invoke           cas [0 [1 0]] -> n0
+    2.065  p3       fail             cas [0 [1 0]] [:precondition-failed "precondition failed"]
+    2.127  n2       Update - Write   
+    2.127  n2       Reply - Write    
+    2.127  n2       Propagate - Write 
+    2.127  n2       Propagate - Write 
+    2.231  p3       invoke           cas [0 [4 3]] -> n0
+    2.234  p3       fail             cas [0 [4 3]] [:precondition-failed "precondition failed"]
+    2.292  n2       Update - Write   
+    2.293  n2       Reply - Write    
+    2.293  n2       Propagate - Write 
+    2.293  n2       Propagate - Write 
+    2.368  p3       invoke           write [0 0] -> n0
+    2.370  n0       Update - Write   
+    2.370  n0       Reply - Write    
+    2.370  n0       Propagate - Write 
+    2.370  n0       Propagate - Write 
+    2.370  p3       ok               write [0 0]
+    2.402  p3       invoke           write [0 3] -> n0
+    2.404  n0       Update - Write   
+    2.404  n0       Reply - Write    
+    2.404  n0       Propagate - Write 
+    2.404  n0       Propagate - Write 
+    2.404  p3       ok               write [0 3]
+    2.422  p3       invoke           cas [0 [1 1]] -> n0
+    2.424  p3       fail             cas [0 [1 1]] [:precondition-failed "precondition failed"]
+    2.474  n2       Update - Write   
+    2.474  n2       Reply - Write    
+    2.474  n2       Propagate - Write 
+    2.474  n2       Propagate - Write 
+    2.476  p3       invoke           cas [0 [2 0]] -> n0
+    2.527  p3       fail             cas [0 [2 0]] [:precondition-failed "precondition failed"]
+    2.549  p3       invoke           write [0 4] -> n0
+    2.551  n0       Update - Write   
+    2.551  n0       Reply - Write    
+    2.551  n0       Propagate - Write 
+    2.551  n0       Propagate - Write 
+    2.551  p3       ok               write [0 4]
+    2.629  p3       invoke           cas [0 [1 3]] -> n0
+    2.632  p3       fail             cas [0 [1 3]] [:precondition-failed "precondition failed"]
+    2.676  p3       invoke           cas [0 [1 0]] -> n0
+    2.678  p3       fail             cas [0 [1 0]] [:precondition-failed "precondition failed"]
+    2.716  p3       invoke           cas [0 [1 1]] -> n0
+    2.719  p3       fail             cas [0 [1 1]] [:precondition-failed "precondition failed"]
+    2.754  p3       invoke           write [0 1] -> n0
+    2.755  n0       Update - Write   
+    2.755  n0       Reply - Write    
+    2.755  n0       Propagate - Write 
+    2.756  n0       Propagate - Write 
+    2.756  p3       ok               write [0 1]
+    2.806  n2       Update - Write   
+    2.807  n2       Reply - Write    
+    2.807  n2       Propagate - Write 
+    2.807  n2       Propagate - Write 
+    2.812  p3       invoke           cas [0 [1 4]] -> n0
+    2.857  n0       Update - cas     
+    2.858  n0       Reply - cas      
+    2.858  n0       Propagate - cas  
+    2.858  n0       Propagate - cas  
+    2.858  p3       ok               cas [0 [1 4]]
+    2.904  p3       invoke           cas [0 [0 4]] -> n0
+    2.906  p3       fail             cas [0 [0 4]] [:precondition-failed "precondition failed"]
+    2.923  p3       invoke           cas [0 [0 2]] -> n0
+    2.925  p3       fail             cas [0 [0 2]] [:precondition-failed "precondition failed"]
+    2.967  p3       invoke           write [0 4] -> n0
+    2.969  n0       Update - Write   
+    2.969  n0       Reply - Write    
+    2.969  n0       Propagate - Write 
+    2.969  n0       Propagate - Write 
+    2.969  p3       ok               write [0 4]
+    2.996  p3       invoke           cas [0 [0 2]] -> n0
+    2.998  p3       fail             cas [0 [0 2]] [:precondition-failed "precondition failed"]
+    3.029  p3       invoke           cas [0 [2 3]] -> n0
+    3.031  p3       fail             cas [0 [2 3]] [:precondition-failed "precondition failed"]
+    3.037  p3       invoke           cas [0 [1 0]] -> n0
+    3.039  p3       fail             cas [0 [1 0]] [:precondition-failed "precondition failed"]
+    3.074  p3       invoke           cas [0 [3 1]] -> n0
+    3.076  p3       fail             cas [0 [3 1]] [:precondition-failed "precondition failed"]
+    3.114  p3       invoke           cas [0 [4 0]] -> n0
+    3.116  n0       Update - cas     
+    3.116  n0       Reply - cas      
+    3.116  n0       Propagate - cas  
+    3.116  n0       Propagate - cas  
+    3.116  p3       ok               cas [0 [4 0]]
+    3.143  p3       invoke           cas [0 [4 1]] -> n0
+    3.146  p3       fail             cas [0 [4 1]] [:precondition-failed "precondition failed"]
+    3.177  p3       invoke           cas [0 [1 0]] -> n0
+    3.180  p3       fail             cas [0 [1 0]] [:precondition-failed "precondition failed"]
+    3.266  p3       invoke           cas [0 [4 2]] -> n0
+    3.268  p3       fail             cas [0 [4 2]] [:precondition-failed "precondition failed"]
+    3.295  p3       invoke           write [0 4] -> n0
+    3.296  n0       Update - Write   
+    3.296  n0       Reply - Write    
+    3.296  n0       Propagate - Write 
+    3.296  n0       Propagate - Write 
+    3.296  p3       ok               write [0 4]
+    3.323  p3       invoke           cas [0 [0 4]] -> n0
+    3.324  p3       fail             cas [0 [0 4]] [:precondition-failed "precondition failed"]
+    3.405  p3       invoke           write [0 1] -> n0
+    3.407  n0       Update - Write   
+    3.407  n0       Reply - Write    
+    3.407  n0       Propagate - Write 
+    3.407  n0       Propagate - Write 
+    3.407  p3       ok               write [0 1]
+    3.540  n2       Update - Write   
+    3.541  n2       Reply - Write    
+    3.541  n2       Propagate - Write 
+    3.541  n2       Propagate - Write 
+    3.613  p3       invoke           write [0 0] -> n0
+    3.614  n0       Update - Write   
+    3.615  n0       Reply - Write    
+    3.615  n0       Propagate - Write 
+    3.615  n0       Propagate - Write 
+    3.615  p3       ok               write [0 0]
+    3.629  p3       invoke           cas [0 [2 1]] -> n0
+    3.632  p3       fail             cas [0 [2 1]] [:precondition-failed "precondition failed"]
+    3.711  p3       invoke           cas [0 [1 4]] -> n0
+    3.712  p3       fail             cas [0 [1 4]] [:precondition-failed "precondition failed"]
+    3.795  p3       invoke           write [0 4] -> n0
+    3.796  n0       Update - Write   
+    3.796  n0       Reply - Write    
+    3.797  n0       Propagate - Write 
+    3.797  n0       Propagate - Write 
+    3.797  p3       ok               write [0 4]
+    3.832  p3       invoke           cas [0 [1 4]] -> n0
+    3.835  p3       fail             cas [0 [1 4]] [:precondition-failed "precondition failed"]
+    3.847  n2       Update - Write   
+    3.848  n2       Reply - Write    
+    3.848  n2       Propagate - Write 
+    3.848  n2       Propagate - Write 
+    3.862  p3       invoke           cas [0 [0 1]] -> n0
+    3.898  n1       Update - Write   
+    3.898  n1       Reply - Write    
+    3.899  n1       Propagate - Write 
+    3.899  n1       Propagate - Write 
+    3.898  p3       fail             cas [0 [0 1]] [:precondition-failed "precondition failed"]
+    3.949  n2       Update - Write   
+    3.949  n2       Reply - Write    
+    3.949  n2       Propagate - Write 
+    3.949  n2       Propagate - Write 
+    4.046  p3       invoke           cas [0 [1 1]] -> n0
+    4.049  p3       fail             cas [0 [1 1]] [:precondition-failed "precondition failed"]
+    4.054  p3       invoke           cas [0 [0 2]] -> n0
+    4.056  p3       fail             cas [0 [0 2]] [:precondition-failed "precondition failed"]
+    4.124  p3       invoke           cas [0 [3 3]] -> n0
+    4.126  p3       fail             cas [0 [3 3]] [:precondition-failed "precondition failed"]
+    4.138  p3       invoke           cas [0 [2 4]] -> n0
+    4.139  p3       fail             cas [0 [2 4]] [:precondition-failed "precondition failed"]
+    4.154  p3       invoke           cas [0 [4 4]] -> n0
+    4.156  n0       Update - cas     
+    4.156  n0       Reply - cas      
+    4.156  n0       Propagate - cas  
+    4.156  n0       Propagate - cas  
+    4.156  p3       ok               cas [0 [4 4]]
+    4.188  p3       invoke           cas [0 [2 2]] -> n0
+    4.191  p3       fail             cas [0 [2 2]] [:precondition-failed "precondition failed"]
+    4.208  n2       Update - cas     
+    4.208  n2       Reply - cas      
+    4.208  n2       Propagate - cas  
+    4.208  n2       Propagate - cas  
+    4.258  p3       invoke           cas [0 [1 3]] -> n0
+    4.260  p3       fail             cas [0 [1 3]] [:precondition-failed "precondition failed"]
+    4.287  p3       invoke           write [0 0] -> n0
+    4.288  n0       Update - Write   
+    4.288  n0       Reply - Write    
+    4.288  n0       Propagate - Write 
+    4.288  n0       Propagate - Write 
+    4.288  p3       ok               write [0 0]
+    4.307  p3       invoke           write [0 0] -> n0
+    4.308  n0       Update - Write   
+    4.308  n0       Reply - Write    
+    4.308  n0       Propagate - Write 
+    4.308  n0       Propagate - Write 
+    4.308  p3       ok               write [0 0]
+    4.348  p3       invoke           cas [0 [3 0]] -> n0
+    4.349  p3       fail             cas [0 [3 0]] [:precondition-failed "precondition failed"]
+    4.410  p3       invoke           cas [0 [4 4]] -> n0
+    4.412  p3       fail             cas [0 [4 4]] [:precondition-failed "precondition failed"]
+    4.439  p3       invoke           cas [0 [0 1]] -> n0
+    4.440  n0       Update - cas     
+    4.440  n0       Reply - cas      
+    4.440  n0       Propagate - cas  
+    4.440  n0       Propagate - cas  
+    4.440  p3       ok               cas [0 [0 1]]
+    4.497  p3       invoke           write [0 2] -> n0
+    4.498  n0       Update - Write   
+    4.498  n0       Reply - Write    
+    4.498  n0       Propagate - Write 
+    4.498  n0       Propagate - Write 
+    4.498  p3       ok               write [0 2]
+    4.510  p3       invoke           cas [0 [3 3]] -> n0
+    4.512  p3       fail             cas [0 [3 3]] [:precondition-failed "precondition failed"]
+    4.558  p3       invoke           write [0 1] -> n0
+    4.560  n0       Update - Write   
+    4.560  n0       Reply - Write    
+    4.560  n0       Propagate - Write 
+    4.560  n0       Propagate - Write 
+    4.560  p3       ok               write [0 1]
+    4.598  p3       invoke           cas [0 [1 2]] -> n0
+    4.600  n0       Update - cas     
+    4.600  n0       Reply - cas      
+    4.600  n0       Propagate - cas  
+    4.601  n0       Propagate - cas  
+    4.600  p3       ok               cas [0 [1 2]]
+    4.610  n1       Update - Write   
+    4.610  n1       Reply - Write    
+    4.610  n1       Propagate - Write 
+    4.610  n1       Propagate - Write 
+    4.611  n2       Update - Write   
+    4.611  n2       Reply - Write    
+    4.611  n2       Propagate - Write 
+    4.611  n2       Propagate - Write 
+    4.618  p3       invoke           write [0 2] -> n0
+    4.660  n0       Update - Write   
+    4.660  n0       Reply - Write    
+    4.660  n0       Propagate - Write 
+    4.661  n0       Propagate - Write 
+    4.661  p3       ok               write [0 2]
+    4.712  n2       Update - Write   
+    4.713  n2       Reply - Write    
+    4.713  n2       Propagate - Write 
+    4.713  n2       Propagate - Write 
+    4.728  p3       invoke           cas [0 [2 1]] -> n0
+    4.763  p3       fail             cas [0 [2 1]] [:precondition-failed "precondition failed"]
+    4.793  p3       invoke           cas [0 [3 3]] -> n0
+    4.795  p3       fail             cas [0 [3 3]] [:precondition-failed "precondition failed"]
+    4.822  n1       Update - cas     
+    4.822  n1       Reply - cas      
+    4.822  n1       Propagate - cas  
+    4.822  n1       Propagate - cas  
+    4.873  n2       Update - Write   
+    4.874  n2       Reply - Write    
+    4.874  n2       Propagate - Write 
+    4.874  n2       Propagate - Write 
+    4.927  p3       invoke           write [0 2] -> n0
+    4.929  n0       Update - Write   
+    4.929  n0       Reply - Write    
+    4.929  n0       Propagate - Write 
+    4.929  n0       Propagate - Write 
+    4.929  p3       ok               write [0 2]
+    4.980  n1       Update - Write   
+    4.980  n1       Reply - Write    
+    4.980  n1       Propagate - Write 
+    4.980  n1       Propagate - Write 
+    5.078  p3       invoke           write [0 4] -> n0
+    5.080  n0       Update - Write   
+    5.080  n0       Reply - Write    
+    5.080  n0       Propagate - Write 
+    5.080  n0       Propagate - Write 
+    5.080  p3       ok               write [0 4]
+    5.099  p3       invoke           cas [0 [4 3]] -> n0
+    5.100  n0       Update - cas     
+    5.100  n0       Reply - cas      
+    5.100  n0       Propagate - cas  
+    5.100  n0       Propagate - cas  
+    5.100  p3       ok               cas [0 [4 3]]
+    5.129  p3       invoke           cas [0 [4 3]] -> n0
+    5.131  p3       fail             cas [0 [4 3]] [:precondition-failed "precondition failed"]
+    5.176  n1       Update - Write   
+    5.176  n1       Reply - Write    
+    5.176  n1       Propagate - Write 
+    5.176  n1       Propagate - Write 
+    5.211  p3       invoke           write [0 0] -> n0
+    5.227  n0       Update - Write   
+    5.227  n0       Reply - Write    
+    5.227  n0       Propagate - Write 
+    5.227  n0       Propagate - Write 
+    5.227  p3       ok               write [0 0]
+    5.234  p3       invoke           write [0 3] -> n0
+    5.235  n0       Update - Write   
+    5.235  n0       Reply - Write    
+    5.236  n0       Propagate - Write 
+    5.236  n0       Propagate - Write 
+    5.235  p3       ok               write [0 3]
+    5.305  p3       invoke           cas [0 [4 2]] -> n0
+    5.307  p3       fail             cas [0 [4 2]] [:precondition-failed "precondition failed"]
+    5.399  p3       invoke           cas [0 [2 4]] -> n0
+    5.401  p3       fail             cas [0 [2 4]] [:precondition-failed "precondition failed"]
+    5.418  n1       Update - cas     
+    5.418  n1       Reply - cas      
+    5.418  n1       Propagate - cas  
+    5.418  n1       Propagate - cas  
+    5.450  p3       invoke           cas [0 [4 2]] -> n0
+    5.471  n1       Update - Write   
+    5.470  p3       fail             cas [0 [4 2]] [:precondition-failed "precondition failed"]
+    5.471  n1       Reply - Write    
+    5.471  n1       Propagate - Write 
+    5.471  n1       Propagate - Write 
+    5.506  p3       invoke           cas [0 [3 0]] -> n0
+    5.522  p3       fail             cas [0 [3 0]] [:precondition-failed "precondition failed"]
+    5.530  p3       invoke           cas [0 [1 2]] -> n0
+    5.531  p3       fail             cas [0 [1 2]] [:precondition-failed "precondition failed"]
+    5.578  p3       invoke           write [0 0] -> n0
+    5.580  n0       Update - Write   
+    5.580  n0       Reply - Write    
+    5.580  n0       Propagate - Write 
+    5.580  n0       Propagate - Write 
+    5.580  p3       ok               write [0 0]
+    5.834  p3       invoke           write [0 1] -> n0
+    5.836  n0       Update - Write   
+    5.836  n0       Reply - Write    
+    5.836  n0       Propagate - Write 
+    5.836  n0       Propagate - Write 
+    5.836  p3       ok               write [0 1]
+    5.838  p3       invoke           cas [0 [4 3]] -> n0
+    5.840  p3       fail             cas [0 [4 3]] [:precondition-failed "precondition failed"]
+    5.886  n1       Update - cas     
+    5.886  n1       Reply - cas      
+    5.886  n1       Propagate - cas  
+    5.887  n1       Propagate - cas  
+    5.897  p3       invoke           cas [0 [2 3]] -> n0
+    5.936  n1       Update - Write   
+    5.936  n1       Reply - Write    
+    5.936  n1       Propagate - Write 
+    5.936  n1       Propagate - Write 
+    5.937  n0       Update - cas     
+    5.937  n0       Reply - cas      
+    5.937  n0       Propagate - cas  
+    5.937  n0       Propagate - cas  
+    5.937  p3       ok               cas [0 [2 3]]
+    6.078  n2       Update - cas     
+    6.078  n2       Reply - cas      
+    6.078  n2       Propagate - cas  
+    6.078  n2       Propagate - cas  
+    6.085  p3       invoke           write [0 1] -> n0
+    6.129  n0       Update - Write   
+    6.130  n0       Reply - Write    
+    6.130  n0       Propagate - Write 
+    6.130  n0       Propagate - Write 
+    6.130  p3       ok               write [0 1]
+    6.134  p3       invoke           cas [0 [3 4]] -> n0
+    6.136  p3       fail             cas [0 [3 4]] [:precondition-failed "precondition failed"]
+    6.161  p3       invoke           cas [0 [4 1]] -> n0
+    6.164  p3       fail             cas [0 [4 1]] [:precondition-failed "precondition failed"]
+    6.166  p3       invoke           write [0 2] -> n0
+    6.167  n0       Update - Write   
+    6.168  n0       Reply - Write    
+    6.168  n0       Propagate - Write 
+    6.168  n0       Propagate - Write 
+    6.168  p3       ok               write [0 2]
+    6.218  n1       Update - cas     
+    6.218  n1       Reply - cas      
+    6.218  n1       Propagate - cas  
+    6.219  n1       Propagate - cas  
+    6.253  p3       invoke           cas [0 [1 2]] -> n0
+    6.268  p3       fail             cas [0 [1 2]] [:precondition-failed "precondition failed"]
+    6.275  p3       invoke           cas [0 [0 1]] -> n0
+    6.276  p3       fail             cas [0 [0 1]] [:precondition-failed "precondition failed"]
+    6.290  p3       invoke           cas [0 [2 4]] -> n0
+    6.292  p3       fail             cas [0 [2 4]] [:precondition-failed "precondition failed"]
+    6.294  p3       invoke           cas [0 [1 2]] -> n0
+    6.296  p3       fail             cas [0 [1 2]] [:precondition-failed "precondition failed"]
+    6.366  p3       invoke           write [0 0] -> n0
+    6.367  n0       Update - Write   
+    6.367  n0       Reply - Write    
+    6.367  n0       Propagate - Write 
+    6.367  n0       Propagate - Write 
+    6.366  p3       ok               write [0 0]
+    6.398  p3       invoke           cas [0 [3 0]] -> n0
+    6.399  p3       fail             cas [0 [3 0]] [:precondition-failed "precondition failed"]
+    6.466  p3       invoke           cas [0 [3 4]] -> n0
+    6.469  p3       fail             cas [0 [3 4]] [:precondition-failed "precondition failed"]
+    6.581  p3       invoke           cas [0 [2 2]] -> n0
+    6.583  p3       fail             cas [0 [2 2]] [:precondition-failed "precondition failed"]
+    6.589  p3       invoke           write [0 3] -> n0
+    6.590  n0       Update - Write   
+    6.590  n0       Reply - Write    
+    6.590  n0       Propagate - Write 
+    6.590  n0       Propagate - Write 
+    6.590  p3       ok               write [0 3]
+    6.747  p3       invoke           cas [0 [4 0]] -> n0
+    6.750  p3       fail             cas [0 [4 0]] [:precondition-failed "precondition failed"]
+    6.763  p3       invoke           cas [0 [4 3]] -> n0
+    6.765  p3       fail             cas [0 [4 3]] [:precondition-failed "precondition failed"]
+    6.780  p3       invoke           cas [0 [3 1]] -> n0
+    6.782  n0       Update - cas     
+    6.782  n0       Reply - cas      
+    6.782  n0       Propagate - cas  
+    6.782  n0       Propagate - cas  
+    6.783  p3       ok               cas [0 [3 1]]
+    6.945  p3       invoke           write [0 4] -> n0
+    6.946  n0       Update - Write   
+    6.947  n0       Reply - Write    
+    6.947  n0       Propagate - Write 
+    6.947  n0       Propagate - Write 
+    6.947  p3       ok               write [0 4]
+    6.977  p3       invoke           write [0 1] -> n0
+    6.978  n0       Update - Write   
+    6.978  n0       Reply - Write    
+    6.978  n0       Propagate - Write 
+    6.979  n0       Propagate - Write 
+    6.979  p3       ok               write [0 1]
+    7.029  n1       Update - Write   
+    7.030  n1       Reply - Write    
+    7.030  n1       Propagate - Write 
+    7.030  n1       Propagate - Write 
+    7.030  p3       invoke           cas [0 [4 3]] -> n0
+    7.046  n1       Update - Write   
+    7.046  n1       Reply - Write    
+    7.046  n1       Propagate - Write 
+    7.046  n1       Propagate - Write 
+    7.080  n0       Update - cas     
+    7.080  n0       Reply - cas      
+    7.080  n0       Propagate - cas  
+    7.080  n0       Propagate - cas  
+    7.080  p3       ok               cas [0 [4 3]]
+    7.101  p3       invoke           cas [0 [3 1]] -> n0
+    7.102  n0       Update - cas     
+    7.103  n0       Reply - cas      
+    7.103  n0       Propagate - cas  
+    7.103  n0       Propagate - cas  
+    7.103  p3       ok               cas [0 [3 1]]
+    7.129  p3       invoke           cas [0 [1 3]] -> n0
+    7.130  n0       Update - cas     
+    7.130  n0       Reply - cas      
+    7.130  n0       Propagate - cas  
+    7.131  n0       Propagate - cas  
+    7.131  p3       ok               cas [0 [1 3]]
+    7.202  n2       Update - cas     
+    7.202  n2       Reply - cas      
+    7.202  n2       Propagate - cas  
+    7.202  n2       Propagate - cas  
+    7.223  p3       invoke           cas [0 [1 0]] -> n0
+    7.253  n1       Update - cas     
+    7.253  n1       Reply - cas      
+    7.253  n1       Propagate - cas  
+    7.253  n1       Propagate - cas  
+    7.253  p3       fail             cas [0 [1 0]] [:precondition-failed "precondition failed"]
+    7.268  p3       invoke           cas [0 [3 0]] -> n0
+    7.304  p3       fail             cas [0 [3 0]] [:precondition-failed "precondition failed"]
+    7.399  p3       invoke           cas [0 [1 0]] -> n0
+    7.400  n0       Update - cas     
+    7.400  n0       Reply - cas      
+    7.400  n0       Propagate - cas  
+    7.400  n0       Propagate - cas  
+    7.400  p3       ok               cas [0 [1 0]]
+    7.406  p3       invoke           cas [0 [2 0]] -> n0
+    7.408  p3       fail             cas [0 [2 0]] [:precondition-failed "precondition failed"]
+    7.428  p3       invoke           cas [0 [1 2]] -> n0
+    7.430  p3       fail             cas [0 [1 2]] [:precondition-failed "precondition failed"]
+    7.469  n1       Update - cas     
+    7.469  n1       Reply - cas      
+    7.469  n1       Propagate - cas  
+    7.469  n1       Propagate - cas  
+    7.520  p3       invoke           cas [0 [0 1]] -> n0
+    7.521  n0       Update - cas     
+    7.521  n0       Reply - cas      
+    7.521  n0       Propagate - cas  
+    7.521  n0       Propagate - cas  
+    7.521  p3       ok               cas [0 [0 1]]
+    7.523  p3       invoke           cas [0 [1 2]] -> n0
+    7.524  n0       Update - cas     
+    7.525  n0       Reply - cas      
+    7.525  n0       Propagate - cas  
+    7.525  n0       Propagate - cas  
+    7.525  p3       ok               cas [0 [1 2]]
+    7.594  p3       invoke           write [0 4] -> n0
+    7.595  n0       Update - Write   
+    7.595  n0       Reply - Write    
+    7.595  n0       Propagate - Write 
+    7.595  n0       Propagate - Write 
+    7.595  p3       ok               write [0 4]
+    7.621  p3       invoke           cas [0 [2 4]] -> n0
+    7.624  p3       fail             cas [0 [2 4]] [:precondition-failed "precondition failed"]
+    7.654  p3       invoke           cas [0 [3 0]] -> n0
+    7.656  p3       fail             cas [0 [3 0]] [:precondition-failed "precondition failed"]
+    7.675  p3       invoke           cas [0 [1 4]] -> n0
+    7.677  p3       fail             cas [0 [1 4]] [:precondition-failed "precondition failed"]
+    7.794  p3       invoke           cas [0 [4 1]] -> n0
+    7.796  n0       Update - cas     
+    7.796  n0       Reply - cas      
+    7.796  n0       Propagate - cas  
+    7.797  n0       Propagate - cas  
+    7.797  p3       ok               cas [0 [4 1]]
+    7.813  p3       invoke           cas [0 [2 4]] -> n0
+    7.817  p3       fail             cas [0 [2 4]] [:precondition-failed "precondition failed"]
+    7.837  p3       invoke           cas [0 [1 1]] -> n0
+    7.838  n0       Update - cas     
+    7.839  n0       Reply - cas      
+    7.839  n0       Propagate - cas  
+    7.839  n0       Propagate - cas  
+    7.839  p3       ok               cas [0 [1 1]]
+    7.943  p3       invoke           write [0 0] -> n0
+    7.944  n0       Update - Write   
+    7.945  n0       Reply - Write    
+    7.945  n0       Propagate - Write 
+    7.945  n0       Propagate - Write 
+    7.945  p3       ok               write [0 0]
+    7.961  p3       invoke           cas [0 [4 0]] -> n0
+    7.964  p3       fail             cas [0 [4 0]] [:precondition-failed "precondition failed"]
+    8.000  p3       invoke           cas [0 [3 2]] -> n0
+    8.001  p3       fail             cas [0 [3 2]] [:precondition-failed "precondition failed"]
+    8.140  p3       invoke           cas [0 [4 3]] -> n0
+    8.142  p3       fail             cas [0 [4 3]] [:precondition-failed "precondition failed"]
+    8.288  p3       invoke           cas [0 [1 3]] -> n0
+    8.290  p3       fail             cas [0 [1 3]] [:precondition-failed "precondition failed"]
+    8.324  p3       invoke           cas [0 [4 1]] -> n0
+    8.326  p3       fail             cas [0 [4 1]] [:precondition-failed "precondition failed"]
+    8.345  p3       invoke           cas [0 [0 1]] -> n0
+    8.346  n0       Update - cas     
+    8.346  n0       Reply - cas      
+    8.347  n0       Propagate - cas  
+    8.347  n0       Propagate - cas  
+    8.346  p3       ok               cas [0 [0 1]]
+    8.422  p3       invoke           cas [0 [4 0]] -> n0
+    8.424  p3       fail             cas [0 [4 0]] [:precondition-failed "precondition failed"]
+    8.496  p3       invoke           cas [0 [1 4]] -> n0
+    8.497  n0       Update - cas     
+    8.498  n0       Reply - cas      
+    8.498  n0       Propagate - cas  
+    8.498  n0       Propagate - cas  
+    8.498  p3       ok               cas [0 [1 4]]
+    8.541  p3       invoke           cas [0 [4 2]] -> n0
+    8.542  n0       Update - cas     
+    8.542  n0       Reply - cas      
+    8.542  n0       Propagate - cas  
+    8.543  n0       Propagate - cas  
+    8.542  p3       ok               cas [0 [4 2]]
+    8.672  p3       invoke           cas [0 [1 0]] -> n0
+    8.674  p3       fail             cas [0 [1 0]] [:precondition-failed "precondition failed"]
+    8.710  p3       invoke           cas [0 [3 3]] -> n0
+    8.713  p3       fail             cas [0 [3 3]] [:precondition-failed "precondition failed"]
+    8.741  p3       invoke           cas [0 [4 2]] -> n0
+    8.744  p3       fail             cas [0 [4 2]] [:precondition-failed "precondition failed"]
+    8.834  p3       invoke           cas [0 [2 1]] -> n0
+    8.836  n0       Update - cas     
+    8.836  n0       Reply - cas      
+    8.836  n0       Propagate - cas  
+    8.836  n0       Propagate - cas  
+    8.836  p3       ok               cas [0 [2 1]]
+    8.870  p3       invoke           write [0 0] -> n0
+    8.872  n0       Update - Write   
+    8.872  n0       Reply - Write    
+    8.872  n0       Propagate - Write 
+    8.872  n0       Propagate - Write 
+    8.873  p3       ok               write [0 0]
+    8.876  p3       invoke           cas [0 [1 1]] -> n0
+    8.878  p3       fail             cas [0 [1 1]] [:precondition-failed "precondition failed"]
+    8.960  p3       invoke           cas [0 [1 4]] -> n0
+    8.962  p3       fail             cas [0 [1 4]] [:precondition-failed "precondition failed"]
+    8.983  p3       invoke           cas [0 [4 1]] -> n0
+    8.985  p3       fail             cas [0 [4 1]] [:precondition-failed "precondition failed"]
+    8.988  p3       invoke           write [0 0] -> n0
+    8.989  n0       Update - Write   
+    8.989  n0       Reply - Write    
+    8.989  n0       Propagate - Write 
+    8.989  n0       Propagate - Write 
+    8.989  p3       ok               write [0 0]
+    8.993  p3       invoke           cas [0 [0 2]] -> n0
+    8.994  n0       Update - cas     
+    8.994  n0       Reply - cas      
+    8.994  n0       Propagate - cas  
+    8.994  n0       Propagate - cas  
+    8.993  p3       ok               cas [0 [0 2]]
+    9.078  p3       invoke           cas [0 [3 4]] -> n0
+    9.080  p3       fail             cas [0 [3 4]] [:precondition-failed "precondition failed"]
+    9.234  p3       invoke           cas [0 [1 3]] -> n0
+    9.236  p3       fail             cas [0 [1 3]] [:precondition-failed "precondition failed"]
+    9.267  p3       invoke           cas [0 [4 3]] -> n0
+    9.269  p3       fail             cas [0 [4 3]] [:precondition-failed "precondition failed"]
+    9.302  p3       invoke           cas [0 [1 3]] -> n0
+    9.304  p3       fail             cas [0 [1 3]] [:precondition-failed "precondition failed"]
+    9.349  n2       Update - Write   
+    9.349  n2       Reply - Write    
+    9.349  n2       Propagate - Write 
+    9.350  n2       Propagate - Write 
+    9.358  p3       invoke           cas [0 [1 3]] -> n0
+    9.401  p3       fail             cas [0 [1 3]] [:precondition-failed "precondition failed"]
+    9.503  p3       invoke           cas [0 [3 1]] -> n0
+    9.505  p3       fail             cas [0 [3 1]] [:precondition-failed "precondition failed"]
+    9.522  p3       invoke           cas [0 [4 2]] -> n0
+    9.523  n0       Update - cas     
+    9.523  n0       Reply - cas      
+    9.523  n0       Propagate - cas  
+    9.523  n0       Propagate - cas  
+    9.523  p3       ok               cas [0 [4 2]]
+    9.576  p3       invoke           cas [0 [3 1]] -> n0
+    9.578  p3       fail             cas [0 [3 1]] [:precondition-failed "precondition failed"]
+    9.613  p3       invoke           cas [0 [3 0]] -> n0
+    9.615  p3       fail             cas [0 [3 0]] [:precondition-failed "precondition failed"]
+    9.626  p3       invoke           cas [0 [1 0]] -> n0
+    9.627  p3       fail             cas [0 [1 0]] [:precondition-failed "precondition failed"]
+    9.658  p3       invoke           cas [0 [1 0]] -> n0
+    9.660  p3       fail             cas [0 [1 0]] [:precondition-failed "precondition failed"]
+    9.694  p3       invoke           cas [0 [3 4]] -> n0
+    9.695  p3       fail             cas [0 [3 4]] [:precondition-failed "precondition failed"]
+    9.721  p3       invoke           write [0 0] -> n0
+    9.722  n0       Update - Write   
+    9.722  n0       Reply - Write    
+    9.722  n0       Propagate - Write 
+    9.722  n0       Propagate - Write 
+    9.721  p3       ok               write [0 0]
+    9.767  p3       invoke           write [0 0] -> n0
+    9.768  n0       Update - Write   
+    9.768  n0       Reply - Write    
+    9.768  n0       Propagate - Write 
+    9.768  n0       Propagate - Write 
+    9.768  p3       ok               write [0 0]
+    9.807  p3       invoke           cas [0 [0 3]] -> n0
+    9.808  n0       Update - cas     
+    9.808  n0       Reply - cas      
+    9.808  n0       Propagate - cas  
+    9.808  n0       Propagate - cas  
+    9.808  p3       ok               cas [0 [0 3]]
+    9.844  p3       invoke           write [0 3] -> n0
+    9.845  n0       Update - Write   
+    9.845  n0       Reply - Write    
+    9.845  n0       Propagate - Write 
+    9.845  n0       Propagate - Write 
+    9.845  p3       ok               write [0 3]
+    9.856  p3       invoke           write [0 1] -> n0
+    9.857  n0       Update - Write   
+    9.857  n0       Reply - Write    
+    9.857  n0       Propagate - Write 
+    9.857  n0       Propagate - Write 
+    9.857  p3       ok               write [0 1]
+    9.951  p3       invoke           cas [0 [1 4]] -> n0
+    9.952  n0       Update - cas     
+    9.953  n0       Reply - cas      
+    9.953  n0       Propagate - cas  
+    9.953  n0       Propagate - cas  
+    9.952  p3       ok               cas [0 [1 4]]
+    9.975  p3       invoke           cas [0 [0 4]] -> n0
+    9.976  p3       fail             cas [0 [0 4]] [:precondition-failed "precondition failed"]
+    9.981  p3       invoke           cas [0 [4 3]] -> n0
+    9.983  n0       Update - cas     
+    9.983  n0       Reply - cas      
+    9.983  n0       Propagate - cas  
+    9.983  n0       Propagate - cas  
+    9.982  p3       ok               cas [0 [4 3]]
+   10.033  p3       invoke           cas [0 [4 2]] -> n0
+   10.034  p3       fail             cas [0 [4 2]] [:precondition-failed "precondition failed"]
+   10.128  p3       invoke           cas [0 [1 1]] -> n0
+   10.129  p3       fail             cas [0 [1 1]] [:precondition-failed "precondition failed"]
+   10.171  p3       invoke           write [0 0] -> n0
+   10.172  n0       Update - Write   
+   10.172  n0       Reply - Write    
+   10.172  n0       Propagate - Write 
+   10.172  n0       Propagate - Write 
+   10.171  p3       ok               write [0 0]
+   10.213  p3       invoke           cas [0 [3 0]] -> n0
+   10.215  p3       fail             cas [0 [3 0]] [:precondition-failed "precondition failed"]
+   10.225  p3       invoke           write [0 3] -> n0
+   10.227  n0       Update - Write   
+   10.227  n0       Reply - Write    
+   10.227  n0       Propagate - Write 
+   10.227  n0       Propagate - Write 
+   10.227  p3       ok               write [0 3]
+   10.318  p3       invoke           cas [0 [4 0]] -> n0
+   10.320  p3       fail             cas [0 [4 0]] [:precondition-failed "precondition failed"]
+   10.322  p3       invoke           cas [0 [2 0]] -> n0
+   10.324  p3       fail             cas [0 [2 0]] [:precondition-failed "precondition failed"]
+   10.508  p3       invoke           cas [0 [0 2]] -> n0
+   10.509  p3       fail             cas [0 [0 2]] [:precondition-failed "precondition failed"]
+   10.629  p3       invoke           write [0 1] -> n0
+   10.630  n0       Update - Write   
+   10.630  n0       Reply - Write    
+   10.630  n0       Propagate - Write 
+   10.630  n0       Propagate - Write 
+   10.630  p3       ok               write [0 1]
+   10.667  p3       invoke           cas [0 [2 1]] -> n0
+   10.668  p3       fail             cas [0 [2 1]] [:precondition-failed "precondition failed"]
+   10.695  p3       invoke           cas [0 [0 4]] -> n0
+   10.696  p3       fail             cas [0 [0 4]] [:precondition-failed "precondition failed"]
+   10.773  p3       invoke           cas [0 [2 1]] -> n0
+   10.774  p3       fail             cas [0 [2 1]] [:precondition-failed "precondition failed"]
+   10.884  p3       invoke           cas [0 [3 0]] -> n0
+   10.886  p3       fail             cas [0 [3 0]] [:precondition-failed "precondition failed"]
+   11.032  p3       invoke           cas [0 [2 1]] -> n0
+   11.034  p3       fail             cas [0 [2 1]] [:precondition-failed "precondition failed"]
+   11.067  p3       invoke           cas [0 [3 3]] -> n0
+   11.069  p3       fail             cas [0 [3 3]] [:precondition-failed "precondition failed"]
+   11.102  p3       invoke           cas [0 [4 1]] -> n0
+   11.103  p3       fail             cas [0 [4 1]] [:precondition-failed "precondition failed"]
+   11.141  p3       invoke           cas [0 [2 4]] -> n0
+   11.143  p3       fail             cas [0 [2 4]] [:precondition-failed "precondition failed"]
+   11.268  p3       invoke           cas [0 [2 2]] -> n0
+   11.269  p3       fail             cas [0 [2 2]] [:precondition-failed "precondition failed"]
+   11.319  p3       invoke           write [0 2] -> n0
+   11.320  n0       Update - Write   
+   11.320  n0       Reply - Write    
+   11.320  n0       Propagate - Write 
+   11.320  n0       Propagate - Write 
+   11.319  p3       ok               write [0 2]
+   11.385  p3       invoke           cas [0 [2 4]] -> n0
+   11.386  n0       Update - cas     
+   11.386  n0       Reply - cas      
+   11.386  n0       Propagate - cas  
+   11.386  n0       Propagate - cas  
+   11.386  p3       ok               cas [0 [2 4]]
+   11.441  p3       invoke           cas [0 [3 1]] -> n0
+   11.443  n1       Update - Write   
+   11.443  n1       Reply - Write    
+   11.443  n1       Propagate - Write 
+   11.443  n1       Propagate - Write 
+   11.443  p3       fail             cas [0 [3 1]] [:precondition-failed "precondition failed"]
+   11.480  p3       invoke           cas [0 [2 2]] -> n0
+   11.493  p3       fail             cas [0 [2 2]] [:precondition-failed "precondition failed"]
+   11.534  n1       Update - Write   
+   11.534  n1       Reply - Write    
+   11.535  n1       Propagate - Write 
+   11.535  n1       Propagate - Write 
+   11.608  p3       invoke           cas [0 [1 0]] -> n0
+   11.610  p3       fail             cas [0 [1 0]] [:precondition-failed "precondition failed"]
+   11.614  p3       invoke           cas [0 [4 4]] -> n0
+   11.615  p3       fail             cas [0 [4 4]] [:precondition-failed "precondition failed"]
+   11.731  p3       invoke           write [0 1] -> n0
+   11.732  n0       Update - Write   
+   11.732  n0       Reply - Write    
+   11.732  n0       Propagate - Write 
+   11.732  n0       Propagate - Write 
+   11.732  p3       ok               write [0 1]
+   11.738  p3       invoke           cas [0 [4 3]] -> n0
+   11.739  p3       fail             cas [0 [4 3]] [:precondition-failed "precondition failed"]
+   11.756  p3       invoke           cas [0 [4 2]] -> n0
+   11.756  p3       fail             cas [0 [4 2]] [:precondition-failed "precondition failed"]
+   11.782  p3       invoke           write [0 4] -> n0
+   11.783  n0       Update - Write   
+   11.784  n0       Reply - Write    
+   11.784  n0       Propagate - Write 
+   11.784  n0       Propagate - Write 
+   11.784  p3       ok               write [0 4]
+   11.908  p3       invoke           cas [0 [3 3]] -> n0
+   11.909  p3       fail             cas [0 [3 3]] [:precondition-failed "precondition failed"]
+   11.910  p3       invoke           cas [0 [1 3]] -> n0
+   11.911  p3       fail             cas [0 [1 3]] [:precondition-failed "precondition failed"]
+   11.929  p3       invoke           write [0 3] -> n0
+   11.930  n0       Update - Write   
+   11.930  n0       Reply - Write    
+   11.931  n0       Propagate - Write 
+   11.931  n0       Propagate - Write 
+   11.930  p3       ok               write [0 3]
+   11.980  n1       Update - cas     
+   11.981  n1       Reply - cas      
+   11.981  n1       Propagate - cas  
+   11.981  n1       Propagate - cas  
+   12.002  p3       invoke           cas [0 [1 3]] -> n0
+   12.033  p3       fail             cas [0 [1 3]] [:precondition-failed "precondition failed"]
+   12.036  p3       invoke           cas [0 [0 3]] -> n0
+   12.037  p3       fail             cas [0 [0 3]] [:precondition-failed "precondition failed"]
+   12.076  p3       invoke           write [0 1] -> n0
+   12.077  n0       Update - Write   
+   12.077  n0       Reply - Write    
+   12.077  n0       Propagate - Write 
+   12.077  n0       Propagate - Write 
+   12.077  p3       ok               write [0 1]
+   12.092  p3       invoke           write [0 0] -> n0
+   12.094  n0       Update - Write   
+   12.094  n0       Reply - Write    
+   12.094  n0       Propagate - Write 
+   12.094  n0       Propagate - Write 
+   12.094  p3       ok               write [0 0]
+   12.166  p3       invoke           write [0 4] -> n0
+   12.168  n0       Update - Write   
+   12.168  n0       Reply - Write    
+   12.168  n0       Propagate - Write 
+   12.168  n0       Propagate - Write 
+   12.168  p3       ok               write [0 4]
+   12.178  p3       invoke           cas [0 [1 0]] -> n0
+   12.180  p3       fail             cas [0 [1 0]] [:precondition-failed "precondition failed"]
+   12.236  p3       invoke           write [0 2] -> n0
+   12.238  n0       Update - Write   
+   12.238  n0       Reply - Write    
+   12.238  n0       Propagate - Write 
+   12.239  n0       Propagate - Write 
+   12.238  p3       ok               write [0 2]
+   12.351  p3       invoke           write [0 4] -> n0
+   12.353  n0       Update - Write   
+   12.353  n0       Reply - Write    
+   12.353  n0       Propagate - Write 
+   12.353  n0       Propagate - Write 
+   12.353  p3       ok               write [0 4]
+   12.378  p3       invoke           cas [0 [3 3]] -> n0
+   12.380  p3       fail             cas [0 [3 3]] [:precondition-failed "precondition failed"]
+   12.392  p3       invoke           write [0 4] -> n0
+   12.394  n0       Update - Write   
+   12.394  n0       Reply - Write    
+   12.394  n0       Propagate - Write 
+   12.395  n0       Propagate - Write 
+   12.394  p3       ok               write [0 4]
+   12.449  n2       Update - Write   
+   12.449  n2       Reply - Write    
+   12.449  n2       Propagate - Write 
+   12.449  n2       Propagate - Write 
+   12.560  p3       invoke           cas [0 [2 2]] -> n0
+   12.562  p3       fail             cas [0 [2 2]] [:precondition-failed "precondition failed"]
+   12.643  p3       invoke           write [0 2] -> n0
+   12.644  n0       Update - Write   
+   12.645  n0       Reply - Write    
+   12.645  n0       Propagate - Write 
+   12.645  n0       Propagate - Write 
+   12.645  p3       ok               write [0 2]
+   12.680  p3       invoke           cas [0 [0 2]] -> n0
+   12.682  p3       fail             cas [0 [0 2]] [:precondition-failed "precondition failed"]
+   12.709  p3       invoke           cas [0 [2 0]] -> n0
+   12.711  n0       Update - cas     
+   12.711  n0       Reply - cas      
+   12.712  n0       Propagate - cas  
+   12.712  n0       Propagate - cas  
+   12.712  p3       ok               cas [0 [2 0]]
+   12.763  p3       invoke           cas [0 [1 4]] -> n0
+   12.765  p3       fail             cas [0 [1 4]] [:precondition-failed "precondition failed"]
+   12.802  p3       invoke           cas [0 [1 4]] -> n0
+   12.804  p3       fail             cas [0 [1 4]] [:precondition-failed "precondition failed"]
+   12.822  p3       invoke           write [0 4] -> n0
+   12.824  n0       Update - Write   
+   12.824  n0       Reply - Write    
+   12.824  n0       Propagate - Write 
+   12.825  n0       Propagate - Write 
+   12.824  p3       ok               write [0 4]
+   12.827  p3       invoke           cas [0 [3 4]] -> n0
+   12.829  p3       fail             cas [0 [3 4]] [:precondition-failed "precondition failed"]
+   12.893  n2       Update - Write   
+   12.893  n2       Reply - Write    
+   12.893  n2       Propagate - Write 
+   12.893  n2       Propagate - Write 
+   12.924  p3       invoke           cas [0 [2 2]] -> n0
+   12.944  n0       Update - cas     
+   12.944  n0       Reply - cas      
+   12.944  n0       Propagate - cas  
+   12.944  n0       Propagate - cas  
+   12.944  p3       ok               cas [0 [2 2]]
+   12.980  p3       invoke           cas [0 [1 3]] -> n0
+   12.982  p3       fail             cas [0 [1 3]] [:precondition-failed "precondition failed"]
+   13.044  n2       Update - Write   
+   13.044  n2       Reply - Write    
+   13.044  n2       Propagate - Write 
+   13.044  n2       Propagate - Write 
+   13.085  p3       invoke           cas [0 [1 2]] -> n0
+   13.094  p3       fail             cas [0 [1 2]] [:precondition-failed "precondition failed"]
+   13.117  p3       invoke           cas [0 [2 4]] -> n0
+   13.118  p3       fail             cas [0 [2 4]] [:precondition-failed "precondition failed"]
+   13.130  p3       invoke           cas [0 [3 0]] -> n0
+   13.131  p3       fail             cas [0 [3 0]] [:precondition-failed "precondition failed"]
+   13.230  p3       invoke           write [0 2] -> n0
+   13.231  n0       Update - Write   
+   13.232  n0       Reply - Write    
+   13.232  n0       Propagate - Write 
+   13.232  n0       Propagate - Write 
+   13.232  p3       ok               write [0 2]
+   13.250  p3       invoke           cas [0 [1 0]] -> n0
+   13.252  p3       fail             cas [0 [1 0]] [:precondition-failed "precondition failed"]
+   13.364  p3       invoke           cas [0 [1 4]] -> n0
+   13.365  p3       fail             cas [0 [1 4]] [:precondition-failed "precondition failed"]
+   13.516  p3       invoke           cas [0 [4 3]] -> n0
+   13.517  p3       fail             cas [0 [4 3]] [:precondition-failed "precondition failed"]
+   13.547  p3       invoke           cas [0 [3 3]] -> n0
+   13.548  p3       fail             cas [0 [3 3]] [:precondition-failed "precondition failed"]
+   13.561  p3       invoke           cas [0 [3 4]] -> n0
+   13.562  p3       fail             cas [0 [3 4]] [:precondition-failed "precondition failed"]
+   13.597  p3       invoke           cas [0 [4 1]] -> n0
+   13.599  p3       fail             cas [0 [4 1]] [:precondition-failed "precondition failed"]
+   13.631  p3       invoke           cas [0 [1 1]] -> n0
+   13.633  p3       fail             cas [0 [1 1]] [:precondition-failed "precondition failed"]
+   13.718  p3       invoke           cas [0 [3 4]] -> n0
+   13.719  p3       fail             cas [0 [3 4]] [:precondition-failed "precondition failed"]
+   13.763  n2       Update - cas     
+   13.763  n2       Reply - cas      
+   13.763  n2       Propagate - cas  
+   13.763  n2       Propagate - cas  
+   13.817  p3       invoke           cas [0 [0 3]] -> n0
+   13.818  p3       fail             cas [0 [0 3]] [:precondition-failed "precondition failed"]
+   13.847  p3       invoke           cas [0 [1 1]] -> n0
+   13.848  p3       fail             cas [0 [1 1]] [:precondition-failed "precondition failed"]
+   13.958  p3       invoke           cas [0 [1 2]] -> n0
+   13.960  p3       fail             cas [0 [1 2]] [:precondition-failed "precondition failed"]
+   13.973  p3       invoke           write [0 4] -> n0
+   13.974  n0       Update - Write   
+   13.974  n0       Reply - Write    
+   13.974  n0       Propagate - Write 
+   13.974  n0       Propagate - Write 
+   13.974  p3       ok               write [0 4]
+   13.977  p3       invoke           cas [0 [1 2]] -> n0
+   13.978  p3       fail             cas [0 [1 2]] [:precondition-failed "precondition failed"]
+   14.024  n1       Update - cas     
+   14.024  n1       Reply - cas      
+   14.024  n1       Propagate - cas  
+   14.024  n1       Propagate - cas  
+   14.045  p3       invoke           write [0 2] -> n0
+   14.076  n0       Update - Write   
+   14.076  n0       Reply - Write    
+   14.076  n0       Propagate - Write 
+   14.076  n0       Propagate - Write 
+   14.076  p3       ok               write [0 2]
+   14.135  n2       Update - Write   
+   14.135  n2       Reply - Write    
+   14.135  n2       Propagate - Write 
+   14.135  n2       Propagate - Write 
+   14.155  p3       invoke           write [0 1] -> n0
+   14.185  n0       Update - Write   
+   14.185  n0       Reply - Write    
+   14.185  n0       Propagate - Write 
+   14.185  n0       Propagate - Write 
+   14.185  p3       ok               write [0 1]
+   14.282  n2       Update - Write   
+   14.282  n2       Reply - Write    
+   14.282  n2       Propagate - Write 
+   14.282  n2       Propagate - Write 
+   14.286  p3       invoke           cas [0 [4 2]] -> n0
+   14.333  n0       Update - cas     
+   14.333  n0       Reply - cas      
+   14.333  n0       Propagate - cas  
+   14.333  n0       Propagate - cas  
+   14.333  p3       ok               cas [0 [4 2]]
+   14.344  p3       invoke           cas [0 [1 4]] -> n0
+   14.345  p3       fail             cas [0 [1 4]] [:precondition-failed "precondition failed"]
+   14.371  p3       invoke           write [0 3] -> n0
+   14.372  n0       Update - Write   
+   14.372  n0       Reply - Write    
+   14.372  n0       Propagate - Write 
+   14.372  n0       Propagate - Write 
+   14.372  p3       ok               write [0 3]
+   14.457  p3       invoke           cas [0 [2 3]] -> n0
+   14.459  p3       fail             cas [0 [2 3]] [:precondition-failed "precondition failed"]
+   14.599  p3       invoke           cas [0 [4 4]] -> n0
+   14.601  p3       fail             cas [0 [4 4]] [:precondition-failed "precondition failed"]
+   14.623  p3       invoke           cas [0 [4 3]] -> n0
+   14.625  p3       fail             cas [0 [4 3]] [:precondition-failed "precondition failed"]
+   14.650  p3       invoke           write [0 2] -> n0
+   14.651  n0       Update - Write   
+   14.651  n0       Reply - Write    
+   14.651  n0       Propagate - Write 
+   14.651  n0       Propagate - Write 
+   14.651  p3       ok               write [0 2]
+   14.702  n1       Update - cas     
+   14.702  n1       Reply - cas      
+   14.702  n1       Propagate - cas  
+   14.702  n1       Propagate - cas  
+   14.747  p3       invoke           write [0 2] -> n0
+   14.753  n0       Update - Write   
+   14.753  n0       Reply - Write    
+   14.753  n0       Propagate - Write 
+   14.753  n0       Propagate - Write 
+   14.753  p3       ok               write [0 2]
+   14.769  p3       invoke           cas [0 [3 0]] -> n0
+   14.771  p3       fail             cas [0 [3 0]] [:precondition-failed "precondition failed"]
+   14.998  p3       invoke           write [0 3] -> n0
+   14.999  n0       Update - Write   
+   15.000  n0       Reply - Write    
+   15.000  n0       Propagate - Write 
+   15.000  n0       Propagate - Write 
+   15.000  p3       ok               write [0 3]
+   15.059  p3       invoke           cas [0 [1 4]] -> n0
+   15.061  p3       fail             cas [0 [1 4]] [:precondition-failed "precondition failed"]
+   15.141  p3       invoke           cas [0 [3 3]] -> n0
+   15.143  n0       Update - cas     
+   15.143  n0       Reply - cas      
+   15.144  n0       Propagate - cas  
+   15.144  n0       Propagate - cas  
+   15.144  p3       ok               cas [0 [3 3]]
+   15.255  p3       invoke           cas [0 [2 3]] -> n0
+   15.257  p3       fail             cas [0 [2 3]] [:precondition-failed "precondition failed"]
+   15.274  p3       invoke           cas [0 [2 3]] -> n0
+   15.276  p3       fail             cas [0 [2 3]] [:precondition-failed "precondition failed"]
+   15.308  p3       invoke           cas [0 [2 1]] -> n0
+   15.310  p3       fail             cas [0 [2 1]] [:precondition-failed "precondition failed"]
+   15.394  p3       invoke           cas [0 [1 1]] -> n0
+   15.395  p3       fail             cas [0 [1 1]] [:precondition-failed "precondition failed"]
+   15.476  p3       invoke           cas [0 [2 0]] -> n0
+   15.478  p3       fail             cas [0 [2 0]] [:precondition-failed "precondition failed"]
+   15.483  p3       invoke           cas [0 [3 4]] -> n0
+   15.485  n0       Update - cas     
+   15.485  n0       Reply - cas      
+   15.485  n0       Propagate - cas  
+   15.485  n0       Propagate - cas  
+   15.485  p3       ok               cas [0 [3 4]]
+   15.563  p3       invoke           cas [0 [2 1]] -> n0
+   15.564  p3       fail             cas [0 [2 1]] [:precondition-failed "precondition failed"]
+   15.599  p3       invoke           cas [0 [3 3]] -> n0
+   15.601  p3       fail             cas [0 [3 3]] [:precondition-failed "precondition failed"]
+   15.617  p3       invoke           cas [0 [3 1]] -> n0
+   15.619  p3       fail             cas [0 [3 1]] [:precondition-failed "precondition failed"]
+   15.647  p3       invoke           cas [0 [4 2]] -> n0
+   15.648  n0       Update - cas     
+   15.648  n0       Reply - cas      
+   15.648  n0       Propagate - cas  
+   15.648  n0       Propagate - cas  
+   15.648  p3       ok               cas [0 [4 2]]
+   15.663  p3       invoke           cas [0 [4 4]] -> n0
+   15.665  p3       fail             cas [0 [4 4]] [:precondition-failed "precondition failed"]
+   15.758  p3       invoke           cas [0 [4 4]] -> n0
+   15.760  p3       fail             cas [0 [4 4]] [:precondition-failed "precondition failed"]
+   15.787  p3       invoke           write [0 1] -> n0
+   15.789  n0       Update - Write   
+   15.789  n0       Reply - Write    
+   15.789  n0       Propagate - Write 
+   15.789  n0       Propagate - Write 
+   15.789  p3       ok               write [0 1]
+   15.811  p3       invoke           cas [0 [4 0]] -> n0
+   15.812  p3       fail             cas [0 [4 0]] [:precondition-failed "precondition failed"]
+   15.825  p3       invoke           cas [0 [4 4]] -> n0
+   15.827  p3       fail             cas [0 [4 4]] [:precondition-failed "precondition failed"]
+   15.895  n2       Update - Write   
+   15.895  n2       Reply - Write    
+   15.895  n2       Propagate - Write 
+   15.895  n2       Propagate - Write 
+   15.925  p3       invoke           cas [0 [4 4]] -> n0
+   15.945  n0       Update - cas     
+   15.945  n0       Reply - cas      
+   15.946  n0       Propagate - cas  
+   15.946  n0       Propagate - cas  
+   15.945  p3       ok               cas [0 [4 4]]
+   15.961  p3       invoke           cas [0 [2 3]] -> n0
+   15.962  p3       fail             cas [0 [2 3]] [:precondition-failed "precondition failed"]
+   15.989  p3       invoke           cas [0 [0 2]] -> n0
+   15.991  p3       fail             cas [0 [0 2]] [:precondition-failed "precondition failed"]
+   16.052  p3       invoke           write [0 0] -> n0
+   16.054  n0       Update - Write   
+   16.054  n0       Reply - Write    
+   16.054  n0       Propagate - Write 
+   16.054  n0       Propagate - Write 
+   16.054  p3       ok               write [0 0]
+   16.056  p3       invoke           write [0 3] -> n0
+   16.057  n0       Update - Write   
+   16.057  n0       Reply - Write    
+   16.057  n0       Propagate - Write 
+   16.057  n0       Propagate - Write 
+   16.057  p3       ok               write [0 3]
+   16.080  p3       invoke           write [0 1] -> n0
+   16.082  n0       Update - Write   
+   16.082  n0       Reply - Write    
+   16.082  n0       Propagate - Write 
+   16.082  n0       Propagate - Write 
+   16.082  p3       ok               write [0 1]
+   16.112  p3       invoke           write [0 0] -> n0
+   16.114  n0       Update - Write   
+   16.114  n0       Reply - Write    
+   16.114  n0       Propagate - Write 
+   16.114  n0       Propagate - Write 
+   16.114  p3       ok               write [0 0]
+   16.165  n1       Update - Write   
+   16.165  n1       Reply - Write    
+   16.166  n1       Propagate - Write 
+   16.166  n1       Propagate - Write 
+   16.231  p3       invoke           cas [0 [4 2]] -> n0
+   16.234  p3       fail             cas [0 [4 2]] [:precondition-failed "precondition failed"]
+   16.254  p3       invoke           cas [0 [1 0]] -> n0
+   16.256  p3       fail             cas [0 [1 0]] [:precondition-failed "precondition failed"]
+   16.274  p3       invoke           cas [0 [4 4]] -> n0
+   16.276  p3       fail             cas [0 [4 4]] [:precondition-failed "precondition failed"]
+   16.358  p3       invoke           cas [0 [1 4]] -> n0
+   16.360  p3       fail             cas [0 [1 4]] [:precondition-failed "precondition failed"]
+   16.403  n2       Update - Write   
+   16.403  n2       Reply - Write    
+   16.404  n2       Propagate - Write 
+   16.404  n2       Propagate - Write 
+   16.489  p3       invoke           cas [0 [3 1]] -> n0
+   16.491  p3       fail             cas [0 [3 1]] [:precondition-failed "precondition failed"]
+   16.540  n1       Update - Write   
+   16.540  n1       Reply - Write    
+   16.540  n1       Propagate - Write 
+   16.540  n1       Propagate - Write 
+   16.601  p3       invoke           write [0 1] -> n0
+   16.602  n0       Update - Write   
+   16.603  n0       Reply - Write    
+   16.603  n0       Propagate - Write 
+   16.603  n0       Propagate - Write 
+   16.603  p3       invoke           write [0 1] -> n0
+   16.603  p3       ok               write [0 1]
+   16.604  n0       Update - Write   
+   16.604  n0       Reply - Write    
+   16.604  n0       Propagate - Write 
+   16.605  n0       Propagate - Write 
+   16.604  p3       ok               write [0 1]
+   16.665  n2       Update - Write   
+   16.665  n2       Reply - Write    
+   16.665  n2       Propagate - Write 
+   16.665  n2       Propagate - Write 
+   16.701  p3       invoke           write [0 2] -> n0
+   16.715  n0       Update - Write   
+   16.715  n0       Reply - Write    
+   16.715  n0       Propagate - Write 
+   16.715  n0       Propagate - Write 
+   16.715  p3       ok               write [0 2]
+   16.742  p3       invoke           cas [0 [4 1]] -> n0
+   16.744  p3       fail             cas [0 [4 1]] [:precondition-failed "precondition failed"]
+   16.755  p3       invoke           cas [0 [4 2]] -> n0
+   16.756  p3       fail             cas [0 [4 2]] [:precondition-failed "precondition failed"]
+   16.765  n1       Update - cas     
+   16.765  n1       Reply - cas      
+   16.765  n1       Propagate - cas  
+   16.765  n2       Update - Write   
+   16.765  n1       Propagate - cas  
+   16.765  n2       Reply - Write    
+   16.765  n2       Propagate - Write 
+   16.765  n2       Propagate - Write 
+   16.777  p3       invoke           cas [0 [3 3]] -> n0
+   16.815  n0       Update - cas     
+   16.815  n0       Reply - cas      
+   16.815  n0       Propagate - cas  
+   16.815  n0       Propagate - cas  
+   16.815  p3       ok               cas [0 [3 3]]
+   16.859  p3       invoke           cas [0 [3 0]] -> n0
+   16.860  n0       Update - cas     
+   16.861  n0       Reply - cas      
+   16.861  n0       Propagate - cas  
+   16.861  n0       Propagate - cas  
+   16.860  p3       ok               cas [0 [3 0]]
+   16.918  p3       invoke           cas [0 [3 1]] -> n0
+   16.920  p3       fail             cas [0 [3 1]] [:precondition-failed "precondition failed"]
+   17.014  p3       invoke           write [0 1] -> n0
+   17.016  n0       Update - Write   
+   17.016  n0       Reply - Write    
+   17.016  n0       Propagate - Write 
+   17.016  n0       Propagate - Write 
+   17.016  p3       ok               write [0 1]
+   17.035  p3       invoke           write [0 1] -> n0
+   17.037  n0       Update - Write   
+   17.038  n0       Reply - Write    
+   17.038  n0       Propagate - Write 
+   17.038  n0       Propagate - Write 
+   17.038  p3       ok               write [0 1]
+   17.108  n1       Update - cas     
+   17.108  n1       Reply - cas      
+   17.108  n1       Propagate - cas  
+   17.108  n1       Propagate - cas  
+   17.191  p3       invoke           cas [0 [2 4]] -> n0
+   17.192  n0       Update - cas     
+   17.192  n0       Reply - cas      
+   17.193  n0       Propagate - cas  
+   17.193  n0       Propagate - cas  
+   17.193  p3       ok               cas [0 [2 4]]
+   17.228  p3       invoke           cas [0 [2 3]] -> n0
+   17.231  p3       fail             cas [0 [2 3]] [:precondition-failed "precondition failed"]
+   17.243  n1       Update - Write   
+   17.244  n1       Reply - Write    
+   17.244  n1       Propagate - Write 
+   17.244  n1       Propagate - Write 
+   17.248  p3       invoke           cas [0 [4 3]] -> n0
+   17.285  n1       Update - Write   
+   17.285  n1       Reply - Write    
+   17.285  n1       Propagate - Write 
+   17.285  n1       Propagate - Write 
+   17.295  p3       fail             cas [0 [4 3]] [:precondition-failed "precondition failed"]
+   17.348  p3       invoke           write [0 0] -> n0
+   17.349  n0       Update - Write   
+   17.350  n0       Reply - Write    
+   17.350  n0       Propagate - Write 
+   17.350  n0       Propagate - Write 
+   17.350  p3       ok               write [0 0]
+   17.351  p3       invoke           write [0 0] -> n0
+   17.352  n0       Update - Write   
+   17.353  n0       Reply - Write    
+   17.353  n0       Propagate - Write 
+   17.353  n0       Propagate - Write 
+   17.352  p3       ok               write [0 0]
+   17.400  n1       Update - Write   
+   17.400  n1       Reply - Write    
+   17.400  n1       Propagate - Write 
+   17.400  n1       Propagate - Write 
+   17.426  p3       invoke           write [0 4] -> n0
+   17.451  n0       Update - Write   
+   17.451  n0       Reply - Write    
+   17.451  n0       Propagate - Write 
+   17.451  n0       Propagate - Write 
+   17.451  p3       ok               write [0 4]
+   17.482  p3       invoke           cas [0 [4 4]] -> n0
+   17.483  n0       Update - cas     
+   17.483  n0       Reply - cas      
+   17.483  n0       Propagate - cas  
+   17.483  n0       Propagate - cas  
+   17.483  p3       ok               cas [0 [4 4]]
+   17.503  p3       invoke           cas [0 [4 0]] -> n0
+   17.505  n0       Update - cas     
+   17.505  n0       Reply - cas      
+   17.505  n0       Propagate - cas  
+   17.505  n0       Propagate - cas  
+   17.505  p3       ok               cas [0 [4 0]]
+   17.533  p3       invoke           cas [0 [0 2]] -> n0
+   17.535  n0       Update - cas     
+   17.535  n0       Reply - cas      
+   17.535  n0       Propagate - cas  
+   17.535  n0       Propagate - cas  
+   17.535  p3       ok               cas [0 [0 2]]
+   17.638  p3       invoke           write [0 3] -> n0
+   17.640  n0       Update - Write   
+   17.640  n0       Reply - Write    
+   17.640  n0       Propagate - Write 
+   17.641  n0       Propagate - Write 
+   17.640  p3       ok               write [0 3]
+   17.719  p3       invoke           write [0 4] -> n0
+   17.720  n0       Update - Write   
+   17.721  n0       Reply - Write    
+   17.721  n0       Propagate - Write 
+   17.721  n0       Propagate - Write 
+   17.721  p3       ok               write [0 4]
+   17.842  p3       invoke           write [0 3] -> n0
+   17.844  n0       Update - Write   
+   17.844  n0       Reply - Write    
+   17.844  n0       Propagate - Write 
+   17.844  n0       Propagate - Write 
+   17.844  p3       ok               write [0 3]
+   17.879  p3       invoke           cas [0 [3 2]] -> n0
+   17.881  n0       Update - cas     
+   17.881  n0       Reply - cas      
+   17.881  n0       Propagate - cas  
+   17.881  n0       Propagate - cas  
+   17.880  p3       ok               cas [0 [3 2]]
+   17.947  p3       invoke           write [0 1] -> n0
+   17.948  n0       Update - Write   
+   17.948  n0       Reply - Write    
+   17.948  n0       Propagate - Write 
+   17.948  n0       Propagate - Write 
+   17.948  p3       ok               write [0 1]
+   18.014  p3       invoke           cas [0 [1 3]] -> n0
+   18.016  n0       Update - cas     
+   18.016  n0       Reply - cas      
+   18.016  n0       Propagate - cas  
+   18.016  n0       Propagate - cas  
+   18.016  p3       ok               cas [0 [1 3]]
+   18.040  p3       invoke           cas [0 [0 2]] -> n0
+   18.042  p3       fail             cas [0 [0 2]] [:precondition-failed "precondition failed"]
+   18.144  n2       Update - Write   
+   18.145  n2       Reply - Write    
+   18.145  n2       Propagate - Write 
+   18.145  n2       Propagate - Write 
+   18.177  p3       invoke           write [0 4] -> n0
+   18.195  n0       Update - Write   
+   18.195  n0       Reply - Write    
+   18.195  n0       Propagate - Write 
+   18.195  n0       Propagate - Write 
+   18.195  p3       ok               write [0 4]
+   18.201  p3       invoke           cas [0 [4 3]] -> n0
+   18.202  n0       Update - cas     
+   18.202  n0       Reply - cas      
+   18.202  n0       Propagate - cas  
+   18.202  n0       Propagate - cas  
+   18.202  p3       ok               cas [0 [4 3]]
+   18.241  p3       invoke           cas [0 [0 2]] -> n0
+   18.242  p3       fail             cas [0 [0 2]] [:precondition-failed "precondition failed"]
+   18.303  p3       invoke           write [0 3] -> n0
+   18.304  n0       Update - Write   
+   18.304  n0       Reply - Write    
+   18.304  n0       Propagate - Write 
+   18.304  n0       Propagate - Write 
+   18.304  p3       ok               write [0 3]
+   18.380  p3       invoke           write [0 4] -> n0
+   18.381  n0       Update - Write   
+   18.381  n0       Reply - Write    
+   18.381  n0       Propagate - Write 
+   18.381  n0       Propagate - Write 
+   18.381  p3       ok               write [0 4]
+   18.431  n2       Update - Write   
+   18.432  n2       Reply - Write    
+   18.432  n2       Propagate - Write 
+   18.432  n2       Propagate - Write 
+   18.550  p3       invoke           write [0 1] -> n0
+   18.551  n0       Update - Write   
+   18.551  n0       Reply - Write    
+   18.551  n0       Propagate - Write 
+   18.551  n0       Propagate - Write 
+   18.551  p3       ok               write [0 1]
+   18.617  p3       invoke           cas [0 [4 2]] -> n0
+   18.619  p3       fail             cas [0 [4 2]] [:precondition-failed "precondition failed"]
+   18.675  p3       invoke           cas [0 [0 2]] -> n0
+   18.676  p3       fail             cas [0 [0 2]] [:precondition-failed "precondition failed"]
+   18.735  p3       invoke           cas [0 [1 0]] -> n0
+   18.736  n0       Update - cas     
+   18.737  n0       Reply - cas      
+   18.737  n0       Propagate - cas  
+   18.737  n0       Propagate - cas  
+   18.736  p3       ok               cas [0 [1 0]]
+   18.792  p3       invoke           write [0 1] -> n0
+   18.793  n0       Update - Write   
+   18.793  n0       Reply - Write    
+   18.793  n0       Propagate - Write 
+   18.793  n0       Propagate - Write 
+   18.793  p3       ok               write [0 1]
+   18.891  p3       invoke           write [0 1] -> n0
+   18.892  n0       Update - Write   
+   18.892  n0       Reply - Write    
+   18.892  n0       Propagate - Write 
+   18.892  n0       Propagate - Write 
+   18.892  p3       ok               write [0 1]
+   19.016  p3       invoke           write [0 2] -> n0
+   19.018  n0       Update - Write   
+   19.018  n0       Reply - Write    
+   19.018  n0       Propagate - Write 
+   19.018  n0       Propagate - Write 
+   19.018  p3       ok               write [0 2]
+   19.028  p3       invoke           cas [0 [1 1]] -> n0
+   19.030  p3       fail             cas [0 [1 1]] [:precondition-failed "precondition failed"]
+   19.098  n2       Update - Write   
+   19.098  n2       Reply - Write    
+   19.098  n2       Propagate - Write 
+   19.098  n2       Propagate - Write 
+   19.154  p3       invoke           cas [0 [2 1]] -> n0
+   19.156  p3       fail             cas [0 [2 1]] [:precondition-failed "precondition failed"]
+   19.193  p3       invoke           cas [0 [4 2]] -> n0
+   19.194  n0       Update - cas     
+   19.194  n0       Reply - cas      
+   19.194  n0       Propagate - cas  
+   19.194  n0       Propagate - cas  
+   19.194  p3       ok               cas [0 [4 2]]
+   19.203  p3       invoke           write [0 2] -> n0
+   19.204  n0       Update - Write   
+   19.204  n0       Reply - Write    
+   19.204  n0       Propagate - Write 
+   19.204  n0       Propagate - Write 
+   19.203  p3       ok               write [0 2]
+   19.223  p3       invoke           write [0 1] -> n0
+   19.224  n0       Update - Write   
+   19.224  n0       Reply - Write    
+   19.224  n0       Propagate - Write 
+   19.224  n0       Propagate - Write 
+   19.224  p3       ok               write [0 1]
+   19.273  p3       invoke           cas [0 [2 2]] -> n0
+   19.274  p3       fail             cas [0 [2 2]] [:precondition-failed "precondition failed"]
+   19.367  p3       invoke           cas [0 [0 3]] -> n0
+   19.369  p3       fail             cas [0 [0 3]] [:precondition-failed "precondition failed"]
+   19.452  p3       invoke           write [0 2] -> n0
+   19.453  n0       Update - Write   
+   19.453  n0       Reply - Write    
+   19.454  n0       Propagate - Write 
+   19.454  n0       Propagate - Write 
+   19.453  p3       ok               write [0 2]
+   19.471  p3       invoke           write [0 3] -> n0
+   19.473  n0       Update - Write   
+   19.473  n0       Reply - Write    
+   19.474  n0       Propagate - Write 
+   19.474  n0       Propagate - Write 
+   19.474  p3       ok               write [0 3]
+   19.489  p3       invoke           cas [0 [1 2]] -> n0
+   19.490  p3       fail             cas [0 [1 2]] [:precondition-failed "precondition failed"]
+   19.516  p3       invoke           cas [0 [1 4]] -> n0
+   19.517  p3       fail             cas [0 [1 4]] [:precondition-failed "precondition failed"]
+   19.559  n2       Update - Write   
+   19.559  n2       Reply - Write    
+   19.559  n2       Propagate - Write 
+   19.559  n2       Propagate - Write 
+   19.589  p3       invoke           write [0 4] -> n0
+   19.609  n0       Update - Write   
+   19.609  n0       Reply - Write    
+   19.609  n0       Propagate - Write 
+   19.609  n0       Propagate - Write 
+   19.609  p3       ok               write [0 4]
+   19.635  p3       invoke           cas [0 [1 2]] -> n0
+   19.636  p3       fail             cas [0 [1 2]] [:precondition-failed "precondition failed"]
+   19.649  p3       invoke           cas [0 [2 2]] -> n0
+   19.651  p3       fail             cas [0 [2 2]] [:precondition-failed "precondition failed"]
+   19.678  p3       invoke           cas [0 [1 0]] -> n0
+   19.680  p3       fail             cas [0 [1 0]] [:precondition-failed "precondition failed"]
+   19.709  n2       Update - Write   
+   19.709  n2       Reply - Write    
+   19.710  n2       Propagate - Write 
+   19.710  n2       Propagate - Write 
+   19.722  p3       invoke           cas [0 [2 1]] -> n0
+   19.749  n2       Update - Write   
+   19.749  n2       Reply - Write    
+   19.749  n2       Propagate - Write 
+   19.749  n2       Propagate - Write 
+   19.760  n0       Update - cas     
+   19.760  n0       Reply - cas      
+   19.760  n0       Propagate - cas  
+   19.760  n0       Propagate - cas  
+   19.759  p3       ok               cas [0 [2 1]]
+   19.765  p3       invoke           cas [0 [3 1]] -> n0
+   19.799  n1       Update - Write   
+   19.799  n1       Reply - Write    
+   19.799  n1       Propagate - Write 
+   19.799  n1       Propagate - Write 
+   19.799  p3       fail             cas [0 [3 1]] [:precondition-failed "precondition failed"]
+   19.828  p3       invoke           write [0 2] -> n0
+   19.839  n1       Update - Write   
+   19.840  n1       Reply - Write    
+   19.840  n1       Propagate - Write 
+   19.840  n1       Propagate - Write 
+   19.849  n0       Update - Write   
+   19.849  n0       Reply - Write    
+   19.849  n0       Propagate - Write 
+   19.849  n0       Propagate - Write 
+   19.849  p3       ok               write [0 2]
+   19.951  p3       invoke           write [0 0] -> n0
+   19.952  n0       Update - Write   
+   19.952  n0       Reply - Write    
+   19.952  n0       Propagate - Write 
+   19.953  n0       Propagate - Write 
+   19.952  p3       ok               write [0 0]
+   19.963  p3       invoke           cas [0 [4 3]] -> n0
+   19.964  p3       fail             cas [0 [4 3]] [:precondition-failed "precondition failed"]
