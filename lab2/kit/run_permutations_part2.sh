@@ -9,7 +9,7 @@
 
 for i in {0..2}; do 
     for q in "2 2"; do set -- $q
-        QR=$1 QW=$2 ./run.sh lin-kv c.py --latency 50 --rate 50 &>/dev/null
+        QR=$1 QW=$2 ./run.sh lin-kv c.py --latency 10 --rate 500 &>/dev/null
         echo "QR=$1 QW=$2 $(./summary.py)" 1>>logs_part2/lat_rat_versao_demencia_melhorada_log.txt 
     done
     echo "=== Latencia ==="
