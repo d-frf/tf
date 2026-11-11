@@ -1,0 +1,611 @@
+INFO [2026-10-16 14:44:48,897] main - jepsen.cli Test options:
+ {:args [],
+ :log-net-send false,
+ :node-count 3,
+ :availability nil,
+ :max-txn-length 4,
+ :concurrency 6,
+ :max-writes-per-key 16,
+ :leave-db-running? false,
+ :logging-json? false,
+ :nemesis-interval 10,
+ :log-stderr false,
+ :ssh
+ {:dummy? false,
+  :username "root",
+  :password "root",
+  :strict-host-key-checking false,
+  :private-key-path nil},
+ :rate 10.0,
+ :argv
+ ("test"
+  "-w"
+  "echo"
+  "--bin"
+  "echo.py"
+  "--node-count"
+  "3"
+  "--time-limit"
+  "20"
+  "--rate"
+  "10"
+  "--concurrency"
+  "2n"),
+ :nemesis #{},
+ :nodes ["n0" "n1" "n2"],
+ :test-count 1,
+ :latency {:mean 0, :dist :constant},
+ :bin "echo.py",
+ :log-net-recv false,
+ :time-limit 20,
+ :workload :echo,
+ :consistency-models [:strict-serializable],
+ :topology :grid}
+
+INFO [2026-10-16 14:44:48,914] jepsen test runner - jepsen.core Command line:
+lein run test -w echo --bin echo.py --node-count 3 --time-limit 20 --rate 10 --concurrency 2n
+INFO [2026-10-16 14:44:48,954] jepsen test runner - jepsen.core Running test:
+{:args []
+ :remote
+ #jepsen.control.retry.Remote{:remote #jepsen.control.scp.Remote{:cmd-remote #jepsen.control.sshj.SSHJRemote{:concurrency-limit 6,
+                                                                                                             :conn-spec nil,
+                                                                                                             :client nil,
+                                                                                                             :semaphore nil},
+                                                                 :conn-spec nil},
+                              :conn nil}
+ :log-net-send false
+ :node-count 3
+ :availability nil
+ :max-txn-length 4
+ :concurrency 6
+ :db
+ #object[maelstrom.db$db$reify__16612
+         "0x6cf58989"
+         "maelstrom.db$db$reify__16612@6cf58989"]
+ :max-writes-per-key 16
+ :leave-db-running? false
+ :name "echo"
+ :logging-json? false
+ :start-time
+ #object[org.joda.time.DateTime "0xbec2d81" "2026-10-16T14:44:48.903+01:00"]
+ :nemesis-interval 10
+ :net
+ #object[maelstrom.net$jepsen_net$reify__15721
+         "0x5f04449a"
+         "maelstrom.net$jepsen_net$reify__15721@5f04449a"]
+ :client
+ #object[maelstrom.workload.echo$client$reify__17402
+         "0x5634c26c"
+         "maelstrom.workload.echo$client$reify__17402@5634c26c"]
+ :barrier
+ #object[java.util.concurrent.CyclicBarrier
+         "0x37a5ac85"
+         "java.util.concurrent.CyclicBarrier@37a5ac85"]
+ :log-stderr false
+ :pure-generators true
+ :ssh {:dummy? true}
+ :rate 10.0
+ :checker
+ #object[jepsen.checker$compose$reify__11089
+         "0x5d4f0fd5"
+         "jepsen.checker$compose$reify__11089@5d4f0fd5"]
+ :argv
+ ("test"
+  "-w"
+  "echo"
+  "--bin"
+  "echo.py"
+  "--node-count"
+  "3"
+  "--time-limit"
+  "20"
+  "--rate"
+  "10"
+  "--concurrency"
+  "2n")
+ :nemesis
+ (jepsen.nemesis.ReflCompose
+  {:fm {:start-partition 0,
+        :stop-partition 0,
+        :kill 1,
+        :start 1,
+        :pause 1,
+        :resume 1},
+   :nemeses [#unprintable "jepsen.nemesis.combined$partition_nemesis$reify__16905@2092b072"
+             #unprintable "jepsen.nemesis.combined$db_nemesis$reify__16886@504521ae"]})
+ :nodes ["n0" "n1" "n2"]
+ :test-count 1
+ :latency {:mean 0, :dist :constant}
+ :bin "echo.py"
+ :generator
+ #object[jepsen.util.Forgettable
+         "0x53a65166"
+         (jepsen.generator.TimeLimit
+          {:limit 20000000000,
+           :cutoff nil,
+           :gen (jepsen.generator.Any
+                 {:gens [(jepsen.generator.OnThreads
+                          {:f #{:nemesis},
+                           :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                                   "0x3d45ea17"
+                                                   "jepsen.generator.context$make_thread_filter$lazy_filter__12077@3d45ea17"],
+                           :gen nil})
+                         (jepsen.generator.OnThreads
+                          {:f #jepsen.generator.context.AllBut{:element :nemesis},
+                           :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                                   "0x685efb22"
+                                                   "jepsen.generator.context$make_thread_filter$lazy_filter__12077@685efb22"],
+                           :gen (jepsen.generator.Stagger
+                                 {:dt 200000000,
+                                  :next-time nil,
+                                  :gen (jepsen.generator.EachThread
+                                        {:fresh-gen #object[maelstrom.workload.echo$workload$fn__17421
+                                                            "0x24a696c0"
+                                                            "maelstrom.workload.echo$workload$fn__17421@24a696c0"],
+                                         :context-filters #object[clojure.core$promise$reify__8621
+                                                                  "0x78fb4f7f"
+                                                                  {:status :pending,
+                                                                   :val nil}],
+                                         :gens {}})})})]})})]
+ :log-net-recv false
+ :os
+ #object[maelstrom.net$jepsen_os$reify__15724
+         "0x6a7c1725"
+         "maelstrom.net$jepsen_os$reify__15724@6a7c1725"]
+ :time-limit 20
+ :workload :echo
+ :consistency-models [:strict-serializable]
+ :topology :grid}
+
+INFO [2026-10-16 14:44:50,207] jepsen node n0 - maelstrom.net Starting Maelstrom network
+INFO [2026-10-16 14:44:50,208] jepsen test runner - jepsen.db Tearing down DB
+INFO [2026-10-16 14:44:50,209] jepsen test runner - jepsen.db Setting up DB
+INFO [2026-10-16 14:44:50,209] jepsen node n1 - maelstrom.db Setting up n1
+INFO [2026-10-16 14:44:50,209] jepsen node n2 - maelstrom.db Setting up n2
+INFO [2026-10-16 14:44:50,209] jepsen node n2 - maelstrom.process launching echo.py []
+INFO [2026-10-16 14:44:50,209] jepsen node n1 - maelstrom.process launching echo.py []
+INFO [2026-10-16 14:44:50,210] jepsen node n0 - maelstrom.service Starting services: (lin-kv lin-tso lww-kv seq-kv)
+INFO [2026-10-16 14:44:50,211] jepsen node n0 - maelstrom.db Setting up n0
+INFO [2026-10-16 14:44:50,212] jepsen node n0 - maelstrom.process launching echo.py []
+INFO [2026-10-16 14:44:50,234] jepsen test runner - jepsen.core Relative time begins now
+INFO [2026-10-16 14:44:50,242] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 19"
+INFO [2026-10-16 14:44:50,246] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 2, :in_reply_to 1, :type "echo_ok", :echo "Please echo 19"}
+INFO [2026-10-16 14:44:50,315] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 14"
+INFO [2026-10-16 14:44:50,319] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 3, :in_reply_to 1, :type "echo_ok", :echo "Please echo 14"}
+INFO [2026-10-16 14:44:50,464] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 120"
+INFO [2026-10-16 14:44:50,469] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 2, :in_reply_to 1, :type "echo_ok", :echo "Please echo 120"}
+INFO [2026-10-16 14:44:50,571] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 33"
+INFO [2026-10-16 14:44:50,574] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 3, :in_reply_to 1, :type "echo_ok", :echo "Please echo 33"}
+INFO [2026-10-16 14:44:50,623] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 104"
+INFO [2026-10-16 14:44:50,628] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 4, :in_reply_to 2, :type "echo_ok", :echo "Please echo 104"}
+INFO [2026-10-16 14:44:50,792] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 90"
+INFO [2026-10-16 14:44:50,796] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 4, :in_reply_to 2, :type "echo_ok", :echo "Please echo 90"}
+INFO [2026-10-16 14:44:50,972] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 76"
+INFO [2026-10-16 14:44:50,977] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 2, :in_reply_to 1, :type "echo_ok", :echo "Please echo 76"}
+INFO [2026-10-16 14:44:50,997] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 85"
+INFO [2026-10-16 14:44:51,000] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 3, :in_reply_to 2, :type "echo_ok", :echo "Please echo 85"}
+INFO [2026-10-16 14:44:51,100] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 78"
+INFO [2026-10-16 14:44:51,103] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 5, :in_reply_to 3, :type "echo_ok", :echo "Please echo 78"}
+INFO [2026-10-16 14:44:51,184] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 27"
+INFO [2026-10-16 14:44:51,187] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 53"
+INFO [2026-10-16 14:44:51,188] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 6, :in_reply_to 2, :type "echo_ok", :echo "Please echo 27"}
+INFO [2026-10-16 14:44:51,190] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 4, :in_reply_to 3, :type "echo_ok", :echo "Please echo 53"}
+INFO [2026-10-16 14:44:51,349] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 60"
+INFO [2026-10-16 14:44:51,353] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 7, :in_reply_to 3, :type "echo_ok", :echo "Please echo 60"}
+INFO [2026-10-16 14:44:51,512] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 68"
+INFO [2026-10-16 14:44:51,516] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 5, :in_reply_to 2, :type "echo_ok", :echo "Please echo 68"}
+INFO [2026-10-16 14:44:51,541] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 59"
+INFO [2026-10-16 14:44:51,544] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 6, :in_reply_to 3, :type "echo_ok", :echo "Please echo 59"}
+INFO [2026-10-16 14:44:51,700] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 120"
+INFO [2026-10-16 14:44:51,704] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 8, :in_reply_to 4, :type "echo_ok", :echo "Please echo 120"}
+INFO [2026-10-16 14:44:51,856] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 0"
+INFO [2026-10-16 14:44:51,859] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 5, :in_reply_to 4, :type "echo_ok", :echo "Please echo 0"}
+INFO [2026-10-16 14:44:52,013] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 98"
+INFO [2026-10-16 14:44:52,016] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 9, :in_reply_to 4, :type "echo_ok", :echo "Please echo 98"}
+INFO [2026-10-16 14:44:52,062] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 38"
+INFO [2026-10-16 14:44:52,066] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 10, :in_reply_to 5, :type "echo_ok", :echo "Please echo 38"}
+INFO [2026-10-16 14:44:52,114] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 2"
+INFO [2026-10-16 14:44:52,118] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 7, :in_reply_to 3, :type "echo_ok", :echo "Please echo 2"}
+INFO [2026-10-16 14:44:52,294] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 113"
+INFO [2026-10-16 14:44:52,297] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 11, :in_reply_to 6, :type "echo_ok", :echo "Please echo 113"}
+INFO [2026-10-16 14:44:52,455] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 71"
+INFO [2026-10-16 14:44:52,459] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 8, :in_reply_to 4, :type "echo_ok", :echo "Please echo 71"}
+INFO [2026-10-16 14:44:52,627] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 80"
+INFO [2026-10-16 14:44:52,630] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 6, :in_reply_to 5, :type "echo_ok", :echo "Please echo 80"}
+INFO [2026-10-16 14:44:52,776] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 99"
+INFO [2026-10-16 14:44:52,779] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 12, :in_reply_to 5, :type "echo_ok", :echo "Please echo 99"}
+INFO [2026-10-16 14:44:52,910] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 42"
+INFO [2026-10-16 14:44:52,913] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 9, :in_reply_to 4, :type "echo_ok", :echo "Please echo 42"}
+INFO [2026-10-16 14:44:53,097] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 74"
+INFO [2026-10-16 14:44:53,101] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 7, :in_reply_to 1, :type "echo_ok", :echo "Please echo 74"}
+INFO [2026-10-16 14:44:53,286] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 122"
+INFO [2026-10-16 14:44:53,290] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 8, :in_reply_to 6, :type "echo_ok", :echo "Please echo 122"}
+INFO [2026-10-16 14:44:53,359] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 80"
+INFO [2026-10-16 14:44:53,362] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 10, :in_reply_to 5, :type "echo_ok", :echo "Please echo 80"}
+INFO [2026-10-16 14:44:53,372] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 20"
+INFO [2026-10-16 14:44:53,376] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 9, :in_reply_to 2, :type "echo_ok", :echo "Please echo 20"}
+INFO [2026-10-16 14:44:53,523] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 46"
+INFO [2026-10-16 14:44:53,527] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 13, :in_reply_to 7, :type "echo_ok", :echo "Please echo 46"}
+INFO [2026-10-16 14:44:53,672] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 18"
+INFO [2026-10-16 14:44:53,675] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 14, :in_reply_to 8, :type "echo_ok", :echo "Please echo 18"}
+INFO [2026-10-16 14:44:53,684] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 97"
+INFO [2026-10-16 14:44:53,687] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 15, :in_reply_to 9, :type "echo_ok", :echo "Please echo 97"}
+INFO [2026-10-16 14:44:53,724] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 6"
+INFO [2026-10-16 14:44:53,727] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 11, :in_reply_to 6, :type "echo_ok", :echo "Please echo 6"}
+INFO [2026-10-16 14:44:53,830] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 48"
+INFO [2026-10-16 14:44:53,834] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 19"
+INFO [2026-10-16 14:44:53,833] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 12, :in_reply_to 7, :type "echo_ok", :echo "Please echo 48"}
+INFO [2026-10-16 14:44:53,836] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 10, :in_reply_to 3, :type "echo_ok", :echo "Please echo 19"}
+INFO [2026-10-16 14:44:53,963] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 0"
+INFO [2026-10-16 14:44:53,966] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 11, :in_reply_to 7, :type "echo_ok", :echo "Please echo 0"}
+INFO [2026-10-16 14:44:54,023] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 116"
+INFO [2026-10-16 14:44:54,027] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 13, :in_reply_to 5, :type "echo_ok", :echo "Please echo 116"}
+INFO [2026-10-16 14:44:54,040] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 52"
+INFO [2026-10-16 14:44:54,043] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 12, :in_reply_to 4, :type "echo_ok", :echo "Please echo 52"}
+INFO [2026-10-16 14:44:54,185] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 99"
+INFO [2026-10-16 14:44:54,188] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 13, :in_reply_to 5, :type "echo_ok", :echo "Please echo 99"}
+INFO [2026-10-16 14:44:54,285] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 101"
+INFO [2026-10-16 14:44:54,288] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 16, :in_reply_to 6, :type "echo_ok", :echo "Please echo 101"}
+INFO [2026-10-16 14:44:54,409] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 47"
+INFO [2026-10-16 14:44:54,412] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 14, :in_reply_to 8, :type "echo_ok", :echo "Please echo 47"}
+INFO [2026-10-16 14:44:54,442] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 4"
+INFO [2026-10-16 14:44:54,446] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 14, :in_reply_to 8, :type "echo_ok", :echo "Please echo 4"}
+INFO [2026-10-16 14:44:54,599] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 87"
+INFO [2026-10-16 14:44:54,603] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 17, :in_reply_to 10, :type "echo_ok", :echo "Please echo 87"}
+INFO [2026-10-16 14:44:54,728] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 28"
+INFO [2026-10-16 14:44:54,731] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 18, :in_reply_to 11, :type "echo_ok", :echo "Please echo 28"}
+INFO [2026-10-16 14:44:54,746] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 55"
+INFO [2026-10-16 14:44:54,750] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 15, :in_reply_to 9, :type "echo_ok", :echo "Please echo 55"}
+INFO [2026-10-16 14:44:54,883] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 78"
+INFO [2026-10-16 14:44:54,886] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 16, :in_reply_to 10, :type "echo_ok", :echo "Please echo 78"}
+INFO [2026-10-16 14:44:54,991] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 123"
+INFO [2026-10-16 14:44:54,994] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 19, :in_reply_to 7, :type "echo_ok", :echo "Please echo 123"}
+INFO [2026-10-16 14:44:55,143] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 99"
+INFO [2026-10-16 14:44:55,146] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 20, :in_reply_to 8, :type "echo_ok", :echo "Please echo 99"}
+INFO [2026-10-16 14:44:55,342] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 103"
+INFO [2026-10-16 14:44:55,345] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 21, :in_reply_to 12, :type "echo_ok", :echo "Please echo 103"}
+INFO [2026-10-16 14:44:55,444] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 0"
+INFO [2026-10-16 14:44:55,447] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 15, :in_reply_to 6, :type "echo_ok", :echo "Please echo 0"}
+INFO [2026-10-16 14:44:55,575] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 101"
+INFO [2026-10-16 14:44:55,578] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 22, :in_reply_to 9, :type "echo_ok", :echo "Please echo 101"}
+INFO [2026-10-16 14:44:55,611] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 105"
+INFO [2026-10-16 14:44:55,614] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 16, :in_reply_to 9, :type "echo_ok", :echo "Please echo 105"}
+INFO [2026-10-16 14:44:55,790] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 42"
+INFO [2026-10-16 14:44:55,793] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 23, :in_reply_to 10, :type "echo_ok", :echo "Please echo 42"}
+INFO [2026-10-16 14:44:55,970] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 33"
+INFO [2026-10-16 14:44:55,973] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 17, :in_reply_to 7, :type "echo_ok", :echo "Please echo 33"}
+INFO [2026-10-16 14:44:56,160] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 58"
+INFO [2026-10-16 14:44:56,163] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 17, :in_reply_to 6, :type "echo_ok", :echo "Please echo 58"}
+INFO [2026-10-16 14:44:56,250] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 82"
+INFO [2026-10-16 14:44:56,253] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 18, :in_reply_to 10, :type "echo_ok", :echo "Please echo 82"}
+INFO [2026-10-16 14:44:56,384] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 10"
+INFO [2026-10-16 14:44:56,387] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 19, :in_reply_to 11, :type "echo_ok", :echo "Please echo 10"}
+INFO [2026-10-16 14:44:56,511] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 126"
+INFO [2026-10-16 14:44:56,515] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 20, :in_reply_to 8, :type "echo_ok", :echo "Please echo 126"}
+INFO [2026-10-16 14:44:56,573] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 10"
+INFO [2026-10-16 14:44:56,577] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 18, :in_reply_to 7, :type "echo_ok", :echo "Please echo 10"}
+INFO [2026-10-16 14:44:56,706] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 99"
+INFO [2026-10-16 14:44:56,710] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 19, :in_reply_to 11, :type "echo_ok", :echo "Please echo 99"}
+INFO [2026-10-16 14:44:56,896] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 111"
+INFO [2026-10-16 14:44:56,900] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 20, :in_reply_to 8, :type "echo_ok", :echo "Please echo 111"}
+INFO [2026-10-16 14:44:56,916] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 78"
+INFO [2026-10-16 14:44:56,919] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 24, :in_reply_to 13, :type "echo_ok", :echo "Please echo 78"}
+INFO [2026-10-16 14:44:56,964] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 0"
+INFO [2026-10-16 14:44:56,968] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 21, :in_reply_to 9, :type "echo_ok", :echo "Please echo 0"}
+INFO [2026-10-16 14:44:56,977] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 64"
+INFO [2026-10-16 14:44:56,980] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 21, :in_reply_to 9, :type "echo_ok", :echo "Please echo 64"}
+INFO [2026-10-16 14:44:57,053] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 82"
+INFO [2026-10-16 14:44:57,056] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 22, :in_reply_to 10, :type "echo_ok", :echo "Please echo 82"}
+INFO [2026-10-16 14:44:57,062] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 42"
+INFO [2026-10-16 14:44:57,065] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 22, :in_reply_to 12, :type "echo_ok", :echo "Please echo 42"}
+INFO [2026-10-16 14:44:57,173] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 63"
+INFO [2026-10-16 14:44:57,176] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 25, :in_reply_to 11, :type "echo_ok", :echo "Please echo 63"}
+INFO [2026-10-16 14:44:57,251] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 78"
+INFO [2026-10-16 14:44:57,254] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 23, :in_reply_to 10, :type "echo_ok", :echo "Please echo 78"}
+INFO [2026-10-16 14:44:57,317] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 74"
+INFO [2026-10-16 14:44:57,320] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 24, :in_reply_to 11, :type "echo_ok", :echo "Please echo 74"}
+INFO [2026-10-16 14:44:57,364] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 59"
+INFO [2026-10-16 14:44:57,367] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 25, :in_reply_to 13, :type "echo_ok", :echo "Please echo 59"}
+INFO [2026-10-16 14:44:57,498] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 104"
+INFO [2026-10-16 14:44:57,501] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 26, :in_reply_to 14, :type "echo_ok", :echo "Please echo 104"}
+INFO [2026-10-16 14:44:57,609] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 47"
+INFO [2026-10-16 14:44:57,612] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 23, :in_reply_to 11, :type "echo_ok", :echo "Please echo 47"}
+INFO [2026-10-16 14:44:57,714] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 41"
+INFO [2026-10-16 14:44:57,717] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 27, :in_reply_to 15, :type "echo_ok", :echo "Please echo 41"}
+INFO [2026-10-16 14:44:57,841] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 102"
+INFO [2026-10-16 14:44:57,844] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 24, :in_reply_to 12, :type "echo_ok", :echo "Please echo 102"}
+INFO [2026-10-16 14:44:57,877] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 70"
+INFO [2026-10-16 14:44:57,881] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 28, :in_reply_to 12, :type "echo_ok", :echo "Please echo 70"}
+INFO [2026-10-16 14:44:58,076] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 116"
+INFO [2026-10-16 14:44:58,078] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 29, :in_reply_to 16, :type "echo_ok", :echo "Please echo 116"}
+INFO [2026-10-16 14:44:58,274] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 116"
+INFO [2026-10-16 14:44:58,277] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 25, :in_reply_to 13, :type "echo_ok", :echo "Please echo 116"}
+INFO [2026-10-16 14:44:58,409] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 19"
+INFO [2026-10-16 14:44:58,412] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 26, :in_reply_to 12, :type "echo_ok", :echo "Please echo 19"}
+INFO [2026-10-16 14:44:58,587] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 60"
+INFO [2026-10-16 14:44:58,590] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 30, :in_reply_to 17, :type "echo_ok", :echo "Please echo 60"}
+INFO [2026-10-16 14:44:58,666] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 87"
+INFO [2026-10-16 14:44:58,669] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 27, :in_reply_to 14, :type "echo_ok", :echo "Please echo 87"}
+INFO [2026-10-16 14:44:58,860] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 96"
+INFO [2026-10-16 14:44:58,864] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 28, :in_reply_to 13, :type "echo_ok", :echo "Please echo 96"}
+INFO [2026-10-16 14:44:59,058] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 112"
+INFO [2026-10-16 14:44:59,061] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 31, :in_reply_to 18, :type "echo_ok", :echo "Please echo 112"}
+INFO [2026-10-16 14:44:59,080] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 93"
+INFO [2026-10-16 14:44:59,082] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 29, :in_reply_to 14, :type "echo_ok", :echo "Please echo 93"}
+INFO [2026-10-16 14:44:59,105] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 41"
+INFO [2026-10-16 14:44:59,108] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 30, :in_reply_to 15, :type "echo_ok", :echo "Please echo 41"}
+INFO [2026-10-16 14:44:59,141] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 126"
+INFO [2026-10-16 14:44:59,145] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 26, :in_reply_to 14, :type "echo_ok", :echo "Please echo 126"}
+INFO [2026-10-16 14:44:59,180] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 51"
+INFO [2026-10-16 14:44:59,184] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 27, :in_reply_to 15, :type "echo_ok", :echo "Please echo 51"}
+INFO [2026-10-16 14:44:59,299] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 88"
+INFO [2026-10-16 14:44:59,303] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 32, :in_reply_to 19, :type "echo_ok", :echo "Please echo 88"}
+INFO [2026-10-16 14:44:59,485] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 3"
+INFO [2026-10-16 14:44:59,486] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 12"
+INFO [2026-10-16 14:44:59,488] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 33, :in_reply_to 13, :type "echo_ok", :echo "Please echo 3"}
+INFO [2026-10-16 14:44:59,488] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 28, :in_reply_to 12, :type "echo_ok", :echo "Please echo 12"}
+INFO [2026-10-16 14:44:59,513] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 113"
+INFO [2026-10-16 14:44:59,516] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 73"
+INFO [2026-10-16 14:44:59,517] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 34, :in_reply_to 20, :type "echo_ok", :echo "Please echo 113"}
+INFO [2026-10-16 14:44:59,519] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 31, :in_reply_to 15, :type "echo_ok", :echo "Please echo 73"}
+INFO [2026-10-16 14:44:59,577] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 24"
+INFO [2026-10-16 14:44:59,580] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 29, :in_reply_to 13, :type "echo_ok", :echo "Please echo 24"}
+INFO [2026-10-16 14:44:59,657] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 99"
+INFO [2026-10-16 14:44:59,659] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 35, :in_reply_to 21, :type "echo_ok", :echo "Please echo 99"}
+INFO [2026-10-16 14:44:59,720] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 62"
+INFO [2026-10-16 14:44:59,724] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 30, :in_reply_to 14, :type "echo_ok", :echo "Please echo 62"}
+INFO [2026-10-16 14:44:59,819] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 91"
+INFO [2026-10-16 14:44:59,822] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 31, :in_reply_to 16, :type "echo_ok", :echo "Please echo 91"}
+INFO [2026-10-16 14:44:59,945] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 84"
+INFO [2026-10-16 14:44:59,945] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 106"
+INFO [2026-10-16 14:44:59,948] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 32, :in_reply_to 17, :type "echo_ok", :echo "Please echo 106"}
+INFO [2026-10-16 14:44:59,948] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 32, :in_reply_to 16, :type "echo_ok", :echo "Please echo 84"}
+INFO [2026-10-16 14:45:00,139] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 19"
+INFO [2026-10-16 14:45:00,143] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 33, :in_reply_to 17, :type "echo_ok", :echo "Please echo 19"}
+INFO [2026-10-16 14:45:00,231] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 66"
+INFO [2026-10-16 14:45:00,234] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 36, :in_reply_to 22, :type "echo_ok", :echo "Please echo 66"}
+INFO [2026-10-16 14:45:00,356] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 27"
+INFO [2026-10-16 14:45:00,359] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 33, :in_reply_to 18, :type "echo_ok", :echo "Please echo 27"}
+INFO [2026-10-16 14:45:00,497] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 90"
+INFO [2026-10-16 14:45:00,499] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 37, :in_reply_to 23, :type "echo_ok", :echo "Please echo 90"}
+INFO [2026-10-16 14:45:00,619] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 120"
+INFO [2026-10-16 14:45:00,622] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 38, :in_reply_to 24, :type "echo_ok", :echo "Please echo 120"}
+INFO [2026-10-16 14:45:00,818] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 85"
+INFO [2026-10-16 14:45:00,821] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 34, :in_reply_to 19, :type "echo_ok", :echo "Please echo 85"}
+INFO [2026-10-16 14:45:00,981] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 50"
+INFO [2026-10-16 14:45:00,983] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 39, :in_reply_to 25, :type "echo_ok", :echo "Please echo 50"}
+INFO [2026-10-16 14:45:01,165] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 2"
+INFO [2026-10-16 14:45:01,168] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 35, :in_reply_to 15, :type "echo_ok", :echo "Please echo 2"}
+INFO [2026-10-16 14:45:01,202] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 58"
+INFO [2026-10-16 14:45:01,205] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 40, :in_reply_to 26, :type "echo_ok", :echo "Please echo 58"}
+INFO [2026-10-16 14:45:01,246] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 100"
+INFO [2026-10-16 14:45:01,249] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 41, :in_reply_to 14, :type "echo_ok", :echo "Please echo 100"}
+INFO [2026-10-16 14:45:01,280] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 113"
+INFO [2026-10-16 14:45:01,283] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 36, :in_reply_to 16, :type "echo_ok", :echo "Please echo 113"}
+INFO [2026-10-16 14:45:01,456] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 106"
+INFO [2026-10-16 14:45:01,459] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 42, :in_reply_to 15, :type "echo_ok", :echo "Please echo 106"}
+INFO [2026-10-16 14:45:01,548] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 21"
+INFO [2026-10-16 14:45:01,551] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 37, :in_reply_to 20, :type "echo_ok", :echo "Please echo 21"}
+INFO [2026-10-16 14:45:01,624] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 123"
+INFO [2026-10-16 14:45:01,627] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 38, :in_reply_to 21, :type "echo_ok", :echo "Please echo 123"}
+INFO [2026-10-16 14:45:01,661] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 62"
+INFO [2026-10-16 14:45:01,662] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 39, :in_reply_to 22, :type "echo_ok", :echo "Please echo 62"}
+INFO [2026-10-16 14:45:01,801] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 104"
+INFO [2026-10-16 14:45:01,804] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 34, :in_reply_to 18, :type "echo_ok", :echo "Please echo 104"}
+INFO [2026-10-16 14:45:01,873] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 8"
+INFO [2026-10-16 14:45:01,876] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 40, :in_reply_to 23, :type "echo_ok", :echo "Please echo 8"}
+INFO [2026-10-16 14:45:02,007] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 82"
+INFO [2026-10-16 14:45:02,010] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 41, :in_reply_to 17, :type "echo_ok", :echo "Please echo 82"}
+INFO [2026-10-16 14:45:02,022] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 57"
+INFO [2026-10-16 14:45:02,026] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 43, :in_reply_to 27, :type "echo_ok", :echo "Please echo 57"}
+INFO [2026-10-16 14:45:02,147] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 17"
+INFO [2026-10-16 14:45:02,150] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 42, :in_reply_to 18, :type "echo_ok", :echo "Please echo 17"}
+INFO [2026-10-16 14:45:02,151] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 12"
+INFO [2026-10-16 14:45:02,153] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 35, :in_reply_to 16, :type "echo_ok", :echo "Please echo 12"}
+INFO [2026-10-16 14:45:02,184] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 9"
+INFO [2026-10-16 14:45:02,187] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 44, :in_reply_to 16, :type "echo_ok", :echo "Please echo 9"}
+INFO [2026-10-16 14:45:02,362] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 99"
+INFO [2026-10-16 14:45:02,366] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 43, :in_reply_to 24, :type "echo_ok", :echo "Please echo 99"}
+INFO [2026-10-16 14:45:02,465] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 68"
+INFO [2026-10-16 14:45:02,468] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 45, :in_reply_to 17, :type "echo_ok", :echo "Please echo 68"}
+INFO [2026-10-16 14:45:02,496] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 43"
+INFO [2026-10-16 14:45:02,499] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 46, :in_reply_to 28, :type "echo_ok", :echo "Please echo 43"}
+INFO [2026-10-16 14:45:02,518] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 16"
+INFO [2026-10-16 14:45:02,521] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 47, :in_reply_to 18, :type "echo_ok", :echo "Please echo 16"}
+INFO [2026-10-16 14:45:02,596] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 101"
+INFO [2026-10-16 14:45:02,600] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 44, :in_reply_to 19, :type "echo_ok", :echo "Please echo 101"}
+INFO [2026-10-16 14:45:02,770] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 27"
+INFO [2026-10-16 14:45:02,773] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 36, :in_reply_to 19, :type "echo_ok", :echo "Please echo 27"}
+INFO [2026-10-16 14:45:02,855] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 64"
+INFO [2026-10-16 14:45:02,859] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 45, :in_reply_to 25, :type "echo_ok", :echo "Please echo 64"}
+INFO [2026-10-16 14:45:02,989] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 51"
+INFO [2026-10-16 14:45:02,994] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 37, :in_reply_to 20, :type "echo_ok", :echo "Please echo 51"}
+INFO [2026-10-16 14:45:03,020] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 53"
+INFO [2026-10-16 14:45:03,024] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 46, :in_reply_to 20, :type "echo_ok", :echo "Please echo 53"}
+INFO [2026-10-16 14:45:03,146] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 17"
+INFO [2026-10-16 14:45:03,150] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 38, :in_reply_to 21, :type "echo_ok", :echo "Please echo 17"}
+INFO [2026-10-16 14:45:03,160] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 113"
+INFO [2026-10-16 14:45:03,162] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 48, :in_reply_to 19, :type "echo_ok", :echo "Please echo 113"}
+INFO [2026-10-16 14:45:03,189] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 11"
+INFO [2026-10-16 14:45:03,192] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 39, :in_reply_to 22, :type "echo_ok", :echo "Please echo 11"}
+INFO [2026-10-16 14:45:03,202] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 119"
+INFO [2026-10-16 14:45:03,204] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 49, :in_reply_to 29, :type "echo_ok", :echo "Please echo 119"}
+INFO [2026-10-16 14:45:03,235] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 78"
+INFO [2026-10-16 14:45:03,237] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 98"
+INFO [2026-10-16 14:45:03,238] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 47, :in_reply_to 21, :type "echo_ok", :echo "Please echo 78"}
+INFO [2026-10-16 14:45:03,239] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 40, :in_reply_to 23, :type "echo_ok", :echo "Please echo 98"}
+INFO [2026-10-16 14:45:03,258] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 81"
+INFO [2026-10-16 14:45:03,260] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 48, :in_reply_to 26, :type "echo_ok", :echo "Please echo 81"}
+INFO [2026-10-16 14:45:03,435] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 82"
+INFO [2026-10-16 14:45:03,438] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 49, :in_reply_to 27, :type "echo_ok", :echo "Please echo 82"}
+INFO [2026-10-16 14:45:03,476] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 21"
+INFO [2026-10-16 14:45:03,480] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 41, :in_reply_to 17, :type "echo_ok", :echo "Please echo 21"}
+INFO [2026-10-16 14:45:03,671] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 38"
+INFO [2026-10-16 14:45:03,674] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 42, :in_reply_to 18, :type "echo_ok", :echo "Please echo 38"}
+INFO [2026-10-16 14:45:03,865] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 0"
+INFO [2026-10-16 14:45:03,868] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 50, :in_reply_to 20, :type "echo_ok", :echo "Please echo 0"}
+INFO [2026-10-16 14:45:03,883] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 42"
+INFO [2026-10-16 14:45:03,886] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 50, :in_reply_to 28, :type "echo_ok", :echo "Please echo 42"}
+INFO [2026-10-16 14:45:04,065] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 79"
+INFO [2026-10-16 14:45:04,069] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 51, :in_reply_to 21, :type "echo_ok", :echo "Please echo 79"}
+INFO [2026-10-16 14:45:04,150] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 81"
+INFO [2026-10-16 14:45:04,153] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 52, :in_reply_to 22, :type "echo_ok", :echo "Please echo 81"}
+INFO [2026-10-16 14:45:04,334] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 125"
+INFO [2026-10-16 14:45:04,337] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 53, :in_reply_to 23, :type "echo_ok", :echo "Please echo 125"}
+INFO [2026-10-16 14:45:04,511] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 124"
+INFO [2026-10-16 14:45:04,514] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 51, :in_reply_to 22, :type "echo_ok", :echo "Please echo 124"}
+INFO [2026-10-16 14:45:04,629] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 44"
+INFO [2026-10-16 14:45:04,632] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 52, :in_reply_to 29, :type "echo_ok", :echo "Please echo 44"}
+INFO [2026-10-16 14:45:04,730] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 118"
+INFO [2026-10-16 14:45:04,733] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 54, :in_reply_to 30, :type "echo_ok", :echo "Please echo 118"}
+INFO [2026-10-16 14:45:04,805] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 0"
+INFO [2026-10-16 14:45:04,809] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 43, :in_reply_to 24, :type "echo_ok", :echo "Please echo 0"}
+INFO [2026-10-16 14:45:04,992] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 35"
+INFO [2026-10-16 14:45:04,995] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 44, :in_reply_to 19, :type "echo_ok", :echo "Please echo 35"}
+INFO [2026-10-16 14:45:05,155] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 63"
+INFO [2026-10-16 14:45:05,159] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 55, :in_reply_to 24, :type "echo_ok", :echo "Please echo 63"}
+INFO [2026-10-16 14:45:05,227] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 22"
+INFO [2026-10-16 14:45:05,230] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 45, :in_reply_to 25, :type "echo_ok", :echo "Please echo 22"}
+INFO [2026-10-16 14:45:05,286] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 37"
+INFO [2026-10-16 14:45:05,289] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 46, :in_reply_to 26, :type "echo_ok", :echo "Please echo 37"}
+INFO [2026-10-16 14:45:05,421] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 126"
+INFO [2026-10-16 14:45:05,424] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 47, :in_reply_to 27, :type "echo_ok", :echo "Please echo 126"}
+INFO [2026-10-16 14:45:05,585] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 111"
+INFO [2026-10-16 14:45:05,588] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 48, :in_reply_to 28, :type "echo_ok", :echo "Please echo 111"}
+INFO [2026-10-16 14:45:05,760] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 65"
+INFO [2026-10-16 14:45:05,763] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 49, :in_reply_to 20, :type "echo_ok", :echo "Please echo 65"}
+INFO [2026-10-16 14:45:05,850] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 119"
+INFO [2026-10-16 14:45:05,852] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 50, :in_reply_to 29, :type "echo_ok", :echo "Please echo 119"}
+INFO [2026-10-16 14:45:05,984] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 25"
+INFO [2026-10-16 14:45:05,987] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 53, :in_reply_to 23, :type "echo_ok", :echo "Please echo 25"}
+INFO [2026-10-16 14:45:06,021] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 78"
+INFO [2026-10-16 14:45:06,023] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 51, :in_reply_to 30, :type "echo_ok", :echo "Please echo 78"}
+INFO [2026-10-16 14:45:06,044] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 26"
+INFO [2026-10-16 14:45:06,046] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 56, :in_reply_to 25, :type "echo_ok", :echo "Please echo 26"}
+INFO [2026-10-16 14:45:06,105] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 41"
+INFO [2026-10-16 14:45:06,106] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 54, :in_reply_to 30, :type "echo_ok", :echo "Please echo 41"}
+INFO [2026-10-16 14:45:06,236] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 79"
+INFO [2026-10-16 14:45:06,239] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 52, :in_reply_to 31, :type "echo_ok", :echo "Please echo 79"}
+INFO [2026-10-16 14:45:06,370] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 82"
+INFO [2026-10-16 14:45:06,373] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 55, :in_reply_to 31, :type "echo_ok", :echo "Please echo 82"}
+INFO [2026-10-16 14:45:06,500] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 14"
+INFO [2026-10-16 14:45:06,503] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 57, :in_reply_to 26, :type "echo_ok", :echo "Please echo 14"}
+INFO [2026-10-16 14:45:06,581] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 36"
+INFO [2026-10-16 14:45:06,584] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 56, :in_reply_to 32, :type "echo_ok", :echo "Please echo 36"}
+INFO [2026-10-16 14:45:06,726] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 40"
+INFO [2026-10-16 14:45:06,729] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 57, :in_reply_to 33, :type "echo_ok", :echo "Please echo 40"}
+INFO [2026-10-16 14:45:06,895] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 11"
+INFO [2026-10-16 14:45:06,897] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 58, :in_reply_to 31, :type "echo_ok", :echo "Please echo 11"}
+INFO [2026-10-16 14:45:06,927] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 77"
+INFO [2026-10-16 14:45:06,930] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 59, :in_reply_to 27, :type "echo_ok", :echo "Please echo 77"}
+INFO [2026-10-16 14:45:07,099] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 70"
+INFO [2026-10-16 14:45:07,101] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 58, :in_reply_to 34, :type "echo_ok", :echo "Please echo 70"}
+INFO [2026-10-16 14:45:07,135] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 97"
+INFO [2026-10-16 14:45:07,138] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 53, :in_reply_to 32, :type "echo_ok", :echo "Please echo 97"}
+INFO [2026-10-16 14:45:07,315] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 68"
+INFO [2026-10-16 14:45:07,319] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 60, :in_reply_to 28, :type "echo_ok", :echo "Please echo 68"}
+INFO [2026-10-16 14:45:07,337] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 29"
+INFO [2026-10-16 14:45:07,340] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 61, :in_reply_to 29, :type "echo_ok", :echo "Please echo 29"}
+INFO [2026-10-16 14:45:07,385] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 9"
+INFO [2026-10-16 14:45:07,388] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 59, :in_reply_to 24, :type "echo_ok", :echo "Please echo 9"}
+INFO [2026-10-16 14:45:07,479] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 64"
+INFO [2026-10-16 14:45:07,482] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 60, :in_reply_to 35, :type "echo_ok", :echo "Please echo 64"}
+INFO [2026-10-16 14:45:07,555] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 23"
+INFO [2026-10-16 14:45:07,556] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 61, :in_reply_to 25, :type "echo_ok", :echo "Please echo 23"}
+INFO [2026-10-16 14:45:07,691] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 94"
+INFO [2026-10-16 14:45:07,695] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 54, :in_reply_to 33, :type "echo_ok", :echo "Please echo 94"}
+INFO [2026-10-16 14:45:07,811] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 98"
+INFO [2026-10-16 14:45:07,816] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 62, :in_reply_to 36, :type "echo_ok", :echo "Please echo 98"}
+INFO [2026-10-16 14:45:07,976] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 57"
+INFO [2026-10-16 14:45:07,979] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 62, :in_reply_to 32, :type "echo_ok", :echo "Please echo 57"}
+INFO [2026-10-16 14:45:07,985] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 4"
+INFO [2026-10-16 14:45:07,988] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 63, :in_reply_to 33, :type "echo_ok", :echo "Please echo 4"}
+INFO [2026-10-16 14:45:08,120] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 51"
+INFO [2026-10-16 14:45:08,123] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 55, :in_reply_to 21, :type "echo_ok", :echo "Please echo 51"}
+INFO [2026-10-16 14:45:08,304] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 15"
+INFO [2026-10-16 14:45:08,306] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 6"
+INFO [2026-10-16 14:45:08,307] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 63, :in_reply_to 37, :type "echo_ok", :echo "Please echo 15"}
+INFO [2026-10-16 14:45:08,308] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 64, :in_reply_to 26, :type "echo_ok", :echo "Please echo 6"}
+INFO [2026-10-16 14:45:08,325] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 50"
+INFO [2026-10-16 14:45:08,326] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 65, :in_reply_to 38, :type "echo_ok", :echo "Please echo 50"}
+INFO [2026-10-16 14:45:08,452] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 10"
+INFO [2026-10-16 14:45:08,455] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 66, :in_reply_to 27, :type "echo_ok", :echo "Please echo 10"}
+INFO [2026-10-16 14:45:08,587] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 20"
+INFO [2026-10-16 14:45:08,588] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 67, :in_reply_to 28, :type "echo_ok", :echo "Please echo 20"}
+INFO [2026-10-16 14:45:08,642] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 119"
+INFO [2026-10-16 14:45:08,644] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 68, :in_reply_to 29, :type "echo_ok", :echo "Please echo 119"}
+INFO [2026-10-16 14:45:08,719] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 119"
+INFO [2026-10-16 14:45:08,721] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 56, :in_reply_to 34, :type "echo_ok", :echo "Please echo 119"}
+INFO [2026-10-16 14:45:08,793] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 108"
+INFO [2026-10-16 14:45:08,796] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 57, :in_reply_to 35, :type "echo_ok", :echo "Please echo 108"}
+INFO [2026-10-16 14:45:08,935] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 6"
+INFO [2026-10-16 14:45:08,938] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 69, :in_reply_to 30, :type "echo_ok", :echo "Please echo 6"}
+INFO [2026-10-16 14:45:09,127] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 98"
+INFO [2026-10-16 14:45:09,129] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 70, :in_reply_to 39, :type "echo_ok", :echo "Please echo 98"}
+INFO [2026-10-16 14:45:09,157] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 27"
+INFO [2026-10-16 14:45:09,158] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 64, :in_reply_to 30, :type "echo_ok", :echo "Please echo 27"}
+INFO [2026-10-16 14:45:09,185] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 2"
+INFO [2026-10-16 14:45:09,187] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 65, :in_reply_to 31, :type "echo_ok", :echo "Please echo 2"}
+INFO [2026-10-16 14:45:09,285] jepsen worker 1 - jepsen.util 1	:invoke	:echo	"Please echo 117"
+INFO [2026-10-16 14:45:09,288] jepsen worker 1 - jepsen.util 1	:ok	:echo	{:msg_id 66, :in_reply_to 34, :type "echo_ok", :echo "Please echo 117"}
+INFO [2026-10-16 14:45:09,475] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 50"
+INFO [2026-10-16 14:45:09,478] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 67, :in_reply_to 32, :type "echo_ok", :echo "Please echo 50"}
+INFO [2026-10-16 14:45:09,491] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 75"
+INFO [2026-10-16 14:45:09,493] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 68, :in_reply_to 33, :type "echo_ok", :echo "Please echo 75"}
+INFO [2026-10-16 14:45:09,578] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 18"
+INFO [2026-10-16 14:45:09,580] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 69, :in_reply_to 34, :type "echo_ok", :echo "Please echo 18"}
+INFO [2026-10-16 14:45:09,642] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 111"
+INFO [2026-10-16 14:45:09,645] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 58, :in_reply_to 36, :type "echo_ok", :echo "Please echo 111"}
+INFO [2026-10-16 14:45:09,716] jepsen worker 4 - jepsen.util 4	:invoke	:echo	"Please echo 17"
+INFO [2026-10-16 14:45:09,718] jepsen worker 4 - jepsen.util 4	:ok	:echo	{:msg_id 70, :in_reply_to 35, :type "echo_ok", :echo "Please echo 17"}
+INFO [2026-10-16 14:45:09,793] jepsen worker 5 - jepsen.util 5	:invoke	:echo	"Please echo 14"
+INFO [2026-10-16 14:45:09,795] jepsen worker 5 - jepsen.util 5	:ok	:echo	{:msg_id 59, :in_reply_to 37, :type "echo_ok", :echo "Please echo 14"}
+INFO [2026-10-16 14:45:09,985] jepsen worker 0 - jepsen.util 0	:invoke	:echo	"Please echo 23"
+INFO [2026-10-16 14:45:09,987] jepsen worker 0 - jepsen.util 0	:ok	:echo	{:msg_id 71, :in_reply_to 31, :type "echo_ok", :echo "Please echo 23"}
+INFO [2026-10-16 14:45:10,028] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 72"
+INFO [2026-10-16 14:45:10,030] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 60, :in_reply_to 22, :type "echo_ok", :echo "Please echo 72"}
+INFO [2026-10-16 14:45:10,113] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 119"
+INFO [2026-10-16 14:45:10,116] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 72, :in_reply_to 40, :type "echo_ok", :echo "Please echo 119"}
+INFO [2026-10-16 14:45:10,141] jepsen worker 2 - jepsen.util 2	:invoke	:echo	"Please echo 17"
+INFO [2026-10-16 14:45:10,143] jepsen worker 2 - jepsen.util 2	:ok	:echo	{:msg_id 61, :in_reply_to 23, :type "echo_ok", :echo "Please echo 17"}
+INFO [2026-10-16 14:45:10,225] jepsen worker 3 - jepsen.util 3	:invoke	:echo	"Please echo 126"
+INFO [2026-10-16 14:45:10,228] jepsen worker 3 - jepsen.util 3	:ok	:echo	{:msg_id 73, :in_reply_to 41, :type "echo_ok", :echo "Please echo 126"}
+INFO [2026-10-16 14:45:10,251] jepsen test runner - jepsen.core Run complete, writing
+INFO [2026-10-16 14:45:10,278] jepsen node n1 - maelstrom.db Tearing down n1
+INFO [2026-10-16 14:45:10,278] jepsen node n2 - maelstrom.db Tearing down n2
+INFO [2026-10-16 14:45:10,279] jepsen node n0 - maelstrom.db Tearing down n0
+INFO [2026-10-16 14:45:12,222] jepsen node n0 - maelstrom.net Shutting down Maelstrom network
+INFO [2026-10-16 14:45:12,224] jepsen test runner - jepsen.core Analyzing...
+INFO [2026-10-16 14:45:12,381] jepsen test runner - jepsen.core Analysis complete
+INFO [2026-10-16 14:45:12,386] jepsen results - jepsen.store Wrote /home/retr0/Documents/mestrado/1sem/tf/lab1/kit/store/echo/20261016T144448.903+0100/results.edn
+INFO [2026-10-16 14:45:12,400] jepsen test runner - jepsen.core {:perf {:latency-graph {:valid? true},
+        :rate-graph {:valid? true},
+        :valid? true},
+ :timeline {:valid? true},
+ :exceptions {:valid? true},
+ :stats {:valid? true,
+         :count 201,
+         :ok-count 201,
+         :fail-count 0,
+         :info-count 0,
+         :by-f {:echo {:valid? true,
+                       :count 201,
+                       :ok-count 201,
+                       :fail-count 0,
+                       :info-count 0}}},
+ :availability {:valid? true, :ok-fraction 1.0},
+ :net {:all {:send-count 408,
+             :recv-count 408,
+             :msg-count 408,
+             :msgs-per-op 2.0298507},
+       :clients {:send-count 408, :recv-count 408, :msg-count 408},
+       :servers {:send-count 0,
+                 :recv-count 0,
+                 :msg-count 0,
+                 :msgs-per-op 0.0},
+       :valid? true},
+ :workload {:valid? true, :errors ()},
+ :valid? true}
+
+
+Everything looks good! ヽ(‘ー`)ノ
