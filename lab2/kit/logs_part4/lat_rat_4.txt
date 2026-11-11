@@ -1,0 +1,1 @@
+QR=2 QW=2 lin=NO  ok=587  fail=193  info=0    msgs/op=4.282051 cas_ok=55   bad_keys=0  20261111T194639.925Z

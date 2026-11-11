@@ -1,0 +1,433 @@
+    0.000  p0       invoke           read [0 nil] -> n0
+    0.004  n0       read             key=0 replies=[[null, [0, ""]], [null, [0, ""]]]
+    0.008  p0       fail             read [0 nil] [:key-does-not-exist "does not exist"]
+    0.031  p1       invoke           read [0 nil] -> n1
+    0.034  n1       read             key=0 replies=[[null, [0, ""]], [null, [0, ""]]]
+    0.034  p1       fail             read [0 nil] [:key-does-not-exist "does not exist"]
+    0.083  p3       invoke           write [0 1] -> n0
+    0.085  n0       write            key=0 value=1 version=[1, "n0"]
+    0.085  n0       slow_put         key=0 to="n1" delay=0.5
+    0.086  n0       slow_put         key=0 to="n2" delay=0.5
+    0.092  p0       invoke           read [0 nil] -> n0
+    0.094  n0       read             key=0 replies=[[1, [1, "n0"]], [null, [0, ""]]]
+    0.094  p0       ok               read [0 1]
+    0.174  p0       invoke           read [0 nil] -> n0
+    0.176  n0       read             key=0 replies=[[1, [1, "n0"]], [null, [0, ""]]]
+    0.176  p0       ok               read [0 1]
+    0.382  p0       invoke           read [0 nil] -> n0
+    0.387  n0       read             key=0 replies=[[1, [1, "n0"]], [null, [0, ""]]]
+    0.387  p0       ok               read [0 1]
+    0.522  p0       invoke           read [0 nil] -> n0
+    0.527  n0       read             key=0 replies=[[1, [1, "n0"]], [null, [0, ""]]]
+    0.527  p0       ok               read [0 1]
+    0.599  p3       ok               write [0 1]
+    0.604  p0       invoke           read [0 nil] -> n0
+    0.606  n0       read             key=0 replies=[[1, [1, "n0"]], [1, [1, "n0"]]]
+    0.606  p0       ok               read [0 1]
+    0.880  p2       invoke           read [0 nil] -> n2
+    0.888  n2       read             key=0 replies=[[1, [1, "n0"]], [1, [1, "n0"]]]
+    0.888  p2       ok               read [0 1]
+    0.911  p3       invoke           write [0 4] -> n0
+    0.914  n0       write            key=0 value=4 version=[2, "n0"]
+    0.914  n0       slow_put         key=0 to="n1" delay=0.5
+    0.915  n0       slow_put         key=0 to="n2" delay=0.5
+    1.085  p0       invoke           read [0 nil] -> n0
+    1.087  n0       read             key=0 replies=[[4, [2, "n0"]], [1, [1, "n0"]]]
+    1.087  p0       ok               read [0 4]
+    1.245  p0       invoke           read [0 nil] -> n0
+    1.252  n0       read             key=0 replies=[[4, [2, "n0"]], [1, [1, "n0"]]]
+    1.253  p0       ok               read [0 4]
+    1.400  p0       invoke           read [0 nil] -> n0
+    1.403  n0       read             key=0 replies=[[4, [2, "n0"]], [1, [1, "n0"]]]
+    1.403  p0       ok               read [0 4]
+    1.426  p3       ok               write [0 4]
+    1.557  p0       invoke           read [0 nil] -> n0
+    1.559  n0       read             key=0 replies=[[4, [2, "n0"]], [4, [2, "n0"]]]
+    1.560  p0       ok               read [0 4]
+    1.600  p3       invoke           write [0 3] -> n0
+    1.603  n0       write            key=0 value=3 version=[3, "n0"]
+    1.603  n0       slow_put         key=0 to="n1" delay=0.5
+    1.603  n0       slow_put         key=0 to="n2" delay=0.5
+    1.716  p4       invoke           write [0 4] -> n1
+    1.720  n1       write            key=0 value=4 version=[4, "n1"]
+    1.722  p4       ok               write [0 4]
+    1.802  p0       invoke           read [0 nil] -> n0
+    1.804  n0       read             key=0 replies=[[4, [4, "n1"]], [4, [4, "n1"]]]
+    1.804  p0       ok               read [0 4]
+    1.847  p0       invoke           read [0 nil] -> n0
+    1.849  n0       read             key=0 replies=[[4, [4, "n1"]], [4, [4, "n1"]]]
+    1.849  p0       ok               read [0 4]
+    2.109  p4       invoke           write [0 2] -> n1
+    2.123  n1       write            key=0 value=2 version=[5, "n1"]
+    2.124  p3       ok               write [0 3]
+    2.127  p4       ok               write [0 2]
+    2.296  p3       invoke           write [0 2] -> n0
+    2.298  n0       write            key=0 value=2 version=[6, "n0"]
+    2.298  n0       slow_put         key=0 to="n1" delay=0.5
+    2.298  n0       slow_put         key=0 to="n2" delay=0.5
+    2.501  p1       invoke           read [0 nil] -> n1
+    2.503  n1       read             key=0 replies=[[2, [5, "n1"]], [2, [5, "n1"]]]
+    2.502  p1       ok               read [0 2]
+    2.633  p0       invoke           read [0 nil] -> n0
+    2.634  n0       read             key=0 replies=[[2, [6, "n0"]], [2, [5, "n1"]]]
+    2.634  p0       ok               read [0 2]
+    2.772  p0       invoke           read [0 nil] -> n0
+    2.774  n0       read             key=0 replies=[[2, [6, "n0"]], [2, [5, "n1"]]]
+    2.774  p0       ok               read [0 2]
+    2.802  p3       ok               write [0 2]
+    3.266  p3       invoke           write [0 4] -> n0
+    3.268  n0       write            key=0 value=4 version=[7, "n0"]
+    3.268  n0       slow_put         key=0 to="n1" delay=0.5
+    3.268  n0       slow_put         key=0 to="n2" delay=0.5
+    3.344  p0       invoke           read [0 nil] -> n0
+    3.346  n0       read             key=0 replies=[[4, [7, "n0"]], [2, [6, "n0"]]]
+    3.345  p0       ok               read [0 4]
+    3.737  p1       invoke           read [0 nil] -> n1
+    3.739  n1       read             key=0 replies=[[2, [6, "n0"]], [2, [6, "n0"]]]
+    3.738  p1       ok               read [0 2]
+    3.756  p4       invoke           write [0 1] -> n1
+    3.758  n1       write            key=0 value=1 version=[8, "n1"]
+    3.758  p4       ok               write [0 1]
+    3.771  p3       ok               write [0 4]
+    3.935  p0       invoke           read [0 nil] -> n0
+    3.936  n0       read             key=0 replies=[[1, [8, "n1"]], [1, [8, "n1"]]]
+    3.936  p0       ok               read [0 1]
+    4.115  p0       invoke           read [0 nil] -> n0
+    4.118  n0       read             key=0 replies=[[1, [8, "n1"]], [1, [8, "n1"]]]
+    4.118  p0       ok               read [0 1]
+    4.287  p3       invoke           write [0 4] -> n0
+    4.289  n0       write            key=0 value=4 version=[9, "n0"]
+    4.289  n0       slow_put         key=0 to="n1" delay=0.5
+    4.289  n0       slow_put         key=0 to="n2" delay=0.5
+    4.389  p4       invoke           write [0 3] -> n1
+    4.391  n1       write            key=0 value=3 version=[9, "n1"]
+    4.391  p4       ok               write [0 3]
+    4.648  p0       invoke           read [0 nil] -> n0
+    4.649  n0       read             key=0 replies=[[3, [9, "n1"]], [3, [9, "n1"]]]
+    4.649  p0       ok               read [0 3]
+    4.799  p0       invoke           read [0 nil] -> n0
+    4.801  n0       read             key=0 replies=[[3, [9, "n1"]], [3, [9, "n1"]]]
+    4.800  p3       ok               write [0 4]
+    4.800  p0       ok               read [0 3]
+    4.993  p0       invoke           read [0 nil] -> n0
+    4.995  n0       read             key=0 replies=[[3, [9, "n1"]], [3, [9, "n1"]]]
+    4.995  p0       ok               read [0 3]
+    5.203  p0       invoke           read [0 nil] -> n0
+    5.207  n0       read             key=0 replies=[[3, [9, "n1"]], [3, [9, "n1"]]]
+    5.207  p0       ok               read [0 3]
+    5.553  p3       invoke           write [0 3] -> n0
+    5.556  n0       write            key=0 value=3 version=[10, "n0"]
+    5.556  n0       slow_put         key=0 to="n1" delay=0.5
+    5.556  n0       slow_put         key=0 to="n2" delay=0.5
+    5.719  p2       invoke           read [0 nil] -> n2
+    5.722  n2       read             key=0 replies=[[3, [9, "n1"]], [3, [9, "n1"]]]
+    5.722  p2       ok               read [0 3]
+    6.062  p3       ok               write [0 3]
+    6.093  p0       invoke           read [0 nil] -> n0
+    6.096  n0       read             key=0 replies=[[3, [10, "n0"]], [3, [10, "n0"]]]
+    6.096  p0       ok               read [0 3]
+    6.249  p0       invoke           read [0 nil] -> n0
+    6.252  n0       read             key=0 replies=[[3, [10, "n0"]], [3, [10, "n0"]]]
+    6.251  p0       ok               read [0 3]
+    6.284  p0       invoke           read [0 nil] -> n0
+    6.286  n0       read             key=0 replies=[[3, [10, "n0"]], [3, [10, "n0"]]]
+    6.286  p0       ok               read [0 3]
+    6.317  p1       invoke           read [0 nil] -> n1
+    6.320  n1       read             key=0 replies=[[3, [10, "n0"]], [3, [10, "n0"]]]
+    6.320  p1       ok               read [0 3]
+    6.485  p2       invoke           read [0 nil] -> n2
+    6.491  n2       read             key=0 replies=[[3, [10, "n0"]], [3, [10, "n0"]]]
+    6.491  p2       ok               read [0 3]
+    6.737  p0       invoke           read [0 nil] -> n0
+    6.740  n0       read             key=0 replies=[[3, [10, "n0"]], [3, [10, "n0"]]]
+    6.740  p0       ok               read [0 3]
+    6.970  p0       invoke           read [0 nil] -> n0
+    6.975  n0       read             key=0 replies=[[3, [10, "n0"]], [3, [10, "n0"]]]
+    6.975  p0       ok               read [0 3]
+    
+    7.051  p3       invoke           write [0 1] -> n0
+    7.054  n0       write            key=0 value=1 version=[11, "n0"]
+    7.054  n0       slow_put         key=0 to="n1" delay=0.5
+    7.054  n0       slow_put         key=0 to="n2" delay=0.5
+    7.168  p2       invoke           read [0 nil] -> n2
+    7.170  n2       read             key=0 replies=[[3, [10, "n0"]], [1, [11, "n0"]]]
+    7.170  p2       ok               read [0 1]
+    7.220  p0       invoke           read [0 nil] -> n0
+    7.222  n0       read             key=0 replies=[[1, [11, "n0"]], [3, [10, "n0"]]]
+    7.222  p0       ok               read [0 1]
+    7.350  p0       invoke           read [0 nil] -> n0
+    7.352  n0       read             key=0 replies=[[1, [11, "n0"]], [3, [10, "n0"]]]
+    7.352  p0       ok               read [0 1]
+    7.547  p0       invoke           read [0 nil] -> n0
+    7.550  n0       read             key=0 replies=[[1, [11, "n0"]], [3, [10, "n0"]]]
+    7.550  p0       ok               read [0 1]
+    7.565  p3       ok               write [0 1]
+    7.714  p0       invoke           read [0 nil] -> n0
+    7.719  n0       read             key=0 replies=[[1, [11, "n0"]], [1, [11, "n0"]]]
+    7.719  p0       ok               read [0 1]
+    7.746  p0       invoke           read [0 nil] -> n0
+    7.748  n0       read             key=0 replies=[[1, [11, "n0"]], [1, [11, "n0"]]]
+    7.748  p0       ok               read [0 1]
+    7.865  p1       invoke           read [0 nil] -> n1
+    7.866  n1       read             key=0 replies=[[1, [11, "n0"]], [1, [11, "n0"]]]
+    7.866  p1       ok               read [0 1]
+    8.131  p0       invoke           read [0 nil] -> n0
+    8.133  n0       read             key=0 replies=[[1, [11, "n0"]], [1, [11, "n0"]]]
+    8.133  p0       ok               read [0 1]
+    8.338  p3       invoke           write [0 2] -> n0
+    8.339  n0       write            key=0 value=2 version=[12, "n0"]
+    8.339  n0       slow_put         key=0 to="n1" delay=0.5
+    8.340  n0       slow_put         key=0 to="n2" delay=0.5
+    8.405  p0       invoke           read [0 nil] -> n0
+    8.406  n0       read             key=0 replies=[[2, [12, "n0"]], [1, [11, "n0"]]]
+    8.406  p0       ok               read [0 2]
+    8.542  p1       invoke           read [0 nil] -> n1
+    8.543  n1       read             key=0 replies=[[1, [11, "n0"]], [2, [12, "n0"]]]
+    8.543  p1       ok               read [0 2]
+    8.653  p2       invoke           read [0 nil] -> n2
+    8.655  n2       read             key=0 replies=[[1, [11, "n0"]], [2, [12, "n0"]]]
+    8.654  p2       ok               read [0 2]
+    8.805  p0       invoke           read [0 nil] -> n0
+    8.808  n0       read             key=0 replies=[[2, [12, "n0"]], [1, [11, "n0"]]]
+    8.808  p0       ok               read [0 2]
+    8.847  p3       ok               write [0 2]
+    8.913  p0       invoke           read [0 nil] -> n0
+    8.915  n0       read             key=0 replies=[[2, [12, "n0"]], [2, [12, "n0"]]]
+    8.915  p0       ok               read [0 2]
+    9.085  p0       invoke           read [0 nil] -> n0
+    9.088  n0       read             key=0 replies=[[2, [12, "n0"]], [2, [12, "n0"]]]
+    9.088  p0       ok               read [0 2]
+    9.109  p3       invoke           write [0 1] -> n0
+    9.111  n0       write            key=0 value=1 version=[13, "n0"]
+    9.111  n0       slow_put         key=0 to="n1" delay=0.5
+    9.111  n0       slow_put         key=0 to="n2" delay=0.5
+    9.206  p1       invoke           read [0 nil] -> n1
+    9.208  n1       read             key=0 replies=[[2, [12, "n0"]], [1, [13, "n0"]]]
+    9.208  p1       ok               read [0 1]
+    9.331  p0       invoke           read [0 nil] -> n0
+    9.332  n0       read             key=0 replies=[[1, [13, "n0"]], [2, [12, "n0"]]]
+    9.332  p0       ok               read [0 1]
+    9.535  p0       invoke           read [0 nil] -> n0
+    9.541  n0       read             key=0 replies=[[1, [13, "n0"]], [2, [12, "n0"]]]
+    9.541  p0       ok               read [0 1]
+    9.626  p3       ok               write [0 1]
+    9.742  p0       invoke           read [0 nil] -> n0
+    9.747  n0       read             key=0 replies=[[1, [13, "n0"]], [1, [13, "n0"]]]
+    9.747  p0       ok               read [0 1]
+   10.100  p3       invoke           write [0 2] -> n0
+   10.105  n0       write            key=0 value=2 version=[14, "n0"]
+   10.106  n0       slow_put         key=0 to="n1" delay=0.5
+   10.106  n0       slow_put         key=0 to="n2" delay=0.5
+   10.292  p2       invoke           read [0 nil] -> n2
+   10.294  n2       read             key=0 replies=[[1, [13, "n0"]], [2, [14, "n0"]]]
+   10.294  p2       ok               read [0 2]
+   10.358  p0       invoke           read [0 nil] -> n0
+   10.360  n0       read             key=0 replies=[[2, [14, "n0"]], [1, [13, "n0"]]]
+   10.360  p0       ok               read [0 2]
+   10.498  p0       invoke           read [0 nil] -> n0
+   10.500  n0       read             key=0 replies=[[2, [14, "n0"]], [1, [13, "n0"]]]
+   10.500  p0       ok               read [0 2]
+   10.613  p5       invoke           write [0 2] -> n2
+   10.615  n2       write            key=0 value=2 version=[15, "n2"]
+   10.616  p5       ok               write [0 2]
+   10.617  p3       ok               write [0 2]
+   10.791  p3       invoke           write [0 1] -> n0
+   10.796  n0       write            key=0 value=1 version=[16, "n0"]
+   10.796  n0       slow_put         key=0 to="n1" delay=0.5
+   10.796  n0       slow_put         key=0 to="n2" delay=0.5
+   10.988  p0       invoke           read [0 nil] -> n0
+   10.991  n0       read             key=0 replies=[[1, [16, "n0"]], [2, [15, "n2"]]]
+   10.991  p0       ok               read [0 1]
+   11.281  p2       invoke           read [0 nil] -> n2
+   11.284  n2       read             key=0 replies=[[2, [15, "n2"]], [2, [15, "n2"]]]
+   11.284  p2       ok               read [0 2]
+   11.307  p3       ok               write [0 1]
+   11.550  p0       invoke           read [0 nil] -> n0
+   11.553  n0       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+   11.553  p0       ok               read [0 1]
+   11.756  p0       invoke           read [0 nil] -> n0
+   11.761  n0       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+   11.761  p0       ok               read [0 1]
+   11.918  p0       invoke           read [0 nil] -> n0
+   11.921  n0       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+   11.921  p0       ok               read [0 1]
+   12.027  p0       invoke           read [0 nil] -> n0
+   12.029  n0       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+   12.029  p0       ok               read [0 1]
+   12.077  p3       invoke           write [0 3] -> n0
+   12.082  n0       write            key=0 value=3 version=[17, "n0"]
+   12.082  n0       slow_put         key=0 to="n1" delay=0.5
+   12.082  n0       slow_put         key=0 to="n2" delay=0.5
+   12.451  p0       invoke           read [0 nil] -> n0
+   12.454  n0       read             key=0 replies=[[3, [17, "n0"]], [1, [16, "n0"]]]
+   12.454  p0       ok               read [0 3]
+   12.595  p3       ok               write [0 3]
+   12.608  p0       invoke           read [0 nil] -> n0
+   12.610  n0       read             key=0 replies=[[3, [17, "n0"]], [3, [17, "n0"]]]
+   12.610  p0       ok               read [0 3]
+   13.008  p3       invoke           write [0 0] -> n0
+   13.012  n0       write            key=0 value=0 version=[18, "n0"]
+   13.012  n0       slow_put         key=0 to="n1" delay=0.5
+   13.013  n0       slow_put         key=0 to="n2" delay=0.5
+   13.169  p4       invoke           write [0 1] -> n1
+   13.172  n1       write            key=0 value=1 version=[19, "n1"]
+   13.173  p4       ok               write [0 1]
+   13.503  p0       invoke           read [0 nil] -> n0
+   13.506  n0       read             key=0 replies=[[1, [19, "n1"]], [1, [19, "n1"]]]
+   13.505  p0       ok               read [0 1]
+   13.514  p3       ok               write [0 0]
+   13.651  p0       invoke           read [0 nil] -> n0
+   13.655  n0       read             key=0 replies=[[1, [19, "n1"]], [1, [19, "n1"]]]
+   13.656  p0       ok               read [0 1]
+   13.866  p1       invoke           read [0 nil] -> n1
+   13.868  n1       read             key=0 replies=[[1, [19, "n1"]], [1, [19, "n1"]]]
+   13.868  p1       ok               read [0 1]
+   14.167  p0       invoke           read [0 nil] -> n0
+   14.173  n0       read             key=0 replies=[[1, [19, "n1"]], [1, [19, "n1"]]]
+   14.173  p0       ok               read [0 1]
+   14.205  p0       invoke           read [0 nil] -> n0
+   14.206  n0       read             key=0 replies=[[1, [19, "n1"]], [1, [19, "n1"]]]
+   14.206  p0       ok               read [0 1]
+   14.377  p3       invoke           write [0 0] -> n0
+   14.379  n0       write            key=0 value=0 version=[20, "n0"]
+   14.379  n0       slow_put         key=0 to="n1" delay=0.5
+   14.380  n0       slow_put         key=0 to="n2" delay=0.5
+   14.499  p0       invoke           read [0 nil] -> n0
+   14.501  n0       read             key=0 replies=[[0, [20, "n0"]], [1, [19, "n1"]]]
+   14.501  p0       ok               read [0 0]
+   14.506  p1       invoke           read [0 nil] -> n1
+   14.508  n1       read             key=0 replies=[[1, [19, "n1"]], [0, [20, "n0"]]]
+   14.507  p1       ok               read [0 0]
+   14.685  p4       invoke           write [0 1] -> n1
+   14.687  n1       write            key=0 value=1 version=[21, "n1"]
+   14.687  p4       ok               write [0 1]
+   14.710  p0       invoke           read [0 nil] -> n0
+   14.712  n0       read             key=0 replies=[[1, [21, "n1"]], [1, [21, "n1"]]]
+   14.712  p0       ok               read [0 1]
+   14.889  p3       ok               write [0 0]
+   14.990  p0       invoke           read [0 nil] -> n0
+   14.993  n0       read             key=0 replies=[[1, [21, "n1"]], [1, [21, "n1"]]]
+   14.993  p0       ok               read [0 1]
+   15.231  p2       invoke           read [0 nil] -> n2
+   15.233  n2       read             key=0 replies=[[1, [21, "n1"]], [1, [21, "n1"]]]
+   15.233  p2       ok               read [0 1]
+   15.290  p0       invoke           read [0 nil] -> n0
+   15.292  n0       read             key=0 replies=[[1, [21, "n1"]], [1, [21, "n1"]]]
+   15.292  p0       ok               read [0 1]
+   15.348  p4       invoke           write [0 3] -> n1
+   15.351  n1       write            key=0 value=3 version=[22, "n1"]
+   15.351  p4       ok               write [0 3]
+   15.533  p3       invoke           write [0 3] -> n0
+   15.538  n0       write            key=0 value=3 version=[23, "n0"]
+   15.538  n0       slow_put         key=0 to="n1" delay=0.5
+   15.538  n0       slow_put         key=0 to="n2" delay=0.5
+   15.585  p1       invoke           read [0 nil] -> n1
+   15.588  n1       read             key=0 replies=[[3, [22, "n1"]], [3, [22, "n1"]]]
+   15.588  p1       ok               read [0 3]
+   15.640  p4       invoke           write [0 1] -> n1
+   15.642  n1       write            key=0 value=1 version=[24, "n1"]
+   15.643  p4       ok               write [0 1]
+   15.788  p0       invoke           read [0 nil] -> n0
+   15.793  n0       read             key=0 replies=[[1, [24, "n1"]], [1, [24, "n1"]]]
+   15.793  p0       ok               read [0 1]
+   15.938  p0       invoke           read [0 nil] -> n0
+   15.941  n0       read             key=0 replies=[[1, [24, "n1"]], [1, [24, "n1"]]]
+   15.941  p0       ok               read [0 1]
+   16.023  p0       invoke           read [0 nil] -> n0
+   16.028  n0       read             key=0 replies=[[1, [24, "n1"]], [1, [24, "n1"]]]
+   16.028  p0       ok               read [0 1]
+   16.040  p3       ok               write [0 3]
+   16.209  p0       invoke           read [0 nil] -> n0
+   16.212  n0       read             key=0 replies=[[1, [24, "n1"]], [1, [24, "n1"]]]
+   16.211  p0       ok               read [0 1]
+   16.355  p2       invoke           read [0 nil] -> n2
+   16.361  n2       read             key=0 replies=[[1, [24, "n1"]], [1, [24, "n1"]]]
+   16.361  p2       ok               read [0 1]
+   16.504  p3       invoke           write [0 1] -> n0
+   16.509  n0       write            key=0 value=1 version=[25, "n0"]
+   16.509  n0       slow_put         key=0 to="n1" delay=0.5
+   16.509  n0       slow_put         key=0 to="n2" delay=0.5
+   16.660  p0       invoke           read [0 nil] -> n0
+   16.664  n0       read             key=0 replies=[[1, [25, "n0"]], [1, [24, "n1"]]]
+   16.664  p0       ok               read [0 1]
+   16.870  p0       invoke           read [0 nil] -> n0
+   16.874  n0       read             key=0 replies=[[1, [25, "n0"]], [1, [24, "n1"]]]
+   16.874  p0       ok               read [0 1]
+   17.021  p3       ok               write [0 1]
+   17.038  p0       invoke           read [0 nil] -> n0
+   17.040  n0       read             key=0 replies=[[1, [25, "n0"]], [1, [25, "n0"]]]
+   17.040  p0       ok               read [0 1]
+   17.183  p3       invoke           write [0 4] -> n0
+   17.188  n0       write            key=0 value=4 version=[26, "n0"]
+   17.188  n0       slow_put         key=0 to="n1" delay=0.5
+   17.188  n0       slow_put         key=0 to="n2" delay=0.5
+   17.286  p1       invoke           read [0 nil] -> n1
+   17.289  n1       read             key=0 replies=[[1, [25, "n0"]], [1, [25, "n0"]]]
+   17.289  p1       ok               read [0 1]
+   17.643  p0       invoke           read [0 nil] -> n0
+   17.647  n0       read             key=0 replies=[[4, [26, "n0"]], [1, [25, "n0"]]]
+   17.647  p0       ok               read [0 4]
+   17.663  p5       invoke           write [0 4] -> n2
+   17.666  n2       write            key=0 value=4 version=[27, "n2"]
+   17.667  p5       ok               write [0 4]
+   17.691  p3       ok               write [0 4]
+   17.812  p0       invoke           read [0 nil] -> n0
+   17.816  n0       read             key=0 replies=[[4, [27, "n2"]], [4, [27, "n2"]]]
+   17.816  p0       ok               read [0 4]
+   17.891  p3       invoke           write [0 2] -> n0
+   17.892  n0       write            key=0 value=2 version=[28, "n0"]
+   17.893  n0       slow_put         key=0 to="n1" delay=0.5
+   17.893  n0       slow_put         key=0 to="n2" delay=0.5
+   17.964  p1       invoke           read [0 nil] -> n1
+   17.966  n1       read             key=0 replies=[[4, [27, "n2"]], [2, [28, "n0"]]]
+   17.965  p1       ok               read [0 2]
+   18.328  p0       invoke           read [0 nil] -> n0
+   18.330  n0       read             key=0 replies=[[2, [28, "n0"]], [4, [27, "n2"]]]
+   18.330  p0       ok               read [0 2]
+   18.397  p0       invoke           read [0 nil] -> n0
+   18.399  n0       read             key=0 replies=[[2, [28, "n0"]], [2, [28, "n0"]]]
+   18.398  p3       ok               write [0 2]
+   18.399  p0       ok               read [0 2]
+   18.443  p0       invoke           read [0 nil] -> n0
+   18.448  n0       read             key=0 replies=[[2, [28, "n0"]], [2, [28, "n0"]]]
+   18.448  p0       ok               read [0 2]
+   18.621  p1       invoke           read [0 nil] -> n1
+   18.625  n1       read             key=0 replies=[[2, [28, "n0"]], [2, [28, "n0"]]]
+   18.625  p1       ok               read [0 2]
+   18.697  p2       invoke           read [0 nil] -> n2
+   18.701  n2       read             key=0 replies=[[2, [28, "n0"]], [2, [28, "n0"]]]
+   18.701  p2       ok               read [0 2]
+   18.713  p0       invoke           read [0 nil] -> n0
+   18.717  n0       read             key=0 replies=[[2, [28, "n0"]], [2, [28, "n0"]]]
+   18.717  p0       ok               read [0 2]
+   18.927  p0       invoke           read [0 nil] -> n0
+   18.929  n0       read             key=0 replies=[[2, [28, "n0"]], [2, [28, "n0"]]]
+   18.929  p0       ok               read [0 2]
+   19.017  p0       invoke           read [0 nil] -> n0
+   19.019  n0       read             key=0 replies=[[2, [28, "n0"]], [2, [28, "n0"]]]
+   19.019  p0       ok               read [0 2]
+   19.181  p0       invoke           read [0 nil] -> n0
+   19.183  n0       read             key=0 replies=[[2, [28, "n0"]], [2, [28, "n0"]]]
+   19.183  p0       ok               read [0 2]
+   19.231  p3       invoke           write [0 0] -> n0
+   19.233  n0       write            key=0 value=0 version=[29, "n0"]
+   19.233  n0       slow_put         key=0 to="n1" delay=0.5
+   19.233  n0       slow_put         key=0 to="n2" delay=0.5
+   19.388  p4       invoke           write [0 1] -> n1
+   19.393  n1       write            key=0 value=1 version=[29, "n1"]
+   19.394  p4       ok               write [0 1]
+   19.590  p0       invoke           read [0 nil] -> n0
+   19.595  p1       invoke           read [0 nil] -> n1
+   19.596  n0       read             key=0 replies=[[1, [29, "n1"]], [1, [29, "n1"]]]
+   19.596  p0       ok               read [0 1]
+   19.597  n1       read             key=0 replies=[[1, [29, "n1"]], [1, [29, "n1"]]]
+   19.597  p1       ok               read [0 1]
+   19.739  p3       ok               write [0 0]
+   19.820  p3       invoke           write [0 3] -> n0
+   19.822  n0       write            key=0 value=3 version=[30, "n0"]
+   19.822  n0       slow_put         key=0 to="n1" delay=0.5
+   19.822  n0       slow_put         key=0 to="n2" delay=0.5
+   19.901  p2       invoke           read [0 nil] -> n2
+   19.905  n2       read             key=0 replies=[[1, [29, "n1"]], [3, [30, "n0"]]]
+   19.905  p2       ok               read [0 3]
+   20.325  p3       ok               write [0 3]

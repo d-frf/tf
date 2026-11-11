@@ -1,3 +1,9 @@
 QR=1 QW=3 
 QR=2 QW=2 
 QR=1 QW=2 
+QR=1 QW=3 
+QR=3 QW=3 
+QR=1 QW=5 
+QR=1 QW=3 
+QR=3 QW=3 
+QR=1 QW=5 
