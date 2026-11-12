@@ -64,3 +64,17 @@ Ambos os nós processaram operações de CAS concorrentes de forma independente 
     estado atual e a escrita do novo valor). Isso causaria o problema de
     atualização perdida ou invalidação silenciosa da condição do CAS, quebrando
     a linearizabilidade do sistema.
+
+
+## 4
+
+1. Falha do Servidor que Detém/Coordena o Bloqueio (Crash)
+Quando o servidor coordenador adquire o bloqueio no quórum e sofre um crash antes de enviar as mensagens de libertação (release_lock):
+
+Bloqueio Órfão (Deadlock Indefinido): Os nós do quórum que concederam o bloqueio mantêm a entrada locks[key] = tx_id guardada na memória local por tempo indeterminado.
+
+Impacto nos Outros Clientes: Quaisquer operações posteriores (write ou cas) direcionadas a essa mesma chave em quóruns que incluam pelo menos um desses nós bloqueados vão falhar sistematicamente (ou ficar bloqueadas), pois os nós respondem com lock_denied. A chave fica permanentemente indisponível para escrita.
+
+2. Bloqueio Parcial Concorrente de Dois Servidores (Deadlock de Quórum / Livelock)
+
+Quando dois servidores coordenadores ($S_1$ e $S_2$) tentam adquirir o bloqueio para a mesma chave em simultâneo e cada um consegue obter a confirmação apenas de uma parte do quórum (por exemplo, num cluster de $N=3$ com quórum $Q_L=2$, $S_1$ bloqueia o nó $N_1$ e $S_2$ bloqueia o nó $N_2$):Nenhum Obtém Quórum: Nem $S_1$ nem $S_2$ alcançam o número mínimo de respostas lock_ok necessárias ($Q_L$). Ambos detetam a falha na aquisição do bloqueio.Rejeição das Operações: As operações dos clientes associadas a $S_1$ e $S_2$ falham (ou recebem erro code=22 / lock contention failure).Tratamento de Bloqueios Parciais:Com a libertação explícita de falha (broadcast_release_lock implementado): $S_1$ e $S_2$ libertam os seus bloqueios parciais e a chave volta a ficar livre para futuras tentativas.Se os releases falharem ou houver concorrência contínua (Livelock): Se ambos os servidores voltarem a tentar repetidamente obter o bloqueio exatamente ao mesmo tempo sem um intervalo aleatório (backoff), continuarão a colidir e a bloquear partes do quórum, impedindo sistematicamente a progressão das operações.
