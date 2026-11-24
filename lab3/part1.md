@@ -9,7 +9,10 @@ Crashando um servidor, uma chave não bloqueia, dado que será apenas necessári
 Os servidores de armazenamento (replicas) são os únicos que podem parar um put obsoleto. Para isso, utilizam o ballot associado ao pedido de escrita (body.ballot) em comparação com o ballot do lock atual/prometido guardado no servidor (locks[key]).   
 
 **Desenho da Regra (Fencing / Vedação):**
-No lock: Se um servidor recebe um lock com um ballot superior ao detentor atual, ele atualiza o detentor (locks[key] = ballot).   No put: O servidor valida obrigatoriamente se o ballot enviado no put é igual ou superior ao ballot que atualmente detém/prometeu o lock:$$\text{Aceitar } \text{put} \iff \text{body.ballot} \ge \text{locks.get}(\text{key})$$(Nota: Se o put trouxer um ballot inferior ao que está atualmente registado no servidor — porque entretanto outro nó realizou um lock_takeover —, o servidor rejeita o put com um erro de armazenamento).
+
+**No lock:** Se um servidor recebe um lock com um ballot superior ao detentor atual, ele atualiza o detentor (locks[key] = ballot). 
+
+**No put:** O servidor valida obrigatoriamente se o ballot enviado no put é igual ou superior ao ballot que atualmente detém/prometeu o lock:$$\text{Aceitar } \text{put} \iff \text{body.ballot} \ge \text{locks.get}(\text{key})$$(Nota: Se o put trouxer um ballot inferior ao que está atualmente registado no servidor — porque entretanto outro nó realizou um lock_takeover —, o servidor rejeita o put com um erro de armazenamento).
 
 
 **Qual o erro retornado se o put for recusado por demasiados servidores?**

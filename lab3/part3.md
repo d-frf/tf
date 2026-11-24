@@ -48,3 +48,46 @@ Based on the execution traces and protocol mechanics, the failures stem from two
 
 * **The high rate of `fail=201..233` (error `11` aborts under contention) is a *Liveness* problem** (specifically, **livelock / dueling proposers** — the classic FLP/Paxos contention issue where proposers continually preempt each other's ballots before either can finish Phase 2, preventing progress even though no bad state is written).
 * **However, `lin=NO` (`bad_keys=0,1,2`) in `latency_log.txt` indicates an additional *Safety* bug**: in CASPaxos, **reads must also run Phase 2** (writing back the adopted value to a `QW` quorum) before returning to the client so that any partially-accepted value discovered in Phase 1 is guaranteed to be durable across a majority before being exposed externally.
+
+
+## 2
+
+A previsão para a nova implementação com o _forward_ das operações dos clientes
+para o node _n0_, com uma ronda por chave e cada ronda resolve as operações em
+espera será que:
+
+ - o problema de _dueling acceptors_ será resolvido através da execução da fase
+ 2 por um só _proposer_, levando a que não haja competição de _ballots_.
+
+ - haverá maior throughput e menor número de mensagens, dado que o
+ processamento das operações ocorrem em batches, dado que a execução de uma
+ ronda leva a que as operações que chegam sejam colocadas numa lista para
+ posterior execução.
+
+ - existirá linearizabilidade dado que as operações serão dispostas sobre a
+ ordem pela qual serão executadas. Dado que apenas um nó propõem as alterações,
+ a linearizabilidade deverá ser preservada nesta implementação
+
+ - o crash do servidor que atua como proposer leva à falha do sistema, i.e.
+ troca-se disponibilidade por coerência.
+
+
+| lin | ok | fail | info | msgs/op | cas_ok | bad_keys | timestamp |
+|---|---:|---:|---:|---:|---:|---|---|
+| yes | 76 | 64 | 40 | 5.422222 | 3 | - | 20261124T123140.340Z |
+| yes | 76 | 65 | 40 | 5.4364643 | 10 | - | 20261124T123205.693Z |
+| yes | 67 | 73 | 40 | 5.422222 | 6 | - | 20261124T123230.917Z |
+| yes | 72 | 68 | 40 | 5.4666667 | 7 | - | 20261124T123256.163Z |
+
+## 3
+
+When server n0 crashes, the operations come to a halt, as there is no proposer
+for changes in the system. Since every operations is fowarded to a dead server,
+they either timeout or fail.
+
+So solve this issue, the proposer should not be static, but the position of
+proposer be dynamic, using a concensus or agreement algorithm to "elect" a
+proposer.
+
+From a safety standpoint, existing two servers who think they are the proposer
+would be decide by the ID sent with the ballot.

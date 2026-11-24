@@ -2,3 +2,4 @@ maelstrom
 *.tar.bz2
 store/
 __pycache__
+.zip
