@@ -1,0 +1,4 @@
+lin=NO  ok=127  fail=70   info=0    msgs/op=4.9137053 cas_ok=8    bad_keys=0  20261124T084349.357Z
+lin=yes ok=136  fail=61   info=0    msgs/op=5.116751 cas_ok=11   bad_keys=-  20261124T084414.288Z
+lin=yes ok=143  fail=53   info=1    msgs/op=4.8730965 cas_ok=8    bad_keys=-  20261124T084438.232Z
+lin=NO  ok=140  fail=53   info=0    msgs/op=4.911917 cas_ok=8    bad_keys=0  20261124T084502.191Z

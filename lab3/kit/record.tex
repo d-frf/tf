@@ -1,0 +1,103 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt}
+
+% Lab record: at most three pages. Keep the section structure.
+
+\title{Fault-Tolerant Distributed Systems -- Lab record}
+\author{Lab \textbf{N} -- Group \textbf{G}: member 1, member 2, member 3, member 4}
+\date{}
+
+\begin{document}
+
+\maketitle
+\vspace{-3em}
+
+\section*{1. Claim}
+
+\noindent\emph{Under assumptions} \dots, \emph{if at most} $f$ \dots\
+\emph{fail by} \dots, \emph{the service guarantees} \dots.\\
+\emph{Evidence:} \dots\\
+\emph{Not covered:} \dots
+
+\section*{2. Design and predictions}
+
+% Describe the design in a few lines; a diagram is welcome.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Scenario & Predicted & Observed (runs) & Why it differs \\
+\midrule
+ & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{3. Evidence}
+
+% One execution, as an annotated space-time diagram, explained with
+% reference to the claim. Name the store/ run it comes from.
+% \includegraphics[width=\textwidth]{diagram}
+
+\section*{4. Limitations and open questions}
+
+\section*{5. AI log}
+
+% The prompts that mattered and what you had to correct or reject.
+% Write "no AI used" if that is the case.
+
+A quebra de linearização ocorreu no instante de tempo **`4.367`**, quando o cliente **`p2`** concluiu com sucesso uma leitura obtendo o valor **`4`**, **após** o cliente **`p1`** já ter lido e concluído o valor **`1`** em **`4.366`**.
+
+### O que aconteceu? (Passo a Passo)
+
+1. **Geração Concurrent de Versões (Versão 35 vs Versão 36):**
+* Em `4.214`, o cliente `p3` enviou um `write(0, 4)` para o nó `n0`. O nó `n0` criou a **versão 35** com o valor `4`.
+* Quase simultaneamente, em `4.257`, o cliente `p5` enviou um `write(0, 1)` para o nó `n2`. O nó `n2` criou a **versão 36** com o valor `1`.
+* Devido à concorrência, a **versão 36** ficou associada ao valor **`1`** (um valor mais recente no relógio lógico que a versão 35 com valor `4`).
+
+
+2. **Propagação dos Nós:**
+* O nó `n2` propagou e guardou a versão 36 (valor `1`).
+* O nó `n1` recebeu primeiro as respostas e também atualizou seu estado local para a versão 36 (valor `1`).
+
+
+3. **Primeira Leitura (`p1`):**
+* Em `4.366`, o nó `n1` respondeu ao cliente `p1` (`read_done`) consultando os quóruns `n1` (valor `4`, versão 35) e `n2` (valor `1`, versão 36).
+* Como a **versão 36** era a maior, a função `choose()` selecionou o valor **`1`**.
+* O cliente `p1` recebeu e confirmou `ok read [0 1]` em **`4.366`**.
+
+
+4. **Segunda Leitura e A Quebra de Linearização (`p2`):**
+* Em `4.367`, o nó `n2` concluiu a leitura para o cliente `p2` (`read_done`) consultando os quóruns `n2` e `n1`. No entanto, nessa resposta em particular, a mensagem do nó `n2` trazia o valor `4` com a versão 35 e `n1` trazia o valor `4` com a versão 35.
+* O cliente `p2` recebeu e confirmou `ok read [0 4]` em **`4.367`**.
+
+
+
+### Por que a Linearização foi Violada?
+
+Na garantia de **Linearizabilidade** (ou *Strict Serializability*), existe uma ordem total global sobre as operações que respeita o tempo real:
+
+$$\text{Leitura de } p1 \text{ obtendo } 1 \implies \text{Estado do sistema avança para } 1$$
+
+Determina onde aconteceu a quebra de linearização e explica o que aconteceu.
+
+Se a leitura do cliente `p1` foi concluída em `4.366` obtendo o valor `1`
+(associado à versão 36), nenhuma leitura que **comece ou termine depois**
+desse instante pode "recuar no tempo" para retornar o valor `4` (que estava
+associado a uma versão/estado anterior, a versão 35). Como o cliente `p2` 
+leu o valor `4` em `4.367`, o sistema permitiu um "efeito de viagem no 
+tempo" (*stale read* / regressão de estado global), quebrando a linearização.
+
+\section*{6. Contributions}
+
+\begin{itemize}
+\item member 1: \dots
+\end{itemize}
+
+\end{document}
