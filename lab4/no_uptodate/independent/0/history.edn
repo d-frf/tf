@@ -1,0 +1,406 @@
+{:index 0, :time 5639000, :type :invoke, :process 3, :f :cas, :value [1 2]}
+{:index 1, :time 8299792, :type :info, :process :nemesis, :f :start-partition, :value :majority}
+{:index 2, :time 9734250, :type :info, :process :nemesis, :f :start-partition, :value [:isolated {"n1" #{"n2" "n0"}, "n2" #{"n1"}, "n0" #{"n1"}}]}
+{:index 3, :time 14490583, :type :fail, :process 3, :f :cas, :value [1 2], :error [:temporarily-unavailable "no leader"]}
+{:index 4, :time 167004583, :type :invoke, :process 3, :f :write, :value 0}
+{:index 5, :time 170386792, :type :fail, :process 3, :f :write, :value 0, :error [:temporarily-unavailable "no leader"]}
+{:index 6, :time 318440000, :type :invoke, :process 0, :f :read, :value nil}
+{:index 7, :time 325241250, :type :fail, :process 0, :f :read, :value nil, :error [:temporarily-unavailable "no leader"]}
+{:index 8, :time 497842042, :type :invoke, :process 4, :f :cas, :value [0 0]}
+{:index 9, :time 501445458, :type :fail, :process 4, :f :cas, :value [0 0], :error [:temporarily-unavailable "no leader"]}
+{:index 10, :time 509823500, :type :invoke, :process 5, :f :write, :value 3}
+{:index 11, :time 525670083, :type :invoke, :process 0, :f :read, :value nil}
+{:index 12, :time 546649208, :type :ok, :process 5, :f :write, :value 3}
+{:index 13, :time 547578375, :type :ok, :process 0, :f :read, :value 3}
+{:index 14, :time 663506167, :type :invoke, :process 3, :f :cas, :value [3 0]}
+{:index 15, :time 711625875, :type :ok, :process 3, :f :cas, :value [3 0]}
+{:index 16, :time 756709750, :type :invoke, :process 3, :f :cas, :value [4 0]}
+{:index 17, :time 765694958, :type :fail, :process 3, :f :cas, :value [4 0], :error [:precondition-failed "does not match"]}
+{:index 18, :time 769986417, :type :invoke, :process 3, :f :cas, :value [2 3]}
+{:index 19, :time 820821208, :type :fail, :process 3, :f :cas, :value [2 3], :error [:precondition-failed "does not match"]}
+{:index 20, :time 861262875, :type :invoke, :process 3, :f :write, :value 1}
+{:index 21, :time 875829042, :type :ok, :process 3, :f :write, :value 1}
+{:index 22, :time 922253542, :type :invoke, :process 4, :f :write, :value 3}
+{:index 23, :time 926115125, :type :fail, :process 4, :f :write, :value 3, :error [:temporarily-unavailable "no leader"]}
+{:index 24, :time 1103784875, :type :invoke, :process 0, :f :read, :value nil}
+{:index 25, :time 1124646208, :type :invoke, :process 3, :f :cas, :value [0 1]}
+{:index 26, :time 1146041292, :type :ok, :process 0, :f :read, :value 1}
+{:index 27, :time 1146605667, :type :fail, :process 3, :f :cas, :value [0 1], :error [:precondition-failed "does not match"]}
+{:index 28, :time 1314241167, :type :invoke, :process 0, :f :read, :value nil}
+{:index 29, :time 1363912833, :type :ok, :process 0, :f :read, :value 1}
+{:index 30, :time 1413215292, :type :invoke, :process 1, :f :read, :value nil}
+{:index 31, :time 1417267292, :type :fail, :process 1, :f :read, :value nil, :error [:temporarily-unavailable "no leader"]}
+{:index 32, :time 1427259708, :type :invoke, :process 2, :f :read, :value nil}
+{:index 33, :time 1473036542, :type :ok, :process 2, :f :read, :value 1}
+{:index 34, :time 1600246875, :type :invoke, :process 3, :f :write, :value 0}
+{:index 35, :time 1627752625, :type :ok, :process 3, :f :write, :value 0}
+{:index 36, :time 1705485708, :type :invoke, :process 4, :f :write, :value 4}
+{:index 37, :time 1707300708, :type :fail, :process 4, :f :write, :value 4, :error [:temporarily-unavailable "no leader"]}
+{:index 38, :time 1888651458, :type :invoke, :process 5, :f :cas, :value [4 3]}
+{:index 39, :time 1902509333, :type :fail, :process 5, :f :cas, :value [4 3], :error [:precondition-failed "does not match"]}
+{:index 40, :time 1912565000, :type :invoke, :process 0, :f :read, :value nil}
+{:index 41, :time 1938499333, :type :invoke, :process 1, :f :read, :value nil}
+{:index 42, :time 1940898833, :type :fail, :process 1, :f :read, :value nil, :error [:temporarily-unavailable "no leader"]}
+{:index 43, :time 1948017083, :type :invoke, :process 3, :f :cas, :value [1 4]}
+{:index 44, :time 1953295750, :type :ok, :process 0, :f :read, :value 0}
+{:index 45, :time 1953698125, :type :fail, :process 3, :f :cas, :value [1 4], :error [:precondition-failed "does not match"]}
+{:index 46, :time 2063230792, :type :info, :process :nemesis, :f :stop-partition, :value nil}
+{:index 47, :time 2064300458, :type :info, :process :nemesis, :f :stop-partition, :value :network-healed}
+{:index 48, :time 2106157750, :type :invoke, :process 3, :f :cas, :value [0 4]}
+{:index 49, :time 2114701125, :type :ok, :process 3, :f :cas, :value [0 4]}
+{:index 50, :time 2208073292, :type :invoke, :process 4, :f :cas, :value [4 1]}
+{:index 51, :time 2215077833, :type :fail, :process 4, :f :cas, :value [4 1], :error [:key-does-not-exist "does not exist"]}
+{:index 52, :time 2300277583, :type :invoke, :process 0, :f :read, :value nil}
+{:index 53, :time 2327493000, :type :fail, :process 0, :f :read, :value nil, :error [:key-does-not-exist "does not exist"]}
+{:index 54, :time 2417303750, :type :invoke, :process 0, :f :read, :value nil}
+{:index 55, :time 2438775708, :type :fail, :process 0, :f :read, :value nil, :error [:key-does-not-exist "does not exist"]}
+{:index 56, :time 2586813292, :type :invoke, :process 0, :f :read, :value nil}
+{:index 57, :time 2602073958, :type :fail, :process 0, :f :read, :value nil, :error [:key-does-not-exist "does not exist"]}
+{:index 58, :time 2757749500, :type :invoke, :process 3, :f :write, :value 0}
+{:index 59, :time 2763136792, :type :ok, :process 3, :f :write, :value 0}
+{:index 60, :time 2810415458, :type :invoke, :process 3, :f :cas, :value [1 2]}
+{:index 61, :time 2818886500, :type :fail, :process 3, :f :cas, :value [1 2], :error [:precondition-failed "does not match"]}
+{:index 62, :time 2860648250, :type :invoke, :process 3, :f :write, :value 3}
+{:index 63, :time 2873019708, :type :ok, :process 3, :f :write, :value 3}
+{:index 64, :time 2935145875, :type :invoke, :process 0, :f :read, :value nil}
+{:index 65, :time 2979657250, :type :ok, :process 0, :f :read, :value 3}
+{:index 66, :time 2998070167, :type :info, :process :nemesis, :f :start-partition, :value :majority}
+{:index 67, :time 3000567667, :type :info, :process :nemesis, :f :start-partition, :value [:isolated {"n1" #{"n2" "n0"}, "n2" #{"n1"}, "n0" #{"n1"}}]}
+{:index 68, :time 3048511917, :type :invoke, :process 3, :f :write, :value 0}
+{:index 69, :time 3203353708, :type :invoke, :process 0, :f :read, :value nil}
+{:index 70, :time 3233319458, :type :invoke, :process 4, :f :cas, :value [0 2]}
+{:index 71, :time 3295641708, :type :invoke, :process 5, :f :cas, :value [3 0]}
+{:index 72, :time 3383953583, :type :invoke, :process 1, :f :read, :value nil}
+{:index 73, :time 3548354000, :type :invoke, :process 2, :f :read, :value nil}
+{:index 74, :time 4050960292, :type :info, :process 3, :f :write, :value 0, :error :net-timeout}
+{:index 75, :time 4051260000, :type :invoke, :process 9, :f :cas, :value [0 1]}
+{:index 76, :time 4209358167, :type :fail, :process 0, :f :read, :value nil, :error :net-timeout}
+{:index 77, :time 4209556042, :type :invoke, :process 0, :f :read, :value nil}
+{:index 78, :time 4238992667, :type :info, :process 4, :f :cas, :value [0 2], :error :net-timeout}
+{:index 79, :time 4299661167, :type :info, :process 5, :f :cas, :value [3 0], :error :net-timeout}
+{:index 80, :time 4300797042, :type :invoke, :process 10, :f :cas, :value [3 1]}
+{:index 81, :time 4366938333, :type :invoke, :process 11, :f :cas, :value [2 2]}
+{:index 82, :time 4389654417, :type :fail, :process 1, :f :read, :value nil, :error :net-timeout}
+{:index 83, :time 4465821667, :type :invoke, :process 1, :f :read, :value nil}
+{:index 84, :time 4553967917, :type :fail, :process 2, :f :read, :value nil, :error :net-timeout}
+{:index 85, :time 4554044292, :type :invoke, :process 2, :f :read, :value nil}
+{:index 86, :time 5056734708, :type :info, :process 9, :f :cas, :value [0 1], :error :net-timeout}
+{:index 87, :time 5056932083, :type :invoke, :process 15, :f :write, :value 0}
+{:index 88, :time 5215884250, :type :fail, :process 0, :f :read, :value nil, :error :net-timeout}
+{:index 89, :time 5216416708, :type :invoke, :process 0, :f :read, :value nil}
+{:index 90, :time 5306029042, :type :info, :process 10, :f :cas, :value [3 1], :error :net-timeout}
+{:index 91, :time 5372833583, :type :info, :process 11, :f :cas, :value [2 2], :error :net-timeout}
+{:index 92, :time 5411248083, :type :invoke, :process 16, :f :cas, :value [2 0]}
+{:index 93, :time 5471512583, :type :fail, :process 1, :f :read, :value nil, :error :net-timeout}
+{:index 94, :time 5560291542, :type :fail, :process 2, :f :read, :value nil, :error :net-timeout}
+{:index 95, :time 5568757083, :type :invoke, :process 1, :f :read, :value nil}
+{:index 96, :time 5616936750, :type :invoke, :process 2, :f :read, :value nil}
+{:index 97, :time 5637783292, :type :ok, :process 2, :f :read, :value 4}
+{:index 98, :time 5717012958, :type :invoke, :process 2, :f :read, :value nil}
+{:index 99, :time 5749081208, :type :ok, :process 2, :f :read, :value 4}
+{:index 100, :time 5834978167, :type :invoke, :process 2, :f :read, :value nil}
+{:index 101, :time 5855369875, :type :ok, :process 2, :f :read, :value 4}
+{:index 102, :time 5862950917, :type :invoke, :process 17, :f :write, :value 2}
+{:index 103, :time 5911179250, :type :ok, :process 17, :f :write, :value 2}
+{:index 104, :time 5982556208, :type :invoke, :process 2, :f :read, :value nil}
+{:index 105, :time 6023065500, :type :ok, :process 2, :f :read, :value 2}
+{:index 106, :time 6058250000, :type :info, :process 15, :f :write, :value 0, :error :net-timeout}
+{:index 107, :time 6178195292, :type :invoke, :process 2, :f :read, :value nil}
+{:index 108, :time 6222945917, :type :fail, :process 0, :f :read, :value nil, :error :net-timeout}
+{:index 109, :time 6234785917, :type :ok, :process 2, :f :read, :value 2}
+{:index 110, :time 6291397667, :type :invoke, :process 21, :f :cas, :value [2 1]}
+{:index 111, :time 6299099125, :type :invoke, :process 2, :f :read, :value nil}
+{:index 112, :time 6341170333, :type :ok, :process 2, :f :read, :value 1}
+{:index 113, :time 6341746417, :type :ok, :process 21, :f :cas, :value [2 1]}
+{:index 114, :time 6386825292, :type :invoke, :process 21, :f :cas, :value [0 3]}
+{:index 115, :time 6393628458, :type :fail, :process 21, :f :cas, :value [0 3], :error [:precondition-failed "does not match"]}
+{:index 116, :time 6419275500, :type :info, :process 16, :f :cas, :value [2 0], :error :net-timeout}
+{:index 117, :time 6419455125, :type :invoke, :process 0, :f :read, :value nil}
+{:index 118, :time 6449027000, :type :ok, :process 0, :f :read, :value 1}
+{:index 119, :time 6576433333, :type :fail, :process 1, :f :read, :value nil, :error :net-timeout}
+{:index 120, :time 6611677292, :type :invoke, :process 0, :f :read, :value nil}
+{:index 121, :time 6670903625, :type :ok, :process 0, :f :read, :value 1}
+{:index 122, :time 6757743333, :type :invoke, :process 0, :f :read, :value nil}
+{:index 123, :time 6759243417, :type :info, :process :nemesis, :f :stop-partition, :value nil}
+{:index 124, :time 6760985667, :type :info, :process :nemesis, :f :stop-partition, :value :network-healed}
+{:index 125, :time 6767911750, :type :invoke, :process 21, :f :cas, :value [1 0]}
+{:index 126, :time 6773279292, :type :ok, :process 21, :f :cas, :value [1 0]}
+{:index 127, :time 6773385292, :type :ok, :process 0, :f :read, :value 1}
+{:index 128, :time 6776969417, :type :invoke, :process 21, :f :cas, :value [0 2]}
+{:index 129, :time 6828294458, :type :ok, :process 21, :f :cas, :value [0 2]}
+{:index 130, :time 6878900917, :type :invoke, :process 21, :f :cas, :value [4 4]}
+{:index 131, :time 6897303208, :type :invoke, :process 22, :f :cas, :value [2 1]}
+{:index 132, :time 6939345417, :type :ok, :process 22, :f :cas, :value [2 1]}
+{:index 133, :time 6940163292, :type :fail, :process 21, :f :cas, :value [4 4], :error [:precondition-failed "does not match"]}
+{:index 134, :time 7008877083, :type :invoke, :process 22, :f :write, :value 4}
+{:index 135, :time 7045728667, :type :ok, :process 22, :f :write, :value 4}
+{:index 136, :time 7096271542, :type :invoke, :process 0, :f :read, :value nil}
+{:index 137, :time 7153360917, :type :ok, :process 0, :f :read, :value 4}
+{:index 138, :time 7233207750, :type :invoke, :process 21, :f :cas, :value [3 2]}
+{:index 139, :time 7259456667, :type :fail, :process 21, :f :cas, :value [3 2], :error [:precondition-failed "does not match"]}
+{:index 140, :time 7312506792, :type :invoke, :process 0, :f :read, :value nil}
+{:index 141, :time 7369760875, :type :ok, :process 0, :f :read, :value 4}
+{:index 142, :time 7406869958, :type :invoke, :process 1, :f :read, :value nil}
+{:index 143, :time 7421845542, :type :ok, :process 1, :f :read, :value 4}
+{:index 144, :time 7463378083, :type :invoke, :process 2, :f :read, :value nil}
+{:index 145, :time 7476516542, :type :ok, :process 2, :f :read, :value 4}
+{:index 146, :time 7497593417, :type :invoke, :process 0, :f :read, :value nil}
+{:index 147, :time 7531651750, :type :ok, :process 0, :f :read, :value 4}
+{:index 148, :time 7661578625, :type :invoke, :process 22, :f :write, :value 2}
+{:index 149, :time 7686716667, :type :ok, :process 22, :f :write, :value 2}
+{:index 150, :time 7738732458, :type :invoke, :process 17, :f :cas, :value [4 4]}
+{:index 151, :time 7791995708, :type :fail, :process 17, :f :cas, :value [4 4], :error [:precondition-failed "does not match"]}
+{:index 152, :time 7901540542, :type :invoke, :process 0, :f :read, :value nil}
+{:index 153, :time 7904274792, :type :invoke, :process 21, :f :write, :value 3}
+{:index 154, :time 7957673083, :type :ok, :process 0, :f :read, :value 2}
+{:index 155, :time 7957829875, :type :ok, :process 21, :f :write, :value 3}
+{:index 156, :time 8081778000, :type :invoke, :process 21, :f :write, :value 1}
+{:index 157, :time 8122802208, :type :ok, :process 21, :f :write, :value 1}
+{:index 158, :time 8157252625, :type :invoke, :process 21, :f :cas, :value [1 1]}
+{:index 159, :time 8176038625, :type :ok, :process 21, :f :cas, :value [1 1]}
+{:index 160, :time 8249467625, :type :invoke, :process 21, :f :cas, :value [1 4]}
+{:index 161, :time 8273558708, :type :invoke, :process 0, :f :read, :value nil}
+{:index 162, :time 8285048167, :type :ok, :process 21, :f :cas, :value [1 4]}
+{:index 163, :time 8285120667, :type :ok, :process 0, :f :read, :value 4}
+{:index 164, :time 8475547708, :type :invoke, :process 0, :f :read, :value nil}
+{:index 165, :time 8503749125, :type :ok, :process 0, :f :read, :value 4}
+{:index 166, :time 8558115500, :type :invoke, :process 0, :f :read, :value nil}
+{:index 167, :time 8615098625, :type :ok, :process 0, :f :read, :value 4}
+{:index 168, :time 8615218042, :type :invoke, :process 21, :f :write, :value 1}
+{:index 169, :time 8668219000, :type :ok, :process 21, :f :write, :value 1}
+{:index 170, :time 8814798167, :type :invoke, :process 1, :f :read, :value nil}
+{:index 171, :time 8835047333, :type :ok, :process 1, :f :read, :value 1}
+{:index 172, :time 8948352833, :type :invoke, :process 21, :f :cas, :value [2 0]}
+{:index 173, :time 8999607667, :type :fail, :process 21, :f :cas, :value [2 0], :error [:precondition-failed "does not match"]}
+{:index 174, :time 9036512667, :type :invoke, :process 21, :f :cas, :value [3 3]}
+{:index 175, :time 9052311500, :type :fail, :process 21, :f :cas, :value [3 3], :error [:precondition-failed "does not match"]}
+{:index 176, :time 9237454917, :type :invoke, :process 22, :f :cas, :value [4 2]}
+{:index 177, :time 9269515542, :type :fail, :process 22, :f :cas, :value [4 2], :error [:precondition-failed "does not match"]}
+{:index 178, :time 9300231375, :type :invoke, :process 0, :f :read, :value nil}
+{:index 179, :time 9324089167, :type :ok, :process 0, :f :read, :value 1}
+{:index 180, :time 9326376000, :type :invoke, :process 21, :f :cas, :value [2 3]}
+{:index 181, :time 9379466458, :type :fail, :process 21, :f :cas, :value [2 3], :error [:precondition-failed "does not match"]}
+{:index 182, :time 9413869417, :type :invoke, :process 21, :f :cas, :value [1 4]}
+{:index 183, :time 9434580583, :type :ok, :process 21, :f :cas, :value [1 4]}
+{:index 184, :time 9471914458, :type :invoke, :process 21, :f :cas, :value [2 4]}
+{:index 185, :time 9485794708, :type :fail, :process 21, :f :cas, :value [2 4], :error [:precondition-failed "does not match"]}
+{:index 186, :time 9516094417, :type :info, :process :nemesis, :f :start-partition, :value :majorities-ring}
+{:index 187, :time 9518808250, :type :info, :process :nemesis, :f :start-partition, :value [:isolated {"n2" #{"n0"}, "n0" #{"n1"}, "n1" #{"n2"}}]}
+{:index 188, :time 9657476417, :type :invoke, :process 0, :f :read, :value nil}
+{:index 189, :time 9755560500, :type :invoke, :process 1, :f :read, :value nil}
+{:index 190, :time 9817080708, :type :invoke, :process 17, :f :cas, :value [3 4]}
+{:index 191, :time 9832462292, :type :invoke, :process 2, :f :read, :value nil}
+{:index 192, :time 9873756125, :type :invoke, :process 21, :f :write, :value 4}
+{:index 193, :time 10033541417, :type :invoke, :process 22, :f :cas, :value [4 0]}
+{:index 194, :time 10035355833, :type :fail, :process 22, :f :cas, :value [4 0], :error [:temporarily-unavailable "no leader"]}
+{:index 195, :time 10055748250, :type :invoke, :process 22, :f :write, :value 4}
+{:index 196, :time 10057353750, :type :fail, :process 22, :f :write, :value 4, :error [:temporarily-unavailable "no leader"]}
+{:index 197, :time 10246789792, :type :invoke, :process 22, :f :cas, :value [1 1]}
+{:index 198, :time 10253653875, :type :fail, :process 22, :f :cas, :value [1 1], :error [:temporarily-unavailable "no leader"]}
+{:index 199, :time 10324059208, :type :invoke, :process 22, :f :cas, :value [2 2]}
+{:index 200, :time 10326654167, :type :fail, :process 22, :f :cas, :value [2 2], :error [:temporarily-unavailable "no leader"]}
+{:index 201, :time 10448731458, :type :invoke, :process 22, :f :cas, :value [2 1]}
+{:index 202, :time 10451779208, :type :fail, :process 22, :f :cas, :value [2 1], :error [:temporarily-unavailable "no leader"]}
+{:index 203, :time 10454989083, :type :invoke, :process 22, :f :write, :value 1}
+{:index 204, :time 10456170083, :type :fail, :process 22, :f :write, :value 1, :error [:temporarily-unavailable "no leader"]}
+{:index 205, :time 10610789125, :type :invoke, :process 22, :f :cas, :value [1 3]}
+{:index 206, :time 10615690250, :type :fail, :process 22, :f :cas, :value [1 3], :error [:temporarily-unavailable "no leader"]}
+{:index 207, :time 10627998833, :type :invoke, :process 22, :f :cas, :value [0 0]}
+{:index 208, :time 10629906458, :type :fail, :process 22, :f :cas, :value [0 0], :error [:temporarily-unavailable "no leader"]}
+{:index 209, :time 10663195042, :type :fail, :process 0, :f :read, :value nil, :error :net-timeout}
+{:index 210, :time 10761809167, :type :fail, :process 1, :f :read, :value nil, :error :net-timeout}
+{:index 211, :time 10783584167, :type :info, :process :nemesis, :f :stop-partition, :value nil}
+{:index 212, :time 10784756667, :type :info, :process :nemesis, :f :stop-partition, :value :network-healed}
+{:index 213, :time 10793411458, :type :invoke, :process 22, :f :write, :value 3}
+{:index 214, :time 10795346667, :type :fail, :process 22, :f :write, :value 3, :error [:temporarily-unavailable "no leader"]}
+{:index 215, :time 10822070750, :type :info, :process 17, :f :cas, :value [3 4], :error :net-timeout}
+{:index 216, :time 10837324708, :type :fail, :process 2, :f :read, :value nil, :error :net-timeout}
+{:index 217, :time 10879917750, :type :info, :process 21, :f :write, :value 4, :error :net-timeout}
+{:index 218, :time 10989179583, :type :invoke, :process 0, :f :read, :value nil}
+{:index 219, :time 10992012042, :type :fail, :process 0, :f :read, :value nil, :error [:temporarily-unavailable "no leader"]}
+{:index 220, :time 11006547375, :type :invoke, :process 0, :f :read, :value nil}
+{:index 221, :time 11009502375, :type :fail, :process 0, :f :read, :value nil, :error [:temporarily-unavailable "no leader"]}
+{:index 222, :time 11150106208, :type :invoke, :process 27, :f :write, :value 4}
+{:index 223, :time 11203873292, :type :ok, :process 27, :f :write, :value 4}
+{:index 224, :time 11251060333, :type :invoke, :process 0, :f :read, :value nil}
+{:index 225, :time 11313042833, :type :ok, :process 0, :f :read, :value 4}
+{:index 226, :time 11322894917, :type :invoke, :process 27, :f :cas, :value [3 0]}
+{:index 227, :time 11370320542, :type :fail, :process 27, :f :cas, :value [3 0], :error [:precondition-failed "does not match"]}
+{:index 228, :time 11449661667, :type :invoke, :process 27, :f :write, :value 3}
+{:index 229, :time 11481051167, :type :ok, :process 27, :f :write, :value 3}
+{:index 230, :time 11549173667, :type :invoke, :process 27, :f :cas, :value [4 1]}
+{:index 231, :time 11591579167, :type :fail, :process 27, :f :cas, :value [4 1], :error [:precondition-failed "does not match"]}
+{:index 232, :time 11627119292, :type :invoke, :process 0, :f :read, :value nil}
+{:index 233, :time 11645266167, :type :invoke, :process 23, :f :cas, :value [2 2]}
+{:index 234, :time 11645638417, :type :ok, :process 0, :f :read, :value 3}
+{:index 235, :time 11696065750, :type :fail, :process 23, :f :cas, :value [2 2], :error [:precondition-failed "does not match"]}
+{:index 236, :time 11785260125, :type :invoke, :process 27, :f :write, :value 0}
+{:index 237, :time 11802254833, :type :ok, :process 27, :f :write, :value 0}
+{:index 238, :time 11944478750, :type :invoke, :process 0, :f :read, :value nil}
+{:index 239, :time 11958624458, :type :ok, :process 0, :f :read, :value 0}
+{:index 240, :time 12129460958, :type :invoke, :process 27, :f :cas, :value [2 4]}
+{:index 241, :time 12178200750, :type :fail, :process 27, :f :cas, :value [2 4], :error [:precondition-failed "does not match"]}
+{:index 242, :time 12209622417, :type :invoke, :process 27, :f :cas, :value [3 0]}
+{:index 243, :time 12233844333, :type :fail, :process 27, :f :cas, :value [3 0], :error [:precondition-failed "does not match"]}
+{:index 244, :time 12405499083, :type :invoke, :process 27, :f :cas, :value [4 2]}
+{:index 245, :time 12453334208, :type :fail, :process 27, :f :cas, :value [4 2], :error [:precondition-failed "does not match"]}
+{:index 246, :time 12510767708, :type :invoke, :process 0, :f :read, :value nil}
+{:index 247, :time 12564718000, :type :ok, :process 0, :f :read, :value 0}
+{:index 248, :time 12612803625, :type :invoke, :process 23, :f :write, :value 3}
+{:index 249, :time 12673660125, :type :ok, :process 23, :f :write, :value 3}
+{:index 250, :time 12716473875, :type :invoke, :process 0, :f :read, :value nil}
+{:index 251, :time 12725776333, :type :ok, :process 0, :f :read, :value 3}
+{:index 252, :time 12728111708, :type :invoke, :process 0, :f :read, :value nil}
+{:index 253, :time 12784083125, :type :ok, :process 0, :f :read, :value 3}
+{:index 254, :time 12858718417, :type :invoke, :process 1, :f :read, :value nil}
+{:index 255, :time 12861659708, :type :invoke, :process 27, :f :cas, :value [2 2]}
+{:index 256, :time 12891413625, :type :ok, :process 1, :f :read, :value 3}
+{:index 257, :time 12892322583, :type :fail, :process 27, :f :cas, :value [2 2], :error [:precondition-failed "does not match"]}
+{:index 258, :time 12987803250, :type :invoke, :process 27, :f :cas, :value [1 4]}
+{:index 259, :time 13003026125, :type :fail, :process 27, :f :cas, :value [1 4], :error [:precondition-failed "does not match"]}
+{:index 260, :time 13138472292, :type :invoke, :process 22, :f :cas, :value [1 3]}
+{:index 261, :time 13168408708, :type :fail, :process 22, :f :cas, :value [1 3], :error [:precondition-failed "does not match"]}
+{:index 262, :time 13220685792, :type :invoke, :process 0, :f :read, :value nil}
+{:index 263, :time 13264357292, :type :invoke, :process 27, :f :cas, :value [4 1]}
+{:index 264, :time 13274533500, :type :ok, :process 0, :f :read, :value 3}
+{:index 265, :time 13274973625, :type :fail, :process 27, :f :cas, :value [4 1], :error [:precondition-failed "does not match"]}
+{:index 266, :time 13428881292, :type :invoke, :process 0, :f :read, :value nil}
+{:index 267, :time 13439870792, :type :ok, :process 0, :f :read, :value 3}
+{:index 268, :time 13476245167, :type :invoke, :process 1, :f :read, :value nil}
+{:index 269, :time 13494655083, :type :ok, :process 1, :f :read, :value 3}
+{:index 270, :time 13588659667, :type :invoke, :process 2, :f :read, :value nil}
+{:index 271, :time 13605819125, :type :ok, :process 2, :f :read, :value 3}
+{:index 272, :time 13663563000, :type :invoke, :process 0, :f :read, :value nil}
+{:index 273, :time 13717855542, :type :ok, :process 0, :f :read, :value 3}
+{:index 274, :time 13800209542, :type :invoke, :process 0, :f :read, :value nil}
+{:index 275, :time 13824150500, :type :ok, :process 0, :f :read, :value 3}
+{:index 276, :time 13947314292, :type :invoke, :process 0, :f :read, :value nil}
+{:index 277, :time 13987645708, :type :ok, :process 0, :f :read, :value 3}
+{:index 278, :time 14066880792, :type :invoke, :process 27, :f :cas, :value [1 0]}
+{:index 279, :time 14093535625, :type :fail, :process 27, :f :cas, :value [1 0], :error [:precondition-failed "does not match"]}
+{:index 280, :time 14116222458, :type :invoke, :process 27, :f :write, :value 0}
+{:index 281, :time 14145981792, :type :ok, :process 27, :f :write, :value 0}
+{:index 282, :time 14275277458, :type :invoke, :process 27, :f :write, :value 4}
+{:index 283, :time 14279685792, :type :invoke, :process 2, :f :read, :value nil}
+{:index 284, :time 14312033333, :type :ok, :process 2, :f :read, :value 4}
+{:index 285, :time 14312156208, :type :ok, :process 27, :f :write, :value 4}
+{:index 286, :time 14434756250, :type :invoke, :process 0, :f :read, :value nil}
+{:index 287, :time 14437304500, :type :invoke, :process 22, :f :cas, :value [1 1]}
+{:index 288, :time 14477257000, :type :fail, :process 22, :f :cas, :value [1 1], :error [:precondition-failed "does not match"]}
+{:index 289, :time 14477383583, :type :ok, :process 0, :f :read, :value 4}
+{:index 290, :time 14604306583, :type :invoke, :process 23, :f :cas, :value [0 0]}
+{:index 291, :time 14644804958, :type :fail, :process 23, :f :cas, :value [0 0], :error [:precondition-failed "does not match"]}
+{:index 292, :time 14665960792, :type :invoke, :process 27, :f :cas, :value [4 0]}
+{:index 293, :time 14696729583, :type :ok, :process 27, :f :cas, :value [4 0]}
+{:index 294, :time 14724484083, :type :invoke, :process 0, :f :read, :value nil}
+{:index 295, :time 14751070375, :type :ok, :process 0, :f :read, :value 0}
+{:index 296, :time 14760860042, :type :invoke, :process 27, :f :cas, :value [2 0]}
+{:index 297, :time 14806437208, :type :fail, :process 27, :f :cas, :value [2 0], :error [:precondition-failed "does not match"]}
+{:index 298, :time 14933519083, :type :invoke, :process 2, :f :read, :value nil}
+{:index 299, :time 14949427500, :type :invoke, :process 27, :f :write, :value 0}
+{:index 300, :time 14968079583, :type :ok, :process 2, :f :read, :value 0}
+{:index 301, :time 14968240625, :type :ok, :process 27, :f :write, :value 0}
+{:index 302, :time 14971056250, :type :invoke, :process 0, :f :read, :value nil}
+{:index 303, :time 15023971833, :type :ok, :process 0, :f :read, :value 0}
+{:index 304, :time 15064550833, :type :invoke, :process 0, :f :read, :value nil}
+{:index 305, :time 15076423542, :type :ok, :process 0, :f :read, :value 0}
+{:index 306, :time 15183200875, :type :invoke, :process 0, :f :read, :value nil}
+{:index 307, :time 15240060042, :type :ok, :process 0, :f :read, :value 0}
+{:index 308, :time 15246597667, :type :invoke, :process 27, :f :write, :value 3}
+{:index 309, :time 15295545500, :type :ok, :process 27, :f :write, :value 3}
+{:index 310, :time 15409820958, :type :invoke, :process 27, :f :cas, :value [1 2]}
+{:index 311, :time 15436558125, :type :invoke, :process 2, :f :read, :value nil}
+{:index 312, :time 15458338042, :type :ok, :process 2, :f :read, :value 3}
+{:index 313, :time 15458780667, :type :fail, :process 27, :f :cas, :value [1 2], :error [:precondition-failed "does not match"]}
+{:index 314, :time 15497057583, :type :invoke, :process 27, :f :cas, :value [1 3]}
+{:index 315, :time 15513579750, :type :fail, :process 27, :f :cas, :value [1 3], :error [:precondition-failed "does not match"]}
+{:index 316, :time 15662427000, :type :invoke, :process 22, :f :cas, :value [2 3]}
+{:index 317, :time 15678794667, :type :fail, :process 22, :f :cas, :value [2 3], :error [:precondition-failed "does not match"]}
+{:index 318, :time 15691066833, :type :invoke, :process 23, :f :cas, :value [4 2]}
+{:index 319, :time 15729496542, :type :fail, :process 23, :f :cas, :value [4 2], :error [:precondition-failed "does not match"]}
+{:index 320, :time 15757091333, :type :invoke, :process 27, :f :cas, :value [2 4]}
+{:index 321, :time 15787587667, :type :fail, :process 27, :f :cas, :value [2 4], :error [:precondition-failed "does not match"]}
+{:index 322, :time 15788937542, :type :invoke, :process 0, :f :read, :value nil}
+{:index 323, :time 15836823833, :type :ok, :process 0, :f :read, :value 3}
+{:index 324, :time 15866889042, :type :invoke, :process 1, :f :read, :value nil}
+{:index 325, :time 15867503375, :type :invoke, :process 27, :f :cas, :value [1 4]}
+{:index 326, :time 15892303375, :type :ok, :process 1, :f :read, :value 3}
+{:index 327, :time 15893374917, :type :fail, :process 27, :f :cas, :value [1 4], :error [:precondition-failed "does not match"]}
+{:index 328, :time 16054303667, :type :invoke, :process 0, :f :read, :value nil}
+{:index 329, :time 16108848458, :type :ok, :process 0, :f :read, :value 3}
+{:index 330, :time 16120199917, :type :info, :process :nemesis, :f :start-partition, :value :majorities-ring}
+{:index 331, :time 16126971750, :type :info, :process :nemesis, :f :start-partition, :value [:isolated {"n2" #{"n1"}, "n1" #{"n0"}, "n0" #{"n2"}}]}
+{:index 332, :time 16232799708, :type :invoke, :process 23, :f :cas, :value [4 1]}
+{:index 333, :time 16434716958, :type :invoke, :process 0, :f :read, :value nil}
+{:index 334, :time 16609927125, :type :invoke, :process 1, :f :read, :value nil}
+{:index 335, :time 16614597083, :type :fail, :process 1, :f :read, :value nil, :error [:temporarily-unavailable "no leader"]}
+{:index 336, :time 16657414000, :type :invoke, :process 27, :f :cas, :value [2 3]}
+{:index 337, :time 16821123917, :type :invoke, :process 22, :f :cas, :value [2 4]}
+{:index 338, :time 16824160250, :type :fail, :process 22, :f :cas, :value [2 4], :error [:temporarily-unavailable "no leader"]}
+{:index 339, :time 16916285333, :type :invoke, :process 22, :f :cas, :value [4 0]}
+{:index 340, :time 16918846292, :type :fail, :process 22, :f :cas, :value [4 0], :error [:temporarily-unavailable "no leader"]}
+{:index 341, :time 17023762583, :type :invoke, :process 1, :f :read, :value nil}
+{:index 342, :time 17026157708, :type :fail, :process 1, :f :read, :value nil, :error [:temporarily-unavailable "no leader"]}
+{:index 343, :time 17218077000, :type :invoke, :process 1, :f :read, :value nil}
+{:index 344, :time 17223182167, :type :fail, :process 1, :f :read, :value nil, :error [:temporarily-unavailable "no leader"]}
+{:index 345, :time 17242548208, :type :info, :process 23, :f :cas, :value [4 1], :error :net-timeout}
+{:index 346, :time 17278765958, :type :invoke, :process 1, :f :read, :value nil}
+{:index 347, :time 17281085917, :type :fail, :process 1, :f :read, :value nil, :error [:temporarily-unavailable "no leader"]}
+{:index 348, :time 17438943000, :type :fail, :process 0, :f :read, :value nil, :error :net-timeout}
+{:index 349, :time 17447200042, :type :invoke, :process 22, :f :write, :value 4}
+{:index 350, :time 17453830792, :type :fail, :process 22, :f :write, :value 4, :error [:temporarily-unavailable "no leader"]}
+{:index 351, :time 17473017250, :type :invoke, :process 22, :f :cas, :value [2 1]}
+{:index 352, :time 17477955375, :type :fail, :process 22, :f :cas, :value [2 1], :error [:temporarily-unavailable "no leader"]}
+{:index 353, :time 17633462417, :type :invoke, :process 22, :f :cas, :value [3 1]}
+{:index 354, :time 17636070417, :type :fail, :process 22, :f :cas, :value [3 1], :error [:temporarily-unavailable "no leader"]}
+{:index 355, :time 17663028833, :type :info, :process 27, :f :cas, :value [2 3], :error :net-timeout}
+{:index 356, :time 17685487000, :type :invoke, :process 33, :f :cas, :value [1 1]}
+{:index 357, :time 17687240458, :type :fail, :process 33, :f :cas, :value [1 1], :error [:temporarily-unavailable "no leader"]}
+{:index 358, :time 17803856792, :type :invoke, :process 0, :f :read, :value nil}
+{:index 359, :time 17806730833, :type :fail, :process 0, :f :read, :value nil, :error [:temporarily-unavailable "no leader"]}
+{:index 360, :time 17900803667, :type :invoke, :process 29, :f :cas, :value [1 1]}
+{:index 361, :time 17907085250, :type :fail, :process 29, :f :cas, :value [1 1], :error [:temporarily-unavailable "no leader"]}
+{:index 362, :time 18046005333, :type :invoke, :process 33, :f :cas, :value [1 4]}
+{:index 363, :time 18048146208, :type :fail, :process 33, :f :cas, :value [1 4], :error [:temporarily-unavailable "no leader"]}
+{:index 364, :time 18141335500, :type :invoke, :process 0, :f :read, :value nil}
+{:index 365, :time 18143983875, :type :fail, :process 0, :f :read, :value nil, :error [:temporarily-unavailable "no leader"]}
+{:index 366, :time 18209205000, :type :invoke, :process 1, :f :read, :value nil}
+{:index 367, :time 18213233208, :type :fail, :process 1, :f :read, :value nil, :error [:temporarily-unavailable "no leader"]}
+{:index 368, :time 18239534417, :type :invoke, :process 2, :f :read, :value nil}
+{:index 369, :time 18244700417, :type :fail, :process 2, :f :read, :value nil, :error [:temporarily-unavailable "no leader"]}
+{:index 370, :time 18330550375, :type :invoke, :process 0, :f :read, :value nil}
+{:index 371, :time 18333063333, :type :fail, :process 0, :f :read, :value nil, :error [:temporarily-unavailable "no leader"]}
+{:index 372, :time 18473773750, :type :invoke, :process 22, :f :write, :value 1}
+{:index 373, :time 18476390417, :type :fail, :process 22, :f :write, :value 1, :error [:temporarily-unavailable "no leader"]}
+{:index 374, :time 18496776708, :type :invoke, :process 29, :f :cas, :value [2 4]}
+{:index 375, :time 18498950417, :type :fail, :process 29, :f :cas, :value [2 4], :error [:temporarily-unavailable "no leader"]}
+{:index 376, :time 18514565083, :type :invoke, :process 33, :f :cas, :value [2 0]}
+{:index 377, :time 18516329083, :type :fail, :process 33, :f :cas, :value [2 0], :error [:temporarily-unavailable "no leader"]}
+{:index 378, :time 18714876750, :type :invoke, :process 33, :f :cas, :value [3 1]}
+{:index 379, :time 18717671375, :type :fail, :process 33, :f :cas, :value [3 1], :error [:temporarily-unavailable "no leader"]}
+{:index 380, :time 18774677458, :type :invoke, :process 1, :f :read, :value nil}
+{:index 381, :time 18777111875, :type :fail, :process 1, :f :read, :value nil, :error [:temporarily-unavailable "no leader"]}
+{:index 382, :time 18966443208, :type :invoke, :process 2, :f :read, :value nil}
+{:index 383, :time 18968816583, :type :fail, :process 2, :f :read, :value nil, :error [:temporarily-unavailable "no leader"]}
+{:index 384, :time 19009102125, :type :invoke, :process 33, :f :write, :value 4}
+{:index 385, :time 19011109958, :type :fail, :process 33, :f :write, :value 4, :error [:temporarily-unavailable "no leader"]}
+{:index 386, :time 19069877458, :type :invoke, :process 22, :f :cas, :value [4 4]}
+{:index 387, :time 19072307667, :type :fail, :process 22, :f :cas, :value [4 4], :error [:temporarily-unavailable "no leader"]}
+{:index 388, :time 19206051250, :type :invoke, :process 29, :f :cas, :value [3 1]}
+{:index 389, :time 19208373000, :type :fail, :process 29, :f :cas, :value [3 1], :error [:temporarily-unavailable "no leader"]}
+{:index 390, :time 19233524375, :type :info, :process :nemesis, :f :stop-partition, :value nil}
+{:index 391, :time 19234227583, :type :info, :process :nemesis, :f :stop-partition, :value :network-healed}
+{:index 392, :time 19321361083, :type :invoke, :process 0, :f :read, :value nil}
+{:index 393, :time 19323920500, :type :fail, :process 0, :f :read, :value nil, :error [:temporarily-unavailable "no leader"]}
+{:index 394, :time 19442828083, :type :invoke, :process 1, :f :read, :value nil}
+{:index 395, :time 19483344917, :type :ok, :process 1, :f :read, :value 3}
+{:index 396, :time 19609658083, :type :invoke, :process 33, :f :cas, :value [3 0]}
+{:index 397, :time 19646039417, :type :ok, :process 33, :f :cas, :value [3 0]}
+{:index 398, :time 19688576417, :type :info, :process :nemesis, :f :start-partition, :value :majorities-ring}
+{:index 399, :time 19692157667, :type :info, :process :nemesis, :f :start-partition, :value [:isolated {"n0" #{"n1"}, "n1" #{"n2"}, "n2" #{"n0"}}]}
+{:index 400, :time 19725625833, :type :invoke, :process 22, :f :cas, :value [2 3]}
+{:index 401, :time 19826015625, :type :invoke, :process 0, :f :read, :value nil}
+{:index 402, :time 20000181667, :type :invoke, :process 1, :f :read, :value nil}
+{:index 403, :time 20729004083, :type :info, :process 22, :f :cas, :value [2 3], :error :net-timeout}
+{:index 404, :time 20831601792, :type :fail, :process 0, :f :read, :value nil, :error :net-timeout}
+{:index 405, :time 21005269500, :type :fail, :process 1, :f :read, :value nil, :error :net-timeout}

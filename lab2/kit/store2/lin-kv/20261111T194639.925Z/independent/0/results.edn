@@ -1,0 +1,356 @@
+{:linearizable
+ {:valid? false,
+  :op
+  {:process 4,
+   :type :ok,
+   :f :cas,
+   :value [4 2],
+   :index 272,
+   :time 3677441020},
+  :previous-ok
+  {:process 5,
+   :type :ok,
+   :f :cas,
+   :value [4 0],
+   :index 268,
+   :time 3654980286},
+  :final-paths
+  ([{:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 266,
+      :time 3627543469},
+     :model {:value 0}}
+    {:op
+     {:process 1,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 276,
+      :time 3727740993},
+     :model {:value 0}}
+    {:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 278,
+      :time 3756917410},
+     :model {:value 0}}
+    {:op
+     {:process 5,
+      :type :ok,
+      :f :cas,
+      :value [0 2],
+      :index 286,
+      :time 3857858875},
+     :model {:value 2}}
+    {:op
+     {:process 4,
+      :type :ok,
+      :f :cas,
+      :value [4 2],
+      :index 272,
+      :time 3677441020},
+     :model {:msg "can't CAS 2 from 4 to 2"}}]
+   [{:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 266,
+      :time 3627543469},
+     :model {:value 0}}
+    {:op
+     {:process 2,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 273,
+      :time 3677952134},
+     :model {:value 0}}
+    {:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 278,
+      :time 3756917410},
+     :model {:value 0}}
+    {:op
+     {:process 4,
+      :type :ok,
+      :f :cas,
+      :value [4 2],
+      :index 272,
+      :time 3677441020},
+     :model {:msg "can't CAS 0 from 4 to 2"}}]
+   [{:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 266,
+      :time 3627543469},
+     :model {:value 0}}
+    {:op
+     {:process 2,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 273,
+      :time 3677952134},
+     :model {:value 0}}
+    {:op
+     {:process 1,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 276,
+      :time 3727740993},
+     :model {:value 0}}
+    {:op
+     {:process 4,
+      :type :ok,
+      :f :cas,
+      :value [4 2],
+      :index 272,
+      :time 3677441020},
+     :model {:msg "can't CAS 0 from 4 to 2"}}]
+   [{:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 266,
+      :time 3627543469},
+     :model {:value 0}}
+    {:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 278,
+      :time 3756917410},
+     :model {:value 0}}
+    {:op
+     {:process 2,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 273,
+      :time 3677952134},
+     :model {:value 0}}
+    {:op
+     {:process 5,
+      :type :ok,
+      :f :cas,
+      :value [0 2],
+      :index 286,
+      :time 3857858875},
+     :model {:value 2}}
+    {:op
+     {:process 4,
+      :type :ok,
+      :f :cas,
+      :value [4 2],
+      :index 272,
+      :time 3677441020},
+     :model {:msg "can't CAS 2 from 4 to 2"}}]
+   [{:op
+     {:process 5,
+      :type :ok,
+      :f :cas,
+      :value [0 2],
+      :index 286,
+      :time 3857858875},
+     :model {:value 2}}
+    {:op
+     {:process 4,
+      :type :ok,
+      :f :cas,
+      :value [4 2],
+      :index 272,
+      :time 3677441020},
+     :model {:msg "can't CAS 2 from 4 to 2"}}]
+   [{:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 266,
+      :time 3627543469},
+     :model {:value 0}}
+    {:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 278,
+      :time 3756917410},
+     :model {:value 0}}
+    {:op
+     {:process 2,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 273,
+      :time 3677952134},
+     :model {:value 0}}
+    {:op
+     {:process 1,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 276,
+      :time 3727740993},
+     :model {:value 0}}
+    {:op
+     {:process 5,
+      :type :ok,
+      :f :cas,
+      :value [0 2],
+      :index 286,
+      :time 3857858875},
+     :model {:value 2}}
+    {:op
+     {:process 4,
+      :type :ok,
+      :f :cas,
+      :value [4 2],
+      :index 272,
+      :time 3677441020},
+     :model {:msg "can't CAS 2 from 4 to 2"}}]
+   [{:op
+     {:process 1,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 276,
+      :time 3727740993},
+     :model {:value 0}}
+    {:op
+     {:process 5,
+      :type :ok,
+      :f :cas,
+      :value [0 2],
+      :index 286,
+      :time 3857858875},
+     :model {:value 2}}
+    {:op
+     {:process 4,
+      :type :ok,
+      :f :cas,
+      :value [4 2],
+      :index 272,
+      :time 3677441020},
+     :model {:msg "can't CAS 2 from 4 to 2"}}]
+   [{:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 266,
+      :time 3627543469},
+     :model {:value 0}}
+    {:op
+     {:process 1,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 276,
+      :time 3727740993},
+     :model {:value 0}}
+    {:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 278,
+      :time 3756917410},
+     :model {:value 0}}
+    {:op
+     {:process 2,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 273,
+      :time 3677952134},
+     :model {:value 0}}
+    {:op
+     {:process 5,
+      :type :ok,
+      :f :cas,
+      :value [0 2],
+      :index 286,
+      :time 3857858875},
+     :model {:value 2}}
+    {:op
+     {:process 4,
+      :type :ok,
+      :f :cas,
+      :value [4 2],
+      :index 272,
+      :time 3677441020},
+     :model {:msg "can't CAS 2 from 4 to 2"}}]
+   [{:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 266,
+      :time 3627543469},
+     :model {:value 0}}
+    {:op
+     {:process 2,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 273,
+      :time 3677952134},
+     :model {:value 0}}
+    {:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 278,
+      :time 3756917410},
+     :model {:value 0}}
+    {:op
+     {:process 5,
+      :type :ok,
+      :f :cas,
+      :value [0 2],
+      :index 286,
+      :time 3857858875},
+     :model {:value 2}}
+    {:op
+     {:process 1,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 276,
+      :time 3727740993},
+     :model {:msg "can't read 0 from register 2"}}]
+   [{:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 0,
+      :index 278,
+      :time 3756917410},
+     :model {:value 0}}
+    {:op
+     {:process 4,
+      :type :ok,
+      :f :cas,
+      :value [4 2],
+      :index 272,
+      :time 3677441020},
+     :model {:msg "can't CAS 0 from 4 to 2"}}]),
+  :configs ()},
+ :timeline {:valid? true},
+ :valid? false}

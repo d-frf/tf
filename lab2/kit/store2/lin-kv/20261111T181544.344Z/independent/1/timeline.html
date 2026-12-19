@@ -1,0 +1,698 @@
+<html><head><style>.ops        { position: absolute; }
+.op         { position: absolute; padding: 2px; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); transition: all 0.3s cubic-bezier(.25,.8,.25,1); overflow: hidden; }
+.op.invoke  { background: #eeeeee; }
+.op.ok      { background: #6DB6FE; }
+.op.info    { background: #FFAA26; }
+.op.fail    { background: #FEB5DA; }
+.op:target  { box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22); }
+</style></head><body><div><a href="/">jepsen</a> / <a href="/files/lin-kv">lin-kv</a> / <a href="/files/lin-kv/20261111T181544.344Z">20261111T181544.344Z</a> / <a href="/files/lin-kv/20261111T181544.344Z/">independent</a> / <a href="/files/lin-kv/20261111T181544.344Z/independent/1">1</a></div><h1>lin-kv key 1</h1><div class="ops"><a href="#i215"><div class="op fail" id="i215" style="width:100;left:0;top:0;height:16" title="Dur: 2 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T18:15:55.309Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 215
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">0 read </div></a><a href="#i218"><div class="op fail" id="i218" style="width:100;left:0;top:32;height:16" title="Dur: 2 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T18:15:55.412Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 218
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">0 read </div></a><a href="#i220"><div class="op fail" id="i220" style="width:100;left:1166;top:64;height:16" title="Dur: 1 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:15:55.442Z
+
+Op:
+{:process 45
+ :type :fail
+ :f :cas
+ :index 220
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [2 2]}">45 cas [2 2]</div></a><a href="#i224"><div class="op fail" id="i224" style="width:100;left:1166;top:112;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:15:55.634Z
+
+Op:
+{:process 45
+ :type :fail
+ :f :cas
+ :index 224
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [2 2]}">45 cas [2 2]</div></a><a href="#i226"><div class="op fail" id="i226" style="width:100;left:1166;top:144;height:16" title="Dur: 4 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:15:55.781Z
+
+Op:
+{:process 45
+ :type :fail
+ :f :cas
+ :index 226
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 4]}">45 cas [1 4]</div></a><a href="#i228"><div class="op fail" id="i228" style="width:100;left:424;top:176;height:16" title="Dur: 1 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T18:15:55.891Z
+
+Op:
+{:process 4
+ :type :fail
+ :f :read
+ :index 228
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">4 read </div></a><a href="#i230"><div class="op fail" id="i230" style="width:100;left:0;top:208;height:16" title="Dur: 2 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T18:15:55.929Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 230
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">0 read </div></a><a href="#i233"><div class="op fail" id="i233" style="width:100;left:0;top:256;height:16" title="Dur: 1 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T18:15:55.970Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 233
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">0 read </div></a><a href="#i235"><div class="op fail" id="i235" style="width:100;left:0;top:288;height:16" title="Dur: 1 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T18:15:56.146Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 235
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">0 read </div></a><a href="#i237"><div class="op fail" id="i237" style="width:100;left:0;top:320;height:16" title="Dur: 2 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T18:15:56.176Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 237
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">0 read </div></a><a href="#i239"><div class="op fail" id="i239" style="width:100;left:0;top:352;height:16" title="Dur: 3 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T18:15:56.273Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 239
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">0 read </div></a><a href="#i241"><div class="op fail" id="i241" style="width:100;left:0;top:384;height:16" title="Dur: 1 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T18:15:56.466Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 241
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">0 read </div></a><a href="#i242"><div class="op fail" id="i242" style="width:100;left:106;top:96;height:320" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:15:56.495Z
+
+Op:
+{:process 1
+ :type :fail
+ :f :read
+ :index 242
+ :error :net-timeout
+ :value }">1 read </div></a><a href="#i244"><div class="op fail" id="i244" style="width:100;left:1166;top:432;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:15:56.642Z
+
+Op:
+{:process 45
+ :type :fail
+ :f :cas
+ :index 244
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 2]}">45 cas [3 2]</div></a><a href="#i246"><div class="op fail" id="i246" style="width:100;left:1166;top:464;height:16" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:15:56.742Z
+
+Op:
+{:process 45
+ :type :fail
+ :f :cas
+ :index 246
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 0]}">45 cas [3 0]</div></a><a href="#i248"><div class="op fail" id="i248" style="width:100;left:318;top:496;height:16" title="Dur: 4 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T18:15:56.847Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :read
+ :index 248
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">3 read </div></a><a href="#i250"><div class="op fail" id="i250" style="width:100;left:424;top:528;height:16" title="Dur: 3 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T18:15:56.922Z
+
+Op:
+{:process 4
+ :type :fail
+ :f :read
+ :index 250
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">4 read </div></a><a href="#i251"><div class="op info" id="i251" style="width:100;left:1272;top:240;height:2080" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:15:56.932Z
+
+Op:
+{:process 46
+ :type :info
+ :f :write
+ :index 251
+ :error :net-timeout
+ :value 1}">46 write 1</div></a><a href="#i253"><div class="op fail" id="i253" style="width:100;left:0;top:576;height:16" title="Dur: 3 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T18:15:56.940Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 253
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">0 read </div></a><a href="#i257"><div class="op ok" id="i257" style="width:100;left:0;top:640;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:15:57.084Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 257
+ :value 3}">0 read <br />3</div></a><a href="#i259"><div class="op ok" id="i259" style="width:100;left:0;top:672;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:15:57.174Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 259
+ :value 3}">0 read <br />3</div></a><a href="#i261"><div class="op ok" id="i261" style="width:100;left:0;top:704;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:15:57.261Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 261
+ :value 3}">0 read <br />3</div></a><a href="#i263"><div class="op ok" id="i263" style="width:100;left:0;top:736;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:15:57.290Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 263
+ :value 3}">0 read <br />3</div></a><a href="#i266"><div class="op fail" id="i266" style="width:100;left:1166;top:784;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:15:57.449Z
+
+Op:
+{:process 45
+ :type :fail
+ :f :cas
+ :index 266
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 2]}">45 cas [3 2]</div></a><a href="#i268"><div class="op ok" id="i268" style="width:100;left:318;top:816;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:15:57.490Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 268
+ :value 3}">3 read <br />3</div></a><a href="#i270"><div class="op ok" id="i270" style="width:100;left:424;top:848;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:15:57.554Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :read
+ :index 270
+ :value 3}">4 read <br />3</div></a><a href="#i272"><div class="op fail" id="i272" style="width:100;left:1166;top:880;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:15:57.601Z
+
+Op:
+{:process 45
+ :type :fail
+ :f :cas
+ :index 272
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 4]}">45 cas [3 4]</div></a><a href="#i274"><div class="op ok" id="i274" style="width:100;left:0;top:912;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:15:57.773Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 274
+ :value 3}">0 read <br />3</div></a><a href="#i276"><div class="op ok" id="i276" style="width:100;left:0;top:944;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:15:57.957Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 276
+ :value 3}">0 read <br />3</div></a><a href="#i277"><div class="op info" id="i277" style="width:100;left:1590;top:608;height:1712" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:15:58.042Z
+
+Op:
+{:process 56
+ :type :info
+ :f :cas
+ :index 277
+ :error :net-timeout
+ :value [0 0]}">56 cas [0 0]</div></a><a href="#i278"><div class="op info" id="i278" style="width:100;left:636;top:624;height:1696" title="Dur: 1002 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:15:58.067Z
+
+Op:
+{:process 27
+ :type :info
+ :f :write
+ :index 278
+ :error :net-timeout
+ :value 3}">27 write 3</div></a><a href="#i281"><div class="op fail" id="i281" style="width:100;left:848;top:1024;height:16" title="Dur: 1 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:15:58.159Z
+
+Op:
+{:process 29
+ :type :fail
+ :f :cas
+ :index 281
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 2]}">29 cas [3 2]</div></a><a href="#i283"><div class="op fail" id="i283" style="width:100;left:1166;top:1056;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:15:58.212Z
+
+Op:
+{:process 45
+ :type :fail
+ :f :cas
+ :index 283
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [0 1]}">45 cas [0 1]</div></a><a href="#i285"><div class="op ok" id="i285" style="width:100;left:0;top:1088;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:15:58.351Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 285
+ :value 1}">0 read <br />1</div></a><a href="#i286"><div class="op fail" id="i286" style="width:100;left:106;top:768;height:352" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:15:58.424Z
+
+Op:
+{:process 1
+ :type :fail
+ :f :read
+ :index 286
+ :error :net-timeout
+ :value }">1 read </div></a><a href="#i289"><div class="op ok" id="i289" style="width:100;left:212;top:1152;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:15:58.669Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 289
+ :value 1}">2 read <br />1</div></a><a href="#i291"><div class="op fail" id="i291" style="width:100;left:1166;top:1184;height:16" title="Dur: 1 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:15:58.855Z
+
+Op:
+{:process 45
+ :type :fail
+ :f :cas
+ :index 291
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [2 3]}">45 cas [2 3]</div></a><a href="#i293"><div class="op ok" id="i293" style="width:100;left:424;top:1216;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:15:58.904Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :read
+ :index 293
+ :value 1}">4 read <br />1</div></a><a href="#i295"><div class="op ok" id="i295" style="width:100;left:0;top:1248;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:15:59.066Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 295
+ :value 1}">0 read <br />1</div></a><a href="#i296"><div class="op info" id="i296" style="width:100;left:530;top:1008;height:1312" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:15:59.071Z
+
+Op:
+{:process 18
+ :type :info
+ :f :write
+ :index 296
+ :error :net-timeout
+ :value 1}">18 write 1</div></a><a href="#i299"><div class="op fail" id="i299" style="width:100;left:954;top:1312;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:15:59.343Z
+
+Op:
+{:process 37
+ :type :fail
+ :f :cas
+ :index 299
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 2]}">37 cas [3 2]</div></a><a href="#i301"><div class="op ok" id="i301" style="width:100;left:0;top:1344;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:15:59.387Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 301
+ :value 1}">0 read <br />1</div></a><a href="#i302"><div class="op fail" id="i302" style="width:100;left:106;top:1136;height:240" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:15:59.466Z
+
+Op:
+{:process 1
+ :type :fail
+ :f :read
+ :index 302
+ :error :net-timeout
+ :value }">1 read </div></a><a href="#i304"><div class="op ok" id="i304" style="width:100;left:0;top:1392;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:15:59.528Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 304
+ :value 1}">0 read <br />1</div></a><a href="#i306"><div class="op ok" id="i306" style="width:100;left:0;top:1424;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:15:59.717Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 306
+ :value 1}">0 read <br />1</div></a><a href="#i310"><div class="op ok" id="i310" style="width:100;left:212;top:1488;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:15:59.966Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 310
+ :value 3}">2 read <br />3</div></a><a href="#i313"><div class="op fail" id="i313" style="width:100;left:742;top:1520;height:32" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:16:00.052Z
+
+Op:
+{:process 28
+ :type :fail
+ :f :cas
+ :index 313
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 1]}">28 cas [4 1]</div></a><a href="#i314"><div class="op ok" id="i314" style="width:100;left:424;top:1536;height:32" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:16:00.053Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :read
+ :index 314
+ :value 3}">4 read <br />3</div></a><a href="#i317"><div class="op info" id="i317" style="width:100;left:1696;top:1296;height:1024" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:16:00.189Z
+
+Op:
+{:process 66
+ :type :info
+ :f :write
+ :index 317
+ :error :net-timeout
+ :value 1}">66 write 1</div></a><a href="#i318"><div class="op ok" id="i318" style="width:100;left:0;top:1600;height:32" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:16:00.191Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 318
+ :value 2}">0 read <br />2</div></a><a href="#i320"><div class="op ok" id="i320" style="width:100;left:0;top:1648;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:16:00.199Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 320
+ :value 2}">0 read <br />2</div></a><a href="#i322"><div class="op ok" id="i322" style="width:100;left:0;top:1680;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:16:00.275Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 322
+ :value 2}">0 read <br />2</div></a><a href="#i324"><div class="op ok" id="i324" style="width:100;left:0;top:1712;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:16:00.439Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 324
+ :value 2}">0 read <br />2</div></a><a href="#i326"><div class="op ok" id="i326" style="width:100;left:0;top:1744;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:16:00.442Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 326
+ :value 2}">0 read <br />2</div></a><a href="#i328"><div class="op ok" id="i328" style="width:100;left:0;top:1776;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:16:00.592Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 328
+ :value 2}">0 read <br />2</div></a><a href="#i330"><div class="op info" id="i330" style="width:100;left:1166;top:1456;height:864" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:16:00.791Z
+
+Op:
+{:process 45
+ :type :info
+ :f :write
+ :index 330
+ :error :net-timeout
+ :value 3}">45 write 3</div></a><a href="#i332"><div class="op ok" id="i332" style="width:100;left:212;top:1840;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:16:00.903Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 332
+ :value 2}">2 read <br />2</div></a><a href="#i333"><div class="op info" id="i333" style="width:100;left:954;top:1472;height:848" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:16:00.926Z
+
+Op:
+{:process 37
+ :type :info
+ :f :write
+ :index 333
+ :error :net-timeout
+ :value 3}">37 write 3</div></a><a href="#i335"><div class="op fail" id="i335" style="width:100;left:1484;top:1888;height:16" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:16:00.967Z
+
+Op:
+{:process 55
+ :type :fail
+ :f :cas
+ :index 335
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [0 1]}">55 cas [0 1]</div></a><a href="#i336"><div class="op info" id="i336" style="width:100;left:742;top:1584;height:736" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:16:01.115Z
+
+Op:
+{:process 28
+ :type :info
+ :f :write
+ :index 336
+ :error :net-timeout
+ :value 2}">28 write 2</div></a><a href="#i338"><div class="op fail" id="i338" style="width:100;left:1484;top:1936;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:16:01.121Z
+
+Op:
+{:process 55
+ :type :fail
+ :f :cas
+ :index 338
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 4]}">55 cas [1 4]</div></a><a href="#i340"><div class="op ok" id="i340" style="width:100;left:0;top:1968;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:16:01.225Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 340
+ :value 2}">0 read <br />2</div></a><a href="#i343"><div class="op ok" id="i343" style="width:100;left:0;top:2016;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:16:01.440Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 343
+ :value 2}">0 read <br />2</div></a><a href="#i346"><div class="op ok" id="i346" style="width:100;left:0;top:2064;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:16:01.591Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 346
+ :value 3}">0 read <br />3</div></a><a href="#i348"><div class="op ok" id="i348" style="width:100;left:0;top:2096;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:16:01.742Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 348
+ :value 3}">0 read <br />3</div></a><a href="#i349"><div class="op fail" id="i349" style="width:100;left:106;top:1808;height:320" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:16:01.761Z
+
+Op:
+{:process 1
+ :type :fail
+ :f :read
+ :index 349
+ :error :net-timeout
+ :value }">1 read </div></a><a href="#i351"><div class="op ok" id="i351" style="width:100;left:0;top:2144;height:16" title="Dur: 1 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:16:01.804Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 351
+ :value 3}">0 read <br />3</div></a><a href="#i355"><div class="op ok" id="i355" style="width:100;left:318;top:2208;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:16:02.226Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 355
+ :value 4}">3 read <br />4</div></a><a href="#i356"><div class="op info" id="i356" style="width:100;left:1802;top:2000;height:320" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:16:02.349Z
+
+Op:
+{:process 76
+ :type :info
+ :f :cas
+ :index 356
+ :error :net-timeout
+ :value [2 0]}">76 cas [2 0]</div></a><a href="#i358"><div class="op info" id="i358" style="width:100;left:1060;top:2048;height:272" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:16:02.532Z
+
+Op:
+{:process 38
+ :type :info
+ :f :write
+ :index 358
+ :error :net-timeout
+ :value 3}">38 write 3</div></a><a href="#i366"><div class="op info" id="i366" style="width:100;left:1484;top:2176;height:144" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:16:02.927Z
+
+Op:
+{:process 55
+ :type :info
+ :f :write
+ :index 366
+ :error :net-timeout
+ :value 0}">55 write 0</div></a><a href="#i371"><div class="op info" id="i371" style="width:100;left:1378;top:2192;height:128" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:16:03.066Z
+
+Op:
+{:process 47
+ :type :info
+ :f :write
+ :index 371
+ :error :net-timeout
+ :value 4}">47 write 4</div></a></div></body></html>

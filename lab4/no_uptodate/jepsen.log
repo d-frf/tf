@@ -1,0 +1,1228 @@
+2026-12-04 07:23:34,370{GMT}	INFO	[jepsen test runner] jepsen.core: Command line:
+lein run test -w lin-kv --bin raft.py --node-count 3 --time-limit 20 --rate 10 --concurrency 2n --nemesis partition --nemesis-interval 3
+2026-12-04 07:23:34,401{GMT}	INFO	[jepsen test runner] jepsen.core: Running test:
+{:args []
+ :remote
+ #jepsen.control.retry.Remote{:remote #jepsen.control.scp.Remote{:cmd-remote #jepsen.control.sshj.SSHJRemote{:concurrency-limit 6,
+                                                                                                             :conn-spec nil,
+                                                                                                             :client nil,
+                                                                                                             :semaphore nil},
+                                                                 :conn-spec nil},
+                              :conn nil}
+ :log-net-send false
+ :node-count 3
+ :availability nil
+ :max-txn-length 4
+ :concurrency 6
+ :db
+ #object[maelstrom.db$db$reify__16612
+         "0x6ff5eeed"
+         "maelstrom.db$db$reify__16612@6ff5eeed"]
+ :max-writes-per-key 16
+ :leave-db-running? false
+ :name "lin-kv"
+ :logging-json? false
+ :start-time
+ #object[org.joda.time.DateTime "0x2a0cc666" "2026-12-04T07:23:34.352Z"]
+ :nemesis-interval 3
+ :net
+ #object[maelstrom.net$jepsen_net$reify__15721
+         "0x77f43f3e"
+         "maelstrom.net$jepsen_net$reify__15721@77f43f3e"]
+ :client
+ #object[maelstrom.workload.lin_kv$client$reify__20973
+         "0x379ddab2"
+         "maelstrom.workload.lin_kv$client$reify__20973@379ddab2"]
+ :barrier
+ #object[java.util.concurrent.CyclicBarrier
+         "0x2b35976a"
+         "java.util.concurrent.CyclicBarrier@2b35976a"]
+ :log-stderr false
+ :pure-generators true
+ :ssh {:dummy? true}
+ :rate 10.0
+ :checker
+ #object[jepsen.checker$compose$reify__11089
+         "0x67c64b9c"
+         "jepsen.checker$compose$reify__11089@67c64b9c"]
+ :argv
+ ("test"
+  "-w"
+  "lin-kv"
+  "--bin"
+  "raft.py"
+  "--node-count"
+  "3"
+  "--time-limit"
+  "20"
+  "--rate"
+  "10"
+  "--concurrency"
+  "2n"
+  "--nemesis"
+  "partition"
+  "--nemesis-interval"
+  "3")
+ :nemesis
+ (jepsen.nemesis.ReflCompose
+  {:fm {:start-partition 0,
+        :stop-partition 0,
+        :kill 1,
+        :start 1,
+        :pause 1,
+        :resume 1},
+   :nemeses [#unprintable "jepsen.nemesis.combined$partition_nemesis$reify__16905@311d8595"
+             #unprintable "jepsen.nemesis.combined$db_nemesis$reify__16886@688c914e"]})
+ :nodes ["n0" "n1" "n2"]
+ :test-count 1
+ :latency {:mean 0, :dist :constant}
+ :bin "raft.py"
+ :generator
+ #object[jepsen.util.Forgettable
+         "0x1ca2d595"
+         (jepsen.generator.TimeLimit
+          {:limit 20000000000,
+           :cutoff nil,
+           :gen (jepsen.generator.Any
+                 {:gens [(jepsen.generator.OnThreads
+                          {:f #{:nemesis},
+                           :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                                   "0x775c865f"
+                                                   "jepsen.generator.context$make_thread_filter$lazy_filter__12077@775c865f"],
+                           :gen (jepsen.generator.Stagger
+                                 {:dt 6000000000,
+                                  :next-time nil,
+                                  :gen (jepsen.generator.FlipFlop
+                                        {:gens [#object[jepsen.nemesis.combined$partition_package$start__16909
+                                                        "0x5410bbdf"
+                                                        "jepsen.nemesis.combined$partition_package$start__16909@5410bbdf"]
+                                                (jepsen.generator.Repeat
+                                                 {:remaining -1,
+                                                  :gen {:type :info,
+                                                        :f :stop-partition,
+                                                        :value nil}})],
+                                         :i 0})})})
+                         (jepsen.generator.OnThreads
+                          {:f #jepsen.generator.context.AllBut{:element :nemesis},
+                           :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                                   "0x323dd422"
+                                                   "jepsen.generator.context$make_thread_filter$lazy_filter__12077@323dd422"],
+                           :gen (jepsen.generator.Stagger
+                                 {:dt 200000000,
+                                  :next-time nil,
+                                  :gen (jepsen.generator.OnThreads
+                                        {:f #jepsen.generator.context.AllBut{:element :nemesis},
+                                         :context-filter #object[jepsen.generator.context$make_thread_filter$lazy_filter__12077
+                                                                 "0x2f229f60"
+                                                                 "jepsen.generator.context$make_thread_filter$lazy_filter__12077@2f229f60"],
+                                         :gen (jepsen.independent.ConcurrentGenerator
+                                               {:n 6,
+                                                :fgen #object[jepsen.tests.linearizable_register$test$fn__17385
+                                                              "0x3cdf8aa5"
+                                                              "jepsen.tests.linearizable_register$test$fn__17385@3cdf8aa5"],
+                                                :group->threads nil,
+                                                :thread->group nil,
+                                                :group->context-filter nil,
+                                                :keys (0 1 2 3 4 5 6 7 ...),
+                                                :gens nil})})})})]})})]
+ :log-net-recv false
+ :os
+ #object[maelstrom.net$jepsen_os$reify__15724
+         "0x310045fc"
+         "maelstrom.net$jepsen_os$reify__15724@310045fc"]
+ :time-limit 20
+ :workload :lin-kv
+ :consistency-models [:strict-serializable]
+ :topology :grid}
+
+2026-12-04 07:23:35,146{GMT}	INFO	[jepsen node n0] maelstrom.net: Starting Maelstrom network
+2026-12-04 07:23:35,146{GMT}	INFO	[jepsen test runner] jepsen.db: Tearing down DB
+2026-12-04 07:23:35,147{GMT}	INFO	[jepsen test runner] jepsen.db: Setting up DB
+2026-12-04 07:23:35,148{GMT}	INFO	[jepsen node n2] maelstrom.db: Setting up n2
+2026-12-04 07:23:35,148{GMT}	INFO	[jepsen node n1] maelstrom.db: Setting up n1
+2026-12-04 07:23:35,148{GMT}	INFO	[jepsen node n2] maelstrom.process: launching raft.py []
+2026-12-04 07:23:35,148{GMT}	INFO	[jepsen node n1] maelstrom.process: launching raft.py []
+2026-12-04 07:23:35,148{GMT}	INFO	[jepsen node n0] maelstrom.service: Starting services: (lin-kv lin-tso lww-kv seq-kv)
+2026-12-04 07:23:35,149{GMT}	INFO	[jepsen node n0] maelstrom.db: Setting up n0
+2026-12-04 07:23:35,149{GMT}	INFO	[jepsen node n0] maelstrom.process: launching raft.py []
+2026-12-04 07:23:35,188{GMT}	INFO	[jepsen test runner] jepsen.core: Relative time begins now
+2026-12-04 07:23:35,196{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:start-partition	:majority
+2026-12-04 07:23:35,197{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:cas	[0 [1 2]]
+2026-12-04 07:23:35,198{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:start-partition	[:isolated {"n1" #{"n2" "n0"}, "n2" #{"n1"}, "n0" #{"n1"}}]
+2026-12-04 07:23:35,202{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:fail	:cas	[0 [1 2]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:35,355{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:write	[0 0]
+2026-12-04 07:23:35,358{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:fail	:write	[0 0]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:35,509{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:35,513{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:read	[0 nil]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:35,686{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:cas	[0 [0 0]]
+2026-12-04 07:23:35,689{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:fail	:cas	[0 [0 0]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:35,698{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:write	[0 3]
+2026-12-04 07:23:35,714{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:35,734{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:ok	:write	[0 3]
+2026-12-04 07:23:35,735{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 3]
+2026-12-04 07:23:35,852{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:cas	[0 [3 0]]
+2026-12-04 07:23:35,899{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:cas	[0 [3 0]]
+2026-12-04 07:23:35,945{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:cas	[0 [4 0]]
+2026-12-04 07:23:35,953{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:fail	:cas	[0 [4 0]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:35,958{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:cas	[0 [2 3]]
+2026-12-04 07:23:36,008{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:fail	:cas	[0 [2 3]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:36,050{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:write	[0 1]
+2026-12-04 07:23:36,063{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:write	[0 1]
+2026-12-04 07:23:36,111{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:write	[0 3]
+2026-12-04 07:23:36,114{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:fail	:write	[0 3]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:36,292{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:36,313{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:cas	[0 [0 1]]
+2026-12-04 07:23:36,334{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1]
+2026-12-04 07:23:36,334{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:fail	:cas	[0 [0 1]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:36,503{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:36,551{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1]
+2026-12-04 07:23:36,601{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:36,605{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:fail	:read	[0 nil]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:36,615{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	[0 nil]
+2026-12-04 07:23:36,661{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 1]
+2026-12-04 07:23:36,788{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:write	[0 0]
+2026-12-04 07:23:36,815{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:write	[0 0]
+2026-12-04 07:23:36,893{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:write	[0 4]
+2026-12-04 07:23:36,895{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:fail	:write	[0 4]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:37,077{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:cas	[0 [4 3]]
+2026-12-04 07:23:37,090{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:fail	:cas	[0 [4 3]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:37,101{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:37,127{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:37,128{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:fail	:read	[0 nil]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:37,136{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:cas	[0 [1 4]]
+2026-12-04 07:23:37,141{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 0]
+2026-12-04 07:23:37,141{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:fail	:cas	[0 [1 4]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:37,251{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:stop-partition	nil
+2026-12-04 07:23:37,252{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:stop-partition	:network-healed
+2026-12-04 07:23:37,295{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:cas	[0 [0 4]]
+2026-12-04 07:23:37,302{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:cas	[0 [0 4]]
+2026-12-04 07:23:37,396{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:cas	[0 [4 1]]
+2026-12-04 07:23:37,403{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:fail	:cas	[0 [4 1]]	[:key-does-not-exist "does not exist"]
+2026-12-04 07:23:37,488{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:37,515{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:read	[0 nil]	[:key-does-not-exist "does not exist"]
+2026-12-04 07:23:37,609{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:37,626{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:read	[0 nil]	[:key-does-not-exist "does not exist"]
+2026-12-04 07:23:37,776{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:37,790{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:read	[0 nil]	[:key-does-not-exist "does not exist"]
+2026-12-04 07:23:37,946{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:write	[0 0]
+2026-12-04 07:23:37,951{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:write	[0 0]
+2026-12-04 07:23:37,998{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:cas	[0 [1 2]]
+2026-12-04 07:23:38,006{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:fail	:cas	[0 [1 2]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:38,049{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:write	[0 3]
+2026-12-04 07:23:38,060{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:ok	:write	[0 3]
+2026-12-04 07:23:38,124{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:38,167{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 3]
+2026-12-04 07:23:38,186{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:start-partition	:majority
+2026-12-04 07:23:38,188{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:start-partition	[:isolated {"n1" #{"n2" "n0"}, "n2" #{"n1"}, "n0" #{"n1"}}]
+2026-12-04 07:23:38,237{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:invoke	:write	[0 0]
+2026-12-04 07:23:38,392{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:38,422{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:invoke	:cas	[0 [0 2]]
+2026-12-04 07:23:38,484{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:invoke	:cas	[0 [3 0]]
+2026-12-04 07:23:38,572{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:38,737{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	[0 nil]
+2026-12-04 07:23:39,239{GMT}	INFO	[jepsen worker 3] jepsen.util: 3	:info	:write	[0 0]	:net-timeout
+2026-12-04 07:23:39,239{GMT}	INFO	[jepsen worker 3] jepsen.util: 9	:invoke	:cas	[0 [0 1]]
+2026-12-04 07:23:39,397{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:read	[0 nil]	:net-timeout
+2026-12-04 07:23:39,398{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:39,427{GMT}	INFO	[jepsen worker 4] jepsen.util: 4	:info	:cas	[0 [0 2]]	:net-timeout
+2026-12-04 07:23:39,487{GMT}	INFO	[jepsen worker 5] jepsen.util: 5	:info	:cas	[0 [3 0]]	:net-timeout
+2026-12-04 07:23:39,488{GMT}	INFO	[jepsen worker 4] jepsen.util: 10	:invoke	:cas	[0 [3 1]]
+2026-12-04 07:23:39,555{GMT}	INFO	[jepsen worker 5] jepsen.util: 11	:invoke	:cas	[0 [2 2]]
+2026-12-04 07:23:39,577{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:fail	:read	[0 nil]	:net-timeout
+2026-12-04 07:23:39,654{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:39,741{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:fail	:read	[0 nil]	:net-timeout
+2026-12-04 07:23:39,742{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	[0 nil]
+2026-12-04 07:23:40,244{GMT}	INFO	[jepsen worker 3] jepsen.util: 9	:info	:cas	[0 [0 1]]	:net-timeout
+2026-12-04 07:23:40,245{GMT}	INFO	[jepsen worker 3] jepsen.util: 15	:invoke	:write	[0 0]
+2026-12-04 07:23:40,404{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:read	[0 nil]	:net-timeout
+2026-12-04 07:23:40,406{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:40,494{GMT}	INFO	[jepsen worker 4] jepsen.util: 10	:info	:cas	[0 [3 1]]	:net-timeout
+2026-12-04 07:23:40,560{GMT}	INFO	[jepsen worker 5] jepsen.util: 11	:info	:cas	[0 [2 2]]	:net-timeout
+2026-12-04 07:23:40,601{GMT}	INFO	[jepsen worker 4] jepsen.util: 16	:invoke	:cas	[0 [2 0]]
+2026-12-04 07:23:40,659{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:fail	:read	[0 nil]	:net-timeout
+2026-12-04 07:23:40,747{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:fail	:read	[0 nil]	:net-timeout
+2026-12-04 07:23:40,758{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:40,805{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	[0 nil]
+2026-12-04 07:23:40,825{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 4]
+2026-12-04 07:23:40,905{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	[0 nil]
+2026-12-04 07:23:40,937{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 4]
+2026-12-04 07:23:41,023{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	[0 nil]
+2026-12-04 07:23:41,043{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 4]
+2026-12-04 07:23:41,051{GMT}	INFO	[jepsen worker 5] jepsen.util: 17	:invoke	:write	[0 2]
+2026-12-04 07:23:41,099{GMT}	INFO	[jepsen worker 5] jepsen.util: 17	:ok	:write	[0 2]
+2026-12-04 07:23:41,176{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	[0 nil]
+2026-12-04 07:23:41,211{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 2]
+2026-12-04 07:23:41,246{GMT}	INFO	[jepsen worker 3] jepsen.util: 15	:info	:write	[0 0]	:net-timeout
+2026-12-04 07:23:41,366{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	[0 nil]
+2026-12-04 07:23:41,410{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:read	[0 nil]	:net-timeout
+2026-12-04 07:23:41,422{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 2]
+2026-12-04 07:23:41,480{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:invoke	:cas	[0 [2 1]]
+2026-12-04 07:23:41,487{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	[0 nil]
+2026-12-04 07:23:41,529{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 1]
+2026-12-04 07:23:41,529{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:ok	:cas	[0 [2 1]]
+2026-12-04 07:23:41,575{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:invoke	:cas	[0 [0 3]]
+2026-12-04 07:23:41,581{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:fail	:cas	[0 [0 3]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:41,607{GMT}	INFO	[jepsen worker 4] jepsen.util: 16	:info	:cas	[0 [2 0]]	:net-timeout
+2026-12-04 07:23:41,607{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:41,637{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1]
+2026-12-04 07:23:41,764{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:fail	:read	[0 nil]	:net-timeout
+2026-12-04 07:23:41,800{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:41,858{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1]
+2026-12-04 07:23:41,947{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:41,948{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:stop-partition	nil
+2026-12-04 07:23:41,948{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:stop-partition	:network-healed
+2026-12-04 07:23:41,956{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:invoke	:cas	[0 [1 0]]
+2026-12-04 07:23:41,961{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:ok	:cas	[0 [1 0]]
+2026-12-04 07:23:41,961{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1]
+2026-12-04 07:23:41,965{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:invoke	:cas	[0 [0 2]]
+2026-12-04 07:23:42,016{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:ok	:cas	[0 [0 2]]
+2026-12-04 07:23:42,067{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:invoke	:cas	[0 [4 4]]
+2026-12-04 07:23:42,085{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:cas	[0 [2 1]]
+2026-12-04 07:23:42,127{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:ok	:cas	[0 [2 1]]
+2026-12-04 07:23:42,127{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:fail	:cas	[0 [4 4]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:42,197{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:write	[0 4]
+2026-12-04 07:23:42,233{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:ok	:write	[0 4]
+2026-12-04 07:23:42,284{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:42,341{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 4]
+2026-12-04 07:23:42,422{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:invoke	:cas	[0 [3 2]]
+2026-12-04 07:23:42,447{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:fail	:cas	[0 [3 2]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:42,501{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:42,557{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 4]
+2026-12-04 07:23:42,595{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:42,609{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:read	[0 4]
+2026-12-04 07:23:42,651{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	[0 nil]
+2026-12-04 07:23:42,664{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 4]
+2026-12-04 07:23:42,685{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:42,719{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 4]
+2026-12-04 07:23:42,849{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:write	[0 2]
+2026-12-04 07:23:42,874{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:ok	:write	[0 2]
+2026-12-04 07:23:42,927{GMT}	INFO	[jepsen worker 5] jepsen.util: 17	:invoke	:cas	[0 [4 4]]
+2026-12-04 07:23:42,979{GMT}	INFO	[jepsen worker 5] jepsen.util: 17	:fail	:cas	[0 [4 4]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:43,091{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:43,092{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:invoke	:write	[0 3]
+2026-12-04 07:23:43,145{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:ok	:write	[0 3]
+2026-12-04 07:23:43,145{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 2]
+2026-12-04 07:23:43,271{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:invoke	:write	[0 1]
+2026-12-04 07:23:43,310{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:ok	:write	[0 1]
+2026-12-04 07:23:43,345{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:invoke	:cas	[0 [1 1]]
+2026-12-04 07:23:43,363{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:ok	:cas	[0 [1 1]]
+2026-12-04 07:23:43,437{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:invoke	:cas	[0 [1 4]]
+2026-12-04 07:23:43,461{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:43,473{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 4]
+2026-12-04 07:23:43,473{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:ok	:cas	[0 [1 4]]
+2026-12-04 07:23:43,664{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:43,691{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 4]
+2026-12-04 07:23:43,746{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:43,803{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 4]
+2026-12-04 07:23:43,803{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:invoke	:write	[0 1]
+2026-12-04 07:23:43,856{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:ok	:write	[0 1]
+2026-12-04 07:23:44,003{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:44,023{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:read	[0 1]
+2026-12-04 07:23:44,136{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:invoke	:cas	[0 [2 0]]
+2026-12-04 07:23:44,187{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:fail	:cas	[0 [2 0]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:44,225{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:invoke	:cas	[0 [3 3]]
+2026-12-04 07:23:44,240{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:fail	:cas	[0 [3 3]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:44,426{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:cas	[0 [4 2]]
+2026-12-04 07:23:44,457{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:cas	[0 [4 2]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:44,489{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:44,512{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 1]
+2026-12-04 07:23:44,514{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:invoke	:cas	[0 [2 3]]
+2026-12-04 07:23:44,567{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:fail	:cas	[0 [2 3]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:44,602{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:invoke	:cas	[0 [1 4]]
+2026-12-04 07:23:44,622{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:ok	:cas	[0 [1 4]]
+2026-12-04 07:23:44,660{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:invoke	:cas	[0 [2 4]]
+2026-12-04 07:23:44,673{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:fail	:cas	[0 [2 4]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:44,704{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:start-partition	:majorities-ring
+2026-12-04 07:23:44,706{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:start-partition	[:isolated {"n2" #{"n0"}, "n0" #{"n1"}, "n1" #{"n2"}}]
+2026-12-04 07:23:44,846{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:44,944{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:45,005{GMT}	INFO	[jepsen worker 5] jepsen.util: 17	:invoke	:cas	[0 [3 4]]
+2026-12-04 07:23:45,020{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	[0 nil]
+2026-12-04 07:23:45,061{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:invoke	:write	[0 4]
+2026-12-04 07:23:45,221{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:cas	[0 [4 0]]
+2026-12-04 07:23:45,223{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:cas	[0 [4 0]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:45,244{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:write	[0 4]
+2026-12-04 07:23:45,245{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:write	[0 4]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:45,436{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:cas	[0 [1 1]]
+2026-12-04 07:23:45,441{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:cas	[0 [1 1]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:45,512{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:cas	[0 [2 2]]
+2026-12-04 07:23:45,514{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:cas	[0 [2 2]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:45,637{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:cas	[0 [2 1]]
+2026-12-04 07:23:45,639{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:cas	[0 [2 1]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:45,643{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:write	[0 1]
+2026-12-04 07:23:45,644{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:write	[0 1]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:45,800{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:cas	[0 [1 3]]
+2026-12-04 07:23:45,803{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:cas	[0 [1 3]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:45,816{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:cas	[0 [0 0]]
+2026-12-04 07:23:45,817{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:cas	[0 [0 0]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:45,851{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:read	[0 nil]	:net-timeout
+2026-12-04 07:23:45,950{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:fail	:read	[0 nil]	:net-timeout
+2026-12-04 07:23:45,972{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:stop-partition	nil
+2026-12-04 07:23:45,972{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:stop-partition	:network-healed
+2026-12-04 07:23:45,981{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:write	[0 3]
+2026-12-04 07:23:45,983{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:write	[0 3]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:46,010{GMT}	INFO	[jepsen worker 5] jepsen.util: 17	:info	:cas	[0 [3 4]]	:net-timeout
+2026-12-04 07:23:46,025{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:fail	:read	[0 nil]	:net-timeout
+2026-12-04 07:23:46,067{GMT}	INFO	[jepsen worker 3] jepsen.util: 21	:info	:write	[0 4]	:net-timeout
+2026-12-04 07:23:46,177{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:46,179{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:read	[0 nil]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:46,194{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:46,197{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:read	[0 nil]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:46,338{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:write	[0 4]
+2026-12-04 07:23:46,391{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:ok	:write	[0 4]
+2026-12-04 07:23:46,441{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:46,501{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 4]
+2026-12-04 07:23:46,511{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:cas	[0 [3 0]]
+2026-12-04 07:23:46,558{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:fail	:cas	[0 [3 0]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:46,640{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:write	[0 3]
+2026-12-04 07:23:46,669{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:ok	:write	[0 3]
+2026-12-04 07:23:46,739{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:cas	[0 [4 1]]
+2026-12-04 07:23:46,779{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:fail	:cas	[0 [4 1]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:46,815{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:46,833{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 3]
+2026-12-04 07:23:46,833{GMT}	INFO	[jepsen worker 5] jepsen.util: 23	:invoke	:cas	[0 [2 2]]
+2026-12-04 07:23:46,884{GMT}	INFO	[jepsen worker 5] jepsen.util: 23	:fail	:cas	[0 [2 2]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:46,973{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:write	[0 0]
+2026-12-04 07:23:46,990{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:ok	:write	[0 0]
+2026-12-04 07:23:47,133{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:47,146{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 0]
+2026-12-04 07:23:47,318{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:cas	[0 [2 4]]
+2026-12-04 07:23:47,366{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:fail	:cas	[0 [2 4]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:47,398{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:cas	[0 [3 0]]
+2026-12-04 07:23:47,421{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:fail	:cas	[0 [3 0]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:47,594{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:cas	[0 [4 2]]
+2026-12-04 07:23:47,641{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:fail	:cas	[0 [4 2]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:47,699{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:47,752{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 0]
+2026-12-04 07:23:47,801{GMT}	INFO	[jepsen worker 5] jepsen.util: 23	:invoke	:write	[0 3]
+2026-12-04 07:23:47,861{GMT}	INFO	[jepsen worker 5] jepsen.util: 23	:ok	:write	[0 3]
+2026-12-04 07:23:47,905{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:47,913{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 3]
+2026-12-04 07:23:47,916{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:47,971{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 3]
+2026-12-04 07:23:48,047{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:48,050{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:cas	[0 [2 2]]
+2026-12-04 07:23:48,079{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:read	[0 3]
+2026-12-04 07:23:48,080{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:fail	:cas	[0 [2 2]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:48,176{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:cas	[0 [1 4]]
+2026-12-04 07:23:48,190{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:fail	:cas	[0 [1 4]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:48,327{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:cas	[0 [1 3]]
+2026-12-04 07:23:48,356{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:cas	[0 [1 3]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:48,409{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:48,453{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:cas	[0 [4 1]]
+2026-12-04 07:23:48,462{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 3]
+2026-12-04 07:23:48,462{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:fail	:cas	[0 [4 1]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:48,617{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:48,627{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 3]
+2026-12-04 07:23:48,664{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:48,682{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:read	[0 3]
+2026-12-04 07:23:48,777{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	[0 nil]
+2026-12-04 07:23:48,793{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 3]
+2026-12-04 07:23:48,852{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:48,905{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 3]
+2026-12-04 07:23:48,988{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:49,012{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 3]
+2026-12-04 07:23:49,135{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:49,175{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 3]
+2026-12-04 07:23:49,255{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:cas	[0 [1 0]]
+2026-12-04 07:23:49,281{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:fail	:cas	[0 [1 0]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:49,304{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:write	[0 0]
+2026-12-04 07:23:49,333{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:ok	:write	[0 0]
+2026-12-04 07:23:49,464{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:write	[0 4]
+2026-12-04 07:23:49,467{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	[0 nil]
+2026-12-04 07:23:49,500{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:ok	:write	[0 4]
+2026-12-04 07:23:49,500{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 4]
+2026-12-04 07:23:49,623{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:49,625{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:cas	[0 [1 1]]
+2026-12-04 07:23:49,665{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:cas	[0 [1 1]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:49,665{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 4]
+2026-12-04 07:23:49,792{GMT}	INFO	[jepsen worker 5] jepsen.util: 23	:invoke	:cas	[0 [0 0]]
+2026-12-04 07:23:49,832{GMT}	INFO	[jepsen worker 5] jepsen.util: 23	:fail	:cas	[0 [0 0]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:49,856{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:cas	[0 [4 0]]
+2026-12-04 07:23:49,884{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:ok	:cas	[0 [4 0]]
+2026-12-04 07:23:49,912{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:49,939{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 0]
+2026-12-04 07:23:49,949{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:cas	[0 [2 0]]
+2026-12-04 07:23:49,994{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:fail	:cas	[0 [2 0]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:50,121{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	[0 nil]
+2026-12-04 07:23:50,137{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:write	[0 0]
+2026-12-04 07:23:50,155{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 0]
+2026-12-04 07:23:50,156{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:ok	:write	[0 0]
+2026-12-04 07:23:50,159{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:50,211{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 0]
+2026-12-04 07:23:50,253{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:50,264{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 0]
+2026-12-04 07:23:50,373{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:50,428{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 0]
+2026-12-04 07:23:50,434{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:write	[0 3]
+2026-12-04 07:23:50,483{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:ok	:write	[0 3]
+2026-12-04 07:23:50,598{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:cas	[0 [1 2]]
+2026-12-04 07:23:50,625{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	[0 nil]
+2026-12-04 07:23:50,646{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:ok	:read	[0 3]
+2026-12-04 07:23:50,646{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:fail	:cas	[0 [1 2]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:50,685{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:cas	[0 [1 3]]
+2026-12-04 07:23:50,701{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:fail	:cas	[0 [1 3]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:50,852{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:cas	[0 [2 3]]
+2026-12-04 07:23:50,866{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:cas	[0 [2 3]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:50,880{GMT}	INFO	[jepsen worker 5] jepsen.util: 23	:invoke	:cas	[0 [4 2]]
+2026-12-04 07:23:50,917{GMT}	INFO	[jepsen worker 5] jepsen.util: 23	:fail	:cas	[0 [4 2]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:50,945{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:cas	[0 [2 4]]
+2026-12-04 07:23:50,975{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:fail	:cas	[0 [2 4]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:50,977{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:51,024{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 3]
+2026-12-04 07:23:51,055{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:51,055{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:cas	[0 [1 4]]
+2026-12-04 07:23:51,080{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:read	[0 3]
+2026-12-04 07:23:51,081{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:fail	:cas	[0 [1 4]]	[:precondition-failed "does not match"]
+2026-12-04 07:23:51,243{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:51,296{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:ok	:read	[0 3]
+2026-12-04 07:23:51,310{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:start-partition	:majorities-ring
+2026-12-04 07:23:51,314{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:start-partition	[:isolated {"n2" #{"n1"}, "n1" #{"n0"}, "n0" #{"n2"}}]
+2026-12-04 07:23:51,425{GMT}	INFO	[jepsen worker 5] jepsen.util: 23	:invoke	:cas	[0 [4 1]]
+2026-12-04 07:23:51,623{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:51,799{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:51,802{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:fail	:read	[0 nil]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:51,845{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:invoke	:cas	[0 [2 3]]
+2026-12-04 07:23:52,010{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:cas	[0 [2 4]]
+2026-12-04 07:23:52,012{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:cas	[0 [2 4]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:52,104{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:cas	[0 [4 0]]
+2026-12-04 07:23:52,106{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:cas	[0 [4 0]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:52,212{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:52,214{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:fail	:read	[0 nil]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:52,408{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:52,411{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:fail	:read	[0 nil]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:52,430{GMT}	INFO	[jepsen worker 5] jepsen.util: 23	:info	:cas	[0 [4 1]]	:net-timeout
+2026-12-04 07:23:52,467{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:52,468{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:fail	:read	[0 nil]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:52,626{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:read	[0 nil]	:net-timeout
+2026-12-04 07:23:52,636{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:write	[0 4]
+2026-12-04 07:23:52,641{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:write	[0 4]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:52,661{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:cas	[0 [2 1]]
+2026-12-04 07:23:52,665{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:cas	[0 [2 1]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:52,822{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:cas	[0 [3 1]]
+2026-12-04 07:23:52,823{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:cas	[0 [3 1]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:52,851{GMT}	INFO	[jepsen worker 3] jepsen.util: 27	:info	:cas	[0 [2 3]]	:net-timeout
+2026-12-04 07:23:52,873{GMT}	INFO	[jepsen worker 3] jepsen.util: 33	:invoke	:cas	[0 [1 1]]
+2026-12-04 07:23:52,875{GMT}	INFO	[jepsen worker 3] jepsen.util: 33	:fail	:cas	[0 [1 1]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:52,992{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:52,994{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:read	[0 nil]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:53,092{GMT}	INFO	[jepsen worker 5] jepsen.util: 29	:invoke	:cas	[0 [1 1]]
+2026-12-04 07:23:53,094{GMT}	INFO	[jepsen worker 5] jepsen.util: 29	:fail	:cas	[0 [1 1]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:53,234{GMT}	INFO	[jepsen worker 3] jepsen.util: 33	:invoke	:cas	[0 [1 4]]
+2026-12-04 07:23:53,236{GMT}	INFO	[jepsen worker 3] jepsen.util: 33	:fail	:cas	[0 [1 4]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:53,329{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:53,331{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:read	[0 nil]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:53,398{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:53,401{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:fail	:read	[0 nil]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:53,428{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	[0 nil]
+2026-12-04 07:23:53,432{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:fail	:read	[0 nil]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:53,519{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:53,521{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:read	[0 nil]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:53,662{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:write	[0 1]
+2026-12-04 07:23:53,664{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:write	[0 1]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:53,685{GMT}	INFO	[jepsen worker 5] jepsen.util: 29	:invoke	:cas	[0 [2 4]]
+2026-12-04 07:23:53,686{GMT}	INFO	[jepsen worker 5] jepsen.util: 29	:fail	:cas	[0 [2 4]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:53,702{GMT}	INFO	[jepsen worker 3] jepsen.util: 33	:invoke	:cas	[0 [2 0]]
+2026-12-04 07:23:53,704{GMT}	INFO	[jepsen worker 3] jepsen.util: 33	:fail	:cas	[0 [2 0]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:53,903{GMT}	INFO	[jepsen worker 3] jepsen.util: 33	:invoke	:cas	[0 [3 1]]
+2026-12-04 07:23:53,905{GMT}	INFO	[jepsen worker 3] jepsen.util: 33	:fail	:cas	[0 [3 1]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:53,963{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:53,965{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:fail	:read	[0 nil]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:54,154{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:invoke	:read	[0 nil]
+2026-12-04 07:23:54,156{GMT}	INFO	[jepsen worker 2] jepsen.util: 2	:fail	:read	[0 nil]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:54,197{GMT}	INFO	[jepsen worker 3] jepsen.util: 33	:invoke	:write	[0 4]
+2026-12-04 07:23:54,199{GMT}	INFO	[jepsen worker 3] jepsen.util: 33	:fail	:write	[0 4]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:54,258{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:cas	[0 [4 4]]
+2026-12-04 07:23:54,260{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:fail	:cas	[0 [4 4]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:54,394{GMT}	INFO	[jepsen worker 5] jepsen.util: 29	:invoke	:cas	[0 [3 1]]
+2026-12-04 07:23:54,396{GMT}	INFO	[jepsen worker 5] jepsen.util: 29	:fail	:cas	[0 [3 1]]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:54,421{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:stop-partition	nil
+2026-12-04 07:23:54,422{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:stop-partition	:network-healed
+2026-12-04 07:23:54,509{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:54,511{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:read	[0 nil]	[:temporarily-unavailable "no leader"]
+2026-12-04 07:23:54,631{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:54,671{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:ok	:read	[0 3]
+2026-12-04 07:23:54,798{GMT}	INFO	[jepsen worker 3] jepsen.util: 33	:invoke	:cas	[0 [3 0]]
+2026-12-04 07:23:54,834{GMT}	INFO	[jepsen worker 3] jepsen.util: 33	:ok	:cas	[0 [3 0]]
+2026-12-04 07:23:54,877{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:start-partition	:majorities-ring
+2026-12-04 07:23:54,880{GMT}	INFO	[jepsen worker nemesis] jepsen.util: :nemesis	:info	:start-partition	[:isolated {"n0" #{"n1"}, "n1" #{"n2"}, "n2" #{"n0"}}]
+2026-12-04 07:23:54,914{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:invoke	:cas	[0 [2 3]]
+2026-12-04 07:23:55,014{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:invoke	:read	[0 nil]
+2026-12-04 07:23:55,188{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:invoke	:read	[0 nil]
+2026-12-04 07:23:55,916{GMT}	INFO	[jepsen worker 4] jepsen.util: 22	:info	:cas	[0 [2 3]]	:net-timeout
+2026-12-04 07:23:56,019{GMT}	INFO	[jepsen worker 0] jepsen.util: 0	:fail	:read	[0 nil]	:net-timeout
+2026-12-04 07:23:56,193{GMT}	INFO	[jepsen worker 1] jepsen.util: 1	:fail	:read	[0 nil]	:net-timeout
+2026-12-04 07:23:56,221{GMT}	INFO	[jepsen test runner] jepsen.core: Run complete, writing
+2026-12-04 07:23:56,256{GMT}	INFO	[jepsen node n1] maelstrom.db: Tearing down n1
+2026-12-04 07:23:56,256{GMT}	INFO	[jepsen node n2] maelstrom.db: Tearing down n2
+2026-12-04 07:23:56,256{GMT}	INFO	[jepsen node n0] maelstrom.db: Tearing down n0
+2026-12-04 07:23:57,249{GMT}	INFO	[jepsen node n0] maelstrom.net: Shutting down Maelstrom network
+2026-12-04 07:23:57,252{GMT}	INFO	[jepsen test runner] jepsen.core: Analyzing...
+2026-12-04 07:23:57,827{GMT}	INFO	[clojure-agent-send-pool-0] jepsen.independent: Wrote /private/tmp/claude-501/-Users-sedition-work-teaching-tf-tf-claude/d47ea24a-574c-49a9-ad74-8ba90e586348/scratchpad/raft/store/lin-kv/20261204T072334.352Z/independent/0/results.edn
+2026-12-04 07:23:57,832{GMT}	INFO	[clojure-agent-send-pool-0] jepsen.independent: Wrote /private/tmp/claude-501/-Users-sedition-work-teaching-tf-tf-claude/d47ea24a-574c-49a9-ad74-8ba90e586348/scratchpad/raft/store/lin-kv/20261204T072334.352Z/independent/0/history.edn
+2026-12-04 07:23:57,833{GMT}	INFO	[jepsen test runner] jepsen.core: Analysis complete
+2026-12-04 07:23:57,871{GMT}	INFO	[jepsen results] jepsen.store: Wrote /private/tmp/claude-501/-Users-sedition-work-teaching-tf-tf-claude/d47ea24a-574c-49a9-ad74-8ba90e586348/scratchpad/raft/store/lin-kv/20261204T072334.352Z/results.edn
+2026-12-04 07:23:57,908{GMT}	INFO	[jepsen test runner] jepsen.core: {:perf {:latency-graph {:valid? true},
+        :rate-graph {:valid? true},
+        :valid? true},
+ :timeline {:valid? true},
+ :exceptions {:valid? true},
+ :stats {:valid? true,
+         :count 194,
+         :ok-count 82,
+         :fail-count 99,
+         :info-count 13,
+         :by-f {:cas {:valid? true,
+                      :count 77,
+                      :ok-count 11,
+                      :fail-count 56,
+                      :info-count 10},
+                :read {:valid? true,
+                       :count 86,
+                       :ok-count 52,
+                       :fail-count 34,
+                       :info-count 0},
+                :write {:valid? true,
+                        :count 31,
+                        :ok-count 19,
+                        :fail-count 9,
+                        :info-count 3}}},
+ :availability {:valid? true, :ok-fraction 0.4226804},
+ :net {:all {:send-count 1841,
+             :recv-count 1505,
+             :msg-count 1841,
+             :msgs-per-op 9.489691},
+       :clients {:send-count 377, :recv-count 376, :msg-count 377},
+       :servers {:send-count 1464,
+                 :recv-count 1129,
+                 :msg-count 1464,
+                 :msgs-per-op 7.546392},
+       :valid? true},
+ :workload {:valid? false,
+            :results {0 {:linearizable {:valid? false,
+                                        :configs ({:model #knossos.model.CASRegister{:value 3},
+                                                   :last-op {:process 0,
+                                                             :type :ok,
+                                                             :f :read,
+                                                             :value 3,
+                                                             :index 65,
+                                                             :time 2979657250},
+                                                   :pending [{:process 2,
+                                                              :type :invoke,
+                                                              :f :read,
+                                                              :value 4,
+                                                              :index 96,
+                                                              :time 5616936750}
+                                                             {:process 3,
+                                                              :type :invoke,
+                                                              :f :write,
+                                                              :value 0,
+                                                              :index 68,
+                                                              :time 3048511917}
+                                                             {:process 4,
+                                                              :type :invoke,
+                                                              :f :cas,
+                                                              :value [0
+                                                                      2],
+                                                              :index 70,
+                                                              :time 3233319458}
+                                                             {:process 5,
+                                                              :type :invoke,
+                                                              :f :cas,
+                                                              :value [3
+                                                                      0],
+                                                              :index 71,
+                                                              :time 3295641708}
+                                                             {:process 9,
+                                                              :type :invoke,
+                                                              :f :cas,
+                                                              :value [0
+                                                                      1],
+                                                              :index 75,
+                                                              :time 4051260000}
+                                                             {:process 10,
+                                                              :type :invoke,
+                                                              :f :cas,
+                                                              :value [3
+                                                                      1],
+                                                              :index 80,
+                                                              :time 4300797042}
+                                                             {:process 11,
+                                                              :type :invoke,
+                                                              :f :cas,
+                                                              :value [2
+                                                                      2],
+                                                              :index 81,
+                                                              :time 4366938333}
+                                                             {:process 15,
+                                                              :type :invoke,
+                                                              :f :write,
+                                                              :value 0,
+                                                              :index 87,
+                                                              :time 5056932083}
+                                                             {:process 16,
+                                                              :type :invoke,
+                                                              :f :cas,
+                                                              :value [2
+                                                                      0],
+                                                              :index 92,
+                                                              :time 5411248083}]}),
+                                        :final-paths ([{:op {:process 0,
+                                                             :type :ok,
+                                                             :f :read,
+                                                             :value 3,
+                                                             :index 65,
+                                                             :time 2979657250},
+                                                        :model #knossos.model.CASRegister{:value 3}}
+                                                       {:op {:process 10,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [3
+                                                                     1],
+                                                             :index 80,
+                                                             :time 4300797042},
+                                                        :model #knossos.model.CASRegister{:value 1}}
+                                                       {:op {:process 3,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 68,
+                                                             :time 3048511917},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 4,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [0
+                                                                     2],
+                                                             :index 70,
+                                                             :time 3233319458},
+                                                        :model #knossos.model.CASRegister{:value 2}}
+                                                       {:op {:process 11,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [2
+                                                                     2],
+                                                             :index 81,
+                                                             :time 4366938333},
+                                                        :model #knossos.model.CASRegister{:value 2}}
+                                                       {:op {:process 15,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 87,
+                                                             :time 5056932083},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 2,
+                                                             :type :ok,
+                                                             :f :read,
+                                                             :value 4,
+                                                             :index 97,
+                                                             :time 5637783292},
+                                                        :model #knossos.model.Inconsistent{:msg "can't read 4 from register 0"}}]
+                                                      [{:op {:process 0,
+                                                             :type :ok,
+                                                             :f :read,
+                                                             :value 3,
+                                                             :index 65,
+                                                             :time 2979657250},
+                                                        :model #knossos.model.CASRegister{:value 3}}
+                                                       {:op {:process 10,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [3
+                                                                     1],
+                                                             :index 80,
+                                                             :time 4300797042},
+                                                        :model #knossos.model.CASRegister{:value 1}}
+                                                       {:op {:process 3,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 68,
+                                                             :time 3048511917},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 15,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 87,
+                                                             :time 5056932083},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 9,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [0
+                                                                     1],
+                                                             :index 75,
+                                                             :time 4051260000},
+                                                        :model #knossos.model.CASRegister{:value 1}}
+                                                       {:op {:process 2,
+                                                             :type :ok,
+                                                             :f :read,
+                                                             :value 4,
+                                                             :index 97,
+                                                             :time 5637783292},
+                                                        :model #knossos.model.Inconsistent{:msg "can't read 4 from register 1"}}]
+                                                      [{:op {:process 0,
+                                                             :type :ok,
+                                                             :f :read,
+                                                             :value 3,
+                                                             :index 65,
+                                                             :time 2979657250},
+                                                        :model #knossos.model.CASRegister{:value 3}}
+                                                       {:op {:process 5,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [3
+                                                                     0],
+                                                             :index 71,
+                                                             :time 3295641708},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 15,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 87,
+                                                             :time 5056932083},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 3,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 68,
+                                                             :time 3048511917},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 4,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [0
+                                                                     2],
+                                                             :index 70,
+                                                             :time 3233319458},
+                                                        :model #knossos.model.CASRegister{:value 2}}
+                                                       {:op {:process 16,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [2
+                                                                     0],
+                                                             :index 92,
+                                                             :time 5411248083},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 9,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [0
+                                                                     1],
+                                                             :index 75,
+                                                             :time 4051260000},
+                                                        :model #knossos.model.CASRegister{:value 1}}
+                                                       {:op {:process 2,
+                                                             :type :ok,
+                                                             :f :read,
+                                                             :value 4,
+                                                             :index 97,
+                                                             :time 5637783292},
+                                                        :model #knossos.model.Inconsistent{:msg "can't read 4 from register 1"}}]
+                                                      [{:op {:process 0,
+                                                             :type :ok,
+                                                             :f :read,
+                                                             :value 3,
+                                                             :index 65,
+                                                             :time 2979657250},
+                                                        :model #knossos.model.CASRegister{:value 3}}
+                                                       {:op {:process 5,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [3
+                                                                     0],
+                                                             :index 71,
+                                                             :time 3295641708},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 3,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 68,
+                                                             :time 3048511917},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 15,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 87,
+                                                             :time 5056932083},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 11,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [2
+                                                                     2],
+                                                             :index 81,
+                                                             :time 4366938333},
+                                                        :model #knossos.model.Inconsistent{:msg "can't CAS 0 from 2 to 2"}}]
+                                                      [{:op {:process 0,
+                                                             :type :ok,
+                                                             :f :read,
+                                                             :value 3,
+                                                             :index 65,
+                                                             :time 2979657250},
+                                                        :model #knossos.model.CASRegister{:value 3}}
+                                                       {:op {:process 10,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [3
+                                                                     1],
+                                                             :index 80,
+                                                             :time 4300797042},
+                                                        :model #knossos.model.CASRegister{:value 1}}
+                                                       {:op {:process 15,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 87,
+                                                             :time 5056932083},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 3,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 68,
+                                                             :time 3048511917},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 4,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [0
+                                                                     2],
+                                                             :index 70,
+                                                             :time 3233319458},
+                                                        :model #knossos.model.CASRegister{:value 2}}
+                                                       {:op {:process 11,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [2
+                                                                     2],
+                                                             :index 81,
+                                                             :time 4366938333},
+                                                        :model #knossos.model.CASRegister{:value 2}}
+                                                       {:op {:process 16,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [2
+                                                                     0],
+                                                             :index 92,
+                                                             :time 5411248083},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 9,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [0
+                                                                     1],
+                                                             :index 75,
+                                                             :time 4051260000},
+                                                        :model #knossos.model.CASRegister{:value 1}}
+                                                       {:op {:process 2,
+                                                             :type :ok,
+                                                             :f :read,
+                                                             :value 4,
+                                                             :index 97,
+                                                             :time 5637783292},
+                                                        :model #knossos.model.Inconsistent{:msg "can't read 4 from register 1"}}]
+                                                      [{:op {:process 0,
+                                                             :type :ok,
+                                                             :f :read,
+                                                             :value 3,
+                                                             :index 65,
+                                                             :time 2979657250},
+                                                        :model #knossos.model.CASRegister{:value 3}}
+                                                       {:op {:process 5,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [3
+                                                                     0],
+                                                             :index 71,
+                                                             :time 3295641708},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 9,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [0
+                                                                     1],
+                                                             :index 75,
+                                                             :time 4051260000},
+                                                        :model #knossos.model.CASRegister{:value 1}}
+                                                       {:op {:process 3,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 68,
+                                                             :time 3048511917},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 15,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 87,
+                                                             :time 5056932083},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 10,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [3
+                                                                     1],
+                                                             :index 80,
+                                                             :time 4300797042},
+                                                        :model #knossos.model.Inconsistent{:msg "can't CAS 0 from 3 to 1"}}]
+                                                      [{:op {:process 0,
+                                                             :type :ok,
+                                                             :f :read,
+                                                             :value 3,
+                                                             :index 65,
+                                                             :time 2979657250},
+                                                        :model #knossos.model.CASRegister{:value 3}}
+                                                       {:op {:process 10,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [3
+                                                                     1],
+                                                             :index 80,
+                                                             :time 4300797042},
+                                                        :model #knossos.model.CASRegister{:value 1}}
+                                                       {:op {:process 3,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 68,
+                                                             :time 3048511917},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 4,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [0
+                                                                     2],
+                                                             :index 70,
+                                                             :time 3233319458},
+                                                        :model #knossos.model.CASRegister{:value 2}}
+                                                       {:op {:process 11,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [2
+                                                                     2],
+                                                             :index 81,
+                                                             :time 4366938333},
+                                                        :model #knossos.model.CASRegister{:value 2}}
+                                                       {:op {:process 15,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 87,
+                                                             :time 5056932083},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 9,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [0
+                                                                     1],
+                                                             :index 75,
+                                                             :time 4051260000},
+                                                        :model #knossos.model.CASRegister{:value 1}}
+                                                       {:op {:process 5,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [3
+                                                                     0],
+                                                             :index 71,
+                                                             :time 3295641708},
+                                                        :model #knossos.model.Inconsistent{:msg "can't CAS 1 from 3 to 0"}}]
+                                                      [{:op {:process 0,
+                                                             :type :ok,
+                                                             :f :read,
+                                                             :value 3,
+                                                             :index 65,
+                                                             :time 2979657250},
+                                                        :model #knossos.model.CASRegister{:value 3}}
+                                                       {:op {:process 5,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [3
+                                                                     0],
+                                                             :index 71,
+                                                             :time 3295641708},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 3,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 68,
+                                                             :time 3048511917},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 4,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [0
+                                                                     2],
+                                                             :index 70,
+                                                             :time 3233319458},
+                                                        :model #knossos.model.CASRegister{:value 2}}
+                                                       {:op {:process 11,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [2
+                                                                     2],
+                                                             :index 81,
+                                                             :time 4366938333},
+                                                        :model #knossos.model.CASRegister{:value 2}}
+                                                       {:op {:process 10,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [3
+                                                                     1],
+                                                             :index 80,
+                                                             :time 4300797042},
+                                                        :model #knossos.model.Inconsistent{:msg "can't CAS 2 from 3 to 1"}}]
+                                                      [{:op {:process 0,
+                                                             :type :ok,
+                                                             :f :read,
+                                                             :value 3,
+                                                             :index 65,
+                                                             :time 2979657250},
+                                                        :model #knossos.model.CASRegister{:value 3}}
+                                                       {:op {:process 5,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [3
+                                                                     0],
+                                                             :index 71,
+                                                             :time 3295641708},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 4,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [0
+                                                                     2],
+                                                             :index 70,
+                                                             :time 3233319458},
+                                                        :model #knossos.model.CASRegister{:value 2}}
+                                                       {:op {:process 16,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [2
+                                                                     0],
+                                                             :index 92,
+                                                             :time 5411248083},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 15,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 87,
+                                                             :time 5056932083},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 9,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [0
+                                                                     1],
+                                                             :index 75,
+                                                             :time 4051260000},
+                                                        :model #knossos.model.CASRegister{:value 1}}
+                                                       {:op {:process 3,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 68,
+                                                             :time 3048511917},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 2,
+                                                             :type :ok,
+                                                             :f :read,
+                                                             :value 4,
+                                                             :index 97,
+                                                             :time 5637783292},
+                                                        :model #knossos.model.Inconsistent{:msg "can't read 4 from register 0"}}]
+                                                      [{:op {:process 0,
+                                                             :type :ok,
+                                                             :f :read,
+                                                             :value 3,
+                                                             :index 65,
+                                                             :time 2979657250},
+                                                        :model #knossos.model.CASRegister{:value 3}}
+                                                       {:op {:process 15,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 87,
+                                                             :time 5056932083},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 3,
+                                                             :type :invoke,
+                                                             :f :write,
+                                                             :value 0,
+                                                             :index 68,
+                                                             :time 3048511917},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 4,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [0
+                                                                     2],
+                                                             :index 70,
+                                                             :time 3233319458},
+                                                        :model #knossos.model.CASRegister{:value 2}}
+                                                       {:op {:process 11,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [2
+                                                                     2],
+                                                             :index 81,
+                                                             :time 4366938333},
+                                                        :model #knossos.model.CASRegister{:value 2}}
+                                                       {:op {:process 16,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [2
+                                                                     0],
+                                                             :index 92,
+                                                             :time 5411248083},
+                                                        :model #knossos.model.CASRegister{:value 0}}
+                                                       {:op {:process 9,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [0
+                                                                     1],
+                                                             :index 75,
+                                                             :time 4051260000},
+                                                        :model #knossos.model.CASRegister{:value 1}}
+                                                       {:op {:process 5,
+                                                             :type :invoke,
+                                                             :f :cas,
+                                                             :value [3
+                                                                     0],
+                                                             :index 71,
+                                                             :time 3295641708},
+                                                        :model #knossos.model.Inconsistent{:msg "can't CAS 1 from 3 to 0"}}]),
+                                        :previous-ok {:process 0,
+                                                      :type :ok,
+                                                      :f :read,
+                                                      :value 3,
+                                                      :index 65,
+                                                      :time 2979657250},
+                                        :last-op {:process 0,
+                                                  :type :ok,
+                                                  :f :read,
+                                                  :value 3,
+                                                  :index 65,
+                                                  :time 2979657250},
+                                        :op {:process 2,
+                                             :type :ok,
+                                             :f :read,
+                                             :value 4,
+                                             :index 97,
+                                             :time 5637783292}},
+                         :timeline {:valid? true},
+                         :valid? false}},
+            :failures [0]},
+ :valid? false}
+
+
+Analysis invalid! (ﾉಥ益ಥ）ﾉ ┻━┻

@@ -1,0 +1,7 @@
+INFO:root:node n1 initialized, QR=1 QW=2
+TRACE {"t": 1793980033.881561, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 3]], "chosen": 3}
+TRACE {"t": 1793980034.666759, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 0]], "chosen": 0}
+TRACE {"t": 1793980036.740515, "node": "n1", "event": "write_start", "key": 0, "value": 1, "client": "c9"}
+TRACE {"t": 1793980036.743173, "node": "n1", "event": "write_done", "key": 0, "value": 1, "acks": 2}
+TRACE {"t": 1793980037.047654, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 1]], "chosen": 1}
+TRACE {"t": 1793980038.213459, "node": "n1", "event": "crash"}

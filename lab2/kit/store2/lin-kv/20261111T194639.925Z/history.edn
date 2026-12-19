@@ -1,0 +1,1563 @@
+{:index 0, :time 6385719, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1, :time 29830635, :type :invoke, :process 3, :f :write, :value [0 4]}
+{:index 2, :time 37122710, :type :invoke, :process 4, :f :cas, :value [0 [2 3]]}
+{:index 3, :time 49400459, :type :invoke, :process 5, :f :cas, :value [0 [4 3]]}
+{:index 4, :time 85793558, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 5, :time 113408060, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 6, :time 123662921, :type :fail, :process 0, :f :read, :value [0 nil], :error [:key-does-not-exist "key does not exist"]}
+{:index 7, :time 134346224, :type :ok, :process 3, :f :write, :value [0 4]}
+{:index 8, :time 134482551, :type :invoke, :process 3, :f :cas, :value [0 [4 1]]}
+{:index 9, :time 154798144, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 10, :time 168476192, :type :fail, :process 4, :f :cas, :value [0 [2 3]], :error [:precondition-failed "precondition failed"]}
+{:index 11, :time 195146774, :type :invoke, :process 4, :f :write, :value [0 2]}
+{:index 12, :time 220658293, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 13, :time 220831597, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 14, :time 221681817, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 15, :time 247248370, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 16, :time 268970910, :type :ok, :process 5, :f :cas, :value [0 [4 3]]}
+{:index 17, :time 269058628, :type :invoke, :process 5, :f :write, :value [0 2]}
+{:index 18, :time 270916843, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 19, :time 270980939, :type :fail, :process 3, :f :cas, :value [0 [4 1]], :error [:precondition-failed "precondition failed"]}
+{:index 20, :time 286751680, :type :invoke, :process 3, :f :cas, :value [0 [0 3]]}
+{:index 21, :time 287537489, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 22, :time 319473498, :type :ok, :process 4, :f :write, :value [0 2]}
+{:index 23, :time 319538937, :type :invoke, :process 4, :f :cas, :value [0 [2 2]]}
+{:index 24, :time 352457941, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 25, :time 352684471, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 26, :time 371056783, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 27, :time 371183578, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 28, :time 371793161, :type :ok, :process 5, :f :write, :value [0 2]}
+{:index 29, :time 397136868, :type :invoke, :process 5, :f :cas, :value [0 [2 4]]}
+{:index 30, :time 404223280, :type :fail, :process 3, :f :cas, :value [0 [0 3]], :error [:precondition-failed "precondition failed"]}
+{:index 31, :time 404926235, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 32, :time 437273710, :type :invoke, :process 3, :f :cas, :value [0 [3 0]]}
+{:index 33, :time 456196628, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 34, :time 467817791, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 35, :time 491649697, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 36, :time 506392768, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 37, :time 519595400, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 38, :time 557223249, :type :ok, :process 4, :f :cas, :value [0 [2 2]]}
+{:index 39, :time 557412727, :type :invoke, :process 4, :f :cas, :value [0 [1 4]]}
+{:index 40, :time 558003349, :type :fail, :process 3, :f :cas, :value [0 [3 0]], :error [:precondition-failed "precondition failed"]}
+{:index 41, :time 581369790, :type :invoke, :process 3, :f :cas, :value [0 [1 2]]}
+{:index 42, :time 608197177, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 43, :time 608397283, :type :ok, :process 5, :f :cas, :value [0 [2 4]]}
+{:index 44, :time 608573311, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 45, :time 608702405, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 46, :time 618711706, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 47, :time 644559213, :type :invoke, :process 5, :f :cas, :value [0 [1 3]]}
+{:index 48, :time 660154572, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 49, :time 660347452, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 50, :time 710385742, :type :fail, :process 4, :f :cas, :value [0 [1 4]], :error [:precondition-failed "precondition failed"]}
+{:index 51, :time 710510362, :type :fail, :process 3, :f :cas, :value [0 [1 2]], :error [:precondition-failed "precondition failed"]}
+{:index 52, :time 710563605, :type :invoke, :process 3, :f :write, :value [0 4]}
+{:index 53, :time 741214413, :type :invoke, :process 4, :f :cas, :value [0 [2 2]]}
+{:index 54, :time 759850333, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 55, :time 760362396, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 56, :time 760723288, :type :fail, :process 5, :f :cas, :value [0 [1 3]], :error [:precondition-failed "precondition failed"]}
+{:index 57, :time 762739835, :type :invoke, :process 5, :f :cas, :value [0 [3 2]]}
+{:index 58, :time 788274210, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 59, :time 811498216, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 60, :time 827108834, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 61, :time 861182353, :type :ok, :process 3, :f :write, :value [0 4]}
+{:index 62, :time 861562678, :type :fail, :process 4, :f :cas, :value [0 [2 2]], :error [:precondition-failed "precondition failed"]}
+{:index 63, :time 867202529, :type :invoke, :process 3, :f :cas, :value [0 [4 3]]}
+{:index 64, :time 896241281, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 65, :time 912711663, :type :fail, :process 5, :f :cas, :value [0 [3 2]], :error [:precondition-failed "precondition failed"]}
+{:index 66, :time 912843277, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 67, :time 934664104, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 68, :time 940624359, :type :invoke, :process 4, :f :cas, :value [0 [2 1]]}
+{:index 69, :time 964261147, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 70, :time 974694322, :type :invoke, :process 5, :f :cas, :value [0 [0 3]]}
+{:index 71, :time 1006420915, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 72, :time 1015560573, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 73, :time 1034112915, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 74, :time 1067306121, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 75, :time 1067559363, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 76, :time 1068589526, :type :fail, :process 4, :f :cas, :value [0 [2 1]], :error [:precondition-failed "precondition failed"]}
+{:index 77, :time 1093035541, :type :invoke, :process 4, :f :cas, :value [0 [3 2]]}
+{:index 78, :time 1118220966, :type :ok, :process 3, :f :cas, :value [0 [4 3]]}
+{:index 79, :time 1118965349, :type :fail, :process 5, :f :cas, :value [0 [0 3]], :error [:precondition-failed "precondition failed"]}
+{:index 80, :time 1119064871, :type :invoke, :process 3, :f :cas, :value [0 [3 2]]}
+{:index 81, :time 1119447008, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 82, :time 1140704251, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 83, :time 1141472333, :type :invoke, :process 5, :f :cas, :value [0 [0 1]]}
+{:index 84, :time 1169404659, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 85, :time 1169598375, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 86, :time 1220524729, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 87, :time 1220767087, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 88, :time 1270001402, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 89, :time 1270103212, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 90, :time 1270906101, :type :fail, :process 3, :f :cas, :value [0 [3 2]], :error [:precondition-failed "precondition failed"]}
+{:index 91, :time 1272587367, :type :fail, :process 5, :f :cas, :value [0 [0 1]], :error [:precondition-failed "precondition failed"]}
+{:index 92, :time 1306504125, :type :invoke, :process 3, :f :cas, :value [0 [1 0]]}
+{:index 93, :time 1320764144, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 94, :time 1321399173, :type :ok, :process 4, :f :cas, :value [0 [3 2]]}
+{:index 95, :time 1332790878, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 96, :time 1354096522, :type :invoke, :process 4, :f :cas, :value [0 [1 0]]}
+{:index 97, :time 1371229367, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 98, :time 1392842331, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 99, :time 1395378622, :type :invoke, :process 5, :f :cas, :value [0 [2 3]]}
+{:index 100, :time 1412155591, :type :fail, :process 3, :f :cas, :value [0 [1 0]], :error [:precondition-failed "precondition failed"]}
+{:index 101, :time 1412299175, :type :invoke, :process 3, :f :cas, :value [0 [4 3]]}
+{:index 102, :time 1423095142, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 103, :time 1446188058, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 104, :time 1462498427, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 105, :time 1463894816, :type :fail, :process 4, :f :cas, :value [0 [1 0]], :error [:precondition-failed "precondition failed"]}
+{:index 106, :time 1467708507, :type :invoke, :process 4, :f :write, :value [0 2]}
+{:index 107, :time 1495463647, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 108, :time 1513851182, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 109, :time 1531680901, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 110, :time 1566002101, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 111, :time 1566220447, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 112, :time 1566864483, :type :fail, :process 3, :f :cas, :value [0 [4 3]], :error [:precondition-failed "precondition failed"]}
+{:index 113, :time 1591740822, :type :invoke, :process 3, :f :cas, :value [0 [1 1]]}
+{:index 114, :time 1614732895, :type :ok, :process 5, :f :cas, :value [0 [2 3]]}
+{:index 115, :time 1614822992, :type :ok, :process 4, :f :write, :value [0 2]}
+{:index 116, :time 1614853591, :type :invoke, :process 4, :f :write, :value [0 2]}
+{:index 117, :time 1615892555, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 118, :time 1622735420, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 119, :time 1656363548, :type :invoke, :process 5, :f :write, :value [0 0]}
+{:index 120, :time 1666897791, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 121, :time 1678163519, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 122, :time 1695733759, :type :fail, :process 3, :f :cas, :value [0 [1 1]], :error [:precondition-failed "precondition failed"]}
+{:index 123, :time 1711673840, :type :invoke, :process 3, :f :cas, :value [0 [1 3]]}
+{:index 124, :time 1716361120, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 125, :time 1717706849, :type :ok, :process 4, :f :write, :value [0 2]}
+{:index 126, :time 1746688281, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 127, :time 1751758001, :type :invoke, :process 4, :f :cas, :value [0 [1 4]]}
+{:index 128, :time 1766973567, :type :ok, :process 5, :f :write, :value [0 0]}
+{:index 129, :time 1773526340, :type :invoke, :process 5, :f :cas, :value [0 [0 0]]}
+{:index 130, :time 1781835483, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 131, :time 1785616126, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 132, :time 1796844983, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 133, :time 1818090595, :type :fail, :process 3, :f :cas, :value [0 [1 3]], :error [:precondition-failed "precondition failed"]}
+{:index 134, :time 1825070778, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 135, :time 1848246087, :type :invoke, :process 3, :f :write, :value [0 2]}
+{:index 136, :time 1870025131, :type :fail, :process 4, :f :cas, :value [0 [1 4]], :error [:precondition-failed "precondition failed"]}
+{:index 137, :time 1870189946, :type :invoke, :process 4, :f :cas, :value [0 [2 1]]}
+{:index 138, :time 1884551307, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 139, :time 1884727158, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 140, :time 1920766718, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 141, :time 1920953345, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 142, :time 1934838185, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 143, :time 1958712173, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 144, :time 1970928240, :type :ok, :process 3, :f :write, :value [0 2]}
+{:index 145, :time 1976972426, :type :invoke, :process 3, :f :write, :value [0 1]}
+{:index 146, :time 2020878699, :type :ok, :process 5, :f :cas, :value [0 [0 0]]}
+{:index 147, :time 2021026948, :type :invoke, :process 5, :f :write, :value [0 4]}
+{:index 148, :time 2021880936, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 149, :time 2036861278, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 150, :time 2054327875, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 151, :time 2071164924, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 152, :time 2072512530, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 153, :time 2072672927, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 154, :time 2087404835, :type :ok, :process 4, :f :cas, :value [0 [2 1]]}
+{:index 155, :time 2087579750, :type :invoke, :process 4, :f :cas, :value [0 [4 4]]}
+{:index 156, :time 2088020954, :type :ok, :process 3, :f :write, :value [0 1]}
+{:index 157, :time 2114244042, :type :invoke, :process 3, :f :cas, :value [0 [1 4]]}
+{:index 158, :time 2138555475, :type :ok, :process 5, :f :write, :value [0 4]}
+{:index 159, :time 2138718220, :type :invoke, :process 5, :f :write, :value [0 4]}
+{:index 160, :time 2175822801, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 161, :time 2176111344, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 162, :time 2189036895, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 163, :time 2189761805, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 164, :time 2216082242, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 165, :time 2226754048, :type :fail, :process 3, :f :cas, :value [0 [1 4]], :error [:precondition-failed "precondition failed"]}
+{:index 166, :time 2246678671, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 167, :time 2254965542, :type :invoke, :process 3, :f :cas, :value [0 [2 1]]}
+{:index 168, :time 2277553542, :type :ok, :process 5, :f :write, :value [0 4]}
+{:index 169, :time 2277731370, :type :invoke, :process 5, :f :cas, :value [0 [1 0]]}
+{:index 170, :time 2279380576, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 171, :time 2315288863, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 172, :time 2328017434, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 173, :time 2328211353, :type :ok, :process 4, :f :cas, :value [0 [4 4]]}
+{:index 174, :time 2335320000, :type :invoke, :process 4, :f :cas, :value [0 [2 4]]}
+{:index 175, :time 2371256909, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 176, :time 2378880466, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 177, :time 2379801756, :type :fail, :process 3, :f :cas, :value [0 [2 1]], :error [:precondition-failed "precondition failed"]}
+{:index 178, :time 2383376879, :type :invoke, :process 3, :f :cas, :value [0 [3 2]]}
+{:index 179, :time 2402788626, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 180, :time 2430165133, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 181, :time 2430330827, :type :fail, :process 5, :f :cas, :value [0 [1 0]], :error [:precondition-failed "precondition failed"]}
+{:index 182, :time 2431829576, :type :invoke, :process 5, :f :cas, :value [0 [3 1]]}
+{:index 183, :time 2441268979, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 184, :time 2480091012, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 185, :time 2480248162, :type :fail, :process 4, :f :cas, :value [0 [2 4]], :error [:precondition-failed "precondition failed"]}
+{:index 186, :time 2480288027, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 187, :time 2509612201, :type :invoke, :process 4, :f :write, :value [0 4]}
+{:index 188, :time 2531206156, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 189, :time 2531444219, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 190, :time 2532155636, :type :fail, :process 3, :f :cas, :value [0 [3 2]], :error [:precondition-failed "precondition failed"]}
+{:index 191, :time 2544310026, :type :invoke, :process 3, :f :cas, :value [0 [0 3]]}
+{:index 192, :time 2583353325, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 193, :time 2583601943, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 194, :time 2584079512, :type :fail, :process 5, :f :cas, :value [0 [3 1]], :error [:precondition-failed "precondition failed"]}
+{:index 195, :time 2605280494, :type :invoke, :process 5, :f :cas, :value [0 [0 1]]}
+{:index 196, :time 2633003306, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 197, :time 2633210399, :type :ok, :process 4, :f :write, :value [0 4]}
+{:index 198, :time 2638233731, :type :invoke, :process 4, :f :write, :value [0 2]}
+{:index 199, :time 2668263013, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 200, :time 2682676148, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 201, :time 2683123427, :type :fail, :process 3, :f :cas, :value [0 [0 3]], :error [:precondition-failed "precondition failed"]}
+{:index 202, :time 2690772390, :type :invoke, :process 3, :f :cas, :value [0 [2 3]]}
+{:index 203, :time 2692696048, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 204, :time 2734090300, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 205, :time 2734279144, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 206, :time 2735692068, :type :fail, :process 5, :f :cas, :value [0 [0 1]], :error [:precondition-failed "precondition failed"]}
+{:index 207, :time 2773268742, :type :invoke, :process 5, :f :cas, :value [0 [2 3]]}
+{:index 208, :time 2783670710, :type :ok, :process 4, :f :write, :value [0 2]}
+{:index 209, :time 2784461604, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 210, :time 2793470902, :type :invoke, :process 4, :f :write, :value [0 4]}
+{:index 211, :time 2810519230, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 212, :time 2835264367, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 213, :time 2835430761, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 214, :time 2886588387, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 215, :time 2886896201, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 216, :time 2887287461, :type :fail, :process 5, :f :cas, :value [0 [2 3]], :error [:precondition-failed "precondition failed"]}
+{:index 217, :time 2890337550, :type :invoke, :process 5, :f :cas, :value [0 [2 2]]}
+
+{:index 218, :time 2936509011, :type :ok, :process 4, :f :write, :value [0 4]}
+{:index 219, :time 2936729668, :type :ok, :process 3, :f :cas, :value [0 [2 3]]}
+{:index 220, :time 2936795079, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 221, :time 2936854995, :type :invoke, :process 3, :f :cas, :value [0 [4 4]]}
+{:index 222, :time 2944893717, :type :invoke, :process 4, :f :cas, :value [0 [4 2]]}
+{:index 223, :time 2964799115, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 224, :time 2987459223, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 225, :time 2987622425, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 226, :time 3038137086, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 227, :time 3038295181, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 228, :time 3038904988, :type :fail, :process 5, :f :cas, :value [0 [2 2]], :error [:precondition-failed "precondition failed"]}
+{:index 229, :time 3046505541, :type :invoke, :process 5, :f :write, :value [0 2]}
+{:index 230, :time 3088613973, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 231, :time 3088766157, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 232, :time 3138494126, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 233, :time 3138589426, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 234, :time 3188172260, :type :ok, :process 4, :f :cas, :value [0 [4 2]]}
+{:index 235, :time 3188350313, :type :invoke, :process 4, :f :cas, :value [0 [0 4]]}
+{:index 236, :time 3188786920, :type :ok, :process 3, :f :cas, :value [0 [4 4]]}
+{:index 237, :time 3188822958, :type :ok, :process 2, :f :read, :value [0 2]}
+
+
+{:index 238, :time 3189805231, :type :ok, :process 5, :f :write, :value [0 2]}
+{:index 239, :time 3220223629, :type :invoke, :process 3, :f :cas, :value [0 [4 3]]}
+{:index 240, :time 3238656987, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 241, :time 3251261094, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 242, :time 3289046896, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 243, :time 3290203535, :type :invoke, :process 5, :f :write, :value [0 0]}
+{:index 244, :time 3290829335, :type :fail, :process 4, :f :cas, :value [0 [0 4]], :error [:precondition-failed "precondition failed"]}
+{:index 245, :time 3324355714, :type :invoke, :process 4, :f :write, :value [0 1]}
+{:index 246, :time 3337205567, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 247, :time 3339371825, :type :fail, :process 3, :f :cas, :value [0 [4 3]], :error [:precondition-failed "precondition failed"]}
+{:index 248, :time 3354172044, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 249, :time 3371798410, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 250, :time 3403600020, :type :ok, :process 5, :f :write, :value [0 0]}
+{:index 251, :time 3408483813, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 252, :time 3423547889, :type :invoke, :process 3, :f :write, :value [0 4]}
+{:index 253, :time 3448755999, :type :invoke, :process 5, :f :cas, :value [0 [4 0]]}
+{:index 254, :time 3453988587, :type :ok, :process 4, :f :write, :value [0 1]}
+{:index 255, :time 3454100245, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 256, :time 3468740688, :type :invoke, :process 4, :f :cas, :value [0 [4 2]]}
+{:index 257, :time 3503435790, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 258, :time 3504186449, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 259, :time 3523201384, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 260, :time 3526225869, :type :ok, :process 3, :f :write, :value [0 4]}
+{:index 261, :time 3542299451, :type :invoke, :process 3, :f :cas, :value [0 [1 3]]}
+{:index 262, :time 3554936403, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 263, :time 3555093557, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 264, :time 3605936535, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 265, :time 3606112214, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 266, :time 3627543469, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 267, :time 3627761321, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 268, :time 3654980286, :type :ok, :process 5, :f :cas, :value [0 [4 0]]}
+{:index 269, :time 3655047672, :type :invoke, :process 5, :f :cas, :value [0 [0 2]]}
+{:index 270, :time 3656957456, :type :fail, :process 3, :f :cas, :value [0 [1 3]], :error [:precondition-failed "precondition failed"]}
+{:index 271, :time 3666119616, :type :invoke, :process 3, :f :cas, :value [0 [3 3]]}
+{:index 272, :time 3677441020, :type :ok, :process 4, :f :cas, :value [0 [4 2]]}
+{:index 273, :time 3677952134, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 274, :time 3685525610, :type :invoke, :process 4, :f :write, :value [0 3]}
+{:index 275, :time 3722131199, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 276, :time 3727740993, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 277, :time 3735747868, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 278, :time 3756917410, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 279, :time 3757129540, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 280, :time 3779427199, :type :fail, :process 3, :f :cas, :value [0 [3 3]], :error [:precondition-failed "precondition failed"]}
+{:index 281, :time 3791018781, :type :invoke, :process 3, :f :cas, :value [0 [2 0]]}
+{:index 282, :time 3806906759, :type :ok, :process 4, :f :write, :value [0 3]}
+{:index 283, :time 3807079167, :type :invoke, :process 4, :f :write, :value [0 0]}
+{:index 284, :time 3829238261, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 285, :time 3829447927, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 286, :time 3857858875, :type :ok, :process 5, :f :cas, :value [0 [0 2]]}
+{:index 287, :time 3867051893, :type :invoke, :process 5, :f :cas, :value [0 [4 4]]}
+{:index 288, :time 3879777343, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 289, :time 3880341460, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 290, :time 3889446986, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 291, :time 3907444535, :type :fail, :process 3, :f :cas, :value [0 [2 0]], :error [:precondition-failed "precondition failed"]}
+{:index 292, :time 3913385096, :type :invoke, :process 3, :f :cas, :value [0 [3 4]]}
+{:index 293, :time 3931271179, :type :ok, :process 4, :f :write, :value [0 0]}
+{:index 294, :time 3938103617, :type :invoke, :process 4, :f :cas, :value [0 [1 4]]}
+{:index 295, :time 3957338414, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 296, :time 3958645143, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 297, :time 3982862063, :type :fail, :process 5, :f :cas, :value [0 [4 4]], :error [:precondition-failed "precondition failed"]}
+{:index 298, :time 3983030064, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 299, :time 3984887496, :type :invoke, :process 5, :f :cas, :value [0 [1 1]]}
+{:index 300, :time 4007930925, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 301, :time 4008127854, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 302, :time 4034671420, :type :fail, :process 3, :f :cas, :value [0 [3 4]], :error [:precondition-failed "precondition failed"]}
+{:index 303, :time 4034855030, :type :invoke, :process 3, :f :write, :value [0 4]}
+{:index 304, :time 4058618000, :type :fail, :process 4, :f :cas, :value [0 [1 4]], :error [:precondition-failed "precondition failed"]}
+{:index 305, :time 4058763734, :type :invoke, :process 4, :f :cas, :value [0 [0 0]]}
+{:index 306, :time 4085070242, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 307, :time 4085330495, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 308, :time 4110034316, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 309, :time 4110177463, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 310, :time 4110940141, :type :fail, :process 5, :f :cas, :value [0 [1 1]], :error [:precondition-failed "precondition failed"]}
+{:index 311, :time 4133147578, :type :invoke, :process 5, :f :write, :value [0 2]}
+{:index 312, :time 4135204823, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 313, :time 4138383768, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 314, :time 4161343771, :type :ok, :process 3, :f :write, :value [0 4]}
+{:index 315, :time 4162714432, :type :invoke, :process 3, :f :cas, :value [0 [4 1]]}
+{:index 316, :time 4186438160, :type :fail, :process 4, :f :cas, :value [0 [0 0]], :error [:precondition-failed "precondition failed"]}
+{:index 317, :time 4191543102, :type :invoke, :process 4, :f :cas, :value [0 [4 0]]}
+{:index 318, :time 4212404837, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 319, :time 4230232315, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 320, :time 4236344521, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 321, :time 4253111400, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 322, :time 4261517161, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 323, :time 4262121948, :type :ok, :process 5, :f :write, :value [0 2]}
+{:index 324, :time 4273086889, :type :invoke, :process 5, :f :cas, :value [0 [1 2]]}
+{:index 325, :time 4280383608, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 326, :time 4287734696, :type :fail, :process 3, :f :cas, :value [0 [4 1]], :error [:precondition-failed "precondition failed"]}
+{:index 327, :time 4313666086, :type :fail, :process 4, :f :cas, :value [0 [4 0]], :error [:precondition-failed "precondition failed"]}
+{:index 328, :time 4320961111, :type :invoke, :process 3, :f :cas, :value [0 [1 2]]}
+{:index 329, :time 4336760640, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 330, :time 4353211165, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 331, :time 4363795308, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 332, :time 4378695265, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 333, :time 4387092072, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 334, :time 4387894897, :type :fail, :process 5, :f :cas, :value [0 [1 2]], :error [:precondition-failed "precondition failed"]}
+{:index 335, :time 4407667535, :type :invoke, :process 4, :f :cas, :value [0 [1 1]]}
+{:index 336, :time 4418121078, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 337, :time 4419020038, :type :invoke, :process 5, :f :cas, :value [0 [0 0]]}
+{:index 338, :time 4437384508, :type :fail, :process 3, :f :cas, :value [0 [1 2]], :error [:precondition-failed "precondition failed"]}
+{:index 339, :time 4437448265, :type :invoke, :process 3, :f :cas, :value [0 [2 2]]}
+{:index 340, :time 4487488367, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 341, :time 4487667683, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 342, :time 4487752961, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 343, :time 4518802630, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 344, :time 4537135110, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 345, :time 4537740142, :type :fail, :process 4, :f :cas, :value [0 [1 1]], :error [:precondition-failed "precondition failed"]}
+{:index 346, :time 4537835504, :type :fail, :process 5, :f :cas, :value [0 [0 0]], :error [:precondition-failed "precondition failed"]}
+{:index 347, :time 4548566809, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 348, :time 4585007820, :type :invoke, :process 4, :f :cas, :value [0 [1 4]]}
+{:index 349, :time 4587229862, :type :invoke, :process 5, :f :cas, :value [0 [2 3]]}
+{:index 350, :time 4637375218, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 351, :time 4637529845, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 352, :time 4638550053, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 353, :time 4658899993, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 354, :time 4688036000, :type :ok, :process 3, :f :cas, :value [0 [2 2]]}
+{:index 355, :time 4688726785, :type :fail, :process 4, :f :cas, :value [0 [1 4]], :error [:precondition-failed "precondition failed"]}
+{:index 356, :time 4688810382, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 357, :time 4695536940, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 358, :time 4709715541, :type :invoke, :process 3, :f :cas, :value [0 [0 0]]}
+{:index 359, :time 4742520707, :type :invoke, :process 4, :f :cas, :value [0 [2 1]]}
+{:index 360, :time 4762440061, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 361, :time 4762571309, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 362, :time 4789855631, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 363, :time 4790003504, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 364, :time 4813573772, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 365, :time 4813811016, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 366, :time 4814611335, :type :fail, :process 3, :f :cas, :value [0 [0 0]], :error [:precondition-failed "precondition failed"]}
+{:index 367, :time 4839624274, :type :ok, :process 5, :f :cas, :value [0 [2 3]]}
+{:index 368, :time 4849365051, :type :invoke, :process 5, :f :write, :value [0 4]}
+{:index 369, :time 4864532366, :type :fail, :process 4, :f :cas, :value [0 [2 1]], :error [:precondition-failed "precondition failed"]}
+{:index 370, :time 4885221376, :type :invoke, :process 3, :f :cas, :value [0 [0 4]]}
+{:index 371, :time 4892508776, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 372, :time 4902774498, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 373, :time 4915451202, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 374, :time 4925748650, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 375, :time 4942999161, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 376, :time 4946745806, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 377, :time 4973218731, :type :invoke, :process 4, :f :cas, :value [0 [4 0]]}
+{:index 378, :time 4988051112, :type :fail, :process 3, :f :cas, :value [0 [0 4]], :error [:precondition-failed "precondition failed"]}
+{:index 379, :time 4993136532, :type :ok, :process 5, :f :write, :value [0 4]}
+{:index 380, :time 4997579775, :type :invoke, :process 3, :f :write, :value [0 4]}
+{:index 381, :time 5003204328, :type :invoke, :process 5, :f :cas, :value [0 [4 4]]}
+{:index 382, :time 5037989464, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 383, :time 5038123861, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 384, :time 5038179550, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 385, :time 5049434333, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 386, :time 5088061123, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 387, :time 5088182680, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 388, :time 5138171685, :type :ok, :process 3, :f :write, :value [0 4]}
+{:index 389, :time 5138310274, :type :invoke, :process 3, :f :cas, :value [0 [4 1]]}
+{:index 390, :time 5188447628, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 391, :time 5188584872, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 392, :time 5189182973, :type :ok, :process 4, :f :cas, :value [0 [4 0]]}
+{:index 393, :time 5189226554, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 394, :time 5201640009, :type :invoke, :process 4, :f :cas, :value [0 [1 2]]}
+{:index 395, :time 5210769233, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 396, :time 5238904325, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 397, :time 5239118535, :type :ok, :process 5, :f :cas, :value [0 [4 4]]}
+{:index 398, :time 5244262609, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 399, :time 5270555173, :type :invoke, :process 5, :f :cas, :value [0 [4 1]]}
+{:index 400, :time 5339103526, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 401, :time 5339171905, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 402, :time 5339379771, :type :fail, :process 4, :f :cas, :value [0 [1 2]], :error [:precondition-failed "precondition failed"]}
+{:index 403, :time 5340242852, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 404, :time 5356650179, :type :invoke, :process 4, :f :cas, :value [0 [4 1]]}
+{:index 405, :time 5390397367, :type :ok, :process 3, :f :cas, :value [0 [4 1]]}
+{:index 406, :time 5390554729, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 407, :time 5390641528, :type :fail, :process 5, :f :cas, :value [0 [4 1]], :error [:precondition-failed "precondition failed"]}
+{:index 408, :time 5392351329, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 409, :time 5400499317, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 410, :time 5439770776, :type :invoke, :process 5, :f :cas, :value [0 [2 0]]}
+{:index 411, :time 5441065889, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 412, :time 5478332117, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 413, :time 5491889689, :type :fail, :process 4, :f :cas, :value [0 [4 1]], :error [:precondition-failed "precondition failed"]}
+{:index 414, :time 5500264232, :type :invoke, :process 3, :f :cas, :value [0 [3 3]]}
+{:index 415, :time 5503292361, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 416, :time 5510709789, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 417, :time 5541807066, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 418, :time 5541874810, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 419, :time 5548837060, :type :invoke, :process 4, :f :cas, :value [0 [2 2]]}
+{:index 420, :time 5552658642, :type :fail, :process 5, :f :cas, :value [0 [2 0]], :error [:precondition-failed "precondition failed"]}
+{:index 421, :time 5553273798, :type :invoke, :process 5, :f :write, :value [0 0]}
+{:index 422, :time 5592763489, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 423, :time 5592937345, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 424, :time 5604081974, :type :fail, :process 3, :f :cas, :value [0 [3 3]], :error [:precondition-failed "precondition failed"]}
+{:index 425, :time 5616769458, :type :invoke, :process 3, :f :cas, :value [0 [3 0]]}
+{:index 426, :time 5642702452, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 427, :time 5642837931, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 428, :time 5654192758, :type :fail, :process 4, :f :cas, :value [0 [2 2]], :error [:precondition-failed "precondition failed"]}
+{:index 429, :time 5655026580, :type :invoke, :process 4, :f :write, :value [0 0]}
+{:index 430, :time 5693372161, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 431, :time 5693522155, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 432, :time 5693914814, :type :ok, :process 5, :f :write, :value [0 0]}
+{:index 433, :time 5704680275, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 434, :time 5706163156, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 435, :time 5725785593, :type :invoke, :process 5, :f :cas, :value [0 [3 0]]}
+{:index 436, :time 5744807934, :type :fail, :process 3, :f :cas, :value [0 [3 0]], :error [:precondition-failed "precondition failed"]}
+{:index 437, :time 5754369664, :type :invoke, :process 3, :f :cas, :value [0 [2 0]]}
+{:index 438, :time 5754814092, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 439, :time 5757263268, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 440, :time 5795296679, :type :ok, :process 4, :f :write, :value [0 0]}
+{:index 441, :time 5795453150, :type :invoke, :process 4, :f :cas, :value [0 [4 2]]}
+{:index 442, :time 5804794639, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 443, :time 5829866241, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 444, :time 5845197753, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 445, :time 5845966981, :type :fail, :process 5, :f :cas, :value [0 [3 0]], :error [:precondition-failed "precondition failed"]}
+{:index 446, :time 5854799148, :type :invoke, :process 5, :f :cas, :value [0 [2 2]]}
+{:index 447, :time 5856007591, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 448, :time 5894740815, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 449, :time 5894823924, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 450, :time 5895071545, :type :fail, :process 3, :f :cas, :value [0 [2 0]], :error [:precondition-failed "precondition failed"]}
+{:index 451, :time 5929920454, :type :invoke, :process 3, :f :write, :value [0 1]}
+{:index 452, :time 5945495274, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 453, :time 5946606329, :type :fail, :process 4, :f :cas, :value [0 [4 2]], :error [:precondition-failed "precondition failed"]}
+{:index 454, :time 5950360164, :type :invoke, :process 4, :f :write, :value [0 4]}
+{:index 455, :time 5966218337, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 456, :time 5997237385, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 457, :time 5997409502, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 458, :time 5997478106, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 459, :time 5998033747, :type :fail, :process 5, :f :cas, :value [0 [2 2]], :error [:precondition-failed "precondition failed"]}
+{:index 460, :time 6032253041, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 461, :time 6047267925, :type :ok, :process 3, :f :write, :value [0 1]}
+{:index 462, :time 6054444778, :type :invoke, :process 3, :f :cas, :value [0 [2 2]]}
+{:index 463, :time 6069908982, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 464, :time 6076593737, :type :invoke, :process 5, :f :cas, :value [0 [2 0]]}
+{:index 465, :time 6098218569, :type :ok, :process 4, :f :write, :value [0 4]}
+{:index 466, :time 6107019904, :type :invoke, :process 4, :f :write, :value [0 3]}
+{:index 467, :time 6120489663, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 468, :time 6139010510, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 469, :time 6148598874, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 470, :time 6163663606, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 471, :time 6170749398, :type :fail, :process 3, :f :cas, :value [0 [2 2]], :error [:precondition-failed "precondition failed"]}
+{:index 472, :time 6171147017, :type :invoke, :process 3, :f :cas, :value [0 [2 1]]}
+{:index 473, :time 6184109285, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 474, :time 6220557029, :type :ok, :process 4, :f :write, :value [0 3]}
+{:index 475, :time 6220696195, :type :invoke, :process 4, :f :write, :value [0 2]}
+{:index 476, :time 6221060811, :type :fail, :process 5, :f :cas, :value [0 [2 0]], :error [:precondition-failed "precondition failed"]}
+{:index 477, :time 6256389054, :type :invoke, :process 5, :f :cas, :value [0 [2 0]]}
+{:index 478, :time 6270962299, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 479, :time 6271131261, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 480, :time 6271232973, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 481, :time 6299072467, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 482, :time 6322332528, :type :fail, :process 3, :f :cas, :value [0 [2 1]], :error [:precondition-failed "precondition failed"]}
+{:index 483, :time 6322898972, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 484, :time 6333464097, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 485, :time 6365555517, :type :invoke, :process 3, :f :cas, :value [0 [2 3]]}
+{:index 486, :time 6371912295, :type :ok, :process 4, :f :write, :value [0 2]}
+{:index 487, :time 6374011944, :type :invoke, :process 4, :f :cas, :value [0 [1 0]]}
+{:index 488, :time 6421591338, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 489, :time 6421686497, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 490, :time 6423923225, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 491, :time 6448152505, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 492, :time 6471359684, :type :ok, :process 5, :f :cas, :value [0 [2 0]]}
+{:index 493, :time 6471429811, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 494, :time 6471462090, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 495, :time 6471696455, :type :fail, :process 3, :f :cas, :value [0 [2 3]], :error [:precondition-failed "precondition failed"]}
+{:index 496, :time 6474770090, :type :invoke, :process 5, :f :cas, :value [0 [1 4]]}
+{:index 497, :time 6477122374, :type :invoke, :process 3, :f :cas, :value [0 [2 3]]}
+{:index 498, :time 6521893902, :type :fail, :process 4, :f :cas, :value [0 [1 0]], :error [:precondition-failed "precondition failed"]}
+{:index 499, :time 6522005994, :type :invoke, :process 4, :f :cas, :value [0 [3 2]]}
+{:index 500, :time 6523547966, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 501, :time 6523746968, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 502, :time 6572049095, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 503, :time 6572212052, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 504, :time 6573458304, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 505, :time 6603351775, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 506, :time 6623057751, :type :fail, :process 5, :f :cas, :value [0 [1 4]], :error [:precondition-failed "precondition failed"]}
+{:index 507, :time 6624425384, :type :invoke, :process 5, :f :write, :value [0 3]}
+{:index 508, :time 6624868086, :type :fail, :process 4, :f :cas, :value [0 [3 2]], :error [:precondition-failed "precondition failed"]}
+{:index 509, :time 6624916134, :type :fail, :process 3, :f :cas, :value [0 [2 3]], :error [:precondition-failed "precondition failed"]}
+{:index 510, :time 6656766125, :type :invoke, :process 3, :f :cas, :value [0 [2 0]]}
+{:index 511, :time 6673201523, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 512, :time 6674597920, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 513, :time 6674903023, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 514, :time 6675258233, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 515, :time 6715126795, :type :invoke, :process 4, :f :cas, :value [0 [0 1]]}
+{:index 516, :time 6722803192, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 517, :time 6722959297, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 518, :time 6725937350, :type :ok, :process 5, :f :write, :value [0 3]}
+{:index 519, :time 6727934914, :type :invoke, :process 5, :f :write, :value [0 0]}
+{:index 520, :time 6774291632, :type :fail, :process 3, :f :cas, :value [0 [2 0]], :error [:precondition-failed "precondition failed"]}
+{:index 521, :time 6774401654, :type :invoke, :process 3, :f :write, :value [0 1]}
+{:index 522, :time 6776730152, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 523, :time 6776845927, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 524, :time 6777934383, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 525, :time 6785182926, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 526, :time 6823957485, :type :fail, :process 4, :f :cas, :value [0 [0 1]], :error [:precondition-failed "precondition failed"]}
+{:index 527, :time 6824034407, :type :invoke, :process 4, :f :cas, :value [0 [3 0]]}
+{:index 528, :time 6826126568, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 529, :time 6839199981, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 530, :time 6875442194, :type :ok, :process 5, :f :write, :value [0 0]}
+{:index 531, :time 6875554911, :type :invoke, :process 5, :f :cas, :value [0 [2 0]]}
+{:index 532, :time 6877062819, :type :ok, :process 3, :f :write, :value [0 1]}
+{:index 533, :time 6879326595, :type :invoke, :process 3, :f :write, :value [0 2]}
+{:index 534, :time 6924215344, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 535, :time 6924363987, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 536, :time 6924855414, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 537, :time 6928569405, :type :fail, :process 4, :f :cas, :value [0 [3 0]], :error [:precondition-failed "precondition failed"]}
+{:index 538, :time 6956872089, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 539, :time 6959870470, :type :invoke, :process 4, :f :cas, :value [0 [1 0]]}
+{:index 540, :time 6976195952, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 541, :time 6976278588, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 542, :time 7025411227, :type :ok, :process 3, :f :write, :value [0 2]}
+{:index 543, :time 7025509122, :type :invoke, :process 3, :f :write, :value [0 3]}
+{:index 544, :time 7028279176, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 545, :time 7041730843, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 546, :time 7076711186, :type :fail, :process 4, :f :cas, :value [0 [1 0]], :error [:precondition-failed "precondition failed"]}
+{:index 547, :time 7076865158, :type :invoke, :process 4, :f :cas, :value [0 [4 2]]}
+{:index 548, :time 7078964805, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 549, :time 7079707607, :type :ok, :process 5, :f :cas, :value [0 [2 0]]}
+{:index 550, :time 7080107374, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 551, :time 7099811983, :type :invoke, :process 5, :f :cas, :value [0 [1 1]]}
+{:index 552, :time 7130676154, :type :ok, :process 3, :f :write, :value [0 3]}
+{:index 553, :time 7133793883, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 554, :time 7170212716, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 555, :time 7174871562, :type :invoke, :process 3, :f :write, :value [0 4]}
+{:index 556, :time 7176317794, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 557, :time 7181398218, :type :fail, :process 4, :f :cas, :value [0 [4 2]], :error [:precondition-failed "precondition failed"]}
+{:index 558, :time 7183946883, :type :invoke, :process 4, :f :write, :value [0 2]}
+{:index 559, :time 7190676740, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 560, :time 7228330160, :type :fail, :process 5, :f :cas, :value [0 [1 1]], :error [:precondition-failed "precondition failed"]}
+{:index 561, :time 7228479216, :type :invoke, :process 5, :f :write, :value [0 0]}
+{:index 562, :time 7274266639, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 563, :time 7274387427, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 564, :time 7279038151, :type :ok, :process 3, :f :write, :value [0 4]}
+{:index 565, :time 7279122471, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 566, :time 7306827151, :type :invoke, :process 3, :f :cas, :value [0 [2 1]]}
+{:index 567, :time 7324324292, :type :ok, :process 4, :f :write, :value [0 2]}
+{:index 568, :time 7324458024, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 569, :time 7340197046, :type :invoke, :process 4, :f :cas, :value [0 [2 4]]}
+{:index 570, :time 7375747759, :type :ok, :process 5, :f :write, :value [0 0]}
+{:index 571, :time 7376779884, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 572, :time 7377538246, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 573, :time 7395050208, :type :invoke, :process 5, :f :cas, :value [0 [0 1]]}
+{:index 574, :time 7426959627, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 575, :time 7427450148, :type :fail, :process 3, :f :cas, :value [0 [2 1]], :error [:precondition-failed "precondition failed"]}
+{:index 576, :time 7430156600, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 577, :time 7457485909, :type :invoke, :process 3, :f :write, :value [0 4]}
+{:index 578, :time 7478399217, :type :fail, :process 4, :f :cas, :value [0 [2 4]], :error [:precondition-failed "precondition failed"]}
+{:index 579, :time 7488734937, :type :invoke, :process 4, :f :cas, :value [0 [3 0]]}
+{:index 580, :time 7527801335, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 581, :time 7527961091, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 582, :time 7578274209, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 583, :time 7578403116, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 584, :time 7578434861, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 585, :time 7578747680, :type :ok, :process 3, :f :write, :value [0 4]}
+{:index 586, :time 7582458188, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 587, :time 7610642349, :type :invoke, :process 3, :f :cas, :value [0 [2 2]]}
+{:index 588, :time 7628812764, :type :ok, :process 5, :f :cas, :value [0 [0 1]]}
+{:index 589, :time 7628932752, :type :invoke, :process 5, :f :cas, :value [0 [1 4]]}
+{:index 590, :time 7629622049, :type :fail, :process 4, :f :cas, :value [0 [3 0]], :error [:precondition-failed "precondition failed"]}
+{:index 591, :time 7649208948, :type :invoke, :process 4, :f :write, :value [0 4]}
+{:index 592, :time 7679688080, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 593, :time 7679837238, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 594, :time 7715895080, :type :fail, :process 3, :f :cas, :value [0 [2 2]], :error [:precondition-failed "precondition failed"]}
+{:index 595, :time 7717442996, :type :invoke, :process 3, :f :write, :value [0 2]}
+{:index 596, :time 7730117020, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 597, :time 7730233007, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 598, :time 7747637816, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 599, :time 7764822356, :type :ok, :process 4, :f :write, :value [0 4]}
+{:index 600, :time 7766254078, :type :fail, :process 5, :f :cas, :value [0 [1 4]], :error [:precondition-failed "precondition failed"]}
+{:index 601, :time 7776471156, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 602, :time 7812799567, :type :invoke, :process 4, :f :write, :value [0 1]}
+{:index 603, :time 7816094695, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 604, :time 7820585804, :type :ok, :process 3, :f :write, :value [0 2]}
+{:index 605, :time 7846189925, :type :invoke, :process 3, :f :cas, :value [0 [4 1]]}
+{:index 606, :time 7865771658, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 607, :time 7875677208, :type :invoke, :process 5, :f :write, :value [0 3]}
+{:index 608, :time 7901013891, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 609, :time 7915788457, :type :ok, :process 4, :f :write, :value [0 1]}
+{:index 610, :time 7916044478, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 611, :time 7916162936, :type :invoke, :process 4, :f :cas, :value [0 [1 2]]}
+{:index 612, :time 7929288622, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 613, :time 7931659871, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 614, :time 7968357949, :type :fail, :process 3, :f :cas, :value [0 [4 1]], :error [:precondition-failed "precondition failed"]}
+{:index 615, :time 7968470731, :type :invoke, :process 3, :f :cas, :value [0 [2 1]]}
+{:index 616, :time 8004210765, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 617, :time 8004327029, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 618, :time 8017406862, :type :ok, :process 5, :f :write, :value [0 3]}
+{:index 619, :time 8042644914, :type :invoke, :process 5, :f :write, :value [0 3]}
+{:index 620, :time 8054457169, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 621, :time 8054585211, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 622, :time 8054913807, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 623, :time 8054937850, :type :fail, :process 4, :f :cas, :value [0 [1 2]], :error [:precondition-failed "precondition failed"]}
+{:index 624, :time 8082422395, :type :invoke, :process 4, :f :cas, :value [0 [0 1]]}
+{:index 625, :time 8102440008, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 626, :time 8104816802, :type :fail, :process 3, :f :cas, :value [0 [2 1]], :error [:precondition-failed "precondition failed"]}
+{:index 627, :time 8106856169, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 628, :time 8135976239, :type :invoke, :process 3, :f :cas, :value [0 [3 2]]}
+{:index 629, :time 8152897514, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 630, :time 8155700361, :type :ok, :process 5, :f :write, :value [0 3]}
+{:index 631, :time 8156229598, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 632, :time 8168194535, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 633, :time 8176347351, :type :invoke, :process 5, :f :write, :value [0 1]}
+{:index 634, :time 8206536241, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 635, :time 8206657455, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 636, :time 8207583024, :type :fail, :process 4, :f :cas, :value [0 [0 1]], :error [:precondition-failed "precondition failed"]}
+{:index 637, :time 8229419283, :type :invoke, :process 4, :f :cas, :value [0 [1 1]]}
+{:index 638, :time 8256797865, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 639, :time 8256934014, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 640, :time 8307156235, :type :ok, :process 5, :f :write, :value [0 1]}
+{:index 641, :time 8307287289, :type :invoke, :process 5, :f :cas, :value [0 [4 3]]}
+{:index 642, :time 8308354930, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 643, :time 8325321150, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 644, :time 8357174171, :type :ok, :process 3, :f :cas, :value [0 [3 2]]}
+{:index 645, :time 8357274900, :type :invoke, :process 3, :f :write, :value [0 0]}
+{:index 646, :time 8358006705, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 647, :time 8396134074, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 648, :time 8407434936, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 649, :time 8424795829, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 650, :time 8457908139, :type :ok, :process 4, :f :cas, :value [0 [1 1]]}
+{:index 651, :time 8458020518, :type :invoke, :process 4, :f :cas, :value [0 [3 3]]}
+{:index 652, :time 8458327761, :type :fail, :process 5, :f :cas, :value [0 [4 3]], :error [:precondition-failed "precondition failed"]}
+{:index 653, :time 8458906013, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 654, :time 8462907017, :type :invoke, :process 5, :f :cas, :value [0 [1 0]]}
+{:index 655, :time 8488731213, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 656, :time 8507483444, :type :ok, :process 3, :f :write, :value [0 0]}
+{:index 657, :time 8507527877, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 658, :time 8507541114, :type :invoke, :process 3, :f :cas, :value [0 [4 2]]}
+{:index 659, :time 8507813865, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 660, :time 8558119422, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 661, :time 8558254905, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 662, :time 8608988870, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 663, :time 8609139607, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 664, :time 8609546188, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 665, :time 8609926605, :type :fail, :process 4, :f :cas, :value [0 [3 3]], :error [:precondition-failed "precondition failed"]}
+{:index 666, :time 8628533120, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 667, :time 8635640959, :type :invoke, :process 4, :f :cas, :value [0 [2 1]]}
+{:index 668, :time 8659360674, :type :fail, :process 3, :f :cas, :value [0 [4 2]], :error [:precondition-failed "precondition failed"]}
+{:index 669, :time 8660661892, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 670, :time 8673213465, :type :invoke, :process 3, :f :write, :value [0 1]}
+{:index 671, :time 8701095083, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 672, :time 8708569517, :type :ok, :process 5, :f :cas, :value [0 [1 0]]}
+{:index 673, :time 8732274364, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 674, :time 8733508245, :type :invoke, :process 5, :f :cas, :value [0 [1 4]]}
+{:index 675, :time 8760329907, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 676, :time 8761038224, :type :fail, :process 4, :f :cas, :value [0 [2 1]], :error [:precondition-failed "precondition failed"]}
+{:index 677, :time 8763827193, :type :invoke, :process 4, :f :write, :value [0 0]}
+{:index 678, :time 8782013697, :type :ok, :process 3, :f :write, :value [0 1]}
+{:index 679, :time 8785485315, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 680, :time 8803919656, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 681, :time 8809125580, :type :invoke, :process 3, :f :cas, :value [0 [0 1]]}
+{:index 682, :time 8810207425, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 683, :time 8821237580, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 684, :time 8906921883, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 685, :time 8907068576, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 686, :time 8911124241, :type :ok, :process 4, :f :write, :value [0 0]}
+{:index 687, :time 8911226800, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 688, :time 8915680561, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 689, :time 8924625195, :type :invoke, :process 4, :f :cas, :value [0 [4 1]]}
+{:index 690, :time 8957519699, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 691, :time 8957597619, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 692, :time 8960669887, :type :ok, :process 5, :f :cas, :value [0 [1 4]]}
+{:index 693, :time 8995836318, :type :invoke, :process 5, :f :cas, :value [0 [4 4]]}
+{:index 694, :time 9009029189, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 695, :time 9017661179, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 696, :time 9057848764, :type :ok, :process 3, :f :cas, :value [0 [0 1]]}
+{:index 697, :time 9057963151, :type :invoke, :process 3, :f :cas, :value [0 [3 3]]}
+{:index 698, :time 9060122454, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 699, :time 9060452555, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 700, :time 9060714945, :type :fail, :process 4, :f :cas, :value [0 [4 1]], :error [:precondition-failed "precondition failed"]}
+{:index 701, :time 9077961874, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 702, :time 9109706370, :type :fail, :process 5, :f :cas, :value [0 [4 4]], :error [:precondition-failed "precondition failed"]}
+{:index 703, :time 9113468452, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 704, :time 9120532746, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 705, :time 9136088890, :type :invoke, :process 4, :f :write, :value [0 3]}
+{:index 706, :time 9161869948, :type :fail, :process 3, :f :cas, :value [0 [3 3]], :error [:precondition-failed "precondition failed"]}
+{:index 707, :time 9168460534, :type :invoke, :process 5, :f :cas, :value [0 [3 4]]}
+{:index 708, :time 9174244997, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 709, :time 9181888541, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 710, :time 9195118611, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 711, :time 9230253941, :type :invoke, :process 3, :f :cas, :value [0 [0 0]]}
+{:index 712, :time 9231914140, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 713, :time 9239239940, :type :ok, :process 4, :f :write, :value [0 3]}
+{:index 714, :time 9252691068, :type :invoke, :process 4, :f :cas, :value [0 [3 3]]}
+{:index 715, :time 9283350622, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 716, :time 9288247613, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 717, :time 9289870713, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 718, :time 9334032897, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 719, :time 9334169067, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 720, :time 9334833783, :type :fail, :process 3, :f :cas, :value [0 [0 0]], :error [:precondition-failed "precondition failed"]}
+{:index 721, :time 9350147451, :type :invoke, :process 3, :f :write, :value [0 0]}
+{:index 722, :time 9384073197, :type :ok, :process 5, :f :cas, :value [0 [3 4]]}
+{:index 723, :time 9384241331, :type :invoke, :process 5, :f :cas, :value [0 [2 3]]}
+{:index 724, :time 9384778561, :type :fail, :process 4, :f :cas, :value [0 [3 3]], :error [:precondition-failed "precondition failed"]}
+{:index 725, :time 9385410940, :type :invoke, :process 4, :f :cas, :value [0 [0 2]]}
+{:index 726, :time 9434526991, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 727, :time 9434876352, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 728, :time 9435008036, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 729, :time 9447755957, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 730, :time 9485898082, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 731, :time 9486055554, :type :ok, :process 3, :f :write, :value [0 0]}
+{:index 732, :time 9486092131, :type :invoke, :process 3, :f :cas, :value [0 [4 2]]}
+{:index 733, :time 9499284580, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 734, :time 9536311370, :type :fail, :process 5, :f :cas, :value [0 [2 3]], :error [:precondition-failed "precondition failed"]}
+{:index 735, :time 9536390240, :type :invoke, :process 5, :f :write, :value [0 4]}
+{:index 736, :time 9586187009, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 737, :time 9586292756, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 738, :time 9586311528, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 739, :time 9615303866, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 740, :time 9636984496, :type :ok, :process 4, :f :cas, :value [0 [0 2]]}
+{:index 741, :time 9637137432, :type :invoke, :process 4, :f :write, :value [0 2]}
+{:index 742, :time 9637546992, :type :fail, :process 3, :f :cas, :value [0 [4 2]], :error [:precondition-failed "precondition failed"]}
+{:index 743, :time 9637589333, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 744, :time 9637646824, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 745, :time 9654349109, :type :invoke, :process 3, :f :cas, :value [0 [0 3]]}
+{:index 746, :time 9686706527, :type :ok, :process 5, :f :write, :value [0 4]}
+{:index 747, :time 9686773037, :type :invoke, :process 5, :f :cas, :value [0 [2 3]]}
+{:index 748, :time 9718590683, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 749, :time 9718765803, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 750, :time 9738070244, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 751, :time 9748729875, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 752, :time 9768388291, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 753, :time 9768516406, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 754, :time 9768976602, :type :fail, :process 3, :f :cas, :value [0 [0 3]], :error [:precondition-failed "precondition failed"]}
+{:index 755, :time 9769264970, :type :ok, :process 4, :f :write, :value [0 2]}
+{:index 756, :time 9780548867, :type :invoke, :process 3, :f :cas, :value [0 [1 2]]}
+{:index 757, :time 9814211822, :type :invoke, :process 4, :f :write, :value [0 1]}
+{:index 758, :time 9820600583, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 759, :time 9820739310, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 760, :time 9870289728, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 761, :time 9870442777, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 762, :time 9870889402, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 763, :time 9885427292, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 764, :time 9919590419, :type :ok, :process 5, :f :cas, :value [0 [2 3]]}
+{:index 765, :time 9919699343, :type :invoke, :process 5, :f :write, :value [0 1]}
+{:index 766, :time 9920581197, :type :fail, :process 3, :f :cas, :value [0 [1 2]], :error [:precondition-failed "precondition failed"]}
+{:index 767, :time 9920607838, :type :invoke, :process 3, :f :write, :value [0 3]}
+{:index 768, :time 9921310349, :type :ok, :process 4, :f :write, :value [0 1]}
+{:index 769, :time 9941082693, :type :invoke, :process 4, :f :cas, :value [0 [1 1]]}
+{:index 770, :time 9970061157, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 771, :time 9970164169, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 772, :time 10020332189, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 773, :time 10020488243, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 774, :time 10021091718, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 775, :time 10058612179, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 776, :time 10070338597, :type :ok, :process 3, :f :write, :value [0 3]}
+{:index 777, :time 10070676078, :type :ok, :process 5, :f :write, :value [0 1]}
+{:index 778, :time 10094614436, :type :invoke, :process 3, :f :cas, :value [0 [4 0]]}
+{:index 779, :time 10095255728, :type :invoke, :process 5, :f :cas, :value [0 [0 1]]}
+{:index 780, :time 10121151779, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 781, :time 10121217941, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 782, :time 10170679814, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 783, :time 10170768225, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 784, :time 10171052764, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 785, :time 10171086207, :type :ok, :process 4, :f :cas, :value [0 [1 1]]}
+{:index 786, :time 10175440254, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 787, :time 10193545376, :type :invoke, :process 4, :f :cas, :value [0 [0 2]]}
+{:index 788, :time 10221653906, :type :fail, :process 3, :f :cas, :value [0 [4 0]], :error [:precondition-failed "precondition failed"]}
+{:index 789, :time 10221709406, :type :fail, :process 5, :f :cas, :value [0 [0 1]], :error [:precondition-failed "precondition failed"]}
+{:index 790, :time 10221722293, :type :invoke, :process 5, :f :cas, :value [0 [0 2]]}
+{:index 791, :time 10242089762, :type :invoke, :process 3, :f :cas, :value [0 [2 2]]}
+{:index 792, :time 10271898012, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 793, :time 10271994593, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 794, :time 10321529639, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 795, :time 10321641383, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 796, :time 10321659460, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 797, :time 10322315143, :type :fail, :process 4, :f :cas, :value [0 [0 2]], :error [:precondition-failed "precondition failed"]}
+{:index 798, :time 10349688405, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 799, :time 10361279139, :type :invoke, :process 4, :f :cas, :value [0 [3 2]]}
+{:index 800, :time 10371977350, :type :fail, :process 3, :f :cas, :value [0 [2 2]], :error [:precondition-failed "precondition failed"]}
+{:index 801, :time 10372067614, :type :fail, :process 5, :f :cas, :value [0 [0 2]], :error [:precondition-failed "precondition failed"]}
+{:index 802, :time 10372082536, :type :invoke, :process 5, :f :write, :value [0 2]}
+{:index 803, :time 10396155794, :type :invoke, :process 3, :f :cas, :value [0 [2 1]]}
+{:index 804, :time 10422624852, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 805, :time 10422733634, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 806, :time 10472129129, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 807, :time 10472259160, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 808, :time 10472689753, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 809, :time 10473485283, :type :fail, :process 4, :f :cas, :value [0 [3 2]], :error [:precondition-failed "precondition failed"]}
+{:index 810, :time 10503406510, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 811, :time 10523326315, :type :ok, :process 5, :f :write, :value [0 2]}
+{:index 812, :time 10534725632, :type :invoke, :process 4, :f :cas, :value [0 [1 3]]}
+{:index 813, :time 10568000542, :type :invoke, :process 5, :f :cas, :value [0 [3 1]]}
+{:index 814, :time 10573264518, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 815, :time 10573346520, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 816, :time 10623370487, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 817, :time 10623504120, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 818, :time 10623882516, :type :ok, :process 3, :f :cas, :value [0 [2 1]]}
+{:index 819, :time 10624173682, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 820, :time 10663017364, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 821, :time 10672347295, :type :invoke, :process 3, :f :cas, :value [0 [1 0]]}
+{:index 822, :time 10674685389, :type :fail, :process 5, :f :cas, :value [0 [3 1]], :error [:precondition-failed "precondition failed"]}
+{:index 823, :time 10690705903, :type :invoke, :process 5, :f :cas, :value [0 [1 1]]}
+{:index 824, :time 10724579861, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 825, :time 10724706793, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 826, :time 10774720927, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 827, :time 10774892625, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 828, :time 10775253048, :type :ok, :process 4, :f :cas, :value [0 [1 3]]}
+{:index 829, :time 10775288556, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 830, :time 10776864820, :type :fail, :process 3, :f :cas, :value [0 [1 0]], :error [:precondition-failed "precondition failed"]}
+{:index 831, :time 10809873601, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 832, :time 10825692887, :type :fail, :process 5, :f :cas, :value [0 [1 1]], :error [:precondition-failed "precondition failed"]}
+{:index 833, :time 10826353326, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 834, :time 10849303248, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 835, :time 10858214722, :type :invoke, :process 3, :f :cas, :value [0 [4 3]]}
+{:index 836, :time 10876836155, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 837, :time 10897470695, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 838, :time 10900444210, :type :invoke, :process 4, :f :cas, :value [0 [4 3]]}
+{:index 839, :time 10922607033, :type :invoke, :process 5, :f :cas, :value [0 [1 1]]}
+{:index 840, :time 10926975240, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 841, :time 10927077165, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 842, :time 10977418066, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 843, :time 10977577903, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 844, :time 10979098370, :type :fail, :process 3, :f :cas, :value [0 [4 3]], :error [:precondition-failed "precondition failed"]}
+{:index 845, :time 10983470245, :type :invoke, :process 3, :f :cas, :value [0 [2 4]]}
+{:index 846, :time 11027791627, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 847, :time 11027907280, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 848, :time 11028907527, :type :fail, :process 4, :f :cas, :value [0 [4 3]], :error [:precondition-failed "precondition failed"]}
+{:index 849, :time 11029165643, :type :fail, :process 5, :f :cas, :value [0 [1 1]], :error [:precondition-failed "precondition failed"]}
+{:index 850, :time 11055558067, :type :invoke, :process 4, :f :cas, :value [0 [0 3]]}
+{:index 851, :time 11059439995, :type :invoke, :process 5, :f :write, :value [0 2]}
+{:index 852, :time 11079761272, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 853, :time 11079922979, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 854, :time 11128166190, :type :fail, :process 3, :f :cas, :value [0 [2 4]], :error [:precondition-failed "precondition failed"]}
+{:index 855, :time 11128224204, :type :invoke, :process 3, :f :write, :value [0 0]}
+{:index 856, :time 11129216069, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 857, :time 11129861631, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 858, :time 11160258374, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 859, :time 11179356557, :type :fail, :process 4, :f :cas, :value [0 [0 3]], :error [:precondition-failed "precondition failed"]}
+{:index 860, :time 11179494389, :type :ok, :process 5, :f :write, :value [0 2]}
+{:index 861, :time 11196864738, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 862, :time 11225444113, :type :invoke, :process 4, :f :cas, :value [0 [3 2]]}
+{:index 863, :time 11229271058, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 864, :time 11230573332, :type :ok, :process 3, :f :write, :value [0 0]}
+{:index 865, :time 11233904174, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 866, :time 11240951648, :type :invoke, :process 3, :f :write, :value [0 0]}
+{:index 867, :time 11256279500, :type :invoke, :process 5, :f :cas, :value [0 [0 3]]}
+{:index 868, :time 11280244326, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 869, :time 11280353254, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 870, :time 11330127692, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 871, :time 11330236752, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 872, :time 11330709217, :type :fail, :process 4, :f :cas, :value [0 [3 2]], :error [:precondition-failed "precondition failed"]}
+{:index 873, :time 11359624503, :type :invoke, :process 4, :f :cas, :value [0 [3 2]]}
+{:index 874, :time 11380565003, :type :ok, :process 3, :f :write, :value [0 0]}
+{:index 875, :time 11380693443, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 876, :time 11380725204, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 877, :time 11406778676, :type :invoke, :process 3, :f :write, :value [0 4]}
+{:index 878, :time 11431483639, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 879, :time 11444246274, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 880, :time 11480323876, :type :ok, :process 5, :f :cas, :value [0 [0 3]]}
+{:index 881, :time 11480375900, :type :invoke, :process 5, :f :cas, :value [0 [2 2]]}
+{:index 882, :time 11481548098, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 883, :time 11512059841, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 884, :time 11531452977, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 885, :time 11532041807, :type :ok, :process 3, :f :write, :value [0 4]}
+{:index 886, :time 11546268800, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 887, :time 11574819661, :type :invoke, :process 3, :f :cas, :value [0 [1 3]]}
+{:index 888, :time 11581645300, :type :ok, :process 4, :f :cas, :value [0 [3 2]]}
+{:index 889, :time 11582952255, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 890, :time 11615155924, :type :invoke, :process 4, :f :cas, :value [0 [4 2]]}
+{:index 891, :time 11632919042, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 892, :time 11649793685, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 893, :time 11657486188, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 894, :time 11683282957, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 895, :time 11683440770, :type :ok, :process 5, :f :cas, :value [0 [2 2]]}
+{:index 896, :time 11683489984, :type :invoke, :process 5, :f :write, :value [0 0]}
+{:index 897, :time 11684050210, :type :fail, :process 3, :f :cas, :value [0 [1 3]], :error [:precondition-failed "precondition failed"]}
+{:index 898, :time 11716680098, :type :invoke, :process 3, :f :cas, :value [0 [1 4]]}
+{:index 899, :time 11721701581, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 900, :time 11735647095, :type :fail, :process 4, :f :cas, :value [0 [4 2]], :error [:precondition-failed "precondition failed"]}
+{:index 901, :time 11759698158, :type :invoke, :process 4, :f :write, :value [0 1]}
+{:index 902, :time 11783811007, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 903, :time 11783884916, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 904, :time 11783909537, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 905, :time 11784207551, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 906, :time 11834818766, :type :ok, :process 5, :f :write, :value [0 0]}
+{:index 907, :time 11834914489, :type :invoke, :process 5, :f :write, :value [0 0]}
+{:index 908, :time 11835657406, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 909, :time 11839738038, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 910, :time 11885818913, :type :ok, :process 4, :f :write, :value [0 1]}
+{:index 911, :time 11885959087, :type :invoke, :process 4, :f :cas, :value [0 [3 0]]}
+{:index 912, :time 11935777327, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 913, :time 11935888558, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 914, :time 11936207611, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 915, :time 11936551876, :type :ok, :process 3, :f :cas, :value [0 [1 4]]}
+{:index 916, :time 11960665174, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 917, :time 11967491976, :type :invoke, :process 3, :f :cas, :value [0 [4 3]]}
+{:index 918, :time 11986345595, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 919, :time 11986464808, :type :ok, :process 5, :f :write, :value [0 0]}
+{:index 920, :time 11986496551, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 921, :time 12022521604, :type :invoke, :process 5, :f :write, :value [0 3]}
+{:index 922, :time 12037949384, :type :fail, :process 4, :f :cas, :value [0 [3 0]], :error [:precondition-failed "precondition failed"]}
+{:index 923, :time 12059757430, :type :invoke, :process 4, :f :cas, :value [0 [2 3]]}
+{:index 924, :time 12087017727, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 925, :time 12087615234, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 926, :time 12088196836, :type :fail, :process 3, :f :cas, :value [0 [4 3]], :error [:precondition-failed "precondition failed"]}
+{:index 927, :time 12091343847, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 928, :time 12108139270, :type :invoke, :process 3, :f :write, :value [0 3]}
+{:index 929, :time 12114729196, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 930, :time 12137461722, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 931, :time 12137511265, :type :ok, :process 5, :f :write, :value [0 3]}
+{:index 932, :time 12152724399, :type :invoke, :process 5, :f :cas, :value [0 [1 0]]}
+{:index 933, :time 12184150933, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 934, :time 12188481763, :type :fail, :process 4, :f :cas, :value [0 [2 3]], :error [:precondition-failed "precondition failed"]}
+{:index 935, :time 12188567795, :type :invoke, :process 4, :f :write, :value [0 1]}
+{:index 936, :time 12237771343, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 937, :time 12237905511, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 938, :time 12237950206, :type :ok, :process 3, :f :write, :value [0 3]}
+{:index 939, :time 12237977976, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 940, :time 12251732615, :type :invoke, :process 3, :f :write, :value [0 1]}
+{:index 941, :time 12266708139, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 942, :time 12288025429, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 943, :time 12288127441, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 944, :time 12288869905, :type :fail, :process 5, :f :cas, :value [0 [1 0]], :error [:precondition-failed "precondition failed"]}
+{:index 945, :time 12313547449, :type :invoke, :process 5, :f :cas, :value [0 [4 0]]}
+{:index 946, :time 12338668022, :type :ok, :process 4, :f :write, :value [0 1]}
+{:index 947, :time 12338756652, :type :invoke, :process 4, :f :write, :value [0 2]}
+{:index 948, :time 12388833466, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 949, :time 12388966212, :type :ok, :process 3, :f :write, :value [0 1]}
+{:index 950, :time 12388992649, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 951, :time 12389304582, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 952, :time 12393399070, :type :invoke, :process 3, :f :cas, :value [0 [3 4]]}
+{:index 953, :time 12424834501, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 954, :time 12439488552, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 955, :time 12440058306, :type :fail, :process 5, :f :cas, :value [0 [4 0]], :error [:precondition-failed "precondition failed"]}
+{:index 956, :time 12453016952, :type :invoke, :process 5, :f :cas, :value [0 [3 3]]}
+{:index 957, :time 12484296812, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 958, :time 12490253368, :type :ok, :process 4, :f :write, :value [0 2]}
+{:index 959, :time 12499012652, :type :invoke, :process 4, :f :cas, :value [0 [1 2]]}
+{:index 960, :time 12540047168, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 961, :time 12540155146, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 962, :time 12540669400, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 963, :time 12540941312, :type :fail, :process 3, :f :cas, :value [0 [3 4]], :error [:precondition-failed "precondition failed"]}
+{:index 964, :time 12543115911, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 965, :time 12564508661, :type :invoke, :process 3, :f :write, :value [0 1]}
+{:index 966, :time 12590594800, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 967, :time 12591169453, :type :fail, :process 5, :f :cas, :value [0 [3 3]], :error [:precondition-failed "precondition failed"]}
+{:index 968, :time 12593796834, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 969, :time 12600980072, :type :invoke, :process 5, :f :write, :value [0 0]}
+{:index 970, :time 12642028079, :type :fail, :process 4, :f :cas, :value [0 [1 2]], :error [:precondition-failed "precondition failed"]}
+{:index 971, :time 12642150564, :type :invoke, :process 4, :f :cas, :value [0 [4 3]]}
+{:index 972, :time 12691432350, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 973, :time 12691553672, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 974, :time 12691577579, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 975, :time 12691858749, :type :ok, :process 3, :f :write, :value [0 1]}
+{:index 976, :time 12727373109, :type :invoke, :process 3, :f :cas, :value [0 [4 4]]}
+{:index 977, :time 12736521846, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 978, :time 12742098672, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 979, :time 12742203417, :type :ok, :process 5, :f :write, :value [0 0]}
+{:index 980, :time 12749038140, :type :invoke, :process 5, :f :write, :value [0 2]}
+{:index 981, :time 12760836557, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 982, :time 12793109769, :type :fail, :process 4, :f :cas, :value [0 [4 3]], :error [:precondition-failed "precondition failed"]}
+{:index 983, :time 12793159989, :type :invoke, :process 4, :f :cas, :value [0 [1 1]]}
+{:index 984, :time 12842057289, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 985, :time 12842205317, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 986, :time 12842245639, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 987, :time 12844007019, :type :fail, :process 3, :f :cas, :value [0 [4 4]], :error [:precondition-failed "precondition failed"]}
+{:index 988, :time 12850753581, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 989, :time 12851104319, :type :invoke, :process 3, :f :cas, :value [0 [4 3]]}
+{:index 990, :time 12893046754, :type :ok, :process 5, :f :write, :value [0 2]}
+{:index 991, :time 12893204873, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 992, :time 12893243022, :type :invoke, :process 5, :f :cas, :value [0 [2 0]]}
+{:index 993, :time 12898759472, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 994, :time 12944408080, :type :fail, :process 4, :f :cas, :value [0 [1 1]], :error [:precondition-failed "precondition failed"]}
+{:index 995, :time 12944531010, :type :invoke, :process 4, :f :write, :value [0 1]}
+{:index 996, :time 12993657047, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 997, :time 12993800346, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 998, :time 12994291998, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 999, :time 12994757462, :type :fail, :process 3, :f :cas, :value [0 [4 3]], :error [:precondition-failed "precondition failed"]}
+{:index 1000, :time 13008246035, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1001, :time 13016433129, :type :invoke, :process 3, :f :write, :value [0 4]}
+{:index 1002, :time 13045190185, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 1003, :time 13045305154, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1004, :time 13095070472, :type :ok, :process 4, :f :write, :value [0 1]}
+{:index 1005, :time 13095188919, :type :invoke, :process 4, :f :write, :value [0 4]}
+{:index 1006, :time 13145556962, :type :ok, :process 5, :f :cas, :value [0 [2 0]]}
+{:index 1007, :time 13145715013, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 1008, :time 13145770210, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 1009, :time 13145800841, :type :ok, :process 3, :f :write, :value [0 4]}
+{:index 1010, :time 13145827222, :type :invoke, :process 3, :f :write, :value [0 1]}
+{:index 1011, :time 13159309423, :type :invoke, :process 5, :f :cas, :value [0 [0 1]]}
+{:index 1012, :time 13171659884, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1013, :time 13184894178, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1014, :time 13195471348, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 1015, :time 13197400969, :type :ok, :process 4, :f :write, :value [0 4]}
+{:index 1016, :time 13215173214, :type :invoke, :process 4, :f :cas, :value [0 [4 1]]}
+{:index 1017, :time 13247081251, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1018, :time 13248081187, :type :ok, :process 3, :f :write, :value [0 1]}
+{:index 1019, :time 13251680338, :type :invoke, :process 3, :f :write, :value [0 0]}
+{:index 1020, :time 13274114701, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 1021, :time 13286725025, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1022, :time 13298981058, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 1023, :time 13299107281, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1024, :time 13299490261, :type :fail, :process 5, :f :cas, :value [0 [0 1]], :error [:precondition-failed "precondition failed"]}
+{:index 1025, :time 13324570620, :type :fail, :process 4, :f :cas, :value [0 [4 1]], :error [:precondition-failed "precondition failed"]}
+{:index 1026, :time 13338047232, :type :invoke, :process 4, :f :cas, :value [0 [2 3]]}
+{:index 1027, :time 13350213932, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 1028, :time 13356625019, :type :invoke, :process 5, :f :write, :value [0 2]}
+{:index 1029, :time 13364366258, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1030, :time 13375225506, :type :ok, :process 3, :f :write, :value [0 0]}
+{:index 1031, :time 13375377952, :type :invoke, :process 3, :f :cas, :value [0 [2 1]]}
+{:index 1032, :time 13400974638, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 1033, :time 13401116088, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1034, :time 13426408935, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 1035, :time 13426531079, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1036, :time 13459434465, :type :ok, :process 5, :f :write, :value [0 2]}
+{:index 1037, :time 13459502867, :type :invoke, :process 5, :f :write, :value [0 1]}
+{:index 1038, :time 13477174068, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 1039, :time 13477257573, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1040, :time 13510060083, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 1041, :time 13510141235, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1042, :time 13552271072, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 1043, :time 13552322677, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1044, :time 13561364211, :type :ok, :process 5, :f :write, :value [0 1]}
+{:index 1045, :time 13561435276, :type :invoke, :process 5, :f :cas, :value [0 [3 3]]}
+{:index 1046, :time 13577373074, :type :ok, :process 4, :f :cas, :value [0 [2 3]]}
+{:index 1047, :time 13600804866, :type :invoke, :process 4, :f :cas, :value [0 [4 4]]}
+{:index 1048, :time 13602372389, :type :ok, :process 3, :f :cas, :value [0 [2 1]]}
+{:index 1049, :time 13603308135, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 1050, :time 13629106326, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 1051, :time 13634848280, :type :invoke, :process 3, :f :cas, :value [0 [2 2]]}
+{:index 1052, :time 13649897745, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1053, :time 13662060471, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 1054, :time 13662953663, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1055, :time 13680254730, :type :fail, :process 5, :f :cas, :value [0 [3 3]], :error [:precondition-failed "precondition failed"]}
+{:index 1056, :time 13688445717, :type :invoke, :process 5, :f :write, :value [0 2]}
+{:index 1057, :time 13694934479, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1058, :time 13704115000, :type :fail, :process 4, :f :cas, :value [0 [4 4]], :error [:precondition-failed "precondition failed"]}
+{:index 1059, :time 13718134998, :type :invoke, :process 4, :f :write, :value [0 4]}
+{:index 1060, :time 13755358830, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 1061, :time 13755469378, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1062, :time 13755848104, :type :fail, :process 3, :f :cas, :value [0 [2 2]], :error [:precondition-failed "precondition failed"]}
+{:index 1063, :time 13766178735, :type :invoke, :process 3, :f :cas, :value [0 [1 1]]}
+{:index 1064, :time 13804350004, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 1065, :time 13804449635, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1066, :time 13805713682, :type :ok, :process 5, :f :write, :value [0 2]}
+{:index 1067, :time 13805985747, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 1068, :time 13828662086, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1069, :time 13841780900, :type :invoke, :process 5, :f :cas, :value [0 [0 4]]}
+{:index 1070, :time 13856000737, :type :ok, :process 4, :f :write, :value [0 4]}
+{:index 1071, :time 13867147201, :type :invoke, :process 4, :f :cas, :value [0 [0 1]]}
+{:index 1072, :time 13906285665, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 1073, :time 13906396694, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 1074, :time 13906422324, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1075, :time 13906957316, :type :fail, :process 3, :f :cas, :value [0 [1 1]], :error [:precondition-failed "precondition failed"]}
+{:index 1076, :time 13922788762, :type :invoke, :process 3, :f :cas, :value [0 [3 2]]}
+{:index 1077, :time 13952156054, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1078, :time 13956617156, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 1079, :time 13957244561, :type :fail, :process 5, :f :cas, :value [0 [0 4]], :error [:precondition-failed "precondition failed"]}
+{:index 1080, :time 13992273406, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1081, :time 14007534758, :type :fail, :process 4, :f :cas, :value [0 [0 1]], :error [:precondition-failed "precondition failed"]}
+{:index 1082, :time 14017031255, :type :invoke, :process 4, :f :write, :value [0 0]}
+{:index 1083, :time 14041499914, :type :invoke, :process 5, :f :cas, :value [0 [2 4]]}
+{:index 1084, :time 14055086842, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 1085, :time 14057228047, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 1086, :time 14057708786, :type :fail, :process 3, :f :cas, :value [0 [3 2]], :error [:precondition-failed "precondition failed"]}
+{:index 1087, :time 14066338104, :type :invoke, :process 3, :f :write, :value [0 3]}
+{:index 1088, :time 14100994827, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1089, :time 14105047702, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 1090, :time 14124569935, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1091, :time 14127033133, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1092, :time 14145445726, :type :fail, :process 5, :f :cas, :value [0 [2 4]], :error [:precondition-failed "precondition failed"]}
+{:index 1093, :time 14145566991, :type :invoke, :process 5, :f :cas, :value [0 [1 0]]}
+{:index 1094, :time 14156017274, :type :ok, :process 4, :f :write, :value [0 0]}
+{:index 1095, :time 14168748821, :type :invoke, :process 4, :f :cas, :value [0 [0 4]]}
+{:index 1096, :time 14195501694, :type :ok, :process 3, :f :write, :value [0 3]}
+{:index 1097, :time 14199675315, :type :invoke, :process 3, :f :write, :value [0 2]}
+{:index 1098, :time 14206872214, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 1099, :time 14228437795, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1100, :time 14245823218, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 1101, :time 14245928765, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 1102, :time 14245953665, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1103, :time 14247135029, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1104, :time 14257511602, :type :fail, :process 5, :f :cas, :value [0 [1 0]], :error [:precondition-failed "precondition failed"]}
+{:index 1105, :time 14281072796, :type :invoke, :process 5, :f :cas, :value [0 [0 1]]}
+{:index 1106, :time 14297215744, :type :fail, :process 4, :f :cas, :value [0 [0 4]], :error [:precondition-failed "precondition failed"]}
+{:index 1107, :time 14297333538, :type :invoke, :process 4, :f :write, :value [0 0]}
+{:index 1108, :time 14307173155, :type :ok, :process 3, :f :write, :value [0 2]}
+{:index 1109, :time 14317271198, :type :invoke, :process 3, :f :cas, :value [0 [1 4]]}
+{:index 1110, :time 14347308813, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 1111, :time 14347492202, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1112, :time 14357605039, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 1113, :time 14357750851, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 1114, :time 14357797874, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1115, :time 14376098249, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1116, :time 14409398234, :type :ok, :process 4, :f :write, :value [0 0]}
+{:index 1117, :time 14409508263, :type :invoke, :process 4, :f :cas, :value [0 [3 2]]}
+{:index 1118, :time 14448671547, :type :fail, :process 3, :f :cas, :value [0 [1 4]], :error [:precondition-failed "precondition failed"]}
+{:index 1119, :time 14448760298, :type :invoke, :process 3, :f :write, :value [0 1]}
+{:index 1120, :time 14460005545, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 1121, :time 14481811259, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1122, :time 14498599610, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 1123, :time 14499014856, :type :ok, :process 5, :f :cas, :value [0 [0 1]]}
+{:index 1124, :time 14499392446, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 1125, :time 14505814280, :type :invoke, :process 5, :f :write, :value [0 2]}
+{:index 1126, :time 14511673653, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1127, :time 14517963581, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1128, :time 14549764844, :type :fail, :process 4, :f :cas, :value [0 [3 2]], :error [:precondition-failed "precondition failed"]}
+{:index 1129, :time 14549869675, :type :invoke, :process 4, :f :write, :value [0 4]}
+{:index 1130, :time 14561716536, :type :ok, :process 3, :f :write, :value [0 1]}
+{:index 1131, :time 14581768236, :type :invoke, :process 3, :f :cas, :value [0 [2 4]]}
+{:index 1132, :time 14600640519, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 1133, :time 14600755109, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1134, :time 14612878205, :type :ok, :process 5, :f :write, :value [0 2]}
+{:index 1135, :time 14613716698, :type :invoke, :process 5, :f :write, :value [0 0]}
+{:index 1136, :time 14650125560, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 1137, :time 14650231271, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1138, :time 14651204954, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 1139, :time 14661190265, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1140, :time 14663652277, :type :ok, :process 4, :f :write, :value [0 4]}
+{:index 1141, :time 14688749222, :type :invoke, :process 4, :f :cas, :value [0 [1 1]]}
+{:index 1142, :time 14701967445, :type :fail, :process 3, :f :cas, :value [0 [2 4]], :error [:precondition-failed "precondition failed"]}
+{:index 1143, :time 14702080969, :type :invoke, :process 3, :f :cas, :value [0 [0 2]]}
+{:index 1144, :time 14713770455, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 1145, :time 14715839226, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1146, :time 14752300769, :type :ok, :process 5, :f :write, :value [0 0]}
+{:index 1147, :time 14752438665, :type :invoke, :process 5, :f :write, :value [0 0]}
+{:index 1148, :time 14765090395, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 1149, :time 14765305510, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 1150, :time 14765344204, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1151, :time 14769646878, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1152, :time 14802201733, :type :fail, :process 4, :f :cas, :value [0 [1 1]], :error [:precondition-failed "precondition failed"]}
+{:index 1153, :time 14802243849, :type :invoke, :process 4, :f :cas, :value [0 [0 2]]}
+{:index 1154, :time 14853166462, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 1155, :time 14853291022, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1156, :time 14865911570, :type :ok, :process 5, :f :write, :value [0 0]}
+{:index 1157, :time 14871509521, :type :invoke, :process 5, :f :cas, :value [0 [4 4]]}
+{:index 1158, :time 14903032473, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 1159, :time 14903218865, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1160, :time 14903653308, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 1161, :time 14916279396, :type :ok, :process 3, :f :cas, :value [0 [0 2]]}
+{:index 1162, :time 14921549684, :type :invoke, :process 3, :f :write, :value [0 4]}
+{:index 1163, :time 14932092310, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1164, :time 14954865267, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 1165, :time 14966095179, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1166, :time 15003576330, :type :ok, :process 4, :f :cas, :value [0 [0 2]]}
+{:index 1167, :time 15003658689, :type :invoke, :process 4, :f :cas, :value [0 [3 2]]}
+{:index 1168, :time 15003913459, :type :fail, :process 5, :f :cas, :value [0 [4 4]], :error [:precondition-failed "precondition failed"]}
+{:index 1169, :time 15004787157, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 1170, :time 15032305937, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1171, :time 15053621072, :type :invoke, :process 5, :f :cas, :value [0 [2 2]]}
+{:index 1172, :time 15053924138, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 1173, :time 15053969847, :type :ok, :process 3, :f :write, :value [0 4]}
+{:index 1174, :time 15085467717, :type :invoke, :process 3, :f :write, :value [0 0]}
+{:index 1175, :time 15097357377, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1176, :time 15104191013, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 1177, :time 15105156979, :type :fail, :process 4, :f :cas, :value [0 [3 2]], :error [:precondition-failed "precondition failed"]}
+{:index 1178, :time 15120278021, :type :invoke, :process 4, :f :cas, :value [0 [2 0]]}
+{:index 1179, :time 15131797457, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1180, :time 15154238308, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 1181, :time 15162422419, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1182, :time 15204459519, :type :ok, :process 3, :f :write, :value [0 0]}
+{:index 1183, :time 15204547001, :type :invoke, :process 3, :f :cas, :value [0 [1 1]]}
+{:index 1184, :time 15205005048, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 1185, :time 15234683265, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1186, :time 15254811214, :type :ok, :process 5, :f :cas, :value [0 [2 2]]}
+{:index 1187, :time 15254945866, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 1188, :time 15255310503, :type :fail, :process 4, :f :cas, :value [0 [2 0]], :error [:precondition-failed "precondition failed"]}
+{:index 1189, :time 15272544000, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1190, :time 15291353401, :type :invoke, :process 4, :f :cas, :value [0 [4 2]]}
+{:index 1191, :time 15305446317, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 1192, :time 15328444373, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1193, :time 15336008400, :type :invoke, :process 5, :f :cas, :value [0 [4 0]]}
+{:index 1194, :time 15355285859, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 1195, :time 15355387142, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1196, :time 15355911071, :type :fail, :process 3, :f :cas, :value [0 [1 1]], :error [:precondition-failed "precondition failed"]}
+{:index 1197, :time 15380155370, :type :invoke, :process 3, :f :cas, :value [0 [3 3]]}
+{:index 1198, :time 15405689260, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 1199, :time 15406008942, :type :fail, :process 4, :f :cas, :value [0 [4 2]], :error [:precondition-failed "precondition failed"]}
+{:index 1200, :time 15411802994, :type :invoke, :process 4, :f :write, :value [0 2]}
+{:index 1201, :time 15424877842, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1202, :time 15456086427, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 1203, :time 15456451307, :type :fail, :process 5, :f :cas, :value [0 [4 0]], :error [:precondition-failed "precondition failed"]}
+{:index 1204, :time 15462920856, :type :invoke, :process 5, :f :write, :value [0 3]}
+{:index 1205, :time 15489274516, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1206, :time 15506559181, :type :fail, :process 3, :f :cas, :value [0 [3 3]], :error [:precondition-failed "precondition failed"]}
+{:index 1207, :time 15506709180, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 1208, :time 15519315772, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1209, :time 15556274877, :type :ok, :process 4, :f :write, :value [0 2]}
+{:index 1210, :time 15556679569, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 1211, :time 15559407612, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1212, :time 15572346642, :type :invoke, :process 3, :f :cas, :value [0 [2 0]]}
+{:index 1213, :time 15575242695, :type :invoke, :process 4, :f :cas, :value [0 [4 4]]}
+{:index 1214, :time 15606876696, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 1215, :time 15607005114, :type :ok, :process 5, :f :write, :value [0 3]}
+{:index 1216, :time 15607158837, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1217, :time 15628202067, :type :invoke, :process 5, :f :cas, :value [0 [1 4]]}
+{:index 1218, :time 15657672850, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 1219, :time 15657790188, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1220, :time 15706926686, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 1221, :time 15707044391, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1222, :time 15707539300, :type :fail, :process 4, :f :cas, :value [0 [4 4]], :error [:precondition-failed "precondition failed"]}
+{:index 1223, :time 15707823991, :type :fail, :process 3, :f :cas, :value [0 [2 0]], :error [:precondition-failed "precondition failed"]}
+{:index 1224, :time 15724587413, :type :invoke, :process 3, :f :write, :value [0 0]}
+{:index 1225, :time 15733898048, :type :invoke, :process 4, :f :cas, :value [0 [3 1]]}
+{:index 1226, :time 15757287858, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 1227, :time 15758480953, :type :fail, :process 5, :f :cas, :value [0 [1 4]], :error [:precondition-failed "precondition failed"]}
+{:index 1228, :time 15770914286, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1229, :time 15808282614, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 1230, :time 15809204892, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1231, :time 15841119863, :type :invoke, :process 5, :f :cas, :value [0 [2 0]]}
+{:index 1232, :time 15858269988, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 1233, :time 15858376999, :type :fail, :process 4, :f :cas, :value [0 [3 1]], :error [:precondition-failed "precondition failed"]}
+{:index 1234, :time 15858607689, :type :ok, :process 3, :f :write, :value [0 0]}
+{:index 1235, :time 15862350379, :type :invoke, :process 3, :f :write, :value [0 1]}
+{:index 1236, :time 15898840760, :type :invoke, :process 4, :f :cas, :value [0 [3 4]]}
+{:index 1237, :time 15908716329, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 1238, :time 15908831461, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1239, :time 15943370503, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1240, :time 15959288069, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 1241, :time 15959913909, :type :fail, :process 5, :f :cas, :value [0 [2 0]], :error [:precondition-failed "precondition failed"]}
+{:index 1242, :time 15966741016, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1243, :time 15994239655, :type :invoke, :process 5, :f :write, :value [0 1]}
+{:index 1244, :time 16009187060, :type :ok, :process 3, :f :write, :value [0 1]}
+{:index 1245, :time 16009576970, :type :fail, :process 4, :f :cas, :value [0 [3 4]], :error [:precondition-failed "precondition failed"]}
+{:index 1246, :time 16025465174, :type :invoke, :process 3, :f :cas, :value [0 [2 4]]}
+{:index 1247, :time 16059412871, :type :invoke, :process 4, :f :write, :value [0 4]}
+{:index 1248, :time 16059856295, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 1249, :time 16059908749, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 1250, :time 16061551088, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1251, :time 16090572607, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1252, :time 16109688714, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 1253, :time 16109995627, :type :ok, :process 5, :f :write, :value [0 1]}
+{:index 1254, :time 16113957189, :type :invoke, :process 5, :f :write, :value [0 1]}
+{:index 1255, :time 16151265080, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1256, :time 16160421853, :type :fail, :process 3, :f :cas, :value [0 [2 4]], :error [:precondition-failed "precondition failed"]}
+{:index 1257, :time 16164244710, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 1258, :time 16182596473, :type :invoke, :process 3, :f :cas, :value [0 [0 4]]}
+{:index 1259, :time 16206420304, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1260, :time 16210227681, :type :ok, :process 4, :f :write, :value [0 4]}
+{:index 1261, :time 16210458065, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 1262, :time 16228354567, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1263, :time 16245479478, :type :invoke, :process 4, :f :cas, :value [0 [3 2]]}
+{:index 1264, :time 16260727129, :type :ok, :process 5, :f :write, :value [0 1]}
+{:index 1265, :time 16260881894, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 1266, :time 16278414833, :type :invoke, :process 5, :f :cas, :value [0 [1 3]]}
+{:index 1267, :time 16308878811, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1268, :time 16312056388, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 1269, :time 16312356890, :type :fail, :process 3, :f :cas, :value [0 [0 4]], :error [:precondition-failed "precondition failed"]}
+{:index 1270, :time 16331273409, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1271, :time 16362910689, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 1272, :time 16363447742, :type :fail, :process 4, :f :cas, :value [0 [3 2]], :error [:precondition-failed "precondition failed"]}
+{:index 1273, :time 16368608172, :type :invoke, :process 3, :f :cas, :value [0 [1 0]]}
+{:index 1274, :time 16372073002, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1275, :time 16387768890, :type :invoke, :process 4, :f :cas, :value [0 [0 4]]}
+{:index 1276, :time 16413265699, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 1277, :time 16413433134, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1278, :time 16463241803, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 1279, :time 16463352862, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1280, :time 16513337820, :type :ok, :process 5, :f :cas, :value [0 [1 3]]}
+{:index 1281, :time 16513435972, :type :invoke, :process 5, :f :write, :value [0 0]}
+{:index 1282, :time 16513663753, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 1283, :time 16514035900, :type :fail, :process 4, :f :cas, :value [0 [0 4]], :error [:precondition-failed "precondition failed"]}
+{:index 1284, :time 16521582400, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 1285, :time 16549384080, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1286, :time 16561848681, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1287, :time 16572063328, :type :ok, :process 3, :f :cas, :value [0 [1 0]]}
+{:index 1288, :time 16572153929, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 1289, :time 16594066792, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1290, :time 16614590688, :type :invoke, :process 3, :f :cas, :value [0 [2 1]]}
+{:index 1291, :time 16622096735, :type :ok, :process 5, :f :write, :value [0 0]}
+{:index 1292, :time 16636849515, :type :invoke, :process 4, :f :cas, :value [0 [1 0]]}
+{:index 1293, :time 16664377335, :type :invoke, :process 5, :f :cas, :value [0 [3 0]]}
+{:index 1294, :time 16664806453, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 1295, :time 16673078131, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 1296, :time 16690654394, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1297, :time 16715351583, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 1298, :time 16723960344, :type :fail, :process 3, :f :cas, :value [0 [2 1]], :error [:precondition-failed "precondition failed"]}
+{:index 1299, :time 16730694606, :type :invoke, :process 3, :f :cas, :value [0 [3 3]]}
+{:index 1300, :time 16747810769, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1301, :time 16749673617, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1302, :time 16766350133, :type :fail, :process 4, :f :cas, :value [0 [1 0]], :error [:precondition-failed "precondition failed"]}
+{:index 1303, :time 16766489680, :type :invoke, :process 4, :f :write, :value [0 4]}
+{:index 1304, :time 16773871428, :type :fail, :process 5, :f :cas, :value [0 [3 0]], :error [:precondition-failed "precondition failed"]}
+{:index 1305, :time 16776048703, :type :invoke, :process 5, :f :write, :value [0 3]}
+{:index 1306, :time 16824004319, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 1307, :time 16824115693, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1308, :time 16869173556, :type :ok, :process 4, :f :write, :value [0 4]}
+{:index 1309, :time 16869279149, :type :invoke, :process 4, :f :cas, :value [0 [0 2]]}
+{:index 1310, :time 16873830553, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 1311, :time 16874885007, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 1312, :time 16895032413, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1313, :time 16914961241, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1314, :time 16919864020, :type :ok, :process 5, :f :write, :value [0 3]}
+{:index 1315, :time 16953179140, :type :invoke, :process 5, :f :cas, :value [0 [1 0]]}
+{:index 1316, :time 16970109686, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 1317, :time 16970241638, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1318, :time 16970856618, :type :fail, :process 4, :f :cas, :value [0 [0 2]], :error [:precondition-failed "precondition failed"]}
+{:index 1319, :time 16975282999, :type :ok, :process 3, :f :cas, :value [0 [3 3]]}
+{:index 1320, :time 16999378644, :type :invoke, :process 4, :f :cas, :value [0 [4 3]]}
+{:index 1321, :time 17006541963, :type :invoke, :process 3, :f :write, :value [0 3]}
+{:index 1322, :time 17020288890, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 1323, :time 17020413399, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1324, :time 17020721448, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 1325, :time 17033161928, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1326, :time 17071352315, :type :fail, :process 5, :f :cas, :value [0 [1 0]], :error [:precondition-failed "precondition failed"]}
+{:index 1327, :time 17071442275, :type :invoke, :process 5, :f :write, :value [0 0]}
+{:index 1328, :time 17120853518, :type :ok, :process 3, :f :write, :value [0 3]}
+{:index 1329, :time 17121027262, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 1330, :time 17121134318, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1331, :time 17121743758, :type :fail, :process 4, :f :cas, :value [0 [4 3]], :error [:precondition-failed "precondition failed"]}
+{:index 1332, :time 17135539447, :type :invoke, :process 3, :f :cas, :value [0 [0 3]]}
+{:index 1333, :time 17140037146, :type :invoke, :process 4, :f :cas, :value [0 [2 2]]}
+{:index 1334, :time 17170926448, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 1335, :time 17171057420, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 1336, :time 17171099490, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1337, :time 17209603065, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1338, :time 17221409990, :type :ok, :process 5, :f :write, :value [0 0]}
+{:index 1339, :time 17221514073, :type :invoke, :process 5, :f :write, :value [0 2]}
+{:index 1340, :time 17271643468, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 1341, :time 17271767033, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1342, :time 17272170739, :type :fail, :process 4, :f :cas, :value [0 [2 2]], :error [:precondition-failed "precondition failed"]}
+{:index 1343, :time 17304330370, :type :invoke, :process 4, :f :cas, :value [0 [0 1]]}
+{:index 1344, :time 17321678741, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 1345, :time 17322356237, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 1346, :time 17331011944, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1347, :time 17342521121, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1348, :time 17371500863, :type :ok, :process 3, :f :cas, :value [0 [0 3]]}
+{:index 1349, :time 17371623380, :type :invoke, :process 3, :f :cas, :value [0 [0 4]]}
+{:index 1350, :time 17371933711, :type :ok, :process 5, :f :write, :value [0 2]}
+{:index 1351, :time 17404975977, :type :invoke, :process 5, :f :write, :value [0 0]}
+{:index 1352, :time 17421770928, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 1353, :time 17421891911, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1354, :time 17422421027, :type :fail, :process 4, :f :cas, :value [0 [0 1]], :error [:precondition-failed "precondition failed"]}
+{:index 1355, :time 17449057374, :type :invoke, :process 4, :f :cas, :value [0 [3 0]]}
+{:index 1356, :time 17471175386, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 1357, :time 17471234798, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 1358, :time 17471246402, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1359, :time 17487688742, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1360, :time 17521916775, :type :ok, :process 5, :f :write, :value [0 0]}
+{:index 1361, :time 17525468521, :type :invoke, :process 5, :f :write, :value [0 1]}
+{:index 1362, :time 17571961409, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 1363, :time 17572051577, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1364, :time 17572386001, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 1365, :time 17572410272, :type :fail, :process 4, :f :cas, :value [0 [3 0]], :error [:precondition-failed "precondition failed"]}
+{:index 1366, :time 17592578141, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1367, :time 17621660266, :type :invoke, :process 4, :f :write, :value [0 2]}
+{:index 1368, :time 17621997391, :type :ok, :process 3, :f :cas, :value [0 [0 4]]}
+{:index 1369, :time 17622035444, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 1370, :time 17657493339, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1371, :time 17669289257, :type :invoke, :process 3, :f :cas, :value [0 [0 3]]}
+{:index 1372, :time 17671867036, :type :ok, :process 5, :f :write, :value [0 1]}
+{:index 1373, :time 17691019582, :type :invoke, :process 5, :f :write, :value [0 4]}
+{:index 1374, :time 17695311922, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 1375, :time 17714719089, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1376, :time 17722307684, :type :ok, :process 1, :f :read, :value [0 1]}
+{:index 1377, :time 17745653714, :type :ok, :process 4, :f :write, :value [0 2]}
+{:index 1378, :time 17750346721, :type :invoke, :process 4, :f :cas, :value [0 [3 2]]}
+{:index 1379, :time 17755345765, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1380, :time 17772854679, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 1381, :time 17773396095, :type :fail, :process 3, :f :cas, :value [0 [0 3]], :error [:precondition-failed "precondition failed"]}
+{:index 1382, :time 17775580641, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1383, :time 17795471157, :type :ok, :process 5, :f :write, :value [0 4]}
+{:index 1384, :time 17795568119, :type :invoke, :process 3, :f :write, :value [0 0]}
+{:index 1385, :time 17796200071, :type :invoke, :process 5, :f :write, :value [0 4]}
+{:index 1386, :time 17823050028, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 1387, :time 17823227389, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1388, :time 17872846560, :type :fail, :process 4, :f :cas, :value [0 [3 2]], :error [:precondition-failed "precondition failed"]}
+{:index 1389, :time 17872885538, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 1390, :time 17872893519, :type :invoke, :process 4, :f :cas, :value [0 [1 1]]}
+{:index 1391, :time 17902370591, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1392, :time 17922735775, :type :ok, :process 5, :f :write, :value [0 4]}
+{:index 1393, :time 17922844001, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 1394, :time 17922889489, :type :ok, :process 3, :f :write, :value [0 0]}
+{:index 1395, :time 17922963353, :type :invoke, :process 3, :f :cas, :value [0 [4 3]]}
+{:index 1396, :time 17924088147, :type :invoke, :process 5, :f :cas, :value [0 [0 0]]}
+{:index 1397, :time 17927256461, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1398, :time 17973033893, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 1399, :time 17973109698, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1400, :time 17973380415, :type :fail, :process 4, :f :cas, :value [0 [1 1]], :error [:precondition-failed "precondition failed"]}
+{:index 1401, :time 18007903763, :type :invoke, :process 4, :f :write, :value [0 3]}
+{:index 1402, :time 18023266592, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 1403, :time 18023384786, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1404, :time 18073815759, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 1405, :time 18073912221, :type :fail, :process 5, :f :cas, :value [0 [0 0]], :error [:precondition-failed "precondition failed"]}
+{:index 1406, :time 18073929894, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1407, :time 18105520739, :type :invoke, :process 5, :f :cas, :value [0 [2 4]]}
+{:index 1408, :time 18123893243, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 1409, :time 18124046400, :type :ok, :process 4, :f :write, :value [0 3]}
+{:index 1410, :time 18124094663, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1411, :time 18142810017, :type :invoke, :process 4, :f :write, :value [0 3]}
+{:index 1412, :time 18174265892, :type :ok, :process 3, :f :cas, :value [0 [4 3]]}
+{:index 1413, :time 18174418145, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 1414, :time 18174472344, :type :invoke, :process 3, :f :write, :value [0 4]}
+{:index 1415, :time 18204530023, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1416, :time 18224190342, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 1417, :time 18224274879, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1418, :time 18224581001, :type :fail, :process 5, :f :cas, :value [0 [2 4]], :error [:precondition-failed "precondition failed"]}
+{:index 1419, :time 18263603372, :type :invoke, :process 5, :f :cas, :value [0 [2 3]]}
+{:index 1420, :time 18274526692, :type :ok, :process 4, :f :write, :value [0 3]}
+{:index 1421, :time 18275085913, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 1422, :time 18292052892, :type :invoke, :process 4, :f :cas, :value [0 [3 1]]}
+{:index 1423, :time 18321009931, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1424, :time 18324725211, :type :ok, :process 3, :f :write, :value [0 4]}
+{:index 1425, :time 18324820581, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 1426, :time 18349909009, :type :invoke, :process 3, :f :cas, :value [0 [4 3]]}
+{:index 1427, :time 18357954459, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1428, :time 18375073766, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 1429, :time 18376242194, :type :fail, :process 5, :f :cas, :value [0 [2 3]], :error [:precondition-failed "precondition failed"]}
+{:index 1430, :time 18394197684, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1431, :time 18410063154, :type :invoke, :process 5, :f :cas, :value [0 [1 4]]}
+{:index 1432, :time 18425577426, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 1433, :time 18445743580, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1434, :time 18475487638, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 1435, :time 18475649386, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1436, :time 18476086759, :type :fail, :process 3, :f :cas, :value [0 [4 3]], :error [:precondition-failed "precondition failed"]}
+{:index 1437, :time 18503000302, :type :invoke, :process 3, :f :cas, :value [0 [4 0]]}
+{:index 1438, :time 18526068408, :type :ok, :process 4, :f :cas, :value [0 [3 1]]}
+{:index 1439, :time 18526195745, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 1440, :time 18535698815, :type :invoke, :process 4, :f :cas, :value [0 [0 3]]}
+{:index 1441, :time 18538604668, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1442, :time 18576165793, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 1443, :time 18576260384, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1444, :time 18626832487, :type :ok, :process 5, :f :cas, :value [0 [1 4]]}
+{:index 1445, :time 18626978640, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 1446, :time 18627023158, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1447, :time 18659723881, :type :invoke, :process 5, :f :write, :value [0 4]}
+{:index 1448, :time 18677300177, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 1449, :time 18677478066, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1450, :time 18727478977, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 1451, :time 18727579194, :type :ok, :process 3, :f :cas, :value [0 [4 0]]}
+{:index 1452, :time 18727595897, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1453, :time 18748173516, :type :invoke, :process 3, :f :cas, :value [0 [3 1]]}
+{:index 1454, :time 18777809511, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 1455, :time 18777932505, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1456, :time 18778134415, :type :ok, :process 5, :f :write, :value [0 4]}
+{:index 1457, :time 18779041498, :type :ok, :process 4, :f :cas, :value [0 [0 3]]}
+{:index 1458, :time 18811389356, :type :invoke, :process 4, :f :cas, :value [0 [0 3]]}
+{:index 1459, :time 18828182506, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 1460, :time 18833190698, :type :invoke, :process 5, :f :write, :value [0 2]}
+{:index 1461, :time 18845748740, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1462, :time 18851871901, :type :fail, :process 3, :f :cas, :value [0 [3 1]], :error [:precondition-failed "precondition failed"]}
+{:index 1463, :time 18864481931, :type :invoke, :process 3, :f :cas, :value [0 [1 3]]}
+{:index 1464, :time 18879539480, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 1465, :time 18889760585, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1466, :time 18901170888, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 1467, :time 18908403039, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1468, :time 18930176197, :type :fail, :process 4, :f :cas, :value [0 [0 3]], :error [:precondition-failed "precondition failed"]}
+{:index 1469, :time 18940020734, :type :invoke, :process 4, :f :write, :value [0 4]}
+{:index 1470, :time 18952003109, :type :ok, :process 5, :f :write, :value [0 2]}
+{:index 1471, :time 18952348575, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 1472, :time 18970457433, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1473, :time 18970891466, :type :invoke, :process 5, :f :write, :value [0 4]}
+{:index 1474, :time 18980904826, :type :fail, :process 3, :f :cas, :value [0 [1 3]], :error [:precondition-failed "precondition failed"]}
+{:index 1475, :time 18998909874, :type :invoke, :process 3, :f :cas, :value [0 [1 4]]}
+{:index 1476, :time 19003433183, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 1477, :time 19024573630, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1478, :time 19031014334, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 1479, :time 19031162809, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1480, :time 19053598344, :type :ok, :process 4, :f :write, :value [0 4]}
+{:index 1481, :time 19058199477, :type :invoke, :process 4, :f :write, :value [0 4]}
+{:index 1482, :time 19081921629, :type :ok, :process 5, :f :write, :value [0 4]}
+{:index 1483, :time 19082146951, :type :invoke, :process 5, :f :write, :value [0 2]}
+{:index 1484, :time 19082665802, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 1485, :time 19104383507, :type :fail, :process 3, :f :cas, :value [0 [1 4]], :error [:precondition-failed "precondition failed"]}
+{:index 1486, :time 19122112291, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1487, :time 19133524144, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 1488, :time 19154027911, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 1489, :time 19160929742, :type :invoke, :process 3, :f :cas, :value [0 [0 4]]}
+{:index 1490, :time 19184307365, :type :ok, :process 4, :f :write, :value [0 4]}
+{:index 1491, :time 19189175167, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1492, :time 19205099074, :type :ok, :process 5, :f :write, :value [0 2]}
+{:index 1493, :time 19226112724, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1494, :time 19233560549, :type :invoke, :process 4, :f :cas, :value [0 [3 4]]}
+{:index 1495, :time 19233989320, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 1496, :time 19246958257, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1497, :time 19265307602, :type :invoke, :process 5, :f :cas, :value [0 [3 0]]}
+{:index 1498, :time 19265859688, :type :fail, :process 3, :f :cas, :value [0 [0 4]], :error [:precondition-failed "precondition failed"]}
+{:index 1499, :time 19294211452, :type :invoke, :process 3, :f :write, :value [0 3]}
+{:index 1500, :time 19314729112, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 1501, :time 19330108482, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1502, :time 19336499270, :type :fail, :process 4, :f :cas, :value [0 [3 4]], :error [:precondition-failed "precondition failed"]}
+{:index 1503, :time 19339334832, :type :invoke, :process 4, :f :cas, :value [0 [0 3]]}
+{:index 1504, :time 19365001686, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 1505, :time 19365396787, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 1506, :time 19371667205, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1507, :time 19387718498, :type :fail, :process 5, :f :cas, :value [0 [3 0]], :error [:precondition-failed "precondition failed"]}
+{:index 1508, :time 19399447606, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1509, :time 19407188193, :type :invoke, :process 5, :f :write, :value [0 2]}
+{:index 1510, :time 19415843703, :type :ok, :process 3, :f :write, :value [0 3]}
+{:index 1511, :time 19436842405, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 1512, :time 19443185656, :type :invoke, :process 3, :f :cas, :value [0 [0 3]]}
+{:index 1513, :time 19467029602, :type :fail, :process 4, :f :cas, :value [0 [0 3]], :error [:precondition-failed "precondition failed"]}
+{:index 1514, :time 19479936034, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1515, :time 19487949912, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 1516, :time 19512746668, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1517, :time 19516977859, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 1518, :time 19517082489, :type :ok, :process 5, :f :write, :value [0 2]}
+{:index 1519, :time 19550406684, :type :invoke, :process 5, :f :cas, :value [0 [3 0]]}
+{:index 1520, :time 19567583999, :type :fail, :process 3, :f :cas, :value [0 [0 3]], :error [:precondition-failed "precondition failed"]}
+{:index 1521, :time 19571655720, :type :invoke, :process 3, :f :cas, :value [0 [1 2]]}
+{:index 1522, :time 19601221046, :type :invoke, :process 4, :f :cas, :value [0 [3 2]]}
+{:index 1523, :time 19616798172, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 1524, :time 19617599508, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 1525, :time 19633619655, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1526, :time 19652044647, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1527, :time 19667343440, :type :fail, :process 5, :f :cas, :value [0 [3 0]], :error [:precondition-failed "precondition failed"]}
+{:index 1528, :time 19674783801, :type :invoke, :process 5, :f :cas, :value [0 [4 3]]}
+{:index 1529, :time 19700031168, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1530, :time 19717156489, :type :fail, :process 4, :f :cas, :value [0 [3 2]], :error [:precondition-failed "precondition failed"]}
+{:index 1531, :time 19717240333, :type :invoke, :process 4, :f :cas, :value [0 [1 1]]}
+{:index 1532, :time 19717496747, :type :fail, :process 3, :f :cas, :value [0 [1 2]], :error [:precondition-failed "precondition failed"]}
+{:index 1533, :time 19744026936, :type :invoke, :process 3, :f :write, :value [0 2]}
+{:index 1534, :time 19767520815, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 1535, :time 19767680006, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 1536, :time 19767730001, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1537, :time 19792239260, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1538, :time 19818032689, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 1539, :time 19818466704, :type :fail, :process 5, :f :cas, :value [0 [4 3]], :error [:precondition-failed "precondition failed"]}
+{:index 1540, :time 19829772212, :type :invoke, :process 5, :f :cas, :value [0 [3 1]]}
+{:index 1541, :time 19864372417, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1542, :time 19868179538, :type :ok, :process 3, :f :write, :value [0 2]}
+{:index 1543, :time 19868522043, :type :fail, :process 4, :f :cas, :value [0 [1 1]], :error [:precondition-failed "precondition failed"]}
+{:index 1544, :time 19897676712, :type :invoke, :process 4, :f :cas, :value [0 [0 3]]}
+{:index 1545, :time 19903590781, :type :invoke, :process 3, :f :cas, :value [0 [0 0]]}
+{:index 1546, :time 19918876029, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 1547, :time 19919000206, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 1548, :time 19919024176, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 1549, :time 19919594126, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 1550, :time 19968196506, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 1551, :time 19968251856, :type :fail, :process 5, :f :cas, :value [0 [3 1]], :error [:precondition-failed "precondition failed"]}
+{:index 1552, :time 19968261976, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 1553, :time 19982357762, :type :invoke, :process 5, :f :cas, :value [0 [1 3]]}
+{:index 1554, :time 20018077316, :type :fail, :process 4, :f :cas, :value [0 [0 3]], :error [:precondition-failed "precondition failed"]}
+{:index 1555, :time 20018452923, :type :fail, :process 3, :f :cas, :value [0 [0 0]], :error [:precondition-failed "precondition failed"]}
+{:index 1556, :time 20068081505, :type :ok, :process 2, :f :read, :value [0 2]}
+{:index 1557, :time 20068764731, :type :ok, :process 1, :f :read, :value [0 2]}
+{:index 1558, :time 20118276873, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 1559, :time 20118912398, :type :fail, :process 5, :f :cas, :value [0 [1 3]], :error [:precondition-failed "precondition failed"]}

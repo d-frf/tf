@@ -1,0 +1,39 @@
+INFO:root:node n0 initialized, QR=3 QW=3
+TRACE {"t": 1794421074.19909, "node": "n0", "event": "version_created", "key": 0, "value": 2, "version": 1, "writer": "n0", "client": "c11"}
+TRACE {"t": 1794421074.199301, "node": "n0", "event": "put_compare", "key": 0, "value": 2, "incoming": 1, "writer": "n0", "current": 0, "applied": true}
+TRACE {"t": 1794421075.991242, "node": "n0", "event": "put_compare", "key": 0, "value": 1, "incoming": 2, "writer": "n4", "current": 1, "applied": true}
+TRACE {"t": 1794421076.183927, "node": "n0", "event": "version_created", "key": 0, "value": 3, "version": 3, "writer": "n0", "client": "c11"}
+TRACE {"t": 1794421076.184038, "node": "n0", "event": "put_compare", "key": 0, "value": 3, "incoming": 3, "writer": "n0", "current": 2, "applied": true}
+TRACE {"t": 1794421077.58883, "node": "n0", "event": "version_created", "key": 0, "value": 0, "version": 4, "writer": "n0", "client": "c11"}
+TRACE {"t": 1794421077.588921, "node": "n0", "event": "put_compare", "key": 0, "value": 0, "incoming": 4, "writer": "n0", "current": 3, "applied": true}
+TRACE {"t": 1794421078.623905, "node": "n0", "event": "version_created", "key": 0, "value": 3, "version": 5, "writer": "n0", "client": "c11"}
+TRACE {"t": 1794421078.624052, "node": "n0", "event": "put_compare", "key": 0, "value": 3, "incoming": 5, "writer": "n0", "current": 4, "applied": true}
+TRACE {"t": 1794421079.655301, "node": "n0", "event": "version_created", "key": 0, "value": 4, "version": 6, "writer": "n0", "client": "c11"}
+TRACE {"t": 1794421079.655353, "node": "n0", "event": "put_compare", "key": 0, "value": 4, "incoming": 6, "writer": "n0", "current": 5, "applied": true}
+TRACE {"t": 1794421081.092738, "node": "n0", "event": "version_created", "key": 0, "value": 0, "version": 7, "writer": "n0", "client": "c11"}
+TRACE {"t": 1794421081.092806, "node": "n0", "event": "put_compare", "key": 0, "value": 0, "incoming": 7, "writer": "n0", "current": 6, "applied": true}
+TRACE {"t": 1794421083.004867, "node": "n0", "event": "version_created", "key": 0, "value": 2, "version": 8, "writer": "n0", "client": "c11"}
+TRACE {"t": 1794421083.00493, "node": "n0", "event": "put_compare", "key": 0, "value": 2, "incoming": 8, "writer": "n0", "current": 7, "applied": true}
+TRACE {"t": 1794421087.736986, "node": "n0", "event": "version_created", "key": 0, "value": 1, "version": 9, "writer": "n0", "client": "c11"}
+TRACE {"t": 1794421087.737056, "node": "n0", "event": "put_compare", "key": 0, "value": 1, "incoming": 9, "writer": "n0", "current": 8, "applied": true}
+TRACE {"t": 1794421087.739229, "node": "n0", "event": "write_done", "key": 0, "value": 1, "version": 9, "writer": "n0", "acks": 3}
+TRACE {"t": 1794421087.911237, "node": "n0", "event": "read_done", "key": 0, "answers": [["n0", 1, 9, "n0"], ["n2", 1, 9, "n0"], ["n1", 1, 9, "n0"]], "chosen": 1, "version": 9, "writer": "n0", "from_server": "n0"}
+TRACE {"t": 1794421088.053237, "node": "n0", "event": "read_done", "key": 0, "answers": [["n0", 1, 9, "n0"], ["n3", 1, 9, "n0"], ["n2", 1, 9, "n0"]], "chosen": 1, "version": 9, "writer": "n0", "from_server": "n0"}
+TRACE {"t": 1794421088.117915, "node": "n0", "event": "read_done", "key": 0, "answers": [["n0", 1, 9, "n0"], ["n2", 1, 9, "n0"], ["n1", 1, 9, "n0"]], "chosen": 1, "version": 9, "writer": "n0", "from_server": "n0"}
+TRACE {"t": 1794421088.148041, "node": "n0", "event": "read_done", "key": 0, "answers": [["n0", 1, 9, "n0"], ["n2", 1, 9, "n0"], ["n3", 1, 9, "n0"]], "chosen": 1, "version": 9, "writer": "n0", "from_server": "n0"}
+TRACE {"t": 1794421089.785397, "node": "n0", "event": "version_created", "key": 0, "value": 1, "version": 10, "writer": "n0", "client": "c11"}
+TRACE {"t": 1794421089.785506, "node": "n0", "event": "put_compare", "key": 0, "value": 1, "incoming": 10, "writer": "n0", "current": 9, "applied": true}
+TRACE {"t": 1794421090.525093, "node": "n0", "event": "put_compare", "key": 0, "value": 1, "incoming": 12, "writer": "n1", "current": 10, "applied": true}
+TRACE {"t": 1794421090.962378, "node": "n0", "event": "put_compare", "key": 0, "value": 0, "incoming": 13, "writer": "n1", "current": 12, "applied": true}
+TRACE {"t": 1794421091.017282, "node": "n0", "event": "read_done", "key": 0, "answers": [["n0", 0, 13, "n1"], ["n1", 0, 13, "n1"], ["n4", 0, 13, "n1"]], "chosen": 0, "version": 13, "writer": "n1", "from_server": "n0"}
+TRACE {"t": 1794421091.017576, "node": "n0", "event": "put_compare", "key": 0, "value": 2, "incoming": 14, "writer": "n3", "current": 13, "applied": true}
+TRACE {"t": 1794421091.111037, "node": "n0", "event": "read_done", "key": 0, "answers": [["n0", 2, 14, "n3"], ["n1", 2, 14, "n3"], ["n3", 2, 14, "n3"]], "chosen": 2, "version": 14, "writer": "n3", "from_server": "n0"}
+TRACE {"t": 1794421092.00843, "node": "n0", "event": "read_done", "key": 0, "answers": [["n0", 2, 14, "n3"], ["n4", 2, 14, "n3"], ["n2", 2, 14, "n3"]], "chosen": 2, "version": 14, "writer": "n3", "from_server": "n0"}
+TRACE {"t": 1794421092.057009, "node": "n0", "event": "read_done", "key": 0, "answers": [["n0", 2, 14, "n3"], ["n1", 2, 14, "n3"], ["n4", 2, 14, "n3"]], "chosen": 2, "version": 14, "writer": "n3", "from_server": "n0"}
+TRACE {"t": 1794421092.212144, "node": "n0", "event": "read_done", "key": 0, "answers": [["n0", 2, 14, "n3"], ["n3", 2, 14, "n3"], ["n1", 2, 14, "n3"]], "chosen": 2, "version": 14, "writer": "n3", "from_server": "n0"}
+TRACE {"t": 1794421092.326672, "node": "n0", "event": "put_compare", "key": 0, "value": 0, "incoming": 15, "writer": "n4", "current": 14, "applied": true}
+TRACE {"t": 1794421092.341581, "node": "n0", "event": "read_done", "key": 0, "answers": [["n0", 0, 15, "n4"], ["n3", 0, 15, "n4"], ["n2", 0, 15, "n4"]], "chosen": 0, "version": 15, "writer": "n4", "from_server": "n0"}
+TRACE {"t": 1794421092.382425, "node": "n0", "event": "read_done", "key": 0, "answers": [["n0", 0, 15, "n4"], ["n3", 0, 15, "n4"], ["n4", 0, 15, "n4"]], "chosen": 0, "version": 15, "writer": "n4", "from_server": "n0"}
+TRACE {"t": 1794421092.470903, "node": "n0", "event": "version_created", "key": 0, "value": 1, "version": 16, "writer": "n0", "client": "c11"}
+TRACE {"t": 1794421092.470993, "node": "n0", "event": "put_compare", "key": 0, "value": 1, "incoming": 16, "writer": "n0", "current": 15, "applied": true}
+TRACE {"t": 1794421092.472533, "node": "n0", "event": "write_done", "key": 0, "value": 1, "version": 16, "writer": "n0", "acks": 3}

@@ -1,0 +1,1121 @@
+DEBUG:root:received {"id":2,"src":"c2","dest":"n1","body":{"type":"init","node_id":"n1","node_ids":["n0","n1","n2"],"msg_id":1}}
+DEBUG:root:sending {"dest": "c2", "src": "n1", "body": {"msg_id": 1, "in_reply_to": 1, "type": "init_ok"}}
+DEBUG:root:received {"id":18,"src":"c8","dest":"n1","body":{"key":0,"from":0,"to":0,"type":"cas","msg_id":1}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 2, "in_reply_to": 1, "type": "error", "code": 11, "text": "no leader"}}
+TRACE {"t": 1796369015.731583, "node": "n1", "event": "candidate", "term": 1}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 3, "type": "request_vote", "term": 1, "last_log_index": 0, "last_log_term": 0}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 4, "type": "request_vote", "term": 1, "last_log_index": 0, "last_log_term": 0}}
+DEBUG:root:received {"id":65,"src":"c8","dest":"n1","body":{"key":0,"value":3,"type":"write","msg_id":2}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 5, "in_reply_to": 2, "type": "error", "code": 11, "text": "no leader"}}
+TRACE {"t": 1796369016.165254, "node": "n1", "event": "candidate", "term": 2}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 6, "type": "request_vote", "term": 2, "last_log_index": 0, "last_log_term": 0}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 7, "type": "request_vote", "term": 2, "last_log_index": 0, "last_log_term": 0}}
+TRACE {"t": 1796369016.488371, "node": "n1", "event": "candidate", "term": 3}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 8, "type": "request_vote", "term": 3, "last_log_index": 0, "last_log_term": 0}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 9, "type": "request_vote", "term": 3, "last_log_index": 0, "last_log_term": 0}}
+DEBUG:root:received {"id":110,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":1}}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 10, "in_reply_to": 1, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":136,"src":"c8","dest":"n1","body":{"key":0,"value":4,"type":"write","msg_id":3}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 11, "in_reply_to": 3, "type": "error", "code": 11, "text": "no leader"}}
+TRACE {"t": 1796369016.972791, "node": "n1", "event": "candidate", "term": 4}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 12, "type": "request_vote", "term": 4, "last_log_index": 0, "last_log_term": 0}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 13, "type": "request_vote", "term": 4, "last_log_index": 0, "last_log_term": 0}}
+DEBUG:root:received {"id":156,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":2}}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 14, "in_reply_to": 2, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":176,"src":"n2","dest":"n1","body":{"msg_id":79,"type":"append_entries","term":1,"prev_log_index":0,"prev_log_term":0,"entries":[[1,["write",0,3,null]],[1,["read",0,null,null]],[1,["cas",0,3,0]],[1,["cas",0,4,0]],[1,["cas",0,2,3]],[1,["write",0,1,null]],[1,["read",0,null,null]],[1,["cas",0,0,1]],[1,["read",0,null,null]],[1,["read",0,null,null]],[1,["write",0,0,null]],[1,["cas",0,4,3]],[1,["read",0,null,null]],[1,["cas",0,1,4]],[1,["cas",0,0,4]]],"leader_commit":14}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 15, "in_reply_to": 79, "type": "append_entries_ok", "term": 4, "success": false, "hint": 0}}
+TRACE {"t": 1796369017.346192, "node": "n1", "event": "candidate", "term": 5}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 16, "type": "request_vote", "term": 5, "last_log_index": 0, "last_log_term": 0}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 17, "type": "request_vote", "term": 5, "last_log_index": 0, "last_log_term": 0}}
+DEBUG:root:received {"id":183,"src":"n0","dest":"n1","body":{"msg_id":61,"in_reply_to":16,"type":"request_vote_ok","term":5,"granted":"1"}}
+DEBUG:root:received {"id":184,"src":"n2","dest":"n1","body":{"msg_id":81,"in_reply_to":17,"type":"request_vote_ok","term":5,"granted":"1"}}
+TRACE {"t": 1796369017.347484, "node": "n1", "event": "leader", "term": 5, "log_length": 1}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 18, "type": "append_entries", "term": 5, "prev_log_index": 0, "prev_log_term": 0, "entries": [], "leader_commit": 0}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 19, "type": "append_entries", "term": 5, "prev_log_index": 0, "prev_log_term": 0, "entries": [], "leader_commit": 0}}
+DEBUG:root:received {"id":187,"src":"n0","dest":"n1","body":{"msg_id":62,"in_reply_to":18,"type":"append_entries_ok","term":5,"success":true,"match":0}}
+DEBUG:root:received {"id":188,"src":"n2","dest":"n1","body":{"msg_id":82,"in_reply_to":19,"type":"append_entries_ok","term":5,"success":true,"match":0}}
+DEBUG:root:received {"id":189,"src":"c8","dest":"n1","body":{"key":0,"from":4,"to":1,"type":"cas","msg_id":4}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 20, "type": "append_entries", "term": 5, "prev_log_index": 0, "prev_log_term": 0, "entries": [[5, ["cas", 0, 4, 1]]], "leader_commit": 0}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 21, "type": "append_entries", "term": 5, "prev_log_index": 0, "prev_log_term": 0, "entries": [[5, ["cas", 0, 4, 1]]], "leader_commit": 0}}
+DEBUG:root:received {"id":192,"src":"n0","dest":"n1","body":{"msg_id":63,"in_reply_to":20,"type":"append_entries_ok","term":5,"success":true,"match":1}}
+DEBUG:root:received {"id":193,"src":"n2","dest":"n1","body":{"msg_id":83,"in_reply_to":21,"type":"append_entries_ok","term":5,"success":true,"match":1}}
+TRACE {"t": 1796369017.402416, "node": "n1", "event": "commit", "index": 1, "term": 5}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 22, "in_reply_to": 4, "type": "error", "code": 20, "text": "does not exist"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 23, "type": "append_entries", "term": 5, "prev_log_index": 1, "prev_log_term": 5, "entries": [], "leader_commit": 1}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 24, "type": "append_entries", "term": 5, "prev_log_index": 1, "prev_log_term": 5, "entries": [], "leader_commit": 1}}
+DEBUG:root:received {"id":197,"src":"n0","dest":"n1","body":{"msg_id":64,"in_reply_to":23,"type":"append_entries_ok","term":5,"success":true,"match":1}}
+DEBUG:root:received {"id":198,"src":"n2","dest":"n1","body":{"msg_id":84,"in_reply_to":24,"type":"append_entries_ok","term":5,"success":true,"match":1}}
+DEBUG:root:received {"id":200,"src":"n0","dest":"n1","body":{"msg_id":65,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 25, "type": "append_entries", "term": 5, "prev_log_index": 1, "prev_log_term": 5, "entries": [[5, ["read", 0, null, null]]], "leader_commit": 1}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 26, "type": "append_entries", "term": 5, "prev_log_index": 1, "prev_log_term": 5, "entries": [[5, ["read", 0, null, null]]], "leader_commit": 1}}
+DEBUG:root:received {"id":203,"src":"n0","dest":"n1","body":{"msg_id":66,"in_reply_to":25,"type":"append_entries_ok","term":5,"success":true,"match":2}}
+DEBUG:root:received {"id":204,"src":"n2","dest":"n1","body":{"msg_id":85,"in_reply_to":26,"type":"append_entries_ok","term":5,"success":true,"match":2}}
+TRACE {"t": 1796369017.513958, "node": "n1", "event": "commit", "index": 2, "term": 5}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 27, "in_reply_to": 65, "type": "error", "code": 20, "text": "does not exist"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 28, "type": "append_entries", "term": 5, "prev_log_index": 2, "prev_log_term": 5, "entries": [], "leader_commit": 2}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 29, "type": "append_entries", "term": 5, "prev_log_index": 2, "prev_log_term": 5, "entries": [], "leader_commit": 2}}
+DEBUG:root:received {"id":209,"src":"n0","dest":"n1","body":{"msg_id":68,"in_reply_to":28,"type":"append_entries_ok","term":5,"success":true,"match":2}}
+DEBUG:root:received {"id":210,"src":"n2","dest":"n1","body":{"msg_id":86,"in_reply_to":29,"type":"append_entries_ok","term":5,"success":true,"match":2}}
+DEBUG:root:received {"id":212,"src":"n0","dest":"n1","body":{"msg_id":69,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 30, "type": "append_entries", "term": 5, "prev_log_index": 2, "prev_log_term": 5, "entries": [[5, ["read", 0, null, null]]], "leader_commit": 2}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 31, "type": "append_entries", "term": 5, "prev_log_index": 2, "prev_log_term": 5, "entries": [[5, ["read", 0, null, null]]], "leader_commit": 2}}
+DEBUG:root:received {"id":215,"src":"n0","dest":"n1","body":{"msg_id":70,"in_reply_to":30,"type":"append_entries_ok","term":5,"success":true,"match":3}}
+DEBUG:root:received {"id":216,"src":"n2","dest":"n1","body":{"msg_id":87,"in_reply_to":31,"type":"append_entries_ok","term":5,"success":true,"match":3}}
+TRACE {"t": 1796369017.625209, "node": "n1", "event": "commit", "index": 3, "term": 5}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 32, "in_reply_to": 69, "type": "error", "code": 20, "text": "does not exist"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 33, "type": "append_entries", "term": 5, "prev_log_index": 3, "prev_log_term": 5, "entries": [], "leader_commit": 3}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 34, "type": "append_entries", "term": 5, "prev_log_index": 3, "prev_log_term": 5, "entries": [], "leader_commit": 3}}
+DEBUG:root:received {"id":222,"src":"n0","dest":"n1","body":{"msg_id":72,"in_reply_to":33,"type":"append_entries_ok","term":5,"success":true,"match":3}}
+DEBUG:root:received {"id":221,"src":"n2","dest":"n1","body":{"msg_id":88,"in_reply_to":34,"type":"append_entries_ok","term":5,"success":true,"match":3}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 35, "type": "append_entries", "term": 5, "prev_log_index": 3, "prev_log_term": 5, "entries": [], "leader_commit": 3}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 36, "type": "append_entries", "term": 5, "prev_log_index": 3, "prev_log_term": 5, "entries": [], "leader_commit": 3}}
+DEBUG:root:received {"id":225,"src":"n0","dest":"n1","body":{"msg_id":73,"in_reply_to":35,"type":"append_entries_ok","term":5,"success":true,"match":3}}
+DEBUG:root:received {"id":226,"src":"n2","dest":"n1","body":{"msg_id":89,"in_reply_to":36,"type":"append_entries_ok","term":5,"success":true,"match":3}}
+DEBUG:root:received {"id":228,"src":"n0","dest":"n1","body":{"msg_id":74,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 37, "type": "append_entries", "term": 5, "prev_log_index": 3, "prev_log_term": 5, "entries": [[5, ["read", 0, null, null]]], "leader_commit": 3}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 38, "type": "append_entries", "term": 5, "prev_log_index": 3, "prev_log_term": 5, "entries": [[5, ["read", 0, null, null]]], "leader_commit": 3}}
+DEBUG:root:received {"id":231,"src":"n0","dest":"n1","body":{"msg_id":75,"in_reply_to":37,"type":"append_entries_ok","term":5,"success":true,"match":4}}
+DEBUG:root:received {"id":232,"src":"n2","dest":"n1","body":{"msg_id":90,"in_reply_to":38,"type":"append_entries_ok","term":5,"success":true,"match":4}}
+TRACE {"t": 1796369017.787931, "node": "n1", "event": "commit", "index": 4, "term": 5}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 39, "in_reply_to": 74, "type": "error", "code": 20, "text": "does not exist"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 40, "type": "append_entries", "term": 5, "prev_log_index": 4, "prev_log_term": 5, "entries": [], "leader_commit": 4}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 41, "type": "append_entries", "term": 5, "prev_log_index": 4, "prev_log_term": 5, "entries": [], "leader_commit": 4}}
+DEBUG:root:received {"id":237,"src":"n0","dest":"n1","body":{"msg_id":77,"in_reply_to":40,"type":"append_entries_ok","term":5,"success":true,"match":4}}
+DEBUG:root:received {"id":238,"src":"n2","dest":"n1","body":{"msg_id":91,"in_reply_to":41,"type":"append_entries_ok","term":5,"success":true,"match":4}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 42, "type": "append_entries", "term": 5, "prev_log_index": 4, "prev_log_term": 5, "entries": [], "leader_commit": 4}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 43, "type": "append_entries", "term": 5, "prev_log_index": 4, "prev_log_term": 5, "entries": [], "leader_commit": 4}}
+DEBUG:root:received {"id":241,"src":"n2","dest":"n1","body":{"msg_id":92,"in_reply_to":43,"type":"append_entries_ok","term":5,"success":true,"match":4}}
+DEBUG:root:received {"id":242,"src":"n0","dest":"n1","body":{"msg_id":78,"in_reply_to":42,"type":"append_entries_ok","term":5,"success":true,"match":4}}
+DEBUG:root:received {"id":244,"src":"n0","dest":"n1","body":{"msg_id":79,"key":0,"value":0,"type":"write"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 44, "type": "append_entries", "term": 5, "prev_log_index": 4, "prev_log_term": 5, "entries": [[5, ["write", 0, 0, null]]], "leader_commit": 4}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 45, "type": "append_entries", "term": 5, "prev_log_index": 4, "prev_log_term": 5, "entries": [[5, ["write", 0, 0, null]]], "leader_commit": 4}}
+DEBUG:root:received {"id":247,"src":"n0","dest":"n1","body":{"msg_id":80,"in_reply_to":44,"type":"append_entries_ok","term":5,"success":true,"match":5}}
+DEBUG:root:received {"id":248,"src":"n2","dest":"n1","body":{"msg_id":93,"in_reply_to":45,"type":"append_entries_ok","term":5,"success":true,"match":5}}
+TRACE {"t": 1796369017.950334, "node": "n1", "event": "commit", "index": 5, "term": 5}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 46, "in_reply_to": 79, "type": "write_ok"}}
+DEBUG:root:received {"id":252,"src":"n0","dest":"n1","body":{"msg_id":82,"key":0,"from":1,"to":2,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 47, "type": "append_entries", "term": 5, "prev_log_index": 5, "prev_log_term": 5, "entries": [[5, ["cas", 0, 1, 2]]], "leader_commit": 5}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 48, "type": "append_entries", "term": 5, "prev_log_index": 5, "prev_log_term": 5, "entries": [[5, ["cas", 0, 1, 2]]], "leader_commit": 5}}
+DEBUG:root:received {"id":255,"src":"n2","dest":"n1","body":{"msg_id":94,"in_reply_to":48,"type":"append_entries_ok","term":5,"success":true,"match":6}}
+DEBUG:root:received {"id":256,"src":"n0","dest":"n1","body":{"msg_id":83,"in_reply_to":47,"type":"append_entries_ok","term":5,"success":true,"match":6}}
+TRACE {"t": 1796369018.005204, "node": "n1", "event": "commit", "index": 6, "term": 5}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 49, "in_reply_to": 82, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:received {"id":260,"src":"n0","dest":"n1","body":{"msg_id":85,"key":0,"value":3,"type":"write"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 50, "type": "append_entries", "term": 5, "prev_log_index": 6, "prev_log_term": 5, "entries": [[5, ["write", 0, 3, null]]], "leader_commit": 6}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 51, "type": "append_entries", "term": 5, "prev_log_index": 6, "prev_log_term": 5, "entries": [[5, ["write", 0, 3, null]]], "leader_commit": 6}}
+DEBUG:root:received {"id":263,"src":"n0","dest":"n1","body":{"msg_id":86,"in_reply_to":50,"type":"append_entries_ok","term":5,"success":true,"match":7}}
+DEBUG:root:received {"id":264,"src":"n2","dest":"n1","body":{"msg_id":95,"in_reply_to":51,"type":"append_entries_ok","term":5,"success":true,"match":7}}
+TRACE {"t": 1796369018.060189, "node": "n1", "event": "commit", "index": 7, "term": 5}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 52, "in_reply_to": 85, "type": "write_ok"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 53, "type": "append_entries", "term": 5, "prev_log_index": 7, "prev_log_term": 5, "entries": [], "leader_commit": 7}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 54, "type": "append_entries", "term": 5, "prev_log_index": 7, "prev_log_term": 5, "entries": [], "leader_commit": 7}}
+DEBUG:root:received {"id":269,"src":"n2","dest":"n1","body":{"msg_id":96,"in_reply_to":54,"type":"append_entries_ok","term":5,"success":true,"match":7}}
+DEBUG:root:received {"id":270,"src":"n0","dest":"n1","body":{"msg_id":88,"in_reply_to":53,"type":"append_entries_ok","term":5,"success":true,"match":7}}
+DEBUG:root:received {"id":272,"src":"n0","dest":"n1","body":{"msg_id":89,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 55, "type": "append_entries", "term": 5, "prev_log_index": 7, "prev_log_term": 5, "entries": [[5, ["read", 0, null, null]]], "leader_commit": 7}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 56, "type": "append_entries", "term": 5, "prev_log_index": 7, "prev_log_term": 5, "entries": [[5, ["read", 0, null, null]]], "leader_commit": 7}}
+DEBUG:root:received {"id":275,"src":"n2","dest":"n1","body":{"msg_id":97,"in_reply_to":56,"type":"append_entries_ok","term":5,"success":true,"match":8}}
+DEBUG:root:received {"id":276,"src":"n0","dest":"n1","body":{"msg_id":90,"in_reply_to":55,"type":"append_entries_ok","term":5,"success":true,"match":8}}
+TRACE {"t": 1796369018.166664, "node": "n1", "event": "commit", "index": 8, "term": 5}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 57, "in_reply_to": 89, "type": "read_ok", "value": 3}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 58, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 59, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 60, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 61, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 62, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 63, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 64, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 65, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [], "leader_commit": 8}}
+DEBUG:root:received {"id":291,"src":"c8","dest":"n1","body":{"key":0,"from":0,"to":2,"type":"cas","msg_id":5}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 66, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 67, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 68, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 69, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 70, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 71, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]]], "leader_commit": 8}}
+DEBUG:root:received {"id":300,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":3}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 72, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 73, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 74, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 75, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 76, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 77, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 78, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 79, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 80, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 81, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 82, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 83, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 84, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 85, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 86, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 87, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 88, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 89, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 90, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 91, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 92, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 93, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 94, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 95, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 96, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 97, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 98, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 99, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 100, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 101, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 102, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 103, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 104, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 105, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:received {"id":388,"src":"c8","dest":"n1","body":{"key":0,"from":3,"to":1,"type":"cas","msg_id":6}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 106, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 107, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 108, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 109, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 110, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 111, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]]], "leader_commit": 8}}
+DEBUG:root:received {"id":405,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":4}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 112, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 113, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 114, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 115, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 116, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 117, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 118, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 119, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 120, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 121, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 122, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 123, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 124, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 125, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 126, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 127, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 128, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 129, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 130, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 131, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 132, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 133, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 134, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 135, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 136, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 137, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 138, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 139, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 140, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 141, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 142, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 143, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 144, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 145, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:received {"id":496,"src":"c8","dest":"n1","body":{"key":0,"from":2,"to":0,"type":"cas","msg_id":7}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 146, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 147, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 148, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 149, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 150, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 151, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]]], "leader_commit": 8}}
+DEBUG:root:received {"id":512,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":5}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 152, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 153, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 154, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 155, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 156, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 157, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 158, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 159, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 160, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 161, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 162, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 163, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 164, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 165, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 166, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 167, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 168, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 169, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 170, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 171, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 172, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 173, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 174, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 175, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 176, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 177, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 178, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 179, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 180, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 181, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 182, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 183, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 184, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 185, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 186, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 187, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 188, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 189, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 190, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 191, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 192, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 193, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 194, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 195, "type": "append_entries", "term": 5, "prev_log_index": 8, "prev_log_term": 5, "entries": [[5, ["cas", 0, 0, 2]], [5, ["read", 0, null, null]], [5, ["cas", 0, 3, 1]], [5, ["read", 0, null, null]], [5, ["cas", 0, 2, 0]], [5, ["read", 0, null, null]]], "leader_commit": 8}}
+DEBUG:root:received {"id":655,"src":"n0","dest":"n1","body":{"msg_id":168,"in_reply_to":194,"type":"append_entries_ok","term":6,"success":false,"hint":0}}
+DEBUG:root:received {"id":656,"src":"n2","dest":"n1","body":{"msg_id":232,"in_reply_to":195,"type":"append_entries_ok","term":6,"success":false,"hint":0}}
+TRACE {"t": 1796369021.951122, "node": "n1", "event": "follower", "term": 6}
+DEBUG:root:received {"id":660,"src":"n2","dest":"n1","body":{"msg_id":234,"type":"append_entries","term":6,"prev_log_index":8,"prev_log_term":5,"entries":[[6,["read",0,null,null]],[6,["cas",0,0,1]],[6,["read",0,null,null]],[6,["cas",0,2,2]],[6,["read",0,null,null]],[6,["write",0,0,null]],[6,["read",0,null,null]],[6,["read",0,null,null]],[6,["read",0,null,null]],[6,["read",0,null,null]],[6,["write",0,2,null]],[6,["read",0,null,null]],[6,["read",0,null,null]],[6,["cas",0,2,1]],[6,["read",0,null,null]],[6,["cas",0,0,3]],[6,["read",0,null,null]],[6,["read",0,null,null]],[6,["read",0,null,null]],[6,["cas",0,1,0]]],"leader_commit":26}}
+TRACE {"t": 1796369021.960032, "node": "n1", "event": "overwrite", "index": 9, "old": [5, ["cas", 0, 0, 2]], "new": [6, ["read", 0, null, null]], "commit_index": 8}
+TRACE {"t": 1796369021.960103, "node": "n1", "event": "commit", "index": 26, "term": 6}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 196, "in_reply_to": 5, "type": "error", "code": 11, "text": "not committed"}}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 197, "in_reply_to": 3, "type": "error", "code": 11, "text": "not committed"}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 198, "in_reply_to": 6, "type": "error", "code": 11, "text": "not committed"}}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 199, "in_reply_to": 4, "type": "error", "code": 11, "text": "not committed"}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 200, "in_reply_to": 7, "type": "error", "code": 11, "text": "not committed"}}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 201, "in_reply_to": 5, "type": "error", "code": 11, "text": "not committed"}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 202, "in_reply_to": 234, "type": "append_entries_ok", "term": 6, "success": true, "match": 28}}
+DEBUG:root:received {"id":676,"src":"n2","dest":"n1","body":{"msg_id":238,"type":"append_entries","term":6,"prev_log_index":28,"prev_log_term":6,"entries":[[6,["cas",0,0,2]]],"leader_commit":28}}
+TRACE {"t": 1796369022.015204, "node": "n1", "event": "commit", "index": 28, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 203, "in_reply_to": 238, "type": "append_entries_ok", "term": 6, "success": true, "match": 29}}
+DEBUG:root:received {"id":682,"src":"n2","dest":"n1","body":{"msg_id":241,"type":"append_entries","term":6,"prev_log_index":29,"prev_log_term":6,"entries":[],"leader_commit":29}}
+TRACE {"t": 1796369022.067764, "node": "n1", "event": "commit", "index": 29, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 204, "in_reply_to": 241, "type": "append_entries_ok", "term": 6, "success": true, "match": 29}}
+DEBUG:root:received {"id":687,"src":"c8","dest":"n1","body":{"key":0,"from":2,"to":1,"type":"cas","msg_id":8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 205, "key": 0, "from": 2, "to": 1, "type": "cas"}}
+DEBUG:root:received {"id":690,"src":"n2","dest":"n1","body":{"msg_id":243,"type":"append_entries","term":6,"prev_log_index":29,"prev_log_term":6,"entries":[[6,["cas",0,4,4]],[6,["cas",0,2,1]]],"leader_commit":29}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 206, "in_reply_to": 243, "type": "append_entries_ok", "term": 6, "success": true, "match": 31}}
+DEBUG:root:received {"id":694,"src":"n2","dest":"n1","body":{"msg_id":245,"in_reply_to":205,"type":"cas_ok"}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 207, "in_reply_to": 8, "type": "cas_ok"}}
+DEBUG:root:received {"id":698,"src":"n2","dest":"n1","body":{"msg_id":247,"type":"append_entries","term":6,"prev_log_index":31,"prev_log_term":6,"entries":[],"leader_commit":31}}
+TRACE {"t": 1796369022.177142, "node": "n1", "event": "commit", "index": 31, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 208, "in_reply_to": 247, "type": "append_entries_ok", "term": 6, "success": true, "match": 31}}
+DEBUG:root:received {"id":701,"src":"c8","dest":"n1","body":{"key":0,"value":4,"type":"write","msg_id":9}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 209, "key": 0, "value": 4, "type": "write"}}
+DEBUG:root:received {"id":704,"src":"n2","dest":"n1","body":{"msg_id":249,"type":"append_entries","term":6,"prev_log_index":31,"prev_log_term":6,"entries":[[6,["write",0,4,null]]],"leader_commit":31}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 210, "in_reply_to": 249, "type": "append_entries_ok", "term": 6, "success": true, "match": 32}}
+DEBUG:root:received {"id":707,"src":"n2","dest":"n1","body":{"msg_id":250,"in_reply_to":209,"type":"write_ok"}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 211, "in_reply_to": 9, "type": "write_ok"}}
+DEBUG:root:received {"id":710,"src":"n2","dest":"n1","body":{"msg_id":252,"type":"append_entries","term":6,"prev_log_index":32,"prev_log_term":6,"entries":[],"leader_commit":32}}
+TRACE {"t": 1796369022.284443, "node": "n1", "event": "commit", "index": 32, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 212, "in_reply_to": 252, "type": "append_entries_ok", "term": 6, "success": true, "match": 32}}
+DEBUG:root:received {"id":716,"src":"n2","dest":"n1","body":{"msg_id":254,"type":"append_entries","term":6,"prev_log_index":32,"prev_log_term":6,"entries":[[6,["read",0,null,null]]],"leader_commit":32}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 213, "in_reply_to": 254, "type": "append_entries_ok", "term": 6, "success": true, "match": 33}}
+DEBUG:root:received {"id":722,"src":"n2","dest":"n1","body":{"msg_id":257,"type":"append_entries","term":6,"prev_log_index":33,"prev_log_term":6,"entries":[],"leader_commit":33}}
+TRACE {"t": 1796369022.390602, "node": "n1", "event": "commit", "index": 33, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 214, "in_reply_to": 257, "type": "append_entries_ok", "term": 6, "success": true, "match": 33}}
+DEBUG:root:received {"id":728,"src":"n2","dest":"n1","body":{"msg_id":259,"type":"append_entries","term":6,"prev_log_index":33,"prev_log_term":6,"entries":[[6,["cas",0,3,2]]],"leader_commit":33}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 215, "in_reply_to": 259, "type": "append_entries_ok", "term": 6, "success": true, "match": 34}}
+DEBUG:root:received {"id":734,"src":"n2","dest":"n1","body":{"msg_id":262,"type":"append_entries","term":6,"prev_log_index":34,"prev_log_term":6,"entries":[],"leader_commit":34}}
+TRACE {"t": 1796369022.499901, "node": "n1", "event": "commit", "index": 34, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 216, "in_reply_to": 262, "type": "append_entries_ok", "term": 6, "success": true, "match": 34}}
+DEBUG:root:received {"id":740,"src":"n2","dest":"n1","body":{"msg_id":264,"type":"append_entries","term":6,"prev_log_index":34,"prev_log_term":6,"entries":[[6,["read",0,null,null]]],"leader_commit":34}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 217, "in_reply_to": 264, "type": "append_entries_ok", "term": 6, "success": true, "match": 35}}
+DEBUG:root:received {"id":745,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":6}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 218, "key": 0, "type": "read"}}
+DEBUG:root:received {"id":748,"src":"n2","dest":"n1","body":{"msg_id":267,"type":"append_entries","term":6,"prev_log_index":35,"prev_log_term":6,"entries":[[6,["read",0,null,null]]],"leader_commit":35}}
+TRACE {"t": 1796369022.608604, "node": "n1", "event": "commit", "index": 35, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 219, "in_reply_to": 267, "type": "append_entries_ok", "term": 6, "success": true, "match": 36}}
+DEBUG:root:received {"id":751,"src":"n2","dest":"n1","body":{"msg_id":268,"in_reply_to":218,"type":"read_ok","value":4}}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 220, "in_reply_to": 6, "type": "read_ok", "value": 4}}
+DEBUG:root:received {"id":755,"src":"n2","dest":"n1","body":{"msg_id":270,"type":"append_entries","term":6,"prev_log_index":36,"prev_log_term":6,"entries":[[6,["read",0,null,null]]],"leader_commit":36}}
+TRACE {"t": 1796369022.663757, "node": "n1", "event": "commit", "index": 36, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 221, "in_reply_to": 270, "type": "append_entries_ok", "term": 6, "success": true, "match": 37}}
+DEBUG:root:received {"id":762,"src":"n2","dest":"n1","body":{"msg_id":273,"type":"append_entries","term":6,"prev_log_index":37,"prev_log_term":6,"entries":[[6,["read",0,null,null]]],"leader_commit":37}}
+TRACE {"t": 1796369022.718811, "node": "n1", "event": "commit", "index": 37, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 222, "in_reply_to": 273, "type": "append_entries_ok", "term": 6, "success": true, "match": 38}}
+DEBUG:root:received {"id":768,"src":"n2","dest":"n1","body":{"msg_id":276,"type":"append_entries","term":6,"prev_log_index":38,"prev_log_term":6,"entries":[],"leader_commit":38}}
+TRACE {"t": 1796369022.772176, "node": "n1", "event": "commit", "index": 38, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 223, "in_reply_to": 276, "type": "append_entries_ok", "term": 6, "success": true, "match": 38}}
+DEBUG:root:received {"id":772,"src":"n2","dest":"n1","body":{"msg_id":278,"type":"append_entries","term":6,"prev_log_index":38,"prev_log_term":6,"entries":[],"leader_commit":38}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 224, "in_reply_to": 278, "type": "append_entries_ok", "term": 6, "success": true, "match": 38}}
+DEBUG:root:received {"id":775,"src":"c8","dest":"n1","body":{"key":0,"value":2,"type":"write","msg_id":10}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 225, "key": 0, "value": 2, "type": "write"}}
+DEBUG:root:received {"id":778,"src":"n2","dest":"n1","body":{"msg_id":280,"type":"append_entries","term":6,"prev_log_index":38,"prev_log_term":6,"entries":[[6,["write",0,2,null]]],"leader_commit":38}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 226, "in_reply_to": 280, "type": "append_entries_ok", "term": 6, "success": true, "match": 39}}
+DEBUG:root:received {"id":781,"src":"n2","dest":"n1","body":{"msg_id":281,"in_reply_to":225,"type":"write_ok"}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 227, "in_reply_to": 10, "type": "write_ok"}}
+DEBUG:root:received {"id":784,"src":"n2","dest":"n1","body":{"msg_id":283,"type":"append_entries","term":6,"prev_log_index":39,"prev_log_term":6,"entries":[],"leader_commit":39}}
+TRACE {"t": 1796369022.927195, "node": "n1", "event": "commit", "index": 39, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 228, "in_reply_to": 283, "type": "append_entries_ok", "term": 6, "success": true, "match": 39}}
+DEBUG:root:received {"id":789,"src":"n2","dest":"n1","body":{"msg_id":285,"type":"append_entries","term":6,"prev_log_index":39,"prev_log_term":6,"entries":[[6,["cas",0,4,4]]],"leader_commit":39}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 229, "in_reply_to": 285, "type": "append_entries_ok", "term": 6, "success": true, "match": 40}}
+DEBUG:root:received {"id":794,"src":"n2","dest":"n1","body":{"msg_id":288,"type":"append_entries","term":6,"prev_log_index":40,"prev_log_term":6,"entries":[],"leader_commit":40}}
+TRACE {"t": 1796369023.03225, "node": "n1", "event": "commit", "index": 40, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 230, "in_reply_to": 288, "type": "append_entries_ok", "term": 6, "success": true, "match": 40}}
+DEBUG:root:received {"id":798,"src":"n2","dest":"n1","body":{"msg_id":290,"type":"append_entries","term":6,"prev_log_index":40,"prev_log_term":6,"entries":[],"leader_commit":40}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 231, "in_reply_to": 290, "type": "append_entries_ok", "term": 6, "success": true, "match": 40}}
+DEBUG:root:received {"id":806,"src":"n2","dest":"n1","body":{"msg_id":292,"type":"append_entries","term":6,"prev_log_index":40,"prev_log_term":6,"entries":[[6,["read",0,null,null]],[6,["write",0,3,null]]],"leader_commit":40}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 232, "in_reply_to": 292, "type": "append_entries_ok", "term": 6, "success": true, "match": 42}}
+DEBUG:root:received {"id":814,"src":"n2","dest":"n1","body":{"msg_id":296,"type":"append_entries","term":6,"prev_log_index":42,"prev_log_term":6,"entries":[],"leader_commit":42}}
+TRACE {"t": 1796369023.19495, "node": "n1", "event": "commit", "index": 42, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 233, "in_reply_to": 296, "type": "append_entries_ok", "term": 6, "success": true, "match": 42}}
+DEBUG:root:received {"id":818,"src":"n2","dest":"n1","body":{"msg_id":298,"type":"append_entries","term":6,"prev_log_index":42,"prev_log_term":6,"entries":[],"leader_commit":42}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 234, "in_reply_to": 298, "type": "append_entries_ok", "term": 6, "success": true, "match": 42}}
+DEBUG:root:received {"id":824,"src":"n2","dest":"n1","body":{"msg_id":300,"type":"append_entries","term":6,"prev_log_index":42,"prev_log_term":6,"entries":[[6,["write",0,1,null]]],"leader_commit":42}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 235, "in_reply_to": 300, "type": "append_entries_ok", "term": 6, "success": true, "match": 43}}
+DEBUG:root:received {"id":832,"src":"n2","dest":"n1","body":{"msg_id":303,"type":"append_entries","term":6,"prev_log_index":43,"prev_log_term":6,"entries":[[6,["cas",0,1,1]]],"leader_commit":43}}
+TRACE {"t": 1796369023.363282, "node": "n1", "event": "commit", "index": 43, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 236, "in_reply_to": 303, "type": "append_entries_ok", "term": 6, "success": true, "match": 44}}
+DEBUG:root:received {"id":838,"src":"n2","dest":"n1","body":{"msg_id":306,"type":"append_entries","term":6,"prev_log_index":44,"prev_log_term":6,"entries":[],"leader_commit":44}}
+TRACE {"t": 1796369023.417665, "node": "n1", "event": "commit", "index": 44, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 237, "in_reply_to": 306, "type": "append_entries_ok", "term": 6, "success": true, "match": 44}}
+DEBUG:root:received {"id":846,"src":"n2","dest":"n1","body":{"msg_id":308,"type":"append_entries","term":6,"prev_log_index":44,"prev_log_term":6,"entries":[[6,["cas",0,1,4]],[6,["read",0,null,null]]],"leader_commit":44}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 238, "in_reply_to": 308, "type": "append_entries_ok", "term": 6, "success": true, "match": 46}}
+DEBUG:root:received {"id":854,"src":"n2","dest":"n1","body":{"msg_id":312,"type":"append_entries","term":6,"prev_log_index":46,"prev_log_term":6,"entries":[],"leader_commit":46}}
+TRACE {"t": 1796369023.527267, "node": "n1", "event": "commit", "index": 46, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 239, "in_reply_to": 312, "type": "append_entries_ok", "term": 6, "success": true, "match": 46}}
+DEBUG:root:received {"id":858,"src":"n2","dest":"n1","body":{"msg_id":314,"type":"append_entries","term":6,"prev_log_index":46,"prev_log_term":6,"entries":[],"leader_commit":46}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 240, "in_reply_to": 314, "type": "append_entries_ok", "term": 6, "success": true, "match": 46}}
+DEBUG:root:received {"id":862,"src":"n2","dest":"n1","body":{"msg_id":316,"type":"append_entries","term":6,"prev_log_index":46,"prev_log_term":6,"entries":[],"leader_commit":46}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 241, "in_reply_to": 316, "type": "append_entries_ok", "term": 6, "success": true, "match": 46}}
+DEBUG:root:received {"id":868,"src":"n2","dest":"n1","body":{"msg_id":318,"type":"append_entries","term":6,"prev_log_index":46,"prev_log_term":6,"entries":[[6,["read",0,null,null]]],"leader_commit":46}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 242, "in_reply_to": 318, "type": "append_entries_ok", "term": 6, "success": true, "match": 47}}
+DEBUG:root:received {"id":874,"src":"n2","dest":"n1","body":{"msg_id":321,"type":"append_entries","term":6,"prev_log_index":47,"prev_log_term":6,"entries":[],"leader_commit":47}}
+TRACE {"t": 1796369023.746336, "node": "n1", "event": "commit", "index": 47, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 243, "in_reply_to": 321, "type": "append_entries_ok", "term": 6, "success": true, "match": 47}}
+DEBUG:root:received {"id":880,"src":"n2","dest":"n1","body":{"msg_id":323,"type":"append_entries","term":6,"prev_log_index":47,"prev_log_term":6,"entries":[[6,["read",0,null,null]]],"leader_commit":47}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 244, "in_reply_to": 323, "type": "append_entries_ok", "term": 6, "success": true, "match": 48}}
+DEBUG:root:received {"id":888,"src":"n2","dest":"n1","body":{"msg_id":326,"type":"append_entries","term":6,"prev_log_index":48,"prev_log_term":6,"entries":[[6,["write",0,1,null]]],"leader_commit":48}}
+TRACE {"t": 1796369023.855473, "node": "n1", "event": "commit", "index": 48, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 245, "in_reply_to": 326, "type": "append_entries_ok", "term": 6, "success": true, "match": 49}}
+DEBUG:root:received {"id":894,"src":"n2","dest":"n1","body":{"msg_id":329,"type":"append_entries","term":6,"prev_log_index":49,"prev_log_term":6,"entries":[],"leader_commit":49}}
+TRACE {"t": 1796369023.910551, "node": "n1", "event": "commit", "index": 49, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 246, "in_reply_to": 329, "type": "append_entries_ok", "term": 6, "success": true, "match": 49}}
+DEBUG:root:received {"id":898,"src":"n2","dest":"n1","body":{"msg_id":331,"type":"append_entries","term":6,"prev_log_index":49,"prev_log_term":6,"entries":[],"leader_commit":49}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 247, "in_reply_to": 331, "type": "append_entries_ok", "term": 6, "success": true, "match": 49}}
+DEBUG:root:received {"id":901,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":7}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 248, "key": 0, "type": "read"}}
+DEBUG:root:received {"id":904,"src":"n2","dest":"n1","body":{"msg_id":333,"type":"append_entries","term":6,"prev_log_index":49,"prev_log_term":6,"entries":[[6,["read",0,null,null]]],"leader_commit":49}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 249, "in_reply_to": 333, "type": "append_entries_ok", "term": 6, "success": true, "match": 50}}
+DEBUG:root:received {"id":907,"src":"n2","dest":"n1","body":{"msg_id":334,"in_reply_to":248,"type":"read_ok","value":1}}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 250, "in_reply_to": 7, "type": "read_ok", "value": 1}}
+DEBUG:root:received {"id":910,"src":"n2","dest":"n1","body":{"msg_id":336,"type":"append_entries","term":6,"prev_log_index":50,"prev_log_term":6,"entries":[],"leader_commit":50}}
+TRACE {"t": 1796369024.075459, "node": "n1", "event": "commit", "index": 50, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 251, "in_reply_to": 336, "type": "append_entries_ok", "term": 6, "success": true, "match": 50}}
+DEBUG:root:received {"id":914,"src":"n2","dest":"n1","body":{"msg_id":338,"type":"append_entries","term":6,"prev_log_index":50,"prev_log_term":6,"entries":[],"leader_commit":50}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 252, "in_reply_to": 338, "type": "append_entries_ok", "term": 6, "success": true, "match": 50}}
+DEBUG:root:received {"id":920,"src":"n2","dest":"n1","body":{"msg_id":340,"type":"append_entries","term":6,"prev_log_index":50,"prev_log_term":6,"entries":[[6,["cas",0,2,0]]],"leader_commit":50}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 253, "in_reply_to": 340, "type": "append_entries_ok", "term": 6, "success": true, "match": 51}}
+DEBUG:root:received {"id":928,"src":"n2","dest":"n1","body":{"msg_id":343,"type":"append_entries","term":6,"prev_log_index":51,"prev_log_term":6,"entries":[[6,["cas",0,3,3]]],"leader_commit":51}}
+TRACE {"t": 1796369024.238905, "node": "n1", "event": "commit", "index": 51, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 254, "in_reply_to": 343, "type": "append_entries_ok", "term": 6, "success": true, "match": 52}}
+DEBUG:root:received {"id":934,"src":"n2","dest":"n1","body":{"msg_id":346,"type":"append_entries","term":6,"prev_log_index":52,"prev_log_term":6,"entries":[],"leader_commit":52}}
+TRACE {"t": 1796369024.294362, "node": "n1", "event": "commit", "index": 52, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 255, "in_reply_to": 346, "type": "append_entries_ok", "term": 6, "success": true, "match": 52}}
+DEBUG:root:received {"id":938,"src":"n2","dest":"n1","body":{"msg_id":348,"type":"append_entries","term":6,"prev_log_index":52,"prev_log_term":6,"entries":[],"leader_commit":52}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 256, "in_reply_to": 348, "type": "append_entries_ok", "term": 6, "success": true, "match": 52}}
+DEBUG:root:received {"id":942,"src":"n2","dest":"n1","body":{"msg_id":350,"type":"append_entries","term":6,"prev_log_index":52,"prev_log_term":6,"entries":[],"leader_commit":52}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 257, "in_reply_to": 350, "type": "append_entries_ok", "term": 6, "success": true, "match": 52}}
+DEBUG:root:received {"id":945,"src":"c8","dest":"n1","body":{"key":0,"from":4,"to":2,"type":"cas","msg_id":11}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 258, "key": 0, "from": 4, "to": 2, "type": "cas"}}
+DEBUG:root:received {"id":948,"src":"n2","dest":"n1","body":{"msg_id":352,"type":"append_entries","term":6,"prev_log_index":52,"prev_log_term":6,"entries":[[6,["cas",0,4,2]]],"leader_commit":52}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 259, "in_reply_to": 352, "type": "append_entries_ok", "term": 6, "success": true, "match": 53}}
+DEBUG:root:received {"id":951,"src":"n2","dest":"n1","body":{"msg_id":353,"in_reply_to":258,"type":"error","code":22,"text":"does not match"}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 260, "in_reply_to": 11, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:received {"id":956,"src":"n2","dest":"n1","body":{"msg_id":355,"type":"append_entries","term":6,"prev_log_index":53,"prev_log_term":6,"entries":[[6,["read",0,null,null]]],"leader_commit":53}}
+TRACE {"t": 1796369024.51133, "node": "n1", "event": "commit", "index": 53, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 261, "in_reply_to": 355, "type": "append_entries_ok", "term": 6, "success": true, "match": 54}}
+DEBUG:root:received {"id":964,"src":"n2","dest":"n1","body":{"msg_id":358,"type":"append_entries","term":6,"prev_log_index":54,"prev_log_term":6,"entries":[[6,["cas",0,2,3]]],"leader_commit":54}}
+TRACE {"t": 1796369024.566448, "node": "n1", "event": "commit", "index": 54, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 262, "in_reply_to": 358, "type": "append_entries_ok", "term": 6, "success": true, "match": 55}}
+DEBUG:root:received {"id":972,"src":"n2","dest":"n1","body":{"msg_id":361,"type":"append_entries","term":6,"prev_log_index":55,"prev_log_term":6,"entries":[[6,["cas",0,1,4]]],"leader_commit":55}}
+TRACE {"t": 1796369024.621565, "node": "n1", "event": "commit", "index": 55, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 263, "in_reply_to": 361, "type": "append_entries_ok", "term": 6, "success": true, "match": 56}}
+DEBUG:root:received {"id":980,"src":"n2","dest":"n1","body":{"msg_id":364,"type":"append_entries","term":6,"prev_log_index":56,"prev_log_term":6,"entries":[[6,["cas",0,2,4]]],"leader_commit":56}}
+TRACE {"t": 1796369024.672298, "node": "n1", "event": "commit", "index": 56, "term": 6}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 264, "in_reply_to": 364, "type": "append_entries_ok", "term": 6, "success": true, "match": 57}}
+DEBUG:root:received {"id":1001,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":8}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 265, "key": 0, "type": "read"}}
+TRACE {"t": 1796369025.139561, "node": "n1", "event": "candidate", "term": 7}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 266, "type": "request_vote", "term": 7, "last_log_index": 57, "last_log_term": 6}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 267, "type": "request_vote", "term": 7, "last_log_index": 57, "last_log_term": 6}}
+DEBUG:root:received {"id":1020,"src":"c8","dest":"n1","body":{"key":0,"from":4,"to":0,"type":"cas","msg_id":12}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 268, "in_reply_to": 12, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1022,"src":"c8","dest":"n1","body":{"key":0,"value":4,"type":"write","msg_id":13}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 269, "in_reply_to": 13, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1024,"src":"c8","dest":"n1","body":{"key":0,"from":1,"to":1,"type":"cas","msg_id":14}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 270, "in_reply_to": 14, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1029,"src":"c8","dest":"n1","body":{"key":0,"from":2,"to":2,"type":"cas","msg_id":15}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 271, "in_reply_to": 15, "type": "error", "code": 11, "text": "no leader"}}
+TRACE {"t": 1796369025.518749, "node": "n1", "event": "candidate", "term": 8}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 272, "type": "request_vote", "term": 8, "last_log_index": 57, "last_log_term": 6}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 273, "type": "request_vote", "term": 8, "last_log_index": 57, "last_log_term": 6}}
+DEBUG:root:received {"id":1034,"src":"c8","dest":"n1","body":{"key":0,"from":2,"to":1,"type":"cas","msg_id":16}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 274, "in_reply_to": 16, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1036,"src":"c8","dest":"n1","body":{"key":0,"value":1,"type":"write","msg_id":17}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 275, "in_reply_to": 17, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1038,"src":"c8","dest":"n1","body":{"key":0,"from":1,"to":3,"type":"cas","msg_id":18}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 276, "in_reply_to": 18, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1040,"src":"c8","dest":"n1","body":{"key":0,"from":0,"to":0,"type":"cas","msg_id":19}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 277, "in_reply_to": 19, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1042,"src":"n0","dest":"n1","body":{"msg_id":276,"type":"request_vote","term":9,"last_log_index":60,"last_log_term":6}}
+TRACE {"t": 1796369025.873755, "node": "n1", "event": "follower", "term": 9}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 278, "in_reply_to": 276, "type": "request_vote_ok", "term": 9, "granted": true}}
+DEBUG:root:received {"id":1045,"src":"c8","dest":"n1","body":{"key":0,"value":3,"type":"write","msg_id":20}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 279, "in_reply_to": 20, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1048,"src":"n2","dest":"n1","body":{"msg_id":387,"type":"request_vote","term":9,"last_log_index":60,"last_log_term":6}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 280, "in_reply_to": 387, "type": "request_vote_ok", "term": 9, "granted": false}}
+TRACE {"t": 1796369026.280373, "node": "n1", "event": "candidate", "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 281, "type": "request_vote", "term": 10, "last_log_index": 57, "last_log_term": 6}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 282, "type": "request_vote", "term": 10, "last_log_index": 57, "last_log_term": 6}}
+DEBUG:root:received {"id":1057,"src":"n2","dest":"n1","body":{"msg_id":388,"in_reply_to":282,"type":"request_vote_ok","term":10,"granted":"1"}}
+DEBUG:root:received {"id":1058,"src":"n0","dest":"n1","body":{"msg_id":281,"in_reply_to":281,"type":"request_vote_ok","term":10,"granted":"1"}}
+TRACE {"t": 1796369026.28333, "node": "n1", "event": "leader", "term": 10, "log_length": 58}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 283, "type": "append_entries", "term": 10, "prev_log_index": 57, "prev_log_term": 6, "entries": [], "leader_commit": 56}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 284, "type": "append_entries", "term": 10, "prev_log_index": 57, "prev_log_term": 6, "entries": [], "leader_commit": 56}}
+DEBUG:root:received {"id":1061,"src":"n0","dest":"n1","body":{"msg_id":282,"in_reply_to":283,"type":"append_entries_ok","term":10,"success":true,"match":57}}
+DEBUG:root:received {"id":1062,"src":"n2","dest":"n1","body":{"msg_id":389,"in_reply_to":284,"type":"append_entries_ok","term":10,"success":true,"match":57}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 285, "type": "append_entries", "term": 10, "prev_log_index": 57, "prev_log_term": 6, "entries": [], "leader_commit": 56}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 286, "type": "append_entries", "term": 10, "prev_log_index": 57, "prev_log_term": 6, "entries": [], "leader_commit": 56}}
+DEBUG:root:received {"id":1065,"src":"n2","dest":"n1","body":{"msg_id":390,"in_reply_to":286,"type":"append_entries_ok","term":10,"success":true,"match":57}}
+DEBUG:root:received {"id":1066,"src":"n0","dest":"n1","body":{"msg_id":283,"in_reply_to":285,"type":"append_entries_ok","term":10,"success":true,"match":57}}
+DEBUG:root:received {"id":1068,"src":"n0","dest":"n1","body":{"msg_id":284,"key":0,"value":4,"type":"write"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 287, "type": "append_entries", "term": 10, "prev_log_index": 57, "prev_log_term": 6, "entries": [[10, ["write", 0, 4, null]]], "leader_commit": 56}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 288, "type": "append_entries", "term": 10, "prev_log_index": 57, "prev_log_term": 6, "entries": [[10, ["write", 0, 4, null]]], "leader_commit": 56}}
+DEBUG:root:received {"id":1071,"src":"n0","dest":"n1","body":{"msg_id":285,"in_reply_to":287,"type":"append_entries_ok","term":10,"success":true,"match":58}}
+TRACE {"t": 1796369026.390742, "node": "n1", "event": "commit", "index": 58, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 289, "in_reply_to": 284, "type": "write_ok"}}
+DEBUG:root:received {"id":1072,"src":"n2","dest":"n1","body":{"msg_id":391,"in_reply_to":288,"type":"append_entries_ok","term":10,"success":true,"match":58}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 290, "type": "append_entries", "term": 10, "prev_log_index": 58, "prev_log_term": 10, "entries": [], "leader_commit": 58}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 291, "type": "append_entries", "term": 10, "prev_log_index": 58, "prev_log_term": 10, "entries": [], "leader_commit": 58}}
+DEBUG:root:received {"id":1078,"src":"n0","dest":"n1","body":{"msg_id":287,"key":0,"type":"read"}}
+DEBUG:root:received {"id":1079,"src":"n0","dest":"n1","body":{"msg_id":288,"in_reply_to":290,"type":"append_entries_ok","term":10,"success":true,"match":58}}
+DEBUG:root:received {"id":1080,"src":"n2","dest":"n1","body":{"msg_id":392,"in_reply_to":265,"type":"error","code":11,"text":"not committed"}}
+DEBUG:root:received {"id":1081,"src":"n2","dest":"n1","body":{"msg_id":393,"in_reply_to":291,"type":"append_entries_ok","term":10,"success":true,"match":58}}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 292, "in_reply_to": 8, "type": "error", "code": 11, "text": "not committed"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 293, "type": "append_entries", "term": 10, "prev_log_index": 58, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 58}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 294, "type": "append_entries", "term": 10, "prev_log_index": 58, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 58}}
+DEBUG:root:received {"id":1085,"src":"n0","dest":"n1","body":{"msg_id":289,"in_reply_to":293,"type":"append_entries_ok","term":10,"success":true,"match":59}}
+DEBUG:root:received {"id":1086,"src":"n2","dest":"n1","body":{"msg_id":394,"in_reply_to":294,"type":"append_entries_ok","term":10,"success":true,"match":59}}
+TRACE {"t": 1796369026.500075, "node": "n1", "event": "commit", "index": 59, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 295, "in_reply_to": 287, "type": "read_ok", "value": 4}}
+DEBUG:root:received {"id":1090,"src":"n0","dest":"n1","body":{"msg_id":291,"key":0,"from":3,"to":0,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 296, "type": "append_entries", "term": 10, "prev_log_index": 59, "prev_log_term": 10, "entries": [[10, ["cas", 0, 3, 0]]], "leader_commit": 59}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 297, "type": "append_entries", "term": 10, "prev_log_index": 59, "prev_log_term": 10, "entries": [[10, ["cas", 0, 3, 0]]], "leader_commit": 59}}
+DEBUG:root:received {"id":1094,"src":"n0","dest":"n1","body":{"msg_id":292,"in_reply_to":296,"type":"append_entries_ok","term":10,"success":true,"match":60}}
+DEBUG:root:received {"id":1095,"src":"n2","dest":"n1","body":{"msg_id":396,"in_reply_to":297,"type":"append_entries_ok","term":10,"success":true,"match":60}}
+TRACE {"t": 1796369026.556697, "node": "n1", "event": "commit", "index": 60, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 298, "in_reply_to": 291, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 299, "type": "append_entries", "term": 10, "prev_log_index": 60, "prev_log_term": 10, "entries": [], "leader_commit": 60}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 300, "type": "append_entries", "term": 10, "prev_log_index": 60, "prev_log_term": 10, "entries": [], "leader_commit": 60}}
+DEBUG:root:received {"id":1101,"src":"n0","dest":"n1","body":{"msg_id":294,"in_reply_to":299,"type":"append_entries_ok","term":10,"success":true,"match":60}}
+DEBUG:root:received {"id":1102,"src":"n2","dest":"n1","body":{"msg_id":398,"in_reply_to":300,"type":"append_entries_ok","term":10,"success":true,"match":60}}
+DEBUG:root:received {"id":1104,"src":"n0","dest":"n1","body":{"msg_id":295,"key":0,"value":3,"type":"write"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 301, "type": "append_entries", "term": 10, "prev_log_index": 60, "prev_log_term": 10, "entries": [[10, ["write", 0, 3, null]]], "leader_commit": 60}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 302, "type": "append_entries", "term": 10, "prev_log_index": 60, "prev_log_term": 10, "entries": [[10, ["write", 0, 3, null]]], "leader_commit": 60}}
+DEBUG:root:received {"id":1107,"src":"n0","dest":"n1","body":{"msg_id":296,"in_reply_to":301,"type":"append_entries_ok","term":10,"success":true,"match":61}}
+DEBUG:root:received {"id":1108,"src":"n2","dest":"n1","body":{"msg_id":399,"in_reply_to":302,"type":"append_entries_ok","term":10,"success":true,"match":61}}
+TRACE {"t": 1796369026.668033, "node": "n1", "event": "commit", "index": 61, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 303, "in_reply_to": 295, "type": "write_ok"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 304, "type": "append_entries", "term": 10, "prev_log_index": 61, "prev_log_term": 10, "entries": [], "leader_commit": 61}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 305, "type": "append_entries", "term": 10, "prev_log_index": 61, "prev_log_term": 10, "entries": [], "leader_commit": 61}}
+DEBUG:root:received {"id":1113,"src":"n0","dest":"n1","body":{"msg_id":298,"in_reply_to":304,"type":"append_entries_ok","term":10,"success":true,"match":61}}
+DEBUG:root:received {"id":1114,"src":"n2","dest":"n1","body":{"msg_id":400,"in_reply_to":305,"type":"append_entries_ok","term":10,"success":true,"match":61}}
+DEBUG:root:received {"id":1116,"src":"n0","dest":"n1","body":{"msg_id":299,"key":0,"from":4,"to":1,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 306, "type": "append_entries", "term": 10, "prev_log_index": 61, "prev_log_term": 10, "entries": [[10, ["cas", 0, 4, 1]]], "leader_commit": 61}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 307, "type": "append_entries", "term": 10, "prev_log_index": 61, "prev_log_term": 10, "entries": [[10, ["cas", 0, 4, 1]]], "leader_commit": 61}}
+DEBUG:root:received {"id":1119,"src":"n0","dest":"n1","body":{"msg_id":300,"in_reply_to":306,"type":"append_entries_ok","term":10,"success":true,"match":62}}
+DEBUG:root:received {"id":1120,"src":"n2","dest":"n1","body":{"msg_id":401,"in_reply_to":307,"type":"append_entries_ok","term":10,"success":true,"match":62}}
+TRACE {"t": 1796369026.777852, "node": "n1", "event": "commit", "index": 62, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 308, "in_reply_to": 299, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:received {"id":1124,"src":"n0","dest":"n1","body":{"msg_id":302,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 309, "type": "append_entries", "term": 10, "prev_log_index": 62, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 62}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 310, "type": "append_entries", "term": 10, "prev_log_index": 62, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 62}}
+DEBUG:root:received {"id":1128,"src":"n2","dest":"n1","body":{"msg_id":402,"in_reply_to":310,"type":"append_entries_ok","term":10,"success":true,"match":63}}
+TRACE {"t": 1796369026.832864, "node": "n1", "event": "commit", "index": 63, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 311, "in_reply_to": 302, "type": "read_ok", "value": 3}}
+DEBUG:root:received {"id":1127,"src":"n0","dest":"n1","body":{"msg_id":303,"in_reply_to":309,"type":"append_entries_ok","term":10,"success":true,"match":63}}
+DEBUG:root:received {"id":1132,"src":"n2","dest":"n1","body":{"msg_id":403,"key":0,"from":2,"to":2,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 312, "type": "append_entries", "term": 10, "prev_log_index": 63, "prev_log_term": 10, "entries": [[10, ["cas", 0, 2, 2]]], "leader_commit": 63}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 313, "type": "append_entries", "term": 10, "prev_log_index": 63, "prev_log_term": 10, "entries": [[10, ["cas", 0, 2, 2]]], "leader_commit": 63}}
+DEBUG:root:received {"id":1135,"src":"n0","dest":"n1","body":{"msg_id":305,"in_reply_to":312,"type":"append_entries_ok","term":10,"success":true,"match":64}}
+DEBUG:root:received {"id":1136,"src":"n2","dest":"n1","body":{"msg_id":404,"in_reply_to":313,"type":"append_entries_ok","term":10,"success":true,"match":64}}
+TRACE {"t": 1796369026.883211, "node": "n1", "event": "commit", "index": 64, "term": 10}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 314, "in_reply_to": 403, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 315, "type": "append_entries", "term": 10, "prev_log_index": 64, "prev_log_term": 10, "entries": [], "leader_commit": 64}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 316, "type": "append_entries", "term": 10, "prev_log_index": 64, "prev_log_term": 10, "entries": [], "leader_commit": 64}}
+DEBUG:root:received {"id":1141,"src":"n2","dest":"n1","body":{"msg_id":406,"in_reply_to":316,"type":"append_entries_ok","term":10,"success":true,"match":64}}
+DEBUG:root:received {"id":1142,"src":"n0","dest":"n1","body":{"msg_id":306,"in_reply_to":315,"type":"append_entries_ok","term":10,"success":true,"match":64}}
+DEBUG:root:received {"id":1144,"src":"n0","dest":"n1","body":{"msg_id":307,"key":0,"value":0,"type":"write"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 317, "type": "append_entries", "term": 10, "prev_log_index": 64, "prev_log_term": 10, "entries": [[10, ["write", 0, 0, null]]], "leader_commit": 64}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 318, "type": "append_entries", "term": 10, "prev_log_index": 64, "prev_log_term": 10, "entries": [[10, ["write", 0, 0, null]]], "leader_commit": 64}}
+DEBUG:root:received {"id":1147,"src":"n0","dest":"n1","body":{"msg_id":308,"in_reply_to":317,"type":"append_entries_ok","term":10,"success":true,"match":65}}
+TRACE {"t": 1796369026.989332, "node": "n1", "event": "commit", "index": 65, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 319, "in_reply_to": 307, "type": "write_ok"}}
+DEBUG:root:received {"id":1148,"src":"n2","dest":"n1","body":{"msg_id":407,"in_reply_to":318,"type":"append_entries_ok","term":10,"success":true,"match":65}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 320, "type": "append_entries", "term": 10, "prev_log_index": 65, "prev_log_term": 10, "entries": [], "leader_commit": 65}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 321, "type": "append_entries", "term": 10, "prev_log_index": 65, "prev_log_term": 10, "entries": [], "leader_commit": 65}}
+DEBUG:root:received {"id":1153,"src":"n0","dest":"n1","body":{"msg_id":310,"in_reply_to":320,"type":"append_entries_ok","term":10,"success":true,"match":65}}
+DEBUG:root:received {"id":1154,"src":"n2","dest":"n1","body":{"msg_id":408,"in_reply_to":321,"type":"append_entries_ok","term":10,"success":true,"match":65}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 322, "type": "append_entries", "term": 10, "prev_log_index": 65, "prev_log_term": 10, "entries": [], "leader_commit": 65}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 323, "type": "append_entries", "term": 10, "prev_log_index": 65, "prev_log_term": 10, "entries": [], "leader_commit": 65}}
+DEBUG:root:received {"id":1157,"src":"n2","dest":"n1","body":{"msg_id":409,"in_reply_to":323,"type":"append_entries_ok","term":10,"success":true,"match":65}}
+DEBUG:root:received {"id":1158,"src":"n0","dest":"n1","body":{"msg_id":311,"in_reply_to":322,"type":"append_entries_ok","term":10,"success":true,"match":65}}
+DEBUG:root:received {"id":1160,"src":"n0","dest":"n1","body":{"msg_id":312,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 324, "type": "append_entries", "term": 10, "prev_log_index": 65, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 65}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 325, "type": "append_entries", "term": 10, "prev_log_index": 65, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 65}}
+DEBUG:root:received {"id":1163,"src":"n0","dest":"n1","body":{"msg_id":313,"in_reply_to":324,"type":"append_entries_ok","term":10,"success":true,"match":66}}
+DEBUG:root:received {"id":1164,"src":"n2","dest":"n1","body":{"msg_id":410,"in_reply_to":325,"type":"append_entries_ok","term":10,"success":true,"match":66}}
+TRACE {"t": 1796369027.145676, "node": "n1", "event": "commit", "index": 66, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 326, "in_reply_to": 312, "type": "read_ok", "value": 0}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 327, "type": "append_entries", "term": 10, "prev_log_index": 66, "prev_log_term": 10, "entries": [], "leader_commit": 66}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 328, "type": "append_entries", "term": 10, "prev_log_index": 66, "prev_log_term": 10, "entries": [], "leader_commit": 66}}
+DEBUG:root:received {"id":1169,"src":"n2","dest":"n1","body":{"msg_id":411,"in_reply_to":328,"type":"append_entries_ok","term":10,"success":true,"match":66}}
+DEBUG:root:received {"id":1170,"src":"n0","dest":"n1","body":{"msg_id":315,"in_reply_to":327,"type":"append_entries_ok","term":10,"success":true,"match":66}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 329, "type": "append_entries", "term": 10, "prev_log_index": 66, "prev_log_term": 10, "entries": [], "leader_commit": 66}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 330, "type": "append_entries", "term": 10, "prev_log_index": 66, "prev_log_term": 10, "entries": [], "leader_commit": 66}}
+DEBUG:root:received {"id":1173,"src":"n0","dest":"n1","body":{"msg_id":316,"in_reply_to":329,"type":"append_entries_ok","term":10,"success":true,"match":66}}
+DEBUG:root:received {"id":1174,"src":"n2","dest":"n1","body":{"msg_id":412,"in_reply_to":330,"type":"append_entries_ok","term":10,"success":true,"match":66}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 331, "type": "append_entries", "term": 10, "prev_log_index": 66, "prev_log_term": 10, "entries": [], "leader_commit": 66}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 332, "type": "append_entries", "term": 10, "prev_log_index": 66, "prev_log_term": 10, "entries": [], "leader_commit": 66}}
+DEBUG:root:received {"id":1177,"src":"n0","dest":"n1","body":{"msg_id":317,"in_reply_to":331,"type":"append_entries_ok","term":10,"success":true,"match":66}}
+DEBUG:root:received {"id":1178,"src":"n2","dest":"n1","body":{"msg_id":413,"in_reply_to":332,"type":"append_entries_ok","term":10,"success":true,"match":66}}
+DEBUG:root:received {"id":1180,"src":"n0","dest":"n1","body":{"msg_id":318,"key":0,"from":2,"to":4,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 333, "type": "append_entries", "term": 10, "prev_log_index": 66, "prev_log_term": 10, "entries": [[10, ["cas", 0, 2, 4]]], "leader_commit": 66}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 334, "type": "append_entries", "term": 10, "prev_log_index": 66, "prev_log_term": 10, "entries": [[10, ["cas", 0, 2, 4]]], "leader_commit": 66}}
+DEBUG:root:received {"id":1183,"src":"n0","dest":"n1","body":{"msg_id":319,"in_reply_to":333,"type":"append_entries_ok","term":10,"success":true,"match":67}}
+TRACE {"t": 1796369027.365017, "node": "n1", "event": "commit", "index": 67, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 335, "in_reply_to": 318, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:received {"id":1184,"src":"n2","dest":"n1","body":{"msg_id":414,"in_reply_to":334,"type":"append_entries_ok","term":10,"success":true,"match":67}}
+DEBUG:root:received {"id":1188,"src":"n0","dest":"n1","body":{"msg_id":321,"key":0,"from":3,"to":0,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 336, "type": "append_entries", "term": 10, "prev_log_index": 67, "prev_log_term": 10, "entries": [[10, ["cas", 0, 3, 0]]], "leader_commit": 67}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 337, "type": "append_entries", "term": 10, "prev_log_index": 67, "prev_log_term": 10, "entries": [[10, ["cas", 0, 3, 0]]], "leader_commit": 67}}
+DEBUG:root:received {"id":1191,"src":"n0","dest":"n1","body":{"msg_id":322,"in_reply_to":336,"type":"append_entries_ok","term":10,"success":true,"match":68}}
+DEBUG:root:received {"id":1192,"src":"n2","dest":"n1","body":{"msg_id":415,"in_reply_to":337,"type":"append_entries_ok","term":10,"success":true,"match":68}}
+TRACE {"t": 1796369027.420435, "node": "n1", "event": "commit", "index": 68, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 338, "in_reply_to": 321, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 339, "type": "append_entries", "term": 10, "prev_log_index": 68, "prev_log_term": 10, "entries": [], "leader_commit": 68}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 340, "type": "append_entries", "term": 10, "prev_log_index": 68, "prev_log_term": 10, "entries": [], "leader_commit": 68}}
+DEBUG:root:received {"id":1197,"src":"n0","dest":"n1","body":{"msg_id":324,"in_reply_to":339,"type":"append_entries_ok","term":10,"success":true,"match":68}}
+DEBUG:root:received {"id":1198,"src":"n2","dest":"n1","body":{"msg_id":416,"in_reply_to":340,"type":"append_entries_ok","term":10,"success":true,"match":68}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 341, "type": "append_entries", "term": 10, "prev_log_index": 68, "prev_log_term": 10, "entries": [], "leader_commit": 68}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 342, "type": "append_entries", "term": 10, "prev_log_index": 68, "prev_log_term": 10, "entries": [], "leader_commit": 68}}
+DEBUG:root:received {"id":1201,"src":"n0","dest":"n1","body":{"msg_id":325,"in_reply_to":341,"type":"append_entries_ok","term":10,"success":true,"match":68}}
+DEBUG:root:received {"id":1202,"src":"n2","dest":"n1","body":{"msg_id":417,"in_reply_to":342,"type":"append_entries_ok","term":10,"success":true,"match":68}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 343, "type": "append_entries", "term": 10, "prev_log_index": 68, "prev_log_term": 10, "entries": [], "leader_commit": 68}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 344, "type": "append_entries", "term": 10, "prev_log_index": 68, "prev_log_term": 10, "entries": [], "leader_commit": 68}}
+DEBUG:root:received {"id":1205,"src":"n2","dest":"n1","body":{"msg_id":418,"in_reply_to":344,"type":"append_entries_ok","term":10,"success":true,"match":68}}
+DEBUG:root:received {"id":1206,"src":"n0","dest":"n1","body":{"msg_id":326,"in_reply_to":343,"type":"append_entries_ok","term":10,"success":true,"match":68}}
+DEBUG:root:received {"id":1208,"src":"n0","dest":"n1","body":{"msg_id":327,"key":0,"from":4,"to":2,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 345, "type": "append_entries", "term": 10, "prev_log_index": 68, "prev_log_term": 10, "entries": [[10, ["cas", 0, 4, 2]]], "leader_commit": 68}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 346, "type": "append_entries", "term": 10, "prev_log_index": 68, "prev_log_term": 10, "entries": [[10, ["cas", 0, 4, 2]]], "leader_commit": 68}}
+DEBUG:root:received {"id":1211,"src":"n0","dest":"n1","body":{"msg_id":328,"in_reply_to":345,"type":"append_entries_ok","term":10,"success":true,"match":69}}
+TRACE {"t": 1796369027.63981, "node": "n1", "event": "commit", "index": 69, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 347, "in_reply_to": 327, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:received {"id":1212,"src":"n2","dest":"n1","body":{"msg_id":419,"in_reply_to":346,"type":"append_entries_ok","term":10,"success":true,"match":69}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 348, "type": "append_entries", "term": 10, "prev_log_index": 69, "prev_log_term": 10, "entries": [], "leader_commit": 69}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 349, "type": "append_entries", "term": 10, "prev_log_index": 69, "prev_log_term": 10, "entries": [], "leader_commit": 69}}
+DEBUG:root:received {"id":1217,"src":"n2","dest":"n1","body":{"msg_id":420,"in_reply_to":349,"type":"append_entries_ok","term":10,"success":true,"match":69}}
+DEBUG:root:received {"id":1218,"src":"n0","dest":"n1","body":{"msg_id":330,"in_reply_to":348,"type":"append_entries_ok","term":10,"success":true,"match":69}}
+DEBUG:root:received {"id":1220,"src":"n0","dest":"n1","body":{"msg_id":331,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 350, "type": "append_entries", "term": 10, "prev_log_index": 69, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 69}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 351, "type": "append_entries", "term": 10, "prev_log_index": 69, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 69}}
+DEBUG:root:received {"id":1223,"src":"n0","dest":"n1","body":{"msg_id":332,"in_reply_to":350,"type":"append_entries_ok","term":10,"success":true,"match":70}}
+DEBUG:root:received {"id":1224,"src":"n2","dest":"n1","body":{"msg_id":421,"in_reply_to":351,"type":"append_entries_ok","term":10,"success":true,"match":70}}
+TRACE {"t": 1796369027.751526, "node": "n1", "event": "commit", "index": 70, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 352, "in_reply_to": 331, "type": "read_ok", "value": 0}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 353, "type": "append_entries", "term": 10, "prev_log_index": 70, "prev_log_term": 10, "entries": [], "leader_commit": 70}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 354, "type": "append_entries", "term": 10, "prev_log_index": 70, "prev_log_term": 10, "entries": [], "leader_commit": 70}}
+DEBUG:root:received {"id":1229,"src":"n0","dest":"n1","body":{"msg_id":334,"in_reply_to":353,"type":"append_entries_ok","term":10,"success":true,"match":70}}
+DEBUG:root:received {"id":1230,"src":"n2","dest":"n1","body":{"msg_id":422,"in_reply_to":354,"type":"append_entries_ok","term":10,"success":true,"match":70}}
+DEBUG:root:received {"id":1232,"src":"n2","dest":"n1","body":{"msg_id":423,"key":0,"value":3,"type":"write"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 355, "type": "append_entries", "term": 10, "prev_log_index": 70, "prev_log_term": 10, "entries": [[10, ["write", 0, 3, null]]], "leader_commit": 70}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 356, "type": "append_entries", "term": 10, "prev_log_index": 70, "prev_log_term": 10, "entries": [[10, ["write", 0, 3, null]]], "leader_commit": 70}}
+DEBUG:root:received {"id":1235,"src":"n2","dest":"n1","body":{"msg_id":424,"in_reply_to":356,"type":"append_entries_ok","term":10,"success":true,"match":71}}
+DEBUG:root:received {"id":1236,"src":"n0","dest":"n1","body":{"msg_id":335,"in_reply_to":355,"type":"append_entries_ok","term":10,"success":true,"match":71}}
+TRACE {"t": 1796369027.860651, "node": "n1", "event": "commit", "index": 71, "term": 10}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 357, "in_reply_to": 423, "type": "write_ok"}}
+DEBUG:root:received {"id":1240,"src":"n0","dest":"n1","body":{"msg_id":336,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 358, "type": "append_entries", "term": 10, "prev_log_index": 71, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 71}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 359, "type": "append_entries", "term": 10, "prev_log_index": 71, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 71}}
+DEBUG:root:received {"id":1243,"src":"n0","dest":"n1","body":{"msg_id":337,"in_reply_to":358,"type":"append_entries_ok","term":10,"success":true,"match":72}}
+TRACE {"t": 1796369027.912906, "node": "n1", "event": "commit", "index": 72, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 360, "in_reply_to": 336, "type": "read_ok", "value": 3}}
+DEBUG:root:received {"id":1244,"src":"n2","dest":"n1","body":{"msg_id":426,"in_reply_to":359,"type":"append_entries_ok","term":10,"success":true,"match":72}}
+DEBUG:root:received {"id":1248,"src":"n0","dest":"n1","body":{"msg_id":339,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 361, "type": "append_entries", "term": 10, "prev_log_index": 72, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 72}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 362, "type": "append_entries", "term": 10, "prev_log_index": 72, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 72}}
+DEBUG:root:received {"id":1251,"src":"n2","dest":"n1","body":{"msg_id":427,"in_reply_to":362,"type":"append_entries_ok","term":10,"success":true,"match":73}}
+DEBUG:root:received {"id":1252,"src":"n0","dest":"n1","body":{"msg_id":340,"in_reply_to":361,"type":"append_entries_ok","term":10,"success":true,"match":73}}
+TRACE {"t": 1796369027.971086, "node": "n1", "event": "commit", "index": 73, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 363, "in_reply_to": 339, "type": "read_ok", "value": 3}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 364, "type": "append_entries", "term": 10, "prev_log_index": 73, "prev_log_term": 10, "entries": [], "leader_commit": 73}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 365, "type": "append_entries", "term": 10, "prev_log_index": 73, "prev_log_term": 10, "entries": [], "leader_commit": 73}}
+DEBUG:root:received {"id":1257,"src":"n0","dest":"n1","body":{"msg_id":342,"in_reply_to":364,"type":"append_entries_ok","term":10,"success":true,"match":73}}
+DEBUG:root:received {"id":1258,"src":"n2","dest":"n1","body":{"msg_id":428,"in_reply_to":365,"type":"append_entries_ok","term":10,"success":true,"match":73}}
+DEBUG:root:received {"id":1259,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":9}}
+DEBUG:root:received {"id":1261,"src":"n0","dest":"n1","body":{"msg_id":343,"key":0,"from":2,"to":2,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 366, "type": "append_entries", "term": 10, "prev_log_index": 73, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]], [10, ["cas", 0, 2, 2]]], "leader_commit": 73}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 367, "type": "append_entries", "term": 10, "prev_log_index": 73, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]], [10, ["cas", 0, 2, 2]]], "leader_commit": 73}}
+DEBUG:root:received {"id":1264,"src":"n2","dest":"n1","body":{"msg_id":429,"in_reply_to":367,"type":"append_entries_ok","term":10,"success":true,"match":75}}
+DEBUG:root:received {"id":1265,"src":"n0","dest":"n1","body":{"msg_id":344,"in_reply_to":366,"type":"append_entries_ok","term":10,"success":true,"match":75}}
+TRACE {"t": 1796369028.078952, "node": "n1", "event": "commit", "index": 75, "term": 10}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 368, "in_reply_to": 9, "type": "read_ok", "value": 3}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 369, "in_reply_to": 343, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 370, "type": "append_entries", "term": 10, "prev_log_index": 75, "prev_log_term": 10, "entries": [], "leader_commit": 75}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 371, "type": "append_entries", "term": 10, "prev_log_index": 75, "prev_log_term": 10, "entries": [], "leader_commit": 75}}
+DEBUG:root:received {"id":1271,"src":"n0","dest":"n1","body":{"msg_id":346,"in_reply_to":370,"type":"append_entries_ok","term":10,"success":true,"match":75}}
+DEBUG:root:received {"id":1272,"src":"n2","dest":"n1","body":{"msg_id":430,"in_reply_to":371,"type":"append_entries_ok","term":10,"success":true,"match":75}}
+DEBUG:root:received {"id":1274,"src":"n0","dest":"n1","body":{"msg_id":347,"key":0,"from":1,"to":4,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 372, "type": "append_entries", "term": 10, "prev_log_index": 75, "prev_log_term": 10, "entries": [[10, ["cas", 0, 1, 4]]], "leader_commit": 75}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 373, "type": "append_entries", "term": 10, "prev_log_index": 75, "prev_log_term": 10, "entries": [[10, ["cas", 0, 1, 4]]], "leader_commit": 75}}
+DEBUG:root:received {"id":1277,"src":"n0","dest":"n1","body":{"msg_id":348,"in_reply_to":372,"type":"append_entries_ok","term":10,"success":true,"match":76}}
+TRACE {"t": 1796369028.189565, "node": "n1", "event": "commit", "index": 76, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 374, "in_reply_to": 347, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:received {"id":1279,"src":"n2","dest":"n1","body":{"msg_id":431,"in_reply_to":373,"type":"append_entries_ok","term":10,"success":true,"match":76}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 375, "type": "append_entries", "term": 10, "prev_log_index": 76, "prev_log_term": 10, "entries": [], "leader_commit": 76}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 376, "type": "append_entries", "term": 10, "prev_log_index": 76, "prev_log_term": 10, "entries": [], "leader_commit": 76}}
+DEBUG:root:received {"id":1283,"src":"n2","dest":"n1","body":{"msg_id":432,"in_reply_to":376,"type":"append_entries_ok","term":10,"success":true,"match":76}}
+DEBUG:root:received {"id":1284,"src":"n0","dest":"n1","body":{"msg_id":350,"in_reply_to":375,"type":"append_entries_ok","term":10,"success":true,"match":76}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 377, "type": "append_entries", "term": 10, "prev_log_index": 76, "prev_log_term": 10, "entries": [], "leader_commit": 76}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 378, "type": "append_entries", "term": 10, "prev_log_index": 76, "prev_log_term": 10, "entries": [], "leader_commit": 76}}
+DEBUG:root:received {"id":1287,"src":"n2","dest":"n1","body":{"msg_id":433,"in_reply_to":378,"type":"append_entries_ok","term":10,"success":true,"match":76}}
+DEBUG:root:received {"id":1288,"src":"n0","dest":"n1","body":{"msg_id":351,"in_reply_to":377,"type":"append_entries_ok","term":10,"success":true,"match":76}}
+DEBUG:root:received {"id":1289,"src":"c8","dest":"n1","body":{"key":0,"from":1,"to":3,"type":"cas","msg_id":21}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 379, "type": "append_entries", "term": 10, "prev_log_index": 76, "prev_log_term": 10, "entries": [[10, ["cas", 0, 1, 3]]], "leader_commit": 76}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 380, "type": "append_entries", "term": 10, "prev_log_index": 76, "prev_log_term": 10, "entries": [[10, ["cas", 0, 1, 3]]], "leader_commit": 76}}
+DEBUG:root:received {"id":1292,"src":"n0","dest":"n1","body":{"msg_id":352,"in_reply_to":379,"type":"append_entries_ok","term":10,"success":true,"match":77}}
+DEBUG:root:received {"id":1293,"src":"n2","dest":"n1","body":{"msg_id":434,"in_reply_to":380,"type":"append_entries_ok","term":10,"success":true,"match":77}}
+TRACE {"t": 1796369028.355329, "node": "n1", "event": "commit", "index": 77, "term": 10}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 381, "in_reply_to": 21, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 382, "type": "append_entries", "term": 10, "prev_log_index": 77, "prev_log_term": 10, "entries": [], "leader_commit": 77}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 383, "type": "append_entries", "term": 10, "prev_log_index": 77, "prev_log_term": 10, "entries": [], "leader_commit": 77}}
+DEBUG:root:received {"id":1298,"src":"n2","dest":"n1","body":{"msg_id":435,"in_reply_to":383,"type":"append_entries_ok","term":10,"success":true,"match":77}}
+DEBUG:root:received {"id":1299,"src":"n0","dest":"n1","body":{"msg_id":353,"in_reply_to":382,"type":"append_entries_ok","term":10,"success":true,"match":77}}
+DEBUG:root:received {"id":1300,"src":"n0","dest":"n1","body":{"msg_id":354,"key":0,"type":"read"}}
+DEBUG:root:received {"id":1302,"src":"n0","dest":"n1","body":{"msg_id":355,"key":0,"from":4,"to":1,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 384, "type": "append_entries", "term": 10, "prev_log_index": 77, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]], [10, ["cas", 0, 4, 1]]], "leader_commit": 77}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 385, "type": "append_entries", "term": 10, "prev_log_index": 77, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]], [10, ["cas", 0, 4, 1]]], "leader_commit": 77}}
+DEBUG:root:received {"id":1305,"src":"n0","dest":"n1","body":{"msg_id":356,"in_reply_to":384,"type":"append_entries_ok","term":10,"success":true,"match":79}}
+DEBUG:root:received {"id":1306,"src":"n2","dest":"n1","body":{"msg_id":436,"in_reply_to":385,"type":"append_entries_ok","term":10,"success":true,"match":79}}
+TRACE {"t": 1796369028.461426, "node": "n1", "event": "commit", "index": 79, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 386, "in_reply_to": 354, "type": "read_ok", "value": 3}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 387, "in_reply_to": 355, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 388, "type": "append_entries", "term": 10, "prev_log_index": 79, "prev_log_term": 10, "entries": [], "leader_commit": 79}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 389, "type": "append_entries", "term": 10, "prev_log_index": 79, "prev_log_term": 10, "entries": [], "leader_commit": 79}}
+DEBUG:root:received {"id":1313,"src":"n2","dest":"n1","body":{"msg_id":437,"in_reply_to":389,"type":"append_entries_ok","term":10,"success":true,"match":79}}
+DEBUG:root:received {"id":1314,"src":"n0","dest":"n1","body":{"msg_id":359,"in_reply_to":388,"type":"append_entries_ok","term":10,"success":true,"match":79}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 390, "type": "append_entries", "term": 10, "prev_log_index": 79, "prev_log_term": 10, "entries": [], "leader_commit": 79}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 391, "type": "append_entries", "term": 10, "prev_log_index": 79, "prev_log_term": 10, "entries": [], "leader_commit": 79}}
+DEBUG:root:received {"id":1317,"src":"n0","dest":"n1","body":{"msg_id":360,"in_reply_to":390,"type":"append_entries_ok","term":10,"success":true,"match":79}}
+DEBUG:root:received {"id":1318,"src":"n2","dest":"n1","body":{"msg_id":438,"in_reply_to":391,"type":"append_entries_ok","term":10,"success":true,"match":79}}
+DEBUG:root:received {"id":1320,"src":"n0","dest":"n1","body":{"msg_id":361,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 392, "type": "append_entries", "term": 10, "prev_log_index": 79, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 79}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 393, "type": "append_entries", "term": 10, "prev_log_index": 79, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 79}}
+DEBUG:root:received {"id":1323,"src":"n0","dest":"n1","body":{"msg_id":362,"in_reply_to":392,"type":"append_entries_ok","term":10,"success":true,"match":80}}
+DEBUG:root:received {"id":1324,"src":"n2","dest":"n1","body":{"msg_id":439,"in_reply_to":393,"type":"append_entries_ok","term":10,"success":true,"match":80}}
+TRACE {"t": 1796369028.627134, "node": "n1", "event": "commit", "index": 80, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 394, "in_reply_to": 361, "type": "read_ok", "value": 3}}
+DEBUG:root:received {"id":1327,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":10}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 395, "type": "append_entries", "term": 10, "prev_log_index": 80, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 80}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 396, "type": "append_entries", "term": 10, "prev_log_index": 80, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 80}}
+DEBUG:root:received {"id":1330,"src":"n0","dest":"n1","body":{"msg_id":364,"in_reply_to":395,"type":"append_entries_ok","term":10,"success":true,"match":81}}
+DEBUG:root:received {"id":1331,"src":"n2","dest":"n1","body":{"msg_id":440,"in_reply_to":396,"type":"append_entries_ok","term":10,"success":true,"match":81}}
+TRACE {"t": 1796369028.68235, "node": "n1", "event": "commit", "index": 81, "term": 10}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 397, "in_reply_to": 10, "type": "read_ok", "value": 3}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 398, "type": "append_entries", "term": 10, "prev_log_index": 81, "prev_log_term": 10, "entries": [], "leader_commit": 81}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 399, "type": "append_entries", "term": 10, "prev_log_index": 81, "prev_log_term": 10, "entries": [], "leader_commit": 81}}
+DEBUG:root:received {"id":1335,"src":"n2","dest":"n1","body":{"msg_id":441,"in_reply_to":399,"type":"append_entries_ok","term":10,"success":true,"match":81}}
+DEBUG:root:received {"id":1336,"src":"n0","dest":"n1","body":{"msg_id":365,"in_reply_to":398,"type":"append_entries_ok","term":10,"success":true,"match":81}}
+DEBUG:root:received {"id":1338,"src":"n2","dest":"n1","body":{"msg_id":442,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 400, "type": "append_entries", "term": 10, "prev_log_index": 81, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 81}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 401, "type": "append_entries", "term": 10, "prev_log_index": 81, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 81}}
+DEBUG:root:received {"id":1341,"src":"n2","dest":"n1","body":{"msg_id":443,"in_reply_to":401,"type":"append_entries_ok","term":10,"success":true,"match":82}}
+DEBUG:root:received {"id":1342,"src":"n0","dest":"n1","body":{"msg_id":366,"in_reply_to":400,"type":"append_entries_ok","term":10,"success":true,"match":82}}
+TRACE {"t": 1796369028.793196, "node": "n1", "event": "commit", "index": 82, "term": 10}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 402, "in_reply_to": 442, "type": "read_ok", "value": 3}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 403, "type": "append_entries", "term": 10, "prev_log_index": 82, "prev_log_term": 10, "entries": [], "leader_commit": 82}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 404, "type": "append_entries", "term": 10, "prev_log_index": 82, "prev_log_term": 10, "entries": [], "leader_commit": 82}}
+DEBUG:root:received {"id":1347,"src":"n0","dest":"n1","body":{"msg_id":367,"in_reply_to":403,"type":"append_entries_ok","term":10,"success":true,"match":82}}
+DEBUG:root:received {"id":1348,"src":"n2","dest":"n1","body":{"msg_id":445,"in_reply_to":404,"type":"append_entries_ok","term":10,"success":true,"match":82}}
+DEBUG:root:received {"id":1350,"src":"n0","dest":"n1","body":{"msg_id":368,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 405, "type": "append_entries", "term": 10, "prev_log_index": 82, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 82}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 406, "type": "append_entries", "term": 10, "prev_log_index": 82, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 82}}
+DEBUG:root:received {"id":1353,"src":"n2","dest":"n1","body":{"msg_id":446,"in_reply_to":406,"type":"append_entries_ok","term":10,"success":true,"match":83}}
+DEBUG:root:received {"id":1354,"src":"n0","dest":"n1","body":{"msg_id":369,"in_reply_to":405,"type":"append_entries_ok","term":10,"success":true,"match":83}}
+TRACE {"t": 1796369028.905057, "node": "n1", "event": "commit", "index": 83, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 407, "in_reply_to": 368, "type": "read_ok", "value": 3}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 408, "type": "append_entries", "term": 10, "prev_log_index": 83, "prev_log_term": 10, "entries": [], "leader_commit": 83}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 409, "type": "append_entries", "term": 10, "prev_log_index": 83, "prev_log_term": 10, "entries": [], "leader_commit": 83}}
+DEBUG:root:received {"id":1359,"src":"n0","dest":"n1","body":{"msg_id":371,"in_reply_to":408,"type":"append_entries_ok","term":10,"success":true,"match":83}}
+DEBUG:root:received {"id":1360,"src":"n2","dest":"n1","body":{"msg_id":447,"in_reply_to":409,"type":"append_entries_ok","term":10,"success":true,"match":83}}
+DEBUG:root:received {"id":1362,"src":"n0","dest":"n1","body":{"msg_id":372,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 410, "type": "append_entries", "term": 10, "prev_log_index": 83, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 83}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 411, "type": "append_entries", "term": 10, "prev_log_index": 83, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 83}}
+DEBUG:root:received {"id":1365,"src":"n0","dest":"n1","body":{"msg_id":373,"in_reply_to":410,"type":"append_entries_ok","term":10,"success":true,"match":84}}
+TRACE {"t": 1796369029.011344, "node": "n1", "event": "commit", "index": 84, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 412, "in_reply_to": 372, "type": "read_ok", "value": 3}}
+DEBUG:root:received {"id":1367,"src":"n2","dest":"n1","body":{"msg_id":448,"in_reply_to":411,"type":"append_entries_ok","term":10,"success":true,"match":84}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 413, "type": "append_entries", "term": 10, "prev_log_index": 84, "prev_log_term": 10, "entries": [], "leader_commit": 84}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 414, "type": "append_entries", "term": 10, "prev_log_index": 84, "prev_log_term": 10, "entries": [], "leader_commit": 84}}
+DEBUG:root:received {"id":1371,"src":"n0","dest":"n1","body":{"msg_id":375,"in_reply_to":413,"type":"append_entries_ok","term":10,"success":true,"match":84}}
+DEBUG:root:received {"id":1372,"src":"n2","dest":"n1","body":{"msg_id":449,"in_reply_to":414,"type":"append_entries_ok","term":10,"success":true,"match":84}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 415, "type": "append_entries", "term": 10, "prev_log_index": 84, "prev_log_term": 10, "entries": [], "leader_commit": 84}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 416, "type": "append_entries", "term": 10, "prev_log_index": 84, "prev_log_term": 10, "entries": [], "leader_commit": 84}}
+DEBUG:root:received {"id":1375,"src":"n2","dest":"n1","body":{"msg_id":450,"in_reply_to":416,"type":"append_entries_ok","term":10,"success":true,"match":84}}
+DEBUG:root:received {"id":1376,"src":"n0","dest":"n1","body":{"msg_id":376,"in_reply_to":415,"type":"append_entries_ok","term":10,"success":true,"match":84}}
+DEBUG:root:received {"id":1378,"src":"n0","dest":"n1","body":{"msg_id":377,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 417, "type": "append_entries", "term": 10, "prev_log_index": 84, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 84}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 418, "type": "append_entries", "term": 10, "prev_log_index": 84, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 84}}
+DEBUG:root:received {"id":1381,"src":"n2","dest":"n1","body":{"msg_id":451,"in_reply_to":418,"type":"append_entries_ok","term":10,"success":true,"match":85}}
+TRACE {"t": 1796369029.174894, "node": "n1", "event": "commit", "index": 85, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 419, "in_reply_to": 377, "type": "read_ok", "value": 3}}
+DEBUG:root:received {"id":1382,"src":"n0","dest":"n1","body":{"msg_id":378,"in_reply_to":417,"type":"append_entries_ok","term":10,"success":true,"match":85}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 420, "type": "append_entries", "term": 10, "prev_log_index": 85, "prev_log_term": 10, "entries": [], "leader_commit": 85}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 421, "type": "append_entries", "term": 10, "prev_log_index": 85, "prev_log_term": 10, "entries": [], "leader_commit": 85}}
+DEBUG:root:received {"id":1387,"src":"n0","dest":"n1","body":{"msg_id":380,"in_reply_to":420,"type":"append_entries_ok","term":10,"success":true,"match":85}}
+DEBUG:root:received {"id":1388,"src":"n2","dest":"n1","body":{"msg_id":452,"in_reply_to":421,"type":"append_entries_ok","term":10,"success":true,"match":85}}
+DEBUG:root:received {"id":1390,"src":"n0","dest":"n1","body":{"msg_id":381,"key":0,"from":1,"to":0,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 422, "type": "append_entries", "term": 10, "prev_log_index": 85, "prev_log_term": 10, "entries": [[10, ["cas", 0, 1, 0]]], "leader_commit": 85}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 423, "type": "append_entries", "term": 10, "prev_log_index": 85, "prev_log_term": 10, "entries": [[10, ["cas", 0, 1, 0]]], "leader_commit": 85}}
+DEBUG:root:received {"id":1393,"src":"n2","dest":"n1","body":{"msg_id":453,"in_reply_to":423,"type":"append_entries_ok","term":10,"success":true,"match":86}}
+DEBUG:root:received {"id":1394,"src":"n0","dest":"n1","body":{"msg_id":382,"in_reply_to":422,"type":"append_entries_ok","term":10,"success":true,"match":86}}
+TRACE {"t": 1796369029.28068, "node": "n1", "event": "commit", "index": 86, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 424, "in_reply_to": 381, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:received {"id":1398,"src":"n0","dest":"n1","body":{"msg_id":384,"key":0,"value":0,"type":"write"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 425, "type": "append_entries", "term": 10, "prev_log_index": 86, "prev_log_term": 10, "entries": [[10, ["write", 0, 0, null]]], "leader_commit": 86}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 426, "type": "append_entries", "term": 10, "prev_log_index": 86, "prev_log_term": 10, "entries": [[10, ["write", 0, 0, null]]], "leader_commit": 86}}
+DEBUG:root:received {"id":1401,"src":"n2","dest":"n1","body":{"msg_id":454,"in_reply_to":426,"type":"append_entries_ok","term":10,"success":true,"match":87}}
+DEBUG:root:received {"id":1402,"src":"n0","dest":"n1","body":{"msg_id":385,"in_reply_to":425,"type":"append_entries_ok","term":10,"success":true,"match":87}}
+TRACE {"t": 1796369029.333523, "node": "n1", "event": "commit", "index": 87, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 427, "in_reply_to": 384, "type": "write_ok"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 428, "type": "append_entries", "term": 10, "prev_log_index": 87, "prev_log_term": 10, "entries": [], "leader_commit": 87}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 429, "type": "append_entries", "term": 10, "prev_log_index": 87, "prev_log_term": 10, "entries": [], "leader_commit": 87}}
+DEBUG:root:received {"id":1407,"src":"n0","dest":"n1","body":{"msg_id":387,"in_reply_to":428,"type":"append_entries_ok","term":10,"success":true,"match":87}}
+DEBUG:root:received {"id":1408,"src":"n2","dest":"n1","body":{"msg_id":455,"in_reply_to":429,"type":"append_entries_ok","term":10,"success":true,"match":87}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 430, "type": "append_entries", "term": 10, "prev_log_index": 87, "prev_log_term": 10, "entries": [], "leader_commit": 87}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 431, "type": "append_entries", "term": 10, "prev_log_index": 87, "prev_log_term": 10, "entries": [], "leader_commit": 87}}
+DEBUG:root:received {"id":1411,"src":"n0","dest":"n1","body":{"msg_id":388,"in_reply_to":430,"type":"append_entries_ok","term":10,"success":true,"match":87}}
+DEBUG:root:received {"id":1412,"src":"n2","dest":"n1","body":{"msg_id":456,"in_reply_to":431,"type":"append_entries_ok","term":10,"success":true,"match":87}}
+DEBUG:root:received {"id":1414,"src":"n0","dest":"n1","body":{"msg_id":389,"key":0,"value":4,"type":"write"}}
+DEBUG:root:received {"id":1416,"src":"n2","dest":"n1","body":{"msg_id":457,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 432, "type": "append_entries", "term": 10, "prev_log_index": 87, "prev_log_term": 10, "entries": [[10, ["write", 0, 4, null]], [10, ["read", 0, null, null]]], "leader_commit": 87}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 433, "type": "append_entries", "term": 10, "prev_log_index": 87, "prev_log_term": 10, "entries": [[10, ["write", 0, 4, null]], [10, ["read", 0, null, null]]], "leader_commit": 87}}
+DEBUG:root:received {"id":1419,"src":"n0","dest":"n1","body":{"msg_id":390,"in_reply_to":432,"type":"append_entries_ok","term":10,"success":true,"match":89}}
+TRACE {"t": 1796369029.498953, "node": "n1", "event": "commit", "index": 89, "term": 10}
+DEBUG:root:received {"id":1420,"src":"n2","dest":"n1","body":{"msg_id":458,"in_reply_to":433,"type":"append_entries_ok","term":10,"success":true,"match":89}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 434, "in_reply_to": 389, "type": "write_ok"}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 435, "in_reply_to": 457, "type": "read_ok", "value": 4}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 436, "type": "append_entries", "term": 10, "prev_log_index": 89, "prev_log_term": 10, "entries": [], "leader_commit": 89}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 437, "type": "append_entries", "term": 10, "prev_log_index": 89, "prev_log_term": 10, "entries": [], "leader_commit": 89}}
+DEBUG:root:received {"id":1427,"src":"n2","dest":"n1","body":{"msg_id":460,"in_reply_to":437,"type":"append_entries_ok","term":10,"success":true,"match":89}}
+DEBUG:root:received {"id":1428,"src":"n0","dest":"n1","body":{"msg_id":392,"in_reply_to":436,"type":"append_entries_ok","term":10,"success":true,"match":89}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 438, "type": "append_entries", "term": 10, "prev_log_index": 89, "prev_log_term": 10, "entries": [], "leader_commit": 89}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 439, "type": "append_entries", "term": 10, "prev_log_index": 89, "prev_log_term": 10, "entries": [], "leader_commit": 89}}
+DEBUG:root:received {"id":1431,"src":"n0","dest":"n1","body":{"msg_id":393,"in_reply_to":438,"type":"append_entries_ok","term":10,"success":true,"match":89}}
+DEBUG:root:received {"id":1432,"src":"n2","dest":"n1","body":{"msg_id":461,"in_reply_to":439,"type":"append_entries_ok","term":10,"success":true,"match":89}}
+DEBUG:root:received {"id":1434,"src":"n0","dest":"n1","body":{"msg_id":394,"key":0,"type":"read"}}
+DEBUG:root:received {"id":1435,"src":"c8","dest":"n1","body":{"key":0,"from":1,"to":1,"type":"cas","msg_id":22}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 440, "type": "append_entries", "term": 10, "prev_log_index": 89, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]], [10, ["cas", 0, 1, 1]]], "leader_commit": 89}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 441, "type": "append_entries", "term": 10, "prev_log_index": 89, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]], [10, ["cas", 0, 1, 1]]], "leader_commit": 89}}
+DEBUG:root:received {"id":1438,"src":"n0","dest":"n1","body":{"msg_id":395,"in_reply_to":440,"type":"append_entries_ok","term":10,"success":true,"match":91}}
+DEBUG:root:received {"id":1439,"src":"n2","dest":"n1","body":{"msg_id":462,"in_reply_to":441,"type":"append_entries_ok","term":10,"success":true,"match":91}}
+TRACE {"t": 1796369029.664374, "node": "n1", "event": "commit", "index": 91, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 442, "in_reply_to": 394, "type": "read_ok", "value": 4}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 443, "in_reply_to": 22, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 444, "type": "append_entries", "term": 10, "prev_log_index": 91, "prev_log_term": 10, "entries": [], "leader_commit": 91}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 445, "type": "append_entries", "term": 10, "prev_log_index": 91, "prev_log_term": 10, "entries": [], "leader_commit": 91}}
+DEBUG:root:received {"id":1445,"src":"n2","dest":"n1","body":{"msg_id":463,"in_reply_to":445,"type":"append_entries_ok","term":10,"success":true,"match":91}}
+DEBUG:root:received {"id":1446,"src":"n0","dest":"n1","body":{"msg_id":397,"in_reply_to":444,"type":"append_entries_ok","term":10,"success":true,"match":91}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 446, "type": "append_entries", "term": 10, "prev_log_index": 91, "prev_log_term": 10, "entries": [], "leader_commit": 91}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 447, "type": "append_entries", "term": 10, "prev_log_index": 91, "prev_log_term": 10, "entries": [], "leader_commit": 91}}
+DEBUG:root:received {"id":1449,"src":"n2","dest":"n1","body":{"msg_id":464,"in_reply_to":447,"type":"append_entries_ok","term":10,"success":true,"match":91}}
+DEBUG:root:received {"id":1450,"src":"n0","dest":"n1","body":{"msg_id":398,"in_reply_to":446,"type":"append_entries_ok","term":10,"success":true,"match":91}}
+DEBUG:root:received {"id":1452,"src":"n2","dest":"n1","body":{"msg_id":465,"key":0,"from":0,"to":0,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 448, "type": "append_entries", "term": 10, "prev_log_index": 91, "prev_log_term": 10, "entries": [[10, ["cas", 0, 0, 0]]], "leader_commit": 91}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 449, "type": "append_entries", "term": 10, "prev_log_index": 91, "prev_log_term": 10, "entries": [[10, ["cas", 0, 0, 0]]], "leader_commit": 91}}
+DEBUG:root:received {"id":1456,"src":"n0","dest":"n1","body":{"msg_id":399,"in_reply_to":448,"type":"append_entries_ok","term":10,"success":true,"match":92}}
+DEBUG:root:received {"id":1455,"src":"n2","dest":"n1","body":{"msg_id":466,"in_reply_to":449,"type":"append_entries_ok","term":10,"success":true,"match":92}}
+TRACE {"t": 1796369029.831438, "node": "n1", "event": "commit", "index": 92, "term": 10}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 450, "in_reply_to": 465, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:received {"id":1460,"src":"n0","dest":"n1","body":{"msg_id":400,"key":0,"from":4,"to":0,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 451, "type": "append_entries", "term": 10, "prev_log_index": 92, "prev_log_term": 10, "entries": [[10, ["cas", 0, 4, 0]]], "leader_commit": 92}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 452, "type": "append_entries", "term": 10, "prev_log_index": 92, "prev_log_term": 10, "entries": [[10, ["cas", 0, 4, 0]]], "leader_commit": 92}}
+DEBUG:root:received {"id":1463,"src":"n0","dest":"n1","body":{"msg_id":401,"in_reply_to":451,"type":"append_entries_ok","term":10,"success":true,"match":93}}
+DEBUG:root:received {"id":1464,"src":"n2","dest":"n1","body":{"msg_id":468,"in_reply_to":452,"type":"append_entries_ok","term":10,"success":true,"match":93}}
+TRACE {"t": 1796369029.883894, "node": "n1", "event": "commit", "index": 93, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 453, "in_reply_to": 400, "type": "cas_ok"}}
+DEBUG:root:received {"id":1468,"src":"n0","dest":"n1","body":{"msg_id":403,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 454, "type": "append_entries", "term": 10, "prev_log_index": 93, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 93}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 455, "type": "append_entries", "term": 10, "prev_log_index": 93, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 93}}
+DEBUG:root:received {"id":1471,"src":"n0","dest":"n1","body":{"msg_id":404,"in_reply_to":454,"type":"append_entries_ok","term":10,"success":true,"match":94}}
+TRACE {"t": 1796369029.938425, "node": "n1", "event": "commit", "index": 94, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 456, "in_reply_to": 403, "type": "read_ok", "value": 0}}
+DEBUG:root:received {"id":1472,"src":"n2","dest":"n1","body":{"msg_id":469,"in_reply_to":455,"type":"append_entries_ok","term":10,"success":true,"match":94}}
+DEBUG:root:received {"id":1476,"src":"n0","dest":"n1","body":{"msg_id":406,"key":0,"from":2,"to":0,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 457, "type": "append_entries", "term": 10, "prev_log_index": 94, "prev_log_term": 10, "entries": [[10, ["cas", 0, 2, 0]]], "leader_commit": 94}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 458, "type": "append_entries", "term": 10, "prev_log_index": 94, "prev_log_term": 10, "entries": [[10, ["cas", 0, 2, 0]]], "leader_commit": 94}}
+DEBUG:root:received {"id":1479,"src":"n0","dest":"n1","body":{"msg_id":407,"in_reply_to":457,"type":"append_entries_ok","term":10,"success":true,"match":95}}
+DEBUG:root:received {"id":1480,"src":"n2","dest":"n1","body":{"msg_id":470,"in_reply_to":458,"type":"append_entries_ok","term":10,"success":true,"match":95}}
+TRACE {"t": 1796369029.993825, "node": "n1", "event": "commit", "index": 95, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 459, "in_reply_to": 406, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 460, "type": "append_entries", "term": 10, "prev_log_index": 95, "prev_log_term": 10, "entries": [], "leader_commit": 95}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 461, "type": "append_entries", "term": 10, "prev_log_index": 95, "prev_log_term": 10, "entries": [], "leader_commit": 95}}
+DEBUG:root:received {"id":1485,"src":"n2","dest":"n1","body":{"msg_id":471,"in_reply_to":461,"type":"append_entries_ok","term":10,"success":true,"match":95}}
+DEBUG:root:received {"id":1486,"src":"n0","dest":"n1","body":{"msg_id":409,"in_reply_to":460,"type":"append_entries_ok","term":10,"success":true,"match":95}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 462, "type": "append_entries", "term": 10, "prev_log_index": 95, "prev_log_term": 10, "entries": [], "leader_commit": 95}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 463, "type": "append_entries", "term": 10, "prev_log_index": 95, "prev_log_term": 10, "entries": [], "leader_commit": 95}}
+DEBUG:root:received {"id":1489,"src":"n0","dest":"n1","body":{"msg_id":410,"in_reply_to":462,"type":"append_entries_ok","term":10,"success":true,"match":95}}
+DEBUG:root:received {"id":1490,"src":"n2","dest":"n1","body":{"msg_id":472,"in_reply_to":463,"type":"append_entries_ok","term":10,"success":true,"match":95}}
+DEBUG:root:received {"id":1492,"src":"n2","dest":"n1","body":{"msg_id":473,"key":0,"type":"read"}}
+DEBUG:root:received {"id":1494,"src":"n0","dest":"n1","body":{"msg_id":411,"key":0,"value":0,"type":"write"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 464, "type": "append_entries", "term": 10, "prev_log_index": 95, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]], [10, ["write", 0, 0, null]]], "leader_commit": 95}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 465, "type": "append_entries", "term": 10, "prev_log_index": 95, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]], [10, ["write", 0, 0, null]]], "leader_commit": 95}}
+DEBUG:root:received {"id":1497,"src":"n0","dest":"n1","body":{"msg_id":412,"in_reply_to":464,"type":"append_entries_ok","term":10,"success":true,"match":97}}
+DEBUG:root:received {"id":1498,"src":"n2","dest":"n1","body":{"msg_id":474,"in_reply_to":465,"type":"append_entries_ok","term":10,"success":true,"match":97}}
+TRACE {"t": 1796369030.155546, "node": "n1", "event": "commit", "index": 97, "term": 10}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 466, "in_reply_to": 473, "type": "read_ok", "value": 0}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 467, "in_reply_to": 411, "type": "write_ok"}}
+DEBUG:root:received {"id":1504,"src":"n0","dest":"n1","body":{"msg_id":414,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 468, "type": "append_entries", "term": 10, "prev_log_index": 97, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 97}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 469, "type": "append_entries", "term": 10, "prev_log_index": 97, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 97}}
+DEBUG:root:received {"id":1507,"src":"n2","dest":"n1","body":{"msg_id":476,"in_reply_to":469,"type":"append_entries_ok","term":10,"success":true,"match":98}}
+DEBUG:root:received {"id":1508,"src":"n0","dest":"n1","body":{"msg_id":415,"in_reply_to":468,"type":"append_entries_ok","term":10,"success":true,"match":98}}
+TRACE {"t": 1796369030.211306, "node": "n1", "event": "commit", "index": 98, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 470, "in_reply_to": 414, "type": "read_ok", "value": 0}}
+DEBUG:root:received {"id":1512,"src":"n0","dest":"n1","body":{"msg_id":417,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 471, "type": "append_entries", "term": 10, "prev_log_index": 98, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 98}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 472, "type": "append_entries", "term": 10, "prev_log_index": 98, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 98}}
+DEBUG:root:received {"id":1515,"src":"n0","dest":"n1","body":{"msg_id":418,"in_reply_to":471,"type":"append_entries_ok","term":10,"success":true,"match":99}}
+TRACE {"t": 1796369030.263689, "node": "n1", "event": "commit", "index": 99, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 473, "in_reply_to": 417, "type": "read_ok", "value": 0}}
+DEBUG:root:received {"id":1516,"src":"n2","dest":"n1","body":{"msg_id":477,"in_reply_to":472,"type":"append_entries_ok","term":10,"success":true,"match":99}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 474, "type": "append_entries", "term": 10, "prev_log_index": 99, "prev_log_term": 10, "entries": [], "leader_commit": 99}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 475, "type": "append_entries", "term": 10, "prev_log_index": 99, "prev_log_term": 10, "entries": [], "leader_commit": 99}}
+DEBUG:root:received {"id":1521,"src":"n0","dest":"n1","body":{"msg_id":420,"in_reply_to":474,"type":"append_entries_ok","term":10,"success":true,"match":99}}
+DEBUG:root:received {"id":1522,"src":"n2","dest":"n1","body":{"msg_id":478,"in_reply_to":475,"type":"append_entries_ok","term":10,"success":true,"match":99}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 476, "type": "append_entries", "term": 10, "prev_log_index": 99, "prev_log_term": 10, "entries": [], "leader_commit": 99}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 477, "type": "append_entries", "term": 10, "prev_log_index": 99, "prev_log_term": 10, "entries": [], "leader_commit": 99}}
+DEBUG:root:received {"id":1526,"src":"n2","dest":"n1","body":{"msg_id":479,"in_reply_to":477,"type":"append_entries_ok","term":10,"success":true,"match":99}}
+DEBUG:root:received {"id":1527,"src":"n0","dest":"n1","body":{"msg_id":421,"in_reply_to":476,"type":"append_entries_ok","term":10,"success":true,"match":99}}
+DEBUG:root:received {"id":1528,"src":"n0","dest":"n1","body":{"msg_id":422,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 478, "type": "append_entries", "term": 10, "prev_log_index": 99, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 99}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 479, "type": "append_entries", "term": 10, "prev_log_index": 99, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 99}}
+DEBUG:root:received {"id":1531,"src":"n2","dest":"n1","body":{"msg_id":480,"in_reply_to":479,"type":"append_entries_ok","term":10,"success":true,"match":100}}
+DEBUG:root:received {"id":1532,"src":"n0","dest":"n1","body":{"msg_id":423,"in_reply_to":478,"type":"append_entries_ok","term":10,"success":true,"match":100}}
+TRACE {"t": 1796369030.427366, "node": "n1", "event": "commit", "index": 100, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 480, "in_reply_to": 422, "type": "read_ok", "value": 0}}
+DEBUG:root:received {"id":1536,"src":"n0","dest":"n1","body":{"msg_id":425,"key":0,"value":3,"type":"write"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 481, "type": "append_entries", "term": 10, "prev_log_index": 100, "prev_log_term": 10, "entries": [[10, ["write", 0, 3, null]]], "leader_commit": 100}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 482, "type": "append_entries", "term": 10, "prev_log_index": 100, "prev_log_term": 10, "entries": [[10, ["write", 0, 3, null]]], "leader_commit": 100}}
+DEBUG:root:received {"id":1539,"src":"n0","dest":"n1","body":{"msg_id":426,"in_reply_to":481,"type":"append_entries_ok","term":10,"success":true,"match":101}}
+DEBUG:root:received {"id":1540,"src":"n2","dest":"n1","body":{"msg_id":481,"in_reply_to":482,"type":"append_entries_ok","term":10,"success":true,"match":101}}
+TRACE {"t": 1796369030.482682, "node": "n1", "event": "commit", "index": 101, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 483, "in_reply_to": 425, "type": "write_ok"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 484, "type": "append_entries", "term": 10, "prev_log_index": 101, "prev_log_term": 10, "entries": [], "leader_commit": 101}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 485, "type": "append_entries", "term": 10, "prev_log_index": 101, "prev_log_term": 10, "entries": [], "leader_commit": 101}}
+DEBUG:root:received {"id":1545,"src":"n0","dest":"n1","body":{"msg_id":428,"in_reply_to":484,"type":"append_entries_ok","term":10,"success":true,"match":101}}
+DEBUG:root:received {"id":1546,"src":"n2","dest":"n1","body":{"msg_id":482,"in_reply_to":485,"type":"append_entries_ok","term":10,"success":true,"match":101}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 486, "type": "append_entries", "term": 10, "prev_log_index": 101, "prev_log_term": 10, "entries": [], "leader_commit": 101}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 487, "type": "append_entries", "term": 10, "prev_log_index": 101, "prev_log_term": 10, "entries": [], "leader_commit": 101}}
+DEBUG:root:received {"id":1549,"src":"n2","dest":"n1","body":{"msg_id":483,"in_reply_to":487,"type":"append_entries_ok","term":10,"success":true,"match":101}}
+DEBUG:root:received {"id":1550,"src":"n0","dest":"n1","body":{"msg_id":429,"in_reply_to":486,"type":"append_entries_ok","term":10,"success":true,"match":101}}
+DEBUG:root:received {"id":1552,"src":"n0","dest":"n1","body":{"msg_id":430,"key":0,"from":1,"to":2,"type":"cas"}}
+DEBUG:root:received {"id":1554,"src":"n2","dest":"n1","body":{"msg_id":484,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 488, "type": "append_entries", "term": 10, "prev_log_index": 101, "prev_log_term": 10, "entries": [[10, ["cas", 0, 1, 2]], [10, ["read", 0, null, null]]], "leader_commit": 101}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 489, "type": "append_entries", "term": 10, "prev_log_index": 101, "prev_log_term": 10, "entries": [[10, ["cas", 0, 1, 2]], [10, ["read", 0, null, null]]], "leader_commit": 101}}
+DEBUG:root:received {"id":1557,"src":"n2","dest":"n1","body":{"msg_id":485,"in_reply_to":489,"type":"append_entries_ok","term":10,"success":true,"match":103}}
+DEBUG:root:received {"id":1558,"src":"n0","dest":"n1","body":{"msg_id":431,"in_reply_to":488,"type":"append_entries_ok","term":10,"success":true,"match":103}}
+TRACE {"t": 1796369030.645183, "node": "n1", "event": "commit", "index": 103, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 490, "in_reply_to": 430, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 491, "in_reply_to": 484, "type": "read_ok", "value": 3}}
+DEBUG:root:received {"id":1564,"src":"n0","dest":"n1","body":{"msg_id":433,"key":0,"from":1,"to":3,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 492, "type": "append_entries", "term": 10, "prev_log_index": 103, "prev_log_term": 10, "entries": [[10, ["cas", 0, 1, 3]]], "leader_commit": 103}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 493, "type": "append_entries", "term": 10, "prev_log_index": 103, "prev_log_term": 10, "entries": [[10, ["cas", 0, 1, 3]]], "leader_commit": 103}}
+DEBUG:root:received {"id":1568,"src":"n0","dest":"n1","body":{"msg_id":434,"in_reply_to":492,"type":"append_entries_ok","term":10,"success":true,"match":104}}
+DEBUG:root:received {"id":1567,"src":"n2","dest":"n1","body":{"msg_id":487,"in_reply_to":493,"type":"append_entries_ok","term":10,"success":true,"match":104}}
+TRACE {"t": 1796369030.700507, "node": "n1", "event": "commit", "index": 104, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 494, "in_reply_to": 433, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 495, "type": "append_entries", "term": 10, "prev_log_index": 104, "prev_log_term": 10, "entries": [], "leader_commit": 104}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 496, "type": "append_entries", "term": 10, "prev_log_index": 104, "prev_log_term": 10, "entries": [], "leader_commit": 104}}
+DEBUG:root:received {"id":1573,"src":"n2","dest":"n1","body":{"msg_id":488,"in_reply_to":496,"type":"append_entries_ok","term":10,"success":true,"match":104}}
+DEBUG:root:received {"id":1574,"src":"n0","dest":"n1","body":{"msg_id":436,"in_reply_to":495,"type":"append_entries_ok","term":10,"success":true,"match":104}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 497, "type": "append_entries", "term": 10, "prev_log_index": 104, "prev_log_term": 10, "entries": [], "leader_commit": 104}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 498, "type": "append_entries", "term": 10, "prev_log_index": 104, "prev_log_term": 10, "entries": [], "leader_commit": 104}}
+DEBUG:root:received {"id":1577,"src":"n2","dest":"n1","body":{"msg_id":489,"in_reply_to":498,"type":"append_entries_ok","term":10,"success":true,"match":104}}
+DEBUG:root:received {"id":1578,"src":"n0","dest":"n1","body":{"msg_id":437,"in_reply_to":497,"type":"append_entries_ok","term":10,"success":true,"match":104}}
+DEBUG:root:received {"id":1579,"src":"c8","dest":"n1","body":{"key":0,"from":2,"to":3,"type":"cas","msg_id":23}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 499, "type": "append_entries", "term": 10, "prev_log_index": 104, "prev_log_term": 10, "entries": [[10, ["cas", 0, 2, 3]]], "leader_commit": 104}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 500, "type": "append_entries", "term": 10, "prev_log_index": 104, "prev_log_term": 10, "entries": [[10, ["cas", 0, 2, 3]]], "leader_commit": 104}}
+DEBUG:root:received {"id":1582,"src":"n0","dest":"n1","body":{"msg_id":438,"in_reply_to":499,"type":"append_entries_ok","term":10,"success":true,"match":105}}
+TRACE {"t": 1796369030.865907, "node": "n1", "event": "commit", "index": 105, "term": 10}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 501, "in_reply_to": 23, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:received {"id":1583,"src":"n2","dest":"n1","body":{"msg_id":490,"in_reply_to":500,"type":"append_entries_ok","term":10,"success":true,"match":105}}
+DEBUG:root:received {"id":1586,"src":"n2","dest":"n1","body":{"msg_id":491,"key":0,"from":4,"to":2,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 502, "type": "append_entries", "term": 10, "prev_log_index": 105, "prev_log_term": 10, "entries": [[10, ["cas", 0, 4, 2]]], "leader_commit": 105}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 503, "type": "append_entries", "term": 10, "prev_log_index": 105, "prev_log_term": 10, "entries": [[10, ["cas", 0, 4, 2]]], "leader_commit": 105}}
+DEBUG:root:received {"id":1589,"src":"n0","dest":"n1","body":{"msg_id":439,"in_reply_to":502,"type":"append_entries_ok","term":10,"success":true,"match":106}}
+TRACE {"t": 1796369030.91626, "node": "n1", "event": "commit", "index": 106, "term": 10}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 504, "in_reply_to": 491, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:received {"id":1591,"src":"n2","dest":"n1","body":{"msg_id":492,"in_reply_to":503,"type":"append_entries_ok","term":10,"success":true,"match":106}}
+DEBUG:root:received {"id":1594,"src":"n0","dest":"n1","body":{"msg_id":440,"key":0,"from":2,"to":4,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 505, "type": "append_entries", "term": 10, "prev_log_index": 106, "prev_log_term": 10, "entries": [[10, ["cas", 0, 2, 4]]], "leader_commit": 106}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 506, "type": "append_entries", "term": 10, "prev_log_index": 106, "prev_log_term": 10, "entries": [[10, ["cas", 0, 2, 4]]], "leader_commit": 106}}
+DEBUG:root:received {"id":1597,"src":"n0","dest":"n1","body":{"msg_id":441,"in_reply_to":505,"type":"append_entries_ok","term":10,"success":true,"match":107}}
+TRACE {"t": 1796369030.973721, "node": "n1", "event": "commit", "index": 107, "term": 10}
+DEBUG:root:received {"id":1598,"src":"n2","dest":"n1","body":{"msg_id":494,"in_reply_to":506,"type":"append_entries_ok","term":10,"success":true,"match":107}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 507, "in_reply_to": 440, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:received {"id":1602,"src":"n0","dest":"n1","body":{"msg_id":443,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 508, "type": "append_entries", "term": 10, "prev_log_index": 107, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 107}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 509, "type": "append_entries", "term": 10, "prev_log_index": 107, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 107}}
+DEBUG:root:received {"id":1605,"src":"n0","dest":"n1","body":{"msg_id":444,"in_reply_to":508,"type":"append_entries_ok","term":10,"success":true,"match":108}}
+TRACE {"t": 1796369031.023785, "node": "n1", "event": "commit", "index": 108, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 510, "in_reply_to": 443, "type": "read_ok", "value": 3}}
+DEBUG:root:received {"id":1606,"src":"n2","dest":"n1","body":{"msg_id":495,"in_reply_to":509,"type":"append_entries_ok","term":10,"success":true,"match":108}}
+DEBUG:root:received {"id":1609,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":11}}
+DEBUG:root:received {"id":1611,"src":"n0","dest":"n1","body":{"msg_id":446,"key":0,"from":1,"to":4,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 511, "type": "append_entries", "term": 10, "prev_log_index": 108, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]], [10, ["cas", 0, 1, 4]]], "leader_commit": 108}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 512, "type": "append_entries", "term": 10, "prev_log_index": 108, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]], [10, ["cas", 0, 1, 4]]], "leader_commit": 108}}
+DEBUG:root:received {"id":1614,"src":"n0","dest":"n1","body":{"msg_id":447,"in_reply_to":511,"type":"append_entries_ok","term":10,"success":true,"match":110}}
+TRACE {"t": 1796369031.079891, "node": "n1", "event": "commit", "index": 110, "term": 10}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 513, "in_reply_to": 11, "type": "read_ok", "value": 3}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 514, "in_reply_to": 446, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:received {"id":1615,"src":"n2","dest":"n1","body":{"msg_id":496,"in_reply_to":512,"type":"append_entries_ok","term":10,"success":true,"match":110}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 515, "type": "append_entries", "term": 10, "prev_log_index": 110, "prev_log_term": 10, "entries": [], "leader_commit": 110}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 516, "type": "append_entries", "term": 10, "prev_log_index": 110, "prev_log_term": 10, "entries": [], "leader_commit": 110}}
+DEBUG:root:received {"id":1621,"src":"n2","dest":"n1","body":{"msg_id":497,"in_reply_to":516,"type":"append_entries_ok","term":10,"success":true,"match":110}}
+DEBUG:root:received {"id":1622,"src":"n0","dest":"n1","body":{"msg_id":449,"in_reply_to":515,"type":"append_entries_ok","term":10,"success":true,"match":110}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 517, "type": "append_entries", "term": 10, "prev_log_index": 110, "prev_log_term": 10, "entries": [], "leader_commit": 110}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 518, "type": "append_entries", "term": 10, "prev_log_index": 110, "prev_log_term": 10, "entries": [], "leader_commit": 110}}
+DEBUG:root:received {"id":1625,"src":"n0","dest":"n1","body":{"msg_id":450,"in_reply_to":517,"type":"append_entries_ok","term":10,"success":true,"match":110}}
+DEBUG:root:received {"id":1626,"src":"n2","dest":"n1","body":{"msg_id":498,"in_reply_to":518,"type":"append_entries_ok","term":10,"success":true,"match":110}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 519, "type": "append_entries", "term": 10, "prev_log_index": 110, "prev_log_term": 10, "entries": [], "leader_commit": 110}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 520, "type": "append_entries", "term": 10, "prev_log_index": 110, "prev_log_term": 10, "entries": [], "leader_commit": 110}}
+DEBUG:root:received {"id":1630,"src":"n0","dest":"n1","body":{"msg_id":451,"key":0,"type":"read"}}
+DEBUG:root:received {"id":1631,"src":"n0","dest":"n1","body":{"msg_id":452,"in_reply_to":519,"type":"append_entries_ok","term":10,"success":true,"match":110}}
+DEBUG:root:received {"id":1632,"src":"n2","dest":"n1","body":{"msg_id":499,"in_reply_to":520,"type":"append_entries_ok","term":10,"success":true,"match":110}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 521, "type": "append_entries", "term": 10, "prev_log_index": 110, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 110}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 522, "type": "append_entries", "term": 10, "prev_log_index": 110, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]]], "leader_commit": 110}}
+DEBUG:root:received {"id":1635,"src":"n2","dest":"n1","body":{"msg_id":500,"in_reply_to":522,"type":"append_entries_ok","term":10,"success":true,"match":111}}
+DEBUG:root:received {"id":1636,"src":"n0","dest":"n1","body":{"msg_id":453,"in_reply_to":521,"type":"append_entries_ok","term":10,"success":true,"match":111}}
+TRACE {"t": 1796369031.295826, "node": "n1", "event": "commit", "index": 111, "term": 10}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 523, "in_reply_to": 451, "type": "read_ok", "value": 3}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 524, "type": "append_entries", "term": 10, "prev_log_index": 111, "prev_log_term": 10, "entries": [], "leader_commit": 111}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 525, "type": "append_entries", "term": 10, "prev_log_index": 111, "prev_log_term": 10, "entries": [], "leader_commit": 111}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 526, "type": "append_entries", "term": 10, "prev_log_index": 111, "prev_log_term": 10, "entries": [], "leader_commit": 111}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 527, "type": "append_entries", "term": 10, "prev_log_index": 111, "prev_log_term": 10, "entries": [], "leader_commit": 111}}
+DEBUG:root:received {"id":1646,"src":"n2","dest":"n1","body":{"msg_id":501,"key":0,"from":4,"to":1,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 528, "type": "append_entries", "term": 10, "prev_log_index": 111, "prev_log_term": 10, "entries": [[10, ["cas", 0, 4, 1]]], "leader_commit": 111}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 529, "type": "append_entries", "term": 10, "prev_log_index": 111, "prev_log_term": 10, "entries": [[10, ["cas", 0, 4, 1]]], "leader_commit": 111}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 530, "type": "append_entries", "term": 10, "prev_log_index": 111, "prev_log_term": 10, "entries": [[10, ["cas", 0, 4, 1]]], "leader_commit": 111}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 531, "type": "append_entries", "term": 10, "prev_log_index": 111, "prev_log_term": 10, "entries": [[10, ["cas", 0, 4, 1]]], "leader_commit": 111}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 532, "type": "append_entries", "term": 10, "prev_log_index": 111, "prev_log_term": 10, "entries": [[10, ["cas", 0, 4, 1]]], "leader_commit": 111}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 533, "type": "append_entries", "term": 10, "prev_log_index": 111, "prev_log_term": 10, "entries": [[10, ["cas", 0, 4, 1]]], "leader_commit": 111}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 534, "type": "append_entries", "term": 10, "prev_log_index": 111, "prev_log_term": 10, "entries": [[10, ["cas", 0, 4, 1]]], "leader_commit": 111}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 535, "type": "append_entries", "term": 10, "prev_log_index": 111, "prev_log_term": 10, "entries": [[10, ["cas", 0, 4, 1]]], "leader_commit": 111}}
+DEBUG:root:received {"id":1662,"src":"n2","dest":"n1","body":{"msg_id":503,"type":"request_vote","term":11,"last_log_index":111,"last_log_term":10}}
+TRACE {"t": 1796369031.630162, "node": "n1", "event": "follower", "term": 11}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 536, "in_reply_to": 503, "type": "request_vote_ok", "term": 11, "granted": "1"}}
+DEBUG:root:received {"id":1664,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":12}}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 537, "in_reply_to": 12, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1669,"src":"n2","dest":"n1","body":{"msg_id":505,"type":"request_vote","term":12,"last_log_index":111,"last_log_term":10}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 538, "in_reply_to": 505, "type": "request_vote_ok", "term": 12, "granted": "1"}}
+DEBUG:root:received {"id":1671,"src":"c8","dest":"n1","body":{"key":0,"from":2,"to":4,"type":"cas","msg_id":24}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 539, "in_reply_to": 24, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1676,"src":"c8","dest":"n1","body":{"key":0,"from":4,"to":0,"type":"cas","msg_id":25}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 540, "in_reply_to": 25, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1678,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":13}}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 541, "in_reply_to": 13, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1681,"src":"n2","dest":"n1","body":{"msg_id":508,"type":"request_vote","term":13,"last_log_index":111,"last_log_term":10}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 542, "in_reply_to": 508, "type": "request_vote_ok", "term": 13, "granted": "1"}}
+DEBUG:root:received {"id":1683,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":14}}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 543, "in_reply_to": 14, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1685,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":15}}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 544, "in_reply_to": 15, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1690,"src":"c8","dest":"n1","body":{"key":0,"value":4,"type":"write","msg_id":26}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 545, "in_reply_to": 26, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1692,"src":"c8","dest":"n1","body":{"key":0,"from":2,"to":1,"type":"cas","msg_id":27}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 546, "in_reply_to": 27, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1694,"src":"c8","dest":"n1","body":{"key":0,"from":3,"to":1,"type":"cas","msg_id":28}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 547, "in_reply_to": 28, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1697,"src":"n2","dest":"n1","body":{"msg_id":511,"type":"request_vote","term":14,"last_log_index":111,"last_log_term":10}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 548, "in_reply_to": 511, "type": "request_vote_ok", "term": 14, "granted": "1"}}
+TRACE {"t": 1796369033.212923, "node": "n1", "event": "candidate", "term": 15}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 549, "type": "request_vote", "term": 15, "last_log_index": 112, "last_log_term": 10}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 550, "type": "request_vote", "term": 15, "last_log_index": 112, "last_log_term": 10}}
+DEBUG:root:received {"id":1715,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":16}}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 551, "in_reply_to": 16, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1719,"src":"n2","dest":"n1","body":{"msg_id":515,"type":"request_vote","term":15,"last_log_index":111,"last_log_term":10}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 552, "in_reply_to": 515, "type": "request_vote_ok", "term": 15, "granted": false}}
+DEBUG:root:received {"id":1724,"src":"c8","dest":"n1","body":{"key":0,"value":1,"type":"write","msg_id":29}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 553, "in_reply_to": 29, "type": "error", "code": 11, "text": "no leader"}}
+TRACE {"t": 1796369033.801578, "node": "n1", "event": "candidate", "term": 16}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 554, "type": "request_vote", "term": 16, "last_log_index": 112, "last_log_term": 10}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 555, "type": "request_vote", "term": 16, "last_log_index": 112, "last_log_term": 10}}
+DEBUG:root:received {"id":1738,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":17}}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 556, "in_reply_to": 17, "type": "error", "code": 11, "text": "no leader"}}
+DEBUG:root:received {"id":1743,"src":"n2","dest":"n1","body":{"msg_id":521,"type":"request_vote","term":17,"last_log_index":111,"last_log_term":10}}
+TRACE {"t": 1796369034.18933, "node": "n1", "event": "follower", "term": 17}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 557, "in_reply_to": 521, "type": "request_vote_ok", "term": 17, "granted": "1"}}
+DEBUG:root:received {"id":1750,"src":"c8","dest":"n1","body":{"key":0,"from":4,"to":4,"type":"cas","msg_id":30}}
+DEBUG:root:sending {"dest": "c8", "src": "n1", "body": {"msg_id": 558, "in_reply_to": 30, "type": "error", "code": 11, "text": "no leader"}}
+TRACE {"t": 1796369034.558447, "node": "n1", "event": "candidate", "term": 18}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 559, "type": "request_vote", "term": 18, "last_log_index": 112, "last_log_term": 10}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 560, "type": "request_vote", "term": 18, "last_log_index": 112, "last_log_term": 10}}
+DEBUG:root:received {"id":1758,"src":"n0","dest":"n1","body":{"msg_id":484,"in_reply_to":559,"type":"request_vote_ok","term":18,"granted":true}}
+DEBUG:root:received {"id":1759,"src":"n2","dest":"n1","body":{"msg_id":524,"in_reply_to":560,"type":"request_vote_ok","term":18,"granted":true}}
+TRACE {"t": 1796369034.560072, "node": "n1", "event": "leader", "term": 18, "log_length": 113}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 561, "type": "append_entries", "term": 18, "prev_log_index": 112, "prev_log_term": 10, "entries": [], "leader_commit": 111}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 562, "type": "append_entries", "term": 18, "prev_log_index": 112, "prev_log_term": 10, "entries": [], "leader_commit": 111}}
+DEBUG:root:received {"id":1762,"src":"n0","dest":"n1","body":{"msg_id":485,"in_reply_to":561,"type":"append_entries_ok","term":18,"success":true,"match":112}}
+DEBUG:root:received {"id":1763,"src":"n2","dest":"n1","body":{"msg_id":525,"in_reply_to":562,"type":"append_entries_ok","term":18,"success":false,"hint":111}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 563, "type": "append_entries", "term": 18, "prev_log_index": 112, "prev_log_term": 10, "entries": [], "leader_commit": 111}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 564, "type": "append_entries", "term": 18, "prev_log_index": 110, "prev_log_term": 10, "entries": [[10, ["read", 0, null, null]], [10, ["cas", 0, 4, 1]]], "leader_commit": 111}}
+DEBUG:root:received {"id":1766,"src":"n0","dest":"n1","body":{"msg_id":486,"in_reply_to":563,"type":"append_entries_ok","term":18,"success":true,"match":112}}
+DEBUG:root:received {"id":1767,"src":"n2","dest":"n1","body":{"msg_id":526,"in_reply_to":564,"type":"append_entries_ok","term":18,"success":true,"match":112}}
+DEBUG:root:received {"id":1768,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":18}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 565, "type": "append_entries", "term": 18, "prev_log_index": 112, "prev_log_term": 10, "entries": [[18, ["read", 0, null, null]]], "leader_commit": 111}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 566, "type": "append_entries", "term": 18, "prev_log_index": 112, "prev_log_term": 10, "entries": [[18, ["read", 0, null, null]]], "leader_commit": 111}}
+DEBUG:root:received {"id":1771,"src":"n0","dest":"n1","body":{"msg_id":487,"in_reply_to":565,"type":"append_entries_ok","term":18,"success":true,"match":113}}
+DEBUG:root:received {"id":1772,"src":"n2","dest":"n1","body":{"msg_id":527,"in_reply_to":566,"type":"append_entries_ok","term":18,"success":true,"match":113}}
+TRACE {"t": 1796369034.670822, "node": "n1", "event": "commit", "index": 113, "term": 18}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 567, "in_reply_to": 501, "type": "error", "code": 22, "text": "does not match"}}
+DEBUG:root:sending {"dest": "c10", "src": "n1", "body": {"msg_id": 568, "in_reply_to": 18, "type": "read_ok", "value": 3}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 569, "type": "append_entries", "term": 18, "prev_log_index": 113, "prev_log_term": 18, "entries": [], "leader_commit": 113}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 570, "type": "append_entries", "term": 18, "prev_log_index": 113, "prev_log_term": 18, "entries": [], "leader_commit": 113}}
+DEBUG:root:received {"id":1778,"src":"n0","dest":"n1","body":{"msg_id":488,"in_reply_to":569,"type":"append_entries_ok","term":18,"success":true,"match":113}}
+DEBUG:root:received {"id":1779,"src":"n2","dest":"n1","body":{"msg_id":529,"in_reply_to":570,"type":"append_entries_ok","term":18,"success":true,"match":113}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 571, "type": "append_entries", "term": 18, "prev_log_index": 113, "prev_log_term": 18, "entries": [], "leader_commit": 113}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 572, "type": "append_entries", "term": 18, "prev_log_index": 113, "prev_log_term": 18, "entries": [], "leader_commit": 113}}
+DEBUG:root:received {"id":1783,"src":"n2","dest":"n1","body":{"msg_id":530,"in_reply_to":572,"type":"append_entries_ok","term":18,"success":true,"match":113}}
+DEBUG:root:received {"id":1782,"src":"n0","dest":"n1","body":{"msg_id":489,"in_reply_to":571,"type":"append_entries_ok","term":18,"success":true,"match":113}}
+DEBUG:root:received {"id":1785,"src":"n0","dest":"n1","body":{"msg_id":490,"key":0,"from":3,"to":0,"type":"cas"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 573, "type": "append_entries", "term": 18, "prev_log_index": 113, "prev_log_term": 18, "entries": [[18, ["cas", 0, 3, 0]]], "leader_commit": 113}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 574, "type": "append_entries", "term": 18, "prev_log_index": 113, "prev_log_term": 18, "entries": [[18, ["cas", 0, 3, 0]]], "leader_commit": 113}}
+DEBUG:root:received {"id":1788,"src":"n0","dest":"n1","body":{"msg_id":491,"in_reply_to":573,"type":"append_entries_ok","term":18,"success":true,"match":114}}
+TRACE {"t": 1796369034.833059, "node": "n1", "event": "commit", "index": 114, "term": 18}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 575, "in_reply_to": 490, "type": "cas_ok"}}
+DEBUG:root:received {"id":1789,"src":"n2","dest":"n1","body":{"msg_id":531,"in_reply_to":574,"type":"append_entries_ok","term":18,"success":true,"match":114}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 576, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 577, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [], "leader_commit": 114}}
+DEBUG:root:received {"id":1795,"src":"c8","dest":"n1","body":{"key":0,"from":2,"to":3,"type":"cas","msg_id":31}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 578, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]]], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 579, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]]], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 580, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]]], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 581, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]]], "leader_commit": 114}}
+DEBUG:root:received {"id":1803,"src":"n0","dest":"n1","body":{"msg_id":493,"key":0,"type":"read"}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 582, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]], [18, ["read", 0, null, null]]], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 583, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]], [18, ["read", 0, null, null]]], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 584, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]], [18, ["read", 0, null, null]]], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 585, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]], [18, ["read", 0, null, null]]], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 586, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]], [18, ["read", 0, null, null]]], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 587, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]], [18, ["read", 0, null, null]]], "leader_commit": 114}}
+DEBUG:root:received {"id":1813,"src":"c10","dest":"n1","body":{"key":0,"type":"read","msg_id":19}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 588, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]], [18, ["read", 0, null, null]], [18, ["read", 0, null, null]]], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 589, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]], [18, ["read", 0, null, null]], [18, ["read", 0, null, null]]], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 590, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]], [18, ["read", 0, null, null]], [18, ["read", 0, null, null]]], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 591, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]], [18, ["read", 0, null, null]], [18, ["read", 0, null, null]]], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 592, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]], [18, ["read", 0, null, null]], [18, ["read", 0, null, null]]], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 593, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]], [18, ["read", 0, null, null]], [18, ["read", 0, null, null]]], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 594, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]], [18, ["read", 0, null, null]], [18, ["read", 0, null, null]]], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 595, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]], [18, ["read", 0, null, null]], [18, ["read", 0, null, null]]], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 596, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]], [18, ["read", 0, null, null]], [18, ["read", 0, null, null]]], "leader_commit": 114}}
+DEBUG:root:sending {"dest": "n2", "src": "n1", "body": {"msg_id": 597, "type": "append_entries", "term": 18, "prev_log_index": 114, "prev_log_term": 18, "entries": [[18, ["cas", 0, 2, 3]], [18, ["read", 0, null, null]], [18, ["read", 0, null, null]]], "leader_commit": 114}}
+DEBUG:root:received {"id":1829,"src":"n0","dest":"n1","body":{"msg_id":494,"type":"request_vote","term":19,"last_log_index":114,"last_log_term":18}}
+TRACE {"t": 1796369035.431417, "node": "n1", "event": "follower", "term": 19}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 598, "in_reply_to": 494, "type": "request_vote_ok", "term": 19, "granted": "1"}}
+DEBUG:root:received {"id":1832,"src":"n0","dest":"n1","body":{"msg_id":496,"type":"request_vote","term":20,"last_log_index":114,"last_log_term":18}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 599, "in_reply_to": 496, "type": "request_vote_ok", "term": 20, "granted": "1"}}
+DEBUG:root:received {"id":1838,"src":"n0","dest":"n1","body":{"msg_id":499,"type":"request_vote","term":21,"last_log_index":114,"last_log_term":18}}
+DEBUG:root:sending {"dest": "n0", "src": "n1", "body": {"msg_id": 600, "in_reply_to": 499, "type": "request_vote_ok", "term": 21, "granted": "1"}}

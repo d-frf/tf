@@ -1,0 +1,406 @@
+{:index 0, :time 7210726, :type :invoke, :process 5, :f :write, :value [0 4]}
+{:index 1, :time 21180479, :type :ok, :process 5, :f :write, :value [0 4]}
+{:index 2, :time 185836895, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 3, :time 192335175, :type :ok, :process 1, :f :read, :value [0 4]}
+{:index 4, :time 305750945, :type :invoke, :process 5, :f :cas, :value [0 [2 1]]}
+{:index 5, :time 322613943, :type :fail, :process 5, :f :cas, :value [0 [2 1]], :error [:not-supported "cas not supported"]}
+{:index 6, :time 475325173, :type :invoke, :process 3, :f :read, :value [0 nil]}
+{:index 7, :time 481307615, :type :invoke, :process 4, :f :read, :value [0 nil]}
+{:index 8, :time 482991271, :type :ok, :process 3, :f :read, :value [0 4]}
+{:index 9, :time 493765079, :type :ok, :process 4, :f :read, :value [0 4]}
+{:index 10, :time 570645692, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 11, :time 574075723, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 12, :time 595235048, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 13, :time 599046574, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 14, :time 669076316, :type :invoke, :process 7, :f :write, :value [0 2]}
+{:index 15, :time 676135551, :type :ok, :process 7, :f :write, :value [0 2]}
+{:index 16, :time 722897298, :type :invoke, :process 8, :f :cas, :value [0 [3 2]]}
+{:index 17, :time 726380243, :type :fail, :process 8, :f :cas, :value [0 [3 2]], :error [:not-supported "cas not supported"]}
+{:index 18, :time 741842584, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 19, :time 744180525, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 20, :time 852741774, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 21, :time 857681640, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 22, :time 949811489, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 23, :time 953619009, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 24, :time 1118219815, :type :invoke, :process 5, :f :cas, :value [0 [0 2]]}
+{:index 25, :time 1124786602, :type :fail, :process 5, :f :cas, :value [0 [0 2]], :error [:not-supported "cas not supported"]}
+{:index 26, :time 1312800215, :type :invoke, :process 5, :f :write, :value [0 1]}
+{:index 27, :time 1322493783, :type :ok, :process 5, :f :write, :value [0 1]}
+{:index 28, :time 1378765192, :type :invoke, :process 3, :f :read, :value [0 nil]}
+{:index 29, :time 1381630447, :type :ok, :process 3, :f :read, :value [0 1]}
+{:index 30, :time 1516496344, :type :invoke, :process 4, :f :read, :value [0 nil]}
+{:index 31, :time 1523986187, :type :ok, :process 4, :f :read, :value [0 1]}
+{:index 32, :time 1707554552, :type :invoke, :process 5, :f :write, :value [0 0]}
+{:index 33, :time 1711403468, :type :ok, :process 5, :f :write, :value [0 0]}
+{:index 34, :time 1784139038, :type :invoke, :process 6, :f :write, :value [0 2]}
+{:index 35, :time 1790672591, :type :ok, :process 6, :f :write, :value [0 2]}
+{:index 36, :time 1961984701, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 37, :time 1966561073, :type :ok, :process 0, :f :read, :value [0 2]}
+{:index 38, :time 2149933950, :type :invoke, :process 8, :f :cas, :value [0 [1 0]]}
+{:index 39, :time 2153013989, :type :fail, :process 8, :f :cas, :value [0 [1 0]], :error [:not-supported "cas not supported"]}
+{:index 40, :time 2320823873, :type :invoke, :process 9, :f :cas, :value [0 [1 1]]}
+{:index 41, :time 2324393876, :type :fail, :process 9, :f :cas, :value [0 [1 1]], :error [:not-supported "cas not supported"]}
+{:index 42, :time 2382902671, :type :invoke, :process 5, :f :write, :value [0 0]}
+{:index 43, :time 2390176860, :type :ok, :process 5, :f :write, :value [0 0]}
+{:index 44, :time 2451343672, :type :invoke, :process 5, :f :cas, :value [0 [1 4]]}
+{:index 45, :time 2456686810, :type :fail, :process 5, :f :cas, :value [0 [1 4]], :error [:not-supported "cas not supported"]}
+{:index 46, :time 2548461521, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 47, :time 2551853930, :type :ok, :process 1, :f :read, :value [0 0]}
+{:index 48, :time 2653153649, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 49, :time 2657237644, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 50, :time 2804062743, :type :invoke, :process 5, :f :cas, :value [0 [1 0]]}
+{:index 51, :time 2806723126, :type :fail, :process 5, :f :cas, :value [0 [1 0]], :error [:not-supported "cas not supported"]}
+{:index 52, :time 2806813209, :type :invoke, :process 4, :f :read, :value [0 nil]}
+{:index 53, :time 2808743603, :type :ok, :process 4, :f :read, :value [0 0]}
+{:index 54, :time 2824684016, :type :invoke, :process 5, :f :cas, :value [0 [0 1]]}
+{:index 55, :time 2829211834, :type :fail, :process 5, :f :cas, :value [0 [0 1]], :error [:not-supported "cas not supported"]}
+{:index 56, :time 2891967201, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 57, :time 2894049965, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 58, :time 2926027639, :type :invoke, :process 7, :f :cas, :value [0 [4 2]]}
+{:index 59, :time 2928257204, :type :fail, :process 7, :f :cas, :value [0 [4 2]], :error [:not-supported "cas not supported"]}
+{:index 60, :time 3040424504, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 61, :time 3042580086, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 62, :time 3139099585, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 63, :time 3141173718, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 64, :time 3201993992, :type :invoke, :process 5, :f :write, :value [0 2]}
+{:index 65, :time 3205328513, :type :ok, :process 5, :f :write, :value [0 2]}
+{:index 66, :time 3391969384, :type :invoke, :process 5, :f :write, :value [0 3]}
+{:index 67, :time 3396221199, :type :ok, :process 5, :f :write, :value [0 3]}
+{:index 68, :time 3543277857, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 69, :time 3545121571, :type :ok, :process 1, :f :read, :value [0 3]}
+{:index 70, :time 3615668623, :type :invoke, :process 5, :f :cas, :value [0 [3 3]]}
+{:index 71, :time 3617961295, :type :fail, :process 5, :f :cas, :value [0 [3 3]], :error [:not-supported "cas not supported"]}
+{:index 72, :time 3777220042, :type :invoke, :process 3, :f :read, :value [0 nil]}
+{:index 73, :time 3779225283, :type :ok, :process 3, :f :read, :value [0 3]}
+{:index 74, :time 3903532544, :type :invoke, :process 5, :f :write, :value [0 0]}
+{:index 75, :time 3908922474, :type :ok, :process 5, :f :write, :value [0 0]}
+{:index 76, :time 3994800213, :type :invoke, :process 5, :f :cas, :value [0 [1 1]]}
+{:index 77, :time 3998476067, :type :fail, :process 5, :f :cas, :value [0 [1 1]], :error [:not-supported "cas not supported"]}
+{:index 78, :time 4171704201, :type :invoke, :process 6, :f :cas, :value [0 [2 2]]}
+{:index 79, :time 4174408246, :type :fail, :process 6, :f :cas, :value [0 [2 2]], :error [:not-supported "cas not supported"]}
+{:index 80, :time 4328427828, :type :invoke, :process 7, :f :cas, :value [0 [1 4]]}
+{:index 81, :time 4332318038, :type :fail, :process 7, :f :cas, :value [0 [1 4]], :error [:not-supported "cas not supported"]}
+{:index 82, :time 4473460335, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 83, :time 4475102785, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 84, :time 4514938501, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 85, :time 4516716118, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 86, :time 4534805866, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 87, :time 4536375331, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 88, :time 4668267093, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 89, :time 4669768254, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 90, :time 4864354694, :type :invoke, :process 5, :f :write, :value [0 1]}
+{:index 91, :time 4870962210, :type :ok, :process 5, :f :write, :value [0 1]}
+{:index 92, :time 4885349576, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 93, :time 4886871528, :type :ok, :process 2, :f :read, :value [0 1]}
+{:index 94, :time 4892271087, :type :invoke, :process 5, :f :cas, :value [0 [2 2]]}
+{:index 95, :time 4893808007, :type :fail, :process 5, :f :cas, :value [0 [2 2]], :error [:not-supported "cas not supported"]}
+{:index 96, :time 5062097565, :type :invoke, :process 4, :f :read, :value [0 nil]}
+{:index 97, :time 5065480699, :type :ok, :process 4, :f :read, :value [0 1]}
+{:index 98, :time 5185617397, :type :invoke, :process 5, :f :cas, :value [0 [4 1]]}
+{:index 99, :time 5187368911, :type :fail, :process 5, :f :cas, :value [0 [4 1]], :error [:not-supported "cas not supported"]}
+{:index 100, :time 5251938618, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 101, :time 5253381482, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 102, :time 5322696787, :type :invoke, :process 7, :f :cas, :value [0 [0 3]]}
+{:index 103, :time 5324835062, :type :fail, :process 7, :f :cas, :value [0 [0 3]], :error [:not-supported "cas not supported"]}
+{:index 104, :time 5471845834, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 105, :time 5474692588, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 106, :time 5547737186, :type :invoke, :process 9, :f :cas, :value [0 [1 4]]}
+{:index 107, :time 5549765084, :type :fail, :process 9, :f :cas, :value [0 [1 4]], :error [:not-supported "cas not supported"]}
+{:index 108, :time 5719619857, :type :invoke, :process 5, :f :cas, :value [0 [4 4]]}
+{:index 109, :time 5721174457, :type :fail, :process 5, :f :cas, :value [0 [4 4]], :error [:not-supported "cas not supported"]}
+{:index 110, :time 5855135906, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 111, :time 5857370145, :type :ok, :process 0, :f :read, :value [0 1]}
+{:index 112, :time 6048801529, :type :invoke, :process 5, :f :cas, :value [0 [2 3]]}
+{:index 113, :time 6051275010, :type :fail, :process 5, :f :cas, :value [0 [2 3]], :error [:not-supported "cas not supported"]}
+{:index 114, :time 6245487013, :type :invoke, :process 5, :f :write, :value [0 4]}
+{:index 115, :time 6419906951, :type :invoke, :process 3, :f :read, :value [0 nil]}
+{:index 116, :time 6425133461, :type :ok, :process 3, :f :read, :value [0 4]}
+{:index 117, :time 6570495662, :type :invoke, :process 6, :f :cas, :value [0 [3 4]]}
+{:index 118, :time 6666725793, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 119, :time 6668401927, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 120, :time 6793504584, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 121, :time 6796751660, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 122, :time 6839253328, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 123, :time 6841228519, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 124, :time 6930432174, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 125, :time 6932748503, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 126, :time 7033053101, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 127, :time 7035546670, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 128, :time 7091053069, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 129, :time 7092554067, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 130, :time 7237282704, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 131, :time 7239376529, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 132, :time 7245990685, :type :info, :process 5, :f :write, :value [0 4], :error :net-timeout}
+{:index 133, :time 7290418964, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 134, :time 7332589124, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 135, :time 7335514363, :type :ok, :process 2, :f :read, :value [0 4]}
+{:index 136, :time 7345013686, :type :invoke, :process 15, :f :write, :value [0 4]}
+{:index 137, :time 7443814554, :type :invoke, :process 4, :f :read, :value [0 nil]}
+{:index 138, :time 7448044501, :type :ok, :process 4, :f :read, :value [0 4]}
+{:index 139, :time 7572208136, :type :info, :process 6, :f :cas, :value [0 [3 4]], :error :net-timeout}
+{:index 140, :time 7602637114, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 141, :time 7604553274, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 142, :time 7665651351, :type :invoke, :process 16, :f :cas, :value [0 [2 4]]}
+{:index 143, :time 7736757541, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 144, :time 7739011748, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 145, :time 7815909327, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 146, :time 7818059776, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 147, :time 8010807761, :type :invoke, :process 9, :f :cas, :value [0 [4 1]]}
+{:index 148, :time 8013675373, :type :fail, :process 9, :f :cas, :value [0 [4 1]], :error [:not-supported "cas not supported"]}
+{:index 149, :time 8021775470, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 150, :time 8023984255, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 151, :time 8195277160, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 152, :time 8197698535, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 153, :time 8290595031, :type :fail, :process 1, :f :read, :value [0 nil], :error :net-timeout}
+{:index 154, :time 8310823545, :type :invoke, :process 1, :f :read, :value [0 nil]}
+{:index 155, :time 8346031986, :type :info, :process 15, :f :write, :value [0 4], :error :net-timeout}
+{:index 156, :time 8364509683, :type :invoke, :process 25, :f :write, :value [0 4]}
+{:index 157, :time 8444634977, :type :invoke, :process 7, :f :write, :value [0 2]}
+{:index 158, :time 8479511672, :type :invoke, :process 8, :f :cas, :value [0 [1 3]]}
+{:index 159, :time 8482971989, :type :fail, :process 8, :f :cas, :value [0 [1 3]], :error [:not-supported "cas not supported"]}
+{:index 160, :time 8567593379, :type :invoke, :process 8, :f :cas, :value [0 [1 3]]}
+{:index 161, :time 8571448451, :type :fail, :process 8, :f :cas, :value [0 [1 3]], :error [:not-supported "cas not supported"]}
+{:index 162, :time 8609882353, :type :invoke, :process 8, :f :cas, :value [0 [4 2]]}
+{:index 163, :time 8613041739, :type :fail, :process 8, :f :cas, :value [0 [4 2]], :error [:not-supported "cas not supported"]}
+{:index 164, :time 8659975783, :type :invoke, :process 8, :f :cas, :value [0 [2 1]]}
+{:index 165, :time 8662605411, :type :fail, :process 8, :f :cas, :value [0 [2 1]], :error [:not-supported "cas not supported"]}
+{:index 166, :time 8666000928, :type :info, :process 16, :f :cas, :value [0 [2 4]], :error :net-timeout}
+{:index 167, :time 8713732526, :type :invoke, :process 8, :f :cas, :value [0 [2 3]]}
+{:index 168, :time 8717607599, :type :fail, :process 8, :f :cas, :value [0 [2 3]], :error [:not-supported "cas not supported"]}
+{:index 169, :time 8801255549, :type :invoke, :process 9, :f :write, :value [0 3]}
+{:index 170, :time 8886504011, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 171, :time 8889852408, :type :ok, :process 0, :f :read, :value [0 3]}
+{:index 172, :time 9074548157, :type :invoke, :process 26, :f :cas, :value [0 [1 2]]}
+{:index 173, :time 9173488040, :type :invoke, :process 8, :f :cas, :value [0 [4 0]]}
+{:index 174, :time 9175866365, :type :fail, :process 8, :f :cas, :value [0 [4 0]], :error [:not-supported "cas not supported"]}
+{:index 175, :time 9220425626, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 176, :time 9224360385, :type :ok, :process 2, :f :read, :value [0 3]}
+{:index 177, :time 9276771887, :type :invoke, :process 3, :f :read, :value [0 nil]}
+{:index 178, :time 9279839512, :type :ok, :process 3, :f :read, :value [0 3]}
+{:index 179, :time 9311524626, :type :fail, :process 1, :f :read, :value [0 nil], :error :net-timeout}
+{:index 180, :time 9365255889, :type :info, :process 25, :f :write, :value [0 4], :error :net-timeout}
+{:index 181, :time 9438148375, :type :invoke, :process 35, :f :write, :value [0 4]}
+{:index 182, :time 9445368416, :type :info, :process 7, :f :write, :value [0 2], :error :net-timeout}
+{:index 183, :time 9551825778, :type :invoke, :process 17, :f :cas, :value [0 [3 2]]}
+{:index 184, :time 9555228874, :type :fail, :process 17, :f :cas, :value [0 [3 2]], :error [:not-supported "cas not supported"]}
+{:index 185, :time 9717768102, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 186, :time 9719293152, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 187, :time 9762288367, :type :invoke, :process 17, :f :write, :value [0 2]}
+{:index 188, :time 9803408529, :type :info, :process 9, :f :write, :value [0 3], :error :net-timeout}
+{:index 189, :time 9812809003, :type :invoke, :process 8, :f :write, :value [0 4]}
+{:index 190, :time 9826847777, :type :invoke, :process 19, :f :cas, :value [0 [0 4]]}
+{:index 191, :time 9828817889, :type :fail, :process 19, :f :cas, :value [0 [0 4]], :error [:not-supported "cas not supported"]}
+{:index 192, :time 10013896204, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 193, :time 10017534729, :type :ok, :process 0, :f :read, :value [0 4]}
+{:index 194, :time 10065620436, :type :invoke, :process 19, :f :write, :value [0 0]}
+{:index 195, :time 10075602514, :type :info, :process 26, :f :cas, :value [0 [1 2]], :error :net-timeout}
+{:index 196, :time 10190618755, :type :invoke, :process 36, :f :cas, :value [0 [0 4]]}
+{:index 197, :time 10239991456, :type :invoke, :process 2, :f :read, :value [0 nil]}
+{:index 198, :time 10241592682, :type :ok, :process 2, :f :read, :value [0 0]}
+{:index 199, :time 10389010235, :type :invoke, :process 3, :f :read, :value [0 nil]}
+{:index 200, :time 10390859172, :type :ok, :process 3, :f :read, :value [0 0]}
+{:index 201, :time 10418736467, :type :invoke, :process 4, :f :read, :value [0 nil]}
+{:index 202, :time 10422290494, :type :ok, :process 4, :f :read, :value [0 0]}
+{:index 203, :time 10439978464, :type :info, :process 35, :f :write, :value [0 4], :error :net-timeout}
+{:index 204, :time 10608277402, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 205, :time 10612050105, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 206, :time 10694681439, :type :invoke, :process 45, :f :cas, :value [0 [1 4]]}
+{:index 207, :time 10698270815, :type :fail, :process 45, :f :cas, :value [0 [1 4]], :error [:not-supported "cas not supported"]}
+{:index 208, :time 10762431573, :type :info, :process 17, :f :write, :value [0 2], :error :net-timeout}
+{:index 209, :time 10773442067, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 210, :time 10775535672, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 211, :time 10788798109, :type :invoke, :process 0, :f :read, :value [0 nil]}
+{:index 212, :time 10791545770, :type :ok, :process 0, :f :read, :value [0 0]}
+{:index 213, :time 10813739543, :type :info, :process 8, :f :write, :value [0 4], :error :net-timeout}
+{:index 214, :time 10962805977, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 215, :time 10965000891, :type :fail, :process 0, :f :read, :value [1 nil], :error [:key-does-not-exist "key does not exist"]}
+{:index 216, :time 11065814414, :type :info, :process 19, :f :write, :value [0 0], :error :net-timeout}
+{:index 217, :time 11066473238, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 218, :time 11068734377, :type :fail, :process 0, :f :read, :value [1 nil], :error [:key-does-not-exist "key does not exist"]}
+{:index 219, :time 11096565116, :type :invoke, :process 45, :f :cas, :value [1 [2 2]]}
+{:index 220, :time 11098275894, :type :fail, :process 45, :f :cas, :value [1 [2 2]], :error [:not-supported "cas not supported"]}
+{:index 221, :time 11151060064, :type :invoke, :process 1, :f :read, :value [1 nil]}
+{:index 222, :time 11190742903, :type :info, :process 36, :f :cas, :value [0 [0 4]], :error :net-timeout}
+{:index 223, :time 11288195130, :type :invoke, :process 45, :f :cas, :value [1 [2 2]]}
+{:index 224, :time 11290481118, :type :fail, :process 45, :f :cas, :value [1 [2 2]], :error [:not-supported "cas not supported"]}
+{:index 225, :time 11433431985, :type :invoke, :process 45, :f :cas, :value [1 [1 4]]}
+{:index 226, :time 11437598806, :type :fail, :process 45, :f :cas, :value [1 [1 4]], :error [:not-supported "cas not supported"]}
+{:index 227, :time 11545571213, :type :invoke, :process 4, :f :read, :value [1 nil]}
+{:index 228, :time 11547445679, :type :fail, :process 4, :f :read, :value [1 nil], :error [:key-does-not-exist "key does not exist"]}
+{:index 229, :time 11583453489, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 230, :time 11585728404, :type :fail, :process 0, :f :read, :value [1 nil], :error [:key-does-not-exist "key does not exist"]}
+{:index 231, :time 11588343454, :type :invoke, :process 46, :f :write, :value [1 1]}
+{:index 232, :time 11624864725, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 233, :time 11626845166, :type :fail, :process 0, :f :read, :value [1 nil], :error [:key-does-not-exist "key does not exist"]}
+{:index 234, :time 11800745351, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 235, :time 11802443379, :type :fail, :process 0, :f :read, :value [1 nil], :error [:key-does-not-exist "key does not exist"]}
+{:index 236, :time 11829800739, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 237, :time 11832702987, :type :fail, :process 0, :f :read, :value [1 nil], :error [:key-does-not-exist "key does not exist"]}
+{:index 238, :time 11925245014, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 239, :time 11929232177, :type :fail, :process 0, :f :read, :value [1 nil], :error [:key-does-not-exist "key does not exist"]}
+{:index 240, :time 12120756776, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 241, :time 12122376089, :type :fail, :process 0, :f :read, :value [1 nil], :error [:key-does-not-exist "key does not exist"]}
+{:index 242, :time 12151476507, :type :fail, :process 1, :f :read, :value [1 nil], :error :net-timeout}
+{:index 243, :time 12295721524, :type :invoke, :process 45, :f :cas, :value [1 [3 2]]}
+{:index 244, :time 12298426658, :type :fail, :process 45, :f :cas, :value [1 [3 2]], :error [:not-supported "cas not supported"]}
+{:index 245, :time 12394745180, :type :invoke, :process 45, :f :cas, :value [1 [3 0]]}
+{:index 246, :time 12398470686, :type :fail, :process 45, :f :cas, :value [1 [3 0]], :error [:not-supported "cas not supported"]}
+{:index 247, :time 12499241856, :type :invoke, :process 3, :f :read, :value [1 nil]}
+{:index 248, :time 12503474364, :type :fail, :process 3, :f :read, :value [1 nil], :error [:key-does-not-exist "key does not exist"]}
+{:index 249, :time 12574643763, :type :invoke, :process 4, :f :read, :value [1 nil]}
+{:index 250, :time 12578438443, :type :fail, :process 4, :f :read, :value [1 nil], :error [:key-does-not-exist "key does not exist"]}
+{:index 251, :time 12588460058, :type :info, :process 46, :f :write, :value [1 1], :error :net-timeout}
+{:index 252, :time 12592918912, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 253, :time 12596686895, :type :fail, :process 0, :f :read, :value [1 nil], :error [:key-does-not-exist "key does not exist"]}
+{:index 254, :time 12696872309, :type :invoke, :process 56, :f :cas, :value [1 [0 0]]}
+{:index 255, :time 12721568118, :type :invoke, :process 27, :f :write, :value [1 3]}
+{:index 256, :time 12737835200, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 257, :time 12740592405, :type :ok, :process 0, :f :read, :value [1 3]}
+{:index 258, :time 12826951219, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 259, :time 12830412918, :type :ok, :process 0, :f :read, :value [1 3]}
+{:index 260, :time 12914264630, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 261, :time 12917200881, :type :ok, :process 0, :f :read, :value [1 3]}
+{:index 262, :time 12944595988, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 263, :time 12946117938, :type :ok, :process 0, :f :read, :value [1 3]}
+{:index 264, :time 13080424090, :type :invoke, :process 1, :f :read, :value [1 nil]}
+{:index 265, :time 13103675559, :type :invoke, :process 45, :f :cas, :value [1 [3 2]]}
+{:index 266, :time 13105896137, :type :fail, :process 45, :f :cas, :value [1 [3 2]], :error [:not-supported "cas not supported"]}
+{:index 267, :time 13145310925, :type :invoke, :process 3, :f :read, :value [1 nil]}
+{:index 268, :time 13146629469, :type :ok, :process 3, :f :read, :value [1 3]}
+{:index 269, :time 13207699811, :type :invoke, :process 4, :f :read, :value [1 nil]}
+{:index 270, :time 13210520875, :type :ok, :process 4, :f :read, :value [1 3]}
+{:index 271, :time 13255202656, :type :invoke, :process 45, :f :cas, :value [1 [3 4]]}
+{:index 272, :time 13257577672, :type :fail, :process 45, :f :cas, :value [1 [3 4]], :error [:not-supported "cas not supported"]}
+{:index 273, :time 13425719393, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 274, :time 13429191747, :type :ok, :process 0, :f :read, :value [1 3]}
+{:index 275, :time 13612488475, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 276, :time 13613724408, :type :ok, :process 0, :f :read, :value [1 3]}
+{:index 277, :time 13698166340, :type :info, :process 56, :f :cas, :value [1 [0 0]], :error :net-timeout}
+{:index 278, :time 13723999780, :type :info, :process 27, :f :write, :value [1 3], :error :net-timeout}
+{:index 279, :time 13727221023, :type :invoke, :process 18, :f :write, :value [1 1]}
+{:index 280, :time 13814519383, :type :invoke, :process 29, :f :cas, :value [1 [3 2]]}
+{:index 281, :time 13815888048, :type :fail, :process 29, :f :cas, :value [1 [3 2]], :error [:not-supported "cas not supported"]}
+{:index 282, :time 13865731899, :type :invoke, :process 45, :f :cas, :value [1 [0 1]]}
+{:index 283, :time 13868565632, :type :fail, :process 45, :f :cas, :value [1 [0 1]], :error [:not-supported "cas not supported"]}
+{:index 284, :time 14004186794, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 285, :time 14007289316, :type :ok, :process 0, :f :read, :value [1 1]}
+{:index 286, :time 14080711326, :type :fail, :process 1, :f :read, :value [1 nil], :error :net-timeout}
+{:index 287, :time 14122671942, :type :invoke, :process 1, :f :read, :value [1 nil]}
+{:index 288, :time 14322203223, :type :invoke, :process 2, :f :read, :value [1 nil]}
+{:index 289, :time 14325818863, :type :ok, :process 2, :f :read, :value [1 1]}
+{:index 290, :time 14510044169, :type :invoke, :process 45, :f :cas, :value [1 [2 3]]}
+{:index 291, :time 14511943440, :type :fail, :process 45, :f :cas, :value [1 [2 3]], :error [:not-supported "cas not supported"]}
+{:index 292, :time 14559248872, :type :invoke, :process 4, :f :read, :value [1 nil]}
+{:index 293, :time 14560609854, :type :ok, :process 4, :f :read, :value [1 1]}
+{:index 294, :time 14718519671, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 295, :time 14722265872, :type :ok, :process 0, :f :read, :value [1 1]}
+{:index 296, :time 14727413123, :type :info, :process 18, :f :write, :value [1 1], :error :net-timeout}
+{:index 297, :time 14845867754, :type :invoke, :process 66, :f :write, :value [1 1]}
+{:index 298, :time 14997030899, :type :invoke, :process 37, :f :cas, :value [1 [3 2]]}
+{:index 299, :time 14999139559, :type :fail, :process 37, :f :cas, :value [1 [3 2]], :error [:not-supported "cas not supported"]}
+{:index 300, :time 15041762278, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 301, :time 15043247062, :type :ok, :process 0, :f :read, :value [1 1]}
+{:index 302, :time 15122784907, :type :fail, :process 1, :f :read, :value [1 nil], :error :net-timeout}
+{:index 303, :time 15183546403, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 304, :time 15184816736, :type :ok, :process 0, :f :read, :value [1 1]}
+{:index 305, :time 15371371511, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 306, :time 15373065443, :type :ok, :process 0, :f :read, :value [1 1]}
+{:index 307, :time 15446011773, :type :invoke, :process 45, :f :write, :value [1 3]}
+{:index 308, :time 15581819501, :type :invoke, :process 37, :f :write, :value [1 3]}
+{:index 309, :time 15620641853, :type :invoke, :process 2, :f :read, :value [1 nil]}
+{:index 310, :time 15622043436, :type :ok, :process 2, :f :read, :value [1 3]}
+{:index 311, :time 15706366606, :type :invoke, :process 28, :f :cas, :value [1 [4 1]]}
+{:index 312, :time 15708036714, :type :invoke, :process 4, :f :read, :value [1 nil]}
+{:index 313, :time 15708379853, :type :fail, :process 28, :f :cas, :value [1 [4 1]], :error [:not-supported "cas not supported"]}
+{:index 314, :time 15709550506, :type :ok, :process 4, :f :read, :value [1 3]}
+{:index 315, :time 15771112936, :type :invoke, :process 28, :f :write, :value [1 2]}
+{:index 316, :time 15845055354, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 317, :time 15845986123, :type :info, :process 66, :f :write, :value [1 1], :error :net-timeout}
+{:index 318, :time 15847562013, :type :ok, :process 0, :f :read, :value [1 2]}
+{:index 319, :time 15854479380, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 320, :time 15855816982, :type :ok, :process 0, :f :read, :value [1 2]}
+{:index 321, :time 15930195773, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 322, :time 15931821145, :type :ok, :process 0, :f :read, :value [1 2]}
+{:index 323, :time 16094088869, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 324, :time 16095799292, :type :ok, :process 0, :f :read, :value [1 2]}
+{:index 325, :time 16097524544, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 326, :time 16098819239, :type :ok, :process 0, :f :read, :value [1 2]}
+{:index 327, :time 16245377778, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 328, :time 16248388902, :type :ok, :process 0, :f :read, :value [1 2]}
+{:index 329, :time 16416912027, :type :invoke, :process 1, :f :read, :value [1 nil]}
+{:index 330, :time 16447146345, :type :info, :process 45, :f :write, :value [1 3], :error :net-timeout}
+{:index 331, :time 16558473896, :type :invoke, :process 2, :f :read, :value [1 nil]}
+{:index 332, :time 16559821243, :type :ok, :process 2, :f :read, :value [1 2]}
+{:index 333, :time 16582104539, :type :info, :process 37, :f :write, :value [1 3], :error :net-timeout}
+{:index 334, :time 16620495371, :type :invoke, :process 55, :f :cas, :value [1 [0 1]]}
+{:index 335, :time 16623931450, :type :fail, :process 55, :f :cas, :value [1 [0 1]], :error [:not-supported "cas not supported"]}
+{:index 336, :time 16771116089, :type :info, :process 28, :f :write, :value [1 2], :error :net-timeout}
+{:index 337, :time 16775796657, :type :invoke, :process 55, :f :cas, :value [1 [1 4]]}
+{:index 338, :time 16777796704, :type :fail, :process 55, :f :cas, :value [1 [1 4]], :error [:not-supported "cas not supported"]}
+{:index 339, :time 16878538756, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 340, :time 16881121299, :type :ok, :process 0, :f :read, :value [1 2]}
+{:index 341, :time 17004740507, :type :invoke, :process 76, :f :cas, :value [1 [2 0]]}
+{:index 342, :time 17095461261, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 343, :time 17096736842, :type :ok, :process 0, :f :read, :value [1 2]}
+{:index 344, :time 17187823395, :type :invoke, :process 38, :f :write, :value [1 3]}
+{:index 345, :time 17246630989, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 346, :time 17247891483, :type :ok, :process 0, :f :read, :value [1 3]}
+{:index 347, :time 17396529051, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 348, :time 17398309764, :type :ok, :process 0, :f :read, :value [1 3]}
+{:index 349, :time 17417306425, :type :fail, :process 1, :f :read, :value [1 nil], :error :net-timeout}
+{:index 350, :time 17459373616, :type :invoke, :process 0, :f :read, :value [1 nil]}
+{:index 351, :time 17460703763, :type :ok, :process 0, :f :read, :value [1 3]}
+{:index 352, :time 17582934061, :type :invoke, :process 55, :f :write, :value [1 0]}
+{:index 353, :time 17722027624, :type :invoke, :process 47, :f :write, :value [1 4]}
+{:index 354, :time 17879315870, :type :invoke, :process 3, :f :read, :value [1 nil]}
+{:index 355, :time 17882080825, :type :ok, :process 3, :f :read, :value [1 4]}
+{:index 356, :time 18005283956, :type :info, :process 76, :f :cas, :value [1 [2 0]], :error :net-timeout}
+{:index 357, :time 18041127635, :type :invoke, :process 86, :f :cas, :value [2 [1 3]]}
+{:index 358, :time 18188645737, :type :info, :process 38, :f :write, :value [1 3], :error :net-timeout}
+{:index 359, :time 18191856087, :type :invoke, :process 48, :f :write, :value [2 1]}
+{:index 360, :time 18371629492, :type :invoke, :process 0, :f :read, :value [2 nil]}
+{:index 361, :time 18372766633, :type :ok, :process 0, :f :read, :value [2 1]}
+{:index 362, :time 18373305309, :type :invoke, :process 29, :f :cas, :value [2 [4 3]]}
+{:index 363, :time 18374106656, :type :fail, :process 29, :f :cas, :value [2 [4 3]], :error [:not-supported "cas not supported"]}
+{:index 364, :time 18508093798, :type :invoke, :process 0, :f :read, :value [2 nil]}
+{:index 365, :time 18509770968, :type :ok, :process 0, :f :read, :value [2 1]}
+{:index 366, :time 18583479331, :type :info, :process 55, :f :write, :value [1 0], :error :net-timeout}
+{:index 367, :time 18610372012, :type :invoke, :process 0, :f :read, :value [2 nil]}
+{:index 368, :time 18611929283, :type :ok, :process 0, :f :read, :value [2 1]}
+{:index 369, :time 18684515615, :type :invoke, :process 0, :f :read, :value [2 nil]}
+{:index 370, :time 18687452111, :type :ok, :process 0, :f :read, :value [2 1]}
+{:index 371, :time 18722514589, :type :info, :process 47, :f :write, :value [1 4], :error :net-timeout}
+{:index 372, :time 18735688671, :type :invoke, :process 0, :f :read, :value [2 nil]}
+{:index 373, :time 18737053018, :type :ok, :process 0, :f :read, :value [2 1]}
+{:index 374, :time 18917902450, :type :invoke, :process 1, :f :read, :value [2 nil]}
+{:index 375, :time 18925008594, :type :invoke, :process 65, :f :cas, :value [2 [2 4]]}
+{:index 376, :time 18926761082, :type :fail, :process 65, :f :cas, :value [2 [2 4]], :error [:not-supported "cas not supported"]}
+{:index 377, :time 18952451093, :type :invoke, :process 3, :f :read, :value [2 nil]}
+{:index 378, :time 18954079308, :type :ok, :process 3, :f :read, :value [2 1]}
+{:index 379, :time 19041423973, :type :info, :process 86, :f :cas, :value [2 [1 3]], :error :net-timeout}
+{:index 380, :time 19143734239, :type :invoke, :process 4, :f :read, :value [2 nil]}
+{:index 381, :time 19144784134, :type :invoke, :process 65, :f :write, :value [2 4]}
+{:index 382, :time 19146775580, :type :ok, :process 4, :f :read, :value [2 1]}
+{:index 383, :time 19192758476, :type :info, :process 48, :f :write, :value [2 1], :error :net-timeout}
+{:index 384, :time 19314983183, :type :invoke, :process 96, :f :cas, :value [2 [0 2]]}
+{:index 385, :time 19410391793, :type :invoke, :process 57, :f :cas, :value [2 [3 0]]}
+{:index 386, :time 19411733230, :type :fail, :process 57, :f :cas, :value [2 [3 0]], :error [:not-supported "cas not supported"]}
+{:index 387, :time 19532542405, :type :invoke, :process 0, :f :read, :value [2 nil]}
+{:index 388, :time 19533860034, :type :ok, :process 0, :f :read, :value [2 4]}
+{:index 389, :time 19559422817, :type :invoke, :process 0, :f :read, :value [2 nil]}
+{:index 390, :time 19560853319, :type :ok, :process 0, :f :read, :value [2 4]}
+{:index 391, :time 19714555610, :type :invoke, :process 0, :f :read, :value [2 nil]}
+{:index 392, :time 19716405572, :type :ok, :process 0, :f :read, :value [2 4]}
+{:index 393, :time 19734572078, :type :invoke, :process 0, :f :read, :value [2 nil]}
+{:index 394, :time 19737542257, :type :ok, :process 0, :f :read, :value [2 4]}
+{:index 395, :time 19771278035, :type :invoke, :process 57, :f :cas, :value [2 [4 2]]}
+{:index 396, :time 19773115629, :type :fail, :process 57, :f :cas, :value [2 [4 2]], :error [:not-supported "cas not supported"]}
+{:index 397, :time 19876189443, :type :invoke, :process 57, :f :cas, :value [2 [0 0]]}
+{:index 398, :time 19878095454, :type :fail, :process 57, :f :cas, :value [2 [0 0]], :error [:not-supported "cas not supported"]}
+{:index 399, :time 19885696323, :type :invoke, :process 57, :f :write, :value [2 3]}
+{:index 400, :time 19916122917, :type :invoke, :process 4, :f :read, :value [2 nil]}
+{:index 401, :time 19918064600, :type :ok, :process 4, :f :read, :value [2 3]}
+{:index 402, :time 19918177303, :type :fail, :process 1, :f :read, :value [2 nil], :error :net-timeout}
+{:index 403, :time 20145035962, :type :info, :process 65, :f :write, :value [2 4], :error :net-timeout}
+{:index 404, :time 20315327960, :type :info, :process 96, :f :cas, :value [2 [0 2]], :error :net-timeout}
+{:index 405, :time 20885763507, :type :info, :process 57, :f :write, :value [2 3], :error :net-timeout}

@@ -1,0 +1,44 @@
+{:index 1374, :time 19108270475, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1375, :time 19124993858, :type :invoke, :process 88, :f :write, :value 2}
+{:index 1377, :time 19147470643, :type :invoke, :process 5, :f :write, :value 0}
+{:index 1380, :time 19160354805, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1381, :time 19175676868, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1383, :time 19211577906, :type :invoke, :process 9, :f :cas, :value [3 3]}
+{:index 1384, :time 19232881813, :type :fail, :process 2, :f :read, :value nil, :error [:key-does-not-exist "key does not exist"]}
+{:index 1385, :time 19233016346, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1386, :time 19283092157, :type :fail, :process 0, :f :read, :value nil, :error [:key-does-not-exist "key does not exist"]}
+{:index 1387, :time 19283190816, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1388, :time 19314342941, :type :fail, :process 9, :f :cas, :value [3 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1389, :time 19322159853, :type :invoke, :process 9, :f :cas, :value [1 3]}
+{:index 1390, :time 19350403421, :type :ok, :process 5, :f :write, :value 0}
+{:index 1391, :time 19350474618, :type :ok, :process 2, :f :read, :value 0}
+{:index 1392, :time 19361665845, :type :invoke, :process 5, :f :cas, :value [3 2]}
+{:index 1393, :time 19394654743, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1394, :time 19400731999, :type :ok, :process 0, :f :read, :value 0}
+{:index 1395, :time 19407426582, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1396, :time 19497872543, :type :ok, :process 2, :f :read, :value 0}
+{:index 1397, :time 19498038403, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1398, :time 19526010329, :type :ok, :process 0, :f :read, :value 0}
+{:index 1399, :time 19526164852, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1400, :time 19601282846, :type :ok, :process 2, :f :read, :value 0}
+{:index 1401, :time 19601386522, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1402, :time 19651761409, :type :ok, :process 0, :f :read, :value 0}
+{:index 1403, :time 19651938080, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1404, :time 19704204163, :type :ok, :process 2, :f :read, :value 0}
+{:index 1405, :time 19704330102, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1406, :time 19754523975, :type :ok, :process 0, :f :read, :value 0}
+{:index 1407, :time 19754627686, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1408, :time 19807019775, :type :ok, :process 2, :f :read, :value 0}
+{:index 1409, :time 19807116659, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1410, :time 19857541279, :type :ok, :process 0, :f :read, :value 0}
+{:index 1411, :time 19857647967, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1412, :time 19908767925, :type :ok, :process 2, :f :read, :value 0}
+{:index 1413, :time 19908935970, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1414, :time 19960314772, :type :ok, :process 0, :f :read, :value 0}
+{:index 1415, :time 19960444221, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1416, :time 20011128377, :type :ok, :process 2, :f :read, :value 0}
+{:index 1417, :time 20062037443, :type :ok, :process 0, :f :read, :value 0}
+{:index 1418, :time 20125323478, :type :info, :process 88, :f :write, :value 2, :error :net-timeout}
+{:index 1419, :time 20175880790, :type :fail, :process 1, :f :read, :value nil, :error :net-timeout}
+{:index 1420, :time 20322531777, :type :info, :process 9, :f :cas, :value [1 3], :error :net-timeout}
+{:index 1421, :time 20361492344, :type :info, :process 5, :f :cas, :value [3 2], :error :net-timeout}

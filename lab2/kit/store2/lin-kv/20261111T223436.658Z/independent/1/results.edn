@@ -1,0 +1,54 @@
+{:linearizable
+ {:valid? true,
+  :configs
+  ({:model {:value 0},
+    :last-op
+    {:process 2,
+     :type :ok,
+     :f :read,
+     :value 0,
+     :index 1416,
+     :time 20011128377},
+    :pending
+    [{:process 5,
+      :type :invoke,
+      :f :cas,
+      :value [3 2],
+      :index 1392,
+      :time 19361665845}
+     {:process 9,
+      :type :invoke,
+      :f :cas,
+      :value [1 3],
+      :index 1389,
+      :time 19322159853}]}
+   {:model {:value 0},
+    :last-op
+    {:process 2,
+     :type :ok,
+     :f :read,
+     :value 0,
+     :index 1416,
+     :time 20011128377},
+    :pending
+    [{:process 5,
+      :type :invoke,
+      :f :cas,
+      :value [3 2],
+      :index 1392,
+      :time 19361665845}
+     {:process 9,
+      :type :invoke,
+      :f :cas,
+      :value [1 3],
+      :index 1389,
+      :time 19322159853}
+     {:process 88,
+      :type :invoke,
+      :f :write,
+      :value 2,
+      :index 1375,
+      :time 19124993858}]}),
+  :final-paths ()},
+ :timeline {:valid? true},
+ :valid? true}

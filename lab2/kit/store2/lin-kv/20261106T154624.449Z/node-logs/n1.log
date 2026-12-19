@@ -1,0 +1,10 @@
+INFO:root:node n1 initialized, QR=1 QW=3
+TRACE {"t": 1793979985.4286, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", null]], "chosen": null}
+TRACE {"t": 1793979985.886759, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 0]], "chosen": 0}
+TRACE {"t": 1793979986.445096, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 0]], "chosen": 0}
+TRACE {"t": 1793979987.221056, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 0]], "chosen": 0}
+TRACE {"t": 1793979988.041054, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 0]], "chosen": 0}
+TRACE {"t": 1793979988.721549, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 2]], "chosen": 2}
+TRACE {"t": 1793979989.192485, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 3]], "chosen": 3}
+TRACE {"t": 1793979990.056483, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 2]], "chosen": 2}
+TRACE {"t": 1793979990.237664, "node": "n1", "event": "crash"}

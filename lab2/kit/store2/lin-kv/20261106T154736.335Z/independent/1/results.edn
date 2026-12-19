@@ -1,0 +1,148 @@
+{:linearizable
+ {:valid? false,
+  :configs
+  ({:model {:value 4},
+    :last-op
+    {:process 2,
+     :type :ok,
+     :f :read,
+     :value 4,
+     :index 255,
+     :time 13185270314},
+    :pending
+    [{:process 0,
+      :type :invoke,
+      :f :read,
+      :value 1,
+      :index 256,
+      :time 13252817619}
+     {:process 34,
+      :type :invoke,
+      :f :write,
+      :value 4,
+      :index 239,
+      :time 12170796604}]}
+   {:model {:value 4},
+    :last-op
+    {:process 2,
+     :type :ok,
+     :f :read,
+     :value 4,
+     :index 255,
+     :time 13185270314},
+    :pending
+    [{:process 0,
+      :type :invoke,
+      :f :read,
+      :value 1,
+      :index 256,
+      :time 13252817619}
+     {:process 29,
+      :type :invoke,
+      :f :write,
+      :value 4,
+      :index 252,
+      :time 13038955276}]}
+   {:model {:value 4},
+    :last-op
+    {:process 2,
+     :type :ok,
+     :f :read,
+     :value 4,
+     :index 255,
+     :time 13185270314},
+    :pending
+    [{:process 0,
+      :type :invoke,
+      :f :read,
+      :value 1,
+      :index 256,
+      :time 13252817619}]}),
+  :final-paths
+  ([{:op
+     {:process 2,
+      :type :ok,
+      :f :read,
+      :value 4,
+      :index 255,
+      :time 13185270314},
+     :model {:value 4}}
+    {:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 1,
+      :index 257,
+      :time 13257428330},
+     :model {:msg "can't read 1 from register 4"}}]
+   [{:op
+     {:process 2,
+      :type :ok,
+      :f :read,
+      :value 4,
+      :index 255,
+      :time 13185270314},
+     :model {:value 4}}
+    {:op
+     {:process 34,
+      :type :invoke,
+      :f :write,
+      :value 4,
+      :index 239,
+      :time 12170796604},
+     :model {:value 4}}
+    {:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 1,
+      :index 257,
+      :time 13257428330},
+     :model {:msg "can't read 1 from register 4"}}]
+   [{:op
+     {:process 2,
+      :type :ok,
+      :f :read,
+      :value 4,
+      :index 255,
+      :time 13185270314},
+     :model {:value 4}}
+    {:op
+     {:process 29,
+      :type :invoke,
+      :f :write,
+      :value 4,
+      :index 252,
+      :time 13038955276},
+     :model {:value 4}}
+    {:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 1,
+      :index 257,
+      :time 13257428330},
+     :model {:msg "can't read 1 from register 4"}}]),
+  :previous-ok
+  {:process 2,
+   :type :ok,
+   :f :read,
+   :value 4,
+   :index 255,
+   :time 13185270314},
+  :last-op
+  {:process 2,
+   :type :ok,
+   :f :read,
+   :value 4,
+   :index 255,
+   :time 13185270314},
+  :op
+  {:process 0,
+   :type :ok,
+   :f :read,
+   :value 1,
+   :index 257,
+   :time 13257428330}},
+ :timeline {:valid? true},
+ :valid? false}

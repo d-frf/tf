@@ -1,0 +1,1500 @@
+{:index 0, :time 6520874, :type :invoke, :process 3, :f :write, :value 1}
+{:index 1, :time 20566820, :type :invoke, :process 4, :f :write, :value 0}
+{:index 2, :time 26780994, :type :invoke, :process 5, :f :write, :value 2}
+{:index 3, :time 66956063, :type :invoke, :process 0, :f :read, :value nil}
+{:index 4, :time 86826091, :type :invoke, :process 1, :f :read, :value nil}
+{:index 5, :time 107334486, :type :invoke, :process 2, :f :read, :value nil}
+{:index 6, :time 175279311, :type :fail, :process 5, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 7, :time 175381621, :type :fail, :process 4, :f :write, :value 0, :error [:precondition-failed "lock contention failure"]}
+{:index 8, :time 175405757, :type :invoke, :process 4, :f :cas, :value [3 4]}
+{:index 9, :time 198979001, :type :invoke, :process 5, :f :cas, :value [0 3]}
+{:index 10, :time 221029367, :type :ok, :process 3, :f :write, :value 1}
+{:index 11, :time 221237293, :type :ok, :process 1, :f :read, :value 1}
+{:index 12, :time 221685484, :type :ok, :process 2, :f :read, :value 1}
+{:index 13, :time 222841108, :type :ok, :process 0, :f :read, :value 1}
+{:index 14, :time 232324394, :type :invoke, :process 1, :f :read, :value nil}
+{:index 15, :time 272514619, :type :invoke, :process 2, :f :read, :value nil}
+{:index 16, :time 301390076, :type :invoke, :process 0, :f :read, :value nil}
+{:index 17, :time 319160385, :type :invoke, :process 3, :f :write, :value 4}
+{:index 18, :time 324126860, :type :fail, :process 5, :f :cas, :value [0 3], :error [:precondition-failed "lock contention failure"]}
+{:index 19, :time 325983541, :type :invoke, :process 5, :f :write, :value 1}
+{:index 20, :time 375805635, :type :ok, :process 1, :f :read, :value 1}
+{:index 21, :time 375983809, :type :invoke, :process 1, :f :read, :value nil}
+{:index 22, :time 425910836, :type :ok, :process 2, :f :read, :value 1}
+{:index 23, :time 426143593, :type :ok, :process 0, :f :read, :value 1}
+{:index 24, :time 426238496, :type :invoke, :process 0, :f :read, :value nil}
+{:index 25, :time 427265641, :type :fail, :process 4, :f :cas, :value [3 4], :error [:precondition-failed "precondition failed"]}
+{:index 26, :time 427864248, :type :fail, :process 3, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 27, :time 458599304, :type :invoke, :process 2, :f :read, :value nil}
+{:index 28, :time 481762624, :type :invoke, :process 3, :f :cas, :value [2 4]}
+{:index 29, :time 487168733, :type :invoke, :process 4, :f :cas, :value [4 0]}
+{:index 30, :time 529685241, :type :ok, :process 1, :f :read, :value 1}
+{:index 31, :time 529953965, :type :invoke, :process 1, :f :read, :value nil}
+{:index 32, :time 581465742, :type :ok, :process 2, :f :read, :value 1}
+{:index 33, :time 581698123, :type :invoke, :process 2, :f :read, :value nil}
+{:index 34, :time 582525351, :type :ok, :process 0, :f :read, :value 1}
+{:index 35, :time 583005616, :type :ok, :process 5, :f :write, :value 1}
+{:index 36, :time 600257411, :type :invoke, :process 5, :f :cas, :value [3 0]}
+{:index 37, :time 613091134, :type :invoke, :process 0, :f :read, :value nil}
+{:index 38, :time 633148922, :type :fail, :process 3, :f :cas, :value [2 4], :error [:precondition-failed "lock contention failure"]}
+{:index 39, :time 633347946, :type :invoke, :process 3, :f :write, :value 4}
+{:index 40, :time 633899330, :type :fail, :process 4, :f :cas, :value [4 0], :error [:precondition-failed "lock contention failure"]}
+{:index 41, :time 673352264, :type :invoke, :process 4, :f :cas, :value [1 0]}
+{:index 42, :time 683756821, :type :ok, :process 1, :f :read, :value 1}
+{:index 43, :time 683989897, :type :invoke, :process 1, :f :read, :value nil}
+{:index 44, :time 735331834, :type :ok, :process 0, :f :read, :value 1}
+{:index 45, :time 735557901, :type :ok, :process 2, :f :read, :value 1}
+{:index 46, :time 735629249, :type :invoke, :process 0, :f :read, :value nil}
+{:index 47, :time 736883374, :type :fail, :process 5, :f :cas, :value [3 0], :error [:precondition-failed "lock contention failure"]}
+{:index 48, :time 755928292, :type :invoke, :process 5, :f :write, :value 2}
+{:index 49, :time 779198999, :type :invoke, :process 2, :f :read, :value nil}
+{:index 50, :time 788165422, :type :fail, :process 3, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 51, :time 798900605, :type :invoke, :process 3, :f :cas, :value [2 4]}
+{:index 52, :time 836735831, :type :ok, :process 1, :f :read, :value 1}
+{:index 53, :time 836852592, :type :invoke, :process 1, :f :read, :value nil}
+{:index 54, :time 888461129, :type :ok, :process 0, :f :read, :value 1}
+{:index 55, :time 888745475, :type :invoke, :process 0, :f :read, :value nil}
+{:index 56, :time 889583567, :type :ok, :process 2, :f :read, :value 1}
+{:index 57, :time 889677992, :type :fail, :process 5, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 58, :time 916345442, :type :invoke, :process 2, :f :read, :value nil}
+{:index 59, :time 939794718, :type :fail, :process 3, :f :cas, :value [2 4], :error [:precondition-failed "lock contention failure"]}
+{:index 60, :time 945682655, :type :invoke, :process 5, :f :cas, :value [1 0]}
+{:index 61, :time 975839356, :type :invoke, :process 3, :f :cas, :value [3 3]}
+{:index 62, :time 989342744, :type :ok, :process 4, :f :cas, :value [1 0]}
+{:index 63, :time 989552619, :type :invoke, :process 4, :f :cas, :value [2 3]}
+{:index 64, :time 990709485, :type :ok, :process 1, :f :read, :value 0}
+{:index 65, :time 1022444423, :type :invoke, :process 1, :f :read, :value nil}
+{:index 66, :time 1040349725, :type :ok, :process 0, :f :read, :value 0}
+{:index 67, :time 1041157362, :type :ok, :process 2, :f :read, :value 0}
+{:index 68, :time 1050226416, :type :invoke, :process 2, :f :read, :value nil}
+{:index 69, :time 1062289317, :type :invoke, :process 0, :f :read, :value nil}
+{:index 70, :time 1091818587, :type :fail, :process 5, :f :cas, :value [1 0], :error [:precondition-failed "lock contention failure"]}
+{:index 71, :time 1091991791, :type :invoke, :process 5, :f :write, :value 4}
+{:index 72, :time 1143451443, :type :ok, :process 1, :f :read, :value 0}
+{:index 73, :time 1143641969, :type :fail, :process 4, :f :cas, :value [2 3], :error [:precondition-failed "lock contention failure"]}
+{:index 74, :time 1143724600, :type :invoke, :process 4, :f :write, :value 1}
+{:index 75, :time 1150009550, :type :invoke, :process 1, :f :read, :value nil}
+{:index 76, :time 1193343594, :type :ok, :process 2, :f :read, :value 0}
+{:index 77, :time 1193544719, :type :invoke, :process 2, :f :read, :value nil}
+{:index 78, :time 1194175478, :type :ok, :process 0, :f :read, :value 0}
+{:index 79, :time 1194245414, :type :fail, :process 3, :f :cas, :value [3 3], :error [:precondition-failed "precondition failed"]}
+{:index 80, :time 1195038857, :type :invoke, :process 3, :f :write, :value 3}
+{:index 81, :time 1200717299, :type :invoke, :process 0, :f :read, :value nil}
+{:index 82, :time 1245879924, :type :fail, :process 5, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 83, :time 1246140970, :type :invoke, :process 5, :f :write, :value 4}
+{:index 84, :time 1296167800, :type :fail, :process 4, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 85, :time 1296378269, :type :invoke, :process 4, :f :write, :value 2}
+{:index 86, :time 1297013409, :type :ok, :process 1, :f :read, :value 0}
+{:index 87, :time 1302000745, :type :invoke, :process 1, :f :read, :value nil}
+{:index 88, :time 1346500817, :type :ok, :process 2, :f :read, :value 0}
+{:index 89, :time 1346748851, :type :invoke, :process 2, :f :read, :value nil}
+{:index 90, :time 1347493085, :type :fail, :process 3, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 91, :time 1347602737, :type :ok, :process 0, :f :read, :value 0}
+{:index 92, :time 1358166478, :type :invoke, :process 3, :f :write, :value 4}
+{:index 93, :time 1358624095, :type :invoke, :process 0, :f :read, :value nil}
+{:index 94, :time 1397934326, :type :fail, :process 5, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 95, :time 1398127004, :type :invoke, :process 5, :f :write, :value 4}
+{:index 96, :time 1448755357, :type :fail, :process 4, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 97, :time 1448970208, :type :invoke, :process 4, :f :cas, :value [4 1]}
+{:index 98, :time 1449933684, :type :ok, :process 1, :f :read, :value 0}
+{:index 99, :time 1476255306, :type :invoke, :process 1, :f :read, :value nil}
+{:index 100, :time 1499165492, :type :ok, :process 2, :f :read, :value 0}
+{:index 101, :time 1499456534, :type :invoke, :process 2, :f :read, :value nil}
+{:index 102, :time 1500314689, :type :fail, :process 3, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 103, :time 1500427564, :type :ok, :process 0, :f :read, :value 0}
+{:index 104, :time 1516296179, :type :invoke, :process 3, :f :cas, :value [4 4]}
+{:index 105, :time 1542213103, :type :invoke, :process 0, :f :read, :value nil}
+{:index 106, :time 1551990401, :type :fail, :process 5, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 107, :time 1559558204, :type :invoke, :process 5, :f :cas, :value [2 4]}
+{:index 108, :time 1601164754, :type :fail, :process 4, :f :cas, :value [4 1], :error [:precondition-failed "lock contention failure"]}
+{:index 109, :time 1601247502, :type :invoke, :process 4, :f :cas, :value [2 2]}
+{:index 110, :time 1603040882, :type :ok, :process 1, :f :read, :value 0}
+{:index 111, :time 1632244142, :type :invoke, :process 1, :f :read, :value nil}
+{:index 112, :time 1652795616, :type :ok, :process 2, :f :read, :value 0}
+{:index 113, :time 1653216013, :type :invoke, :process 2, :f :read, :value nil}
+{:index 114, :time 1654370267, :type :fail, :process 3, :f :cas, :value [4 4], :error [:precondition-failed "lock contention failure"]}
+{:index 115, :time 1654570038, :type :ok, :process 0, :f :read, :value 0}
+{:index 116, :time 1689009622, :type :invoke, :process 0, :f :read, :value nil}
+{:index 117, :time 1703138809, :type :fail, :process 5, :f :cas, :value [2 4], :error [:precondition-failed "lock contention failure"]}
+{:index 118, :time 1720176610, :type :invoke, :process 5, :f :cas, :value [4 4]}
+{:index 119, :time 1751266302, :type :invoke, :process 3, :f :cas, :value [1 2]}
+{:index 120, :time 1754303899, :type :fail, :process 4, :f :cas, :value [2 2], :error [:precondition-failed "lock contention failure"]}
+{:index 121, :time 1754466159, :type :invoke, :process 4, :f :write, :value 3}
+{:index 122, :time 1755059481, :type :ok, :process 1, :f :read, :value 0}
+{:index 123, :time 1770879839, :type :invoke, :process 1, :f :read, :value nil}
+{:index 124, :time 1804312210, :type :ok, :process 2, :f :read, :value 0}
+{:index 125, :time 1804490973, :type :ok, :process 0, :f :read, :value 0}
+{:index 126, :time 1807576935, :type :invoke, :process 2, :f :read, :value nil}
+{:index 127, :time 1839949144, :type :invoke, :process 0, :f :read, :value nil}
+{:index 128, :time 1856434792, :type :fail, :process 5, :f :cas, :value [4 4], :error [:precondition-failed "lock contention failure"]}
+{:index 129, :time 1856714473, :type :invoke, :process 5, :f :cas, :value [4 0]}
+{:index 130, :time 1857283887, :type :fail, :process 3, :f :cas, :value [1 2], :error [:precondition-failed "lock contention failure"]}
+{:index 131, :time 1890376238, :type :invoke, :process 3, :f :cas, :value [1 1]}
+{:index 132, :time 1907827462, :type :ok, :process 1, :f :read, :value 0}
+{:index 133, :time 1908530304, :type :fail, :process 4, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 134, :time 1919547217, :type :invoke, :process 1, :f :read, :value nil}
+{:index 135, :time 1933759502, :type :invoke, :process 4, :f :cas, :value [2 2]}
+{:index 136, :time 1957201887, :type :ok, :process 2, :f :read, :value 0}
+{:index 137, :time 1957386640, :type :invoke, :process 2, :f :read, :value nil}
+{:index 138, :time 1958001916, :type :ok, :process 0, :f :read, :value 0}
+{:index 139, :time 1959223634, :type :invoke, :process 0, :f :read, :value nil}
+{:index 140, :time 2007936687, :type :fail, :process 5, :f :cas, :value [4 0], :error [:precondition-failed "lock contention failure"]}
+{:index 141, :time 2008037336, :type :invoke, :process 5, :f :write, :value 3}
+{:index 142, :time 2059573280, :type :ok, :process 1, :f :read, :value 0}
+{:index 143, :time 2059749925, :type :invoke, :process 1, :f :read, :value nil}
+{:index 144, :time 2060872715, :type :fail, :process 4, :f :cas, :value [2 2], :error [:precondition-failed "lock contention failure"]}
+{:index 145, :time 2061549814, :type :invoke, :process 4, :f :write, :value 4}
+{:index 146, :time 2110593550, :type :ok, :process 2, :f :read, :value 0}
+{:index 147, :time 2110866780, :type :ok, :process 0, :f :read, :value 0}
+{:index 148, :time 2110980698, :type :invoke, :process 0, :f :read, :value nil}
+{:index 149, :time 2112101586, :type :fail, :process 3, :f :cas, :value [1 1], :error [:precondition-failed "precondition failed"]}
+{:index 150, :time 2138219977, :type :invoke, :process 3, :f :cas, :value [4 1]}
+{:index 151, :time 2148670049, :type :invoke, :process 2, :f :read, :value nil}
+{:index 152, :time 2161909282, :type :fail, :process 5, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 153, :time 2183824201, :type :invoke, :process 5, :f :cas, :value [2 2]}
+{:index 154, :time 2211349108, :type :ok, :process 1, :f :read, :value 0}
+{:index 155, :time 2212654677, :type :fail, :process 4, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 156, :time 2223796482, :type :invoke, :process 4, :f :write, :value 3}
+{:index 157, :time 2240659141, :type :invoke, :process 1, :f :read, :value nil}
+{:index 158, :time 2262193505, :type :ok, :process 2, :f :read, :value 0}
+{:index 159, :time 2262419587, :type :ok, :process 0, :f :read, :value 0}
+{:index 160, :time 2262522372, :type :invoke, :process 0, :f :read, :value nil}
+{:index 161, :time 2290569084, :type :invoke, :process 2, :f :read, :value nil}
+{:index 162, :time 2314733199, :type :fail, :process 5, :f :cas, :value [2 2], :error [:precondition-failed "lock contention failure"]}
+{:index 163, :time 2330212752, :type :invoke, :process 5, :f :write, :value 3}
+{:index 164, :time 2365060888, :type :fail, :process 3, :f :cas, :value [4 1], :error [:precondition-failed "precondition failed"]}
+{:index 165, :time 2365280986, :type :fail, :process 4, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 166, :time 2365349218, :type :ok, :process 1, :f :read, :value 0}
+{:index 167, :time 2370209945, :type :invoke, :process 1, :f :read, :value nil}
+{:index 168, :time 2403054465, :type :invoke, :process 3, :f :cas, :value [4 0]}
+{:index 169, :time 2414407418, :type :ok, :process 0, :f :read, :value 0}
+{:index 170, :time 2414507681, :type :ok, :process 2, :f :read, :value 0}
+{:index 171, :time 2434752017, :type :invoke, :process 0, :f :read, :value nil}
+{:index 172, :time 2436992406, :type :invoke, :process 4, :f :cas, :value [0 2]}
+{:index 173, :time 2437792678, :type :invoke, :process 2, :f :read, :value nil}
+{:index 174, :time 2466767438, :type :fail, :process 5, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 175, :time 2477842152, :type :invoke, :process 5, :f :cas, :value [0 0]}
+{:index 176, :time 2516465660, :type :ok, :process 1, :f :read, :value 0}
+{:index 177, :time 2516545249, :type :invoke, :process 1, :f :read, :value nil}
+{:index 178, :time 2566193313, :type :ok, :process 0, :f :read, :value 0}
+{:index 179, :time 2566350945, :type :invoke, :process 0, :f :read, :value nil}
+{:index 180, :time 2566825091, :type :ok, :process 2, :f :read, :value 0}
+{:index 181, :time 2566881528, :type :fail, :process 4, :f :cas, :value [0 2], :error [:precondition-failed "lock contention failure"]}
+{:index 182, :time 2566922446, :type :invoke, :process 4, :f :cas, :value [2 2]}
+{:index 183, :time 2576524316, :type :invoke, :process 2, :f :read, :value nil}
+{:index 184, :time 2617650047, :type :fail, :process 3, :f :cas, :value [4 0], :error [:precondition-failed "precondition failed"]}
+{:index 185, :time 2617801848, :type :fail, :process 5, :f :cas, :value [0 0], :error [:precondition-failed "lock contention failure"]}
+{:index 186, :time 2617841385, :type :invoke, :process 5, :f :cas, :value [3 1]}
+{:index 187, :time 2627949055, :type :invoke, :process 3, :f :cas, :value [2 2]}
+{:index 188, :time 2667683696, :type :ok, :process 1, :f :read, :value 0}
+{:index 189, :time 2667819191, :type :invoke, :process 1, :f :read, :value nil}
+{:index 190, :time 2670384305, :type :fail, :process 4, :f :cas, :value [2 2], :error [:precondition-failed "lock contention failure"]}
+{:index 191, :time 2707539813, :type :invoke, :process 4, :f :cas, :value [3 3]}
+{:index 192, :time 2718467159, :type :ok, :process 0, :f :read, :value 0}
+{:index 193, :time 2718756384, :type :ok, :process 2, :f :read, :value 0}
+{:index 194, :time 2721248760, :type :fail, :process 5, :f :cas, :value [3 1], :error [:precondition-failed "lock contention failure"]}
+{:index 195, :time 2736764445, :type :invoke, :process 2, :f :read, :value nil}
+{:index 196, :time 2741995954, :type :invoke, :process 0, :f :read, :value nil}
+{:index 197, :time 2770627041, :type :ok, :process 1, :f :read, :value 0}
+{:index 198, :time 2771318369, :type :fail, :process 3, :f :cas, :value [2 2], :error [:precondition-failed "lock contention failure"]}
+{:index 199, :time 2781247922, :type :invoke, :process 3, :f :cas, :value [4 3]}
+{:index 200, :time 2788620339, :type :invoke, :process 5, :f :cas, :value [0 2]}
+{:index 201, :time 2797525017, :type :invoke, :process 1, :f :read, :value nil}
+{:index 202, :time 2820304303, :type :fail, :process 4, :f :cas, :value [3 3], :error [:precondition-failed "lock contention failure"]}
+{:index 203, :time 2820443419, :type :invoke, :process 4, :f :write, :value 0}
+{:index 204, :time 2870181463, :type :ok, :process 2, :f :read, :value 0}
+{:index 205, :time 2870290854, :type :invoke, :process 2, :f :read, :value nil}
+{:index 206, :time 2871044656, :type :ok, :process 0, :f :read, :value 0}
+{:index 207, :time 2878193607, :type :invoke, :process 0, :f :read, :value nil}
+{:index 208, :time 2921034377, :type :ok, :process 1, :f :read, :value 0}
+{:index 209, :time 2921203942, :type :invoke, :process 1, :f :read, :value nil}
+{:index 210, :time 2922181737, :type :fail, :process 5, :f :cas, :value [0 2], :error [:precondition-failed "lock contention failure"]}
+{:index 211, :time 2927750652, :type :invoke, :process 5, :f :cas, :value [2 0]}
+{:index 212, :time 2972268749, :type :fail, :process 4, :f :write, :value 0, :error [:precondition-failed "lock contention failure"]}
+{:index 213, :time 2972428188, :type :invoke, :process 4, :f :cas, :value [2 0]}
+{:index 214, :time 3021005216, :type :ok, :process 2, :f :read, :value 0}
+{:index 215, :time 3021079666, :type :invoke, :process 2, :f :read, :value nil}
+{:index 216, :time 3021265907, :type :ok, :process 0, :f :read, :value 0}
+{:index 217, :time 3022773151, :type :fail, :process 3, :f :cas, :value [4 3], :error [:precondition-failed "precondition failed"]}
+{:index 218, :time 3053350209, :type :invoke, :process 3, :f :cas, :value [3 0]}
+{:index 219, :time 3058315786, :type :invoke, :process 0, :f :read, :value nil}
+{:index 220, :time 3072002803, :type :ok, :process 1, :f :read, :value 0}
+{:index 221, :time 3072296288, :type :fail, :process 5, :f :cas, :value [2 0], :error [:precondition-failed "lock contention failure"]}
+{:index 222, :time 3092975594, :type :invoke, :process 5, :f :cas, :value [4 3]}
+{:index 223, :time 3103485622, :type :invoke, :process 1, :f :read, :value nil}
+{:index 224, :time 3122818244, :type :ok, :process 2, :f :read, :value 0}
+{:index 225, :time 3124501841, :type :fail, :process 4, :f :cas, :value [2 0], :error [:precondition-failed "lock contention failure"]}
+{:index 226, :time 3133867288, :type :invoke, :process 4, :f :cas, :value [0 4]}
+{:index 227, :time 3136158083, :type :invoke, :process 2, :f :read, :value nil}
+{:index 228, :time 3174939427, :type :ok, :process 0, :f :read, :value 0}
+{:index 229, :time 3175190062, :type :invoke, :process 0, :f :read, :value nil}
+{:index 230, :time 3175663535, :type :fail, :process 3, :f :cas, :value [3 0], :error [:precondition-failed "lock contention failure"]}
+{:index 231, :time 3195853390, :type :invoke, :process 3, :f :cas, :value [2 1]}
+{:index 232, :time 3225413602, :type :ok, :process 1, :f :read, :value 0}
+{:index 233, :time 3225596111, :type :invoke, :process 1, :f :read, :value nil}
+{:index 234, :time 3226158417, :type :fail, :process 5, :f :cas, :value [4 3], :error [:precondition-failed "lock contention failure"]}
+{:index 235, :time 3243639245, :type :invoke, :process 5, :f :write, :value 1}
+{:index 236, :time 3276440539, :type :ok, :process 2, :f :read, :value 0}
+{:index 237, :time 3276602784, :type :invoke, :process 2, :f :read, :value nil}
+{:index 238, :time 3278074347, :type :fail, :process 4, :f :cas, :value [0 4], :error [:precondition-failed "lock contention failure"]}
+{:index 239, :time 3306591480, :type :invoke, :process 4, :f :write, :value 4}
+{:index 240, :time 3326476718, :type :ok, :process 0, :f :read, :value 0}
+{:index 241, :time 3329376088, :type :invoke, :process 0, :f :read, :value nil}
+{:index 242, :time 3376170724, :type :ok, :process 1, :f :read, :value 0}
+{:index 243, :time 3376239538, :type :invoke, :process 1, :f :read, :value nil}
+{:index 244, :time 3376700354, :type :fail, :process 5, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 245, :time 3406303951, :type :invoke, :process 5, :f :write, :value 3}
+{:index 246, :time 3426806138, :type :ok, :process 2, :f :read, :value 0}
+{:index 247, :time 3427644751, :type :fail, :process 3, :f :cas, :value [2 1], :error [:precondition-failed "precondition failed"]}
+{:index 248, :time 3428062927, :type :fail, :process 4, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 249, :time 3445660189, :type :invoke, :process 3, :f :cas, :value [0 0]}
+{:index 250, :time 3474176780, :type :invoke, :process 4, :f :write, :value 0}
+{:index 251, :time 3478392942, :type :ok, :process 0, :f :read, :value 0}
+{:index 252, :time 3479080241, :type :ok, :process 1, :f :read, :value 0}
+{:index 253, :time 3485394435, :type :invoke, :process 2, :f :read, :value nil}
+{:index 254, :time 3517956364, :type :invoke, :process 0, :f :read, :value nil}
+{:index 255, :time 3523370457, :type :invoke, :process 1, :f :read, :value nil}
+{:index 256, :time 3528717492, :type :fail, :process 5, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 257, :time 3528922648, :type :invoke, :process 5, :f :cas, :value [1 2]}
+{:index 258, :time 3579281319, :type :fail, :process 4, :f :write, :value 0, :error [:precondition-failed "lock contention failure"]}
+{:index 259, :time 3579433971, :type :invoke, :process 4, :f :write, :value 3}
+{:index 260, :time 3579869147, :type :fail, :process 3, :f :cas, :value [0 0], :error [:precondition-failed "lock contention failure"]}
+{:index 261, :time 3600102016, :type :invoke, :process 3, :f :cas, :value [3 3]}
+{:index 262, :time 3628816842, :type :ok, :process 0, :f :read, :value 0}
+{:index 263, :time 3628999965, :type :invoke, :process 0, :f :read, :value nil}
+{:index 264, :time 3629480048, :type :ok, :process 2, :f :read, :value 0}
+{:index 265, :time 3629757776, :type :ok, :process 1, :f :read, :value 0}
+{:index 266, :time 3639771810, :type :invoke, :process 2, :f :read, :value nil}
+{:index 267, :time 3662127493, :type :invoke, :process 1, :f :read, :value nil}
+{:index 268, :time 3679761802, :type :fail, :process 5, :f :cas, :value [1 2], :error [:precondition-failed "lock contention failure"]}
+{:index 269, :time 3679877617, :type :invoke, :process 5, :f :write, :value 1}
+{:index 270, :time 3730472926, :type :fail, :process 4, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 271, :time 3730627886, :type :invoke, :process 4, :f :cas, :value [4 0]}
+{:index 272, :time 3780592992, :type :ok, :process 2, :f :read, :value 0}
+{:index 273, :time 3780756958, :type :ok, :process 0, :f :read, :value 0}
+{:index 274, :time 3780806703, :type :invoke, :process 0, :f :read, :value nil}
+{:index 275, :time 3781216637, :type :ok, :process 1, :f :read, :value 0}
+{:index 276, :time 3800850922, :type :invoke, :process 1, :f :read, :value nil}
+{:index 277, :time 3804576080, :type :invoke, :process 2, :f :read, :value nil}
+{:index 278, :time 3831870964, :type :fail, :process 5, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 279, :time 3832017255, :type :fail, :process 3, :f :cas, :value [3 3], :error [:precondition-failed "precondition failed"]}
+{:index 280, :time 3832066671, :type :invoke, :process 3, :f :cas, :value [2 3]}
+{:index 281, :time 3863896593, :type :invoke, :process 5, :f :write, :value 2}
+{:index 282, :time 3932486553, :type :ok, :process 2, :f :read, :value 0}
+{:index 283, :time 3932750378, :type :ok, :process 1, :f :read, :value 0}
+{:index 284, :time 3932870055, :type :ok, :process 0, :f :read, :value 0}
+{:index 285, :time 3933009711, :type :invoke, :process 0, :f :read, :value nil}
+{:index 286, :time 3965015174, :type :invoke, :process 1, :f :read, :value nil}
+{:index 287, :time 3982183488, :type :fail, :process 3, :f :cas, :value [2 3], :error [:precondition-failed "lock contention failure"]}
+{:index 288, :time 3982254983, :type :fail, :process 5, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 289, :time 3982595669, :type :fail, :process 4, :f :cas, :value [4 0], :error [:precondition-failed "precondition failed"]}
+{:index 290, :time 3984386453, :type :invoke, :process 2, :f :read, :value nil}
+{:index 291, :time 3987914228, :type :invoke, :process 3, :f :cas, :value [0 3]}
+{:index 292, :time 3994275343, :type :invoke, :process 4, :f :cas, :value [4 1]}
+{:index 293, :time 3996947218, :type :invoke, :process 5, :f :cas, :value [0 1]}
+{:index 294, :time 4083601810, :type :ok, :process 0, :f :read, :value 0}
+{:index 295, :time 4083795833, :type :invoke, :process 0, :f :read, :value nil}
+{:index 296, :time 4084403385, :type :ok, :process 1, :f :read, :value 0}
+{:index 297, :time 4104894054, :type :invoke, :process 1, :f :read, :value nil}
+{:index 298, :time 4134156890, :type :ok, :process 2, :f :read, :value 0}
+{:index 299, :time 4134393832, :type :invoke, :process 2, :f :read, :value nil}
+{:index 300, :time 4135855508, :type :fail, :process 5, :f :cas, :value [0 1], :error [:precondition-failed "lock contention failure"]}
+{:index 301, :time 4136081008, :type :fail, :process 4, :f :cas, :value [4 1], :error [:precondition-failed "lock contention failure"]}
+{:index 302, :time 4136313072, :type :fail, :process 3, :f :cas, :value [0 3], :error [:precondition-failed "lock contention failure"]}
+{:index 303, :time 4167367927, :type :invoke, :process 3, :f :cas, :value [3 3]}
+{:index 304, :time 4180213996, :type :invoke, :process 4, :f :cas, :value [0 3]}
+{:index 305, :time 4204834895, :type :invoke, :process 5, :f :write, :value 0}
+{:index 306, :time 4235088691, :type :ok, :process 0, :f :read, :value 0}
+{:index 307, :time 4235305447, :type :ok, :process 1, :f :read, :value 0}
+{:index 308, :time 4235372858, :type :invoke, :process 0, :f :read, :value nil}
+{:index 309, :time 4248228519, :type :invoke, :process 1, :f :read, :value nil}
+{:index 310, :time 4286421737, :type :ok, :process 2, :f :read, :value 0}
+{:index 311, :time 4286755662, :type :invoke, :process 2, :f :read, :value nil}
+{:index 312, :time 4287612641, :type :fail, :process 4, :f :cas, :value [0 3], :error [:precondition-failed "lock contention failure"]}
+{:index 313, :time 4288891443, :type :invoke, :process 4, :f :cas, :value [0 3]}
+{:index 314, :time 4336198330, :type :fail, :process 5, :f :write, :value 0, :error [:precondition-failed "lock contention failure"]}
+{:index 315, :time 4336261040, :type :invoke, :process 5, :f :write, :value 0}
+{:index 316, :time 4386573224, :type :ok, :process 1, :f :read, :value 0}
+{:index 317, :time 4386727341, :type :invoke, :process 1, :f :read, :value nil}
+{:index 318, :time 4387142447, :type :fail, :process 3, :f :cas, :value [3 3], :error [:precondition-failed "precondition failed"]}
+{:index 319, :time 4387797586, :type :ok, :process 0, :f :read, :value 0}
+{:index 320, :time 4410908108, :type :invoke, :process 0, :f :read, :value nil}
+{:index 321, :time 4437688326, :type :ok, :process 2, :f :read, :value 0}
+{:index 322, :time 4438354056, :type :fail, :process 4, :f :cas, :value [0 3], :error [:precondition-failed "lock contention failure"]}
+{:index 323, :time 4439167904, :type :fail, :process 5, :f :write, :value 0, :error [:precondition-failed "lock contention failure"]}
+{:index 324, :time 4443379072, :type :invoke, :process 3, :f :cas, :value [4 1]}
+{:index 325, :time 4481544513, :type :invoke, :process 4, :f :write, :value 4}
+{:index 326, :time 4514359725, :type :ok, :process 0, :f :read, :value 0}
+{:index 327, :time 4517790675, :type :invoke, :process 5, :f :cas, :value [3 3]}
+{:index 328, :time 4539946083, :type :ok, :process 1, :f :read, :value 0}
+{:index 329, :time 4550691965, :type :invoke, :process 0, :f :read, :value nil}
+{:index 330, :time 4570063779, :type :invoke, :process 1, :f :read, :value nil}
+{:index 331, :time 4590775596, :type :fail, :process 3, :f :cas, :value [4 1], :error [:precondition-failed "lock contention failure"]}
+{:index 332, :time 4602339659, :type :invoke, :process 3, :f :write, :value 0}
+{:index 333, :time 4622636407, :type :invoke, :process 2, :f :read, :value nil}
+{:index 334, :time 4641489697, :type :fail, :process 5, :f :cas, :value [3 3], :error [:precondition-failed "lock contention failure"]}
+{:index 335, :time 4641664164, :type :invoke, :process 5, :f :write, :value 1}
+{:index 336, :time 4692093346, :type :ok, :process 0, :f :read, :value 4}
+{:index 337, :time 4692368240, :type :ok, :process 4, :f :write, :value 4}
+{:index 338, :time 4692470711, :type :ok, :process 1, :f :read, :value 4}
+{:index 339, :time 4692549078, :type :invoke, :process 0, :f :read, :value nil}
+{:index 340, :time 4704353228, :type :invoke, :process 1, :f :read, :value nil}
+{:index 341, :time 4707360498, :type :invoke, :process 4, :f :write, :value 3}
+{:index 342, :time 4742548022, :type :ok, :process 2, :f :read, :value 4}
+{:index 343, :time 4742796186, :type :invoke, :process 2, :f :read, :value nil}
+{:index 344, :time 4793708684, :type :fail, :process 5, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 345, :time 4793842265, :type :invoke, :process 5, :f :cas, :value [2 3]}
+{:index 346, :time 4843684730, :type :ok, :process 0, :f :read, :value 4}
+{:index 347, :time 4843859360, :type :ok, :process 1, :f :read, :value 0}
+{:index 348, :time 4843921966, :type :ok, :process 3, :f :write, :value 0}
+{:index 349, :time 4843967916, :type :invoke, :process 3, :f :cas, :value [2 0]}
+{:index 350, :time 4844488698, :type :fail, :process 4, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 351, :time 4874321754, :type :invoke, :process 0, :f :read, :value nil}
+{:index 352, :time 4890666804, :type :invoke, :process 4, :f :cas, :value [0 1]}
+{:index 353, :time 4894455966, :type :ok, :process 2, :f :read, :value 0}
+{:index 354, :time 4896523144, :type :fail, :process 5, :f :cas, :value [2 3], :error [:precondition-failed "lock contention failure"]}
+{:index 355, :time 4920742313, :type :invoke, :process 5, :f :cas, :value [3 4]}
+{:index 356, :time 4929861818, :type :invoke, :process 1, :f :read, :value nil}
+{:index 357, :time 4936920209, :type :invoke, :process 2, :f :read, :value nil}
+{:index 358, :time 4948568747, :type :fail, :process 3, :f :cas, :value [2 0], :error [:precondition-failed "lock contention failure"]}
+{:index 359, :time 4950426268, :type :invoke, :process 3, :f :cas, :value [1 3]}
+{:index 360, :time 4995826586, :type :ok, :process 0, :f :read, :value 0}
+{:index 361, :time 4995892074, :type :invoke, :process 0, :f :read, :value nil}
+{:index 362, :time 5045102498, :type :fail, :process 5, :f :cas, :value [3 4], :error [:precondition-failed "lock contention failure"]}
+{:index 363, :time 5045184006, :type :ok, :process 2, :f :read, :value 0}
+{:index 364, :time 5045204165, :type :invoke, :process 5, :f :write, :value 2}
+{:index 365, :time 5045447217, :type :ok, :process 1, :f :read, :value 0}
+{:index 366, :time 5046587624, :type :invoke, :process 1, :f :read, :value nil}
+{:index 367, :time 5069877192, :type :invoke, :process 2, :f :read, :value nil}
+{:index 368, :time 5094813727, :type :fail, :process 3, :f :cas, :value [1 3], :error [:precondition-failed "lock contention failure"]}
+{:index 369, :time 5094931112, :type :invoke, :process 3, :f :cas, :value [3 3]}
+{:index 370, :time 5145544986, :type :ok, :process 0, :f :read, :value 0}
+{:index 371, :time 5145773667, :type :invoke, :process 0, :f :read, :value nil}
+{:index 372, :time 5195476736, :type :ok, :process 4, :f :cas, :value [0 1]}
+{:index 373, :time 5195621287, :type :ok, :process 2, :f :read, :value 1}
+{:index 374, :time 5195692122, :type :invoke, :process 2, :f :read, :value nil}
+{:index 375, :time 5196154114, :type :ok, :process 1, :f :read, :value 1}
+{:index 376, :time 5196288506, :type :fail, :process 5, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 377, :time 5219510974, :type :invoke, :process 1, :f :read, :value nil}
+{:index 378, :time 5242653040, :type :invoke, :process 4, :f :write, :value 1}
+{:index 379, :time 5270776480, :type :invoke, :process 5, :f :cas, :value [1 0]}
+{:index 380, :time 5296694719, :type :ok, :process 0, :f :read, :value 1}
+{:index 381, :time 5304700029, :type :invoke, :process 0, :f :read, :value nil}
+{:index 382, :time 5346844006, :type :ok, :process 1, :f :read, :value 1}
+{:index 383, :time 5347013188, :type :ok, :process 2, :f :read, :value 1}
+{:index 384, :time 5347091419, :type :invoke, :process 1, :f :read, :value nil}
+{:index 385, :time 5347621962, :type :fail, :process 4, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 386, :time 5348321636, :type :fail, :process 3, :f :cas, :value [3 3], :error [:precondition-failed "precondition failed"]}
+{:index 387, :time 5362132456, :type :invoke, :process 3, :f :cas, :value [0 3]}
+{:index 388, :time 5372523617, :type :invoke, :process 4, :f :write, :value 3}
+{:index 389, :time 5389916119, :type :invoke, :process 2, :f :read, :value nil}
+{:index 390, :time 5397406418, :type :fail, :process 5, :f :cas, :value [1 0], :error [:precondition-failed "lock contention failure"]}
+{:index 391, :time 5402313023, :type :invoke, :process 5, :f :write, :value 2}
+{:index 392, :time 5448597474, :type :ok, :process 0, :f :read, :value 1}
+{:index 393, :time 5448809432, :type :invoke, :process 0, :f :read, :value nil}
+{:index 394, :time 5499217215, :type :ok, :process 2, :f :read, :value 1}
+{:index 395, :time 5499439778, :type :ok, :process 1, :f :read, :value 1}
+{:index 396, :time 5499489057, :type :invoke, :process 1, :f :read, :value nil}
+{:index 397, :time 5500403877, :type :fail, :process 4, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 398, :time 5515277443, :type :invoke, :process 4, :f :write, :value 4}
+{:index 399, :time 5517496694, :type :invoke, :process 2, :f :read, :value nil}
+{:index 400, :time 5550698847, :type :fail, :process 5, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 401, :time 5550750059, :type :invoke, :process 5, :f :cas, :value [2 4]}
+{:index 402, :time 5600425004, :type :fail, :process 3, :f :cas, :value [0 3], :error [:precondition-failed "precondition failed"]}
+{:index 403, :time 5600553962, :type :invoke, :process 3, :f :cas, :value [4 2]}
+{:index 404, :time 5600895060, :type :ok, :process 0, :f :read, :value 1}
+{:index 405, :time 5630099303, :type :invoke, :process 0, :f :read, :value nil}
+{:index 406, :time 5650444766, :type :ok, :process 2, :f :read, :value 1}
+{:index 407, :time 5650688855, :type :invoke, :process 2, :f :read, :value nil}
+{:index 408, :time 5651232653, :type :ok, :process 1, :f :read, :value 1}
+{:index 409, :time 5652084240, :type :fail, :process 4, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 410, :time 5653430681, :type :invoke, :process 1, :f :read, :value nil}
+{:index 411, :time 5670685601, :type :invoke, :process 4, :f :cas, :value [0 3]}
+{:index 412, :time 5752268187, :type :ok, :process 0, :f :read, :value 1}
+{:index 413, :time 5752343576, :type :fail, :process 3, :f :cas, :value [4 2], :error [:precondition-failed "lock contention failure"]}
+{:index 414, :time 5752381574, :type :invoke, :process 0, :f :read, :value nil}
+{:index 415, :time 5757531459, :type :invoke, :process 3, :f :write, :value 1}
+{:index 416, :time 5801286553, :type :ok, :process 2, :f :read, :value 1}
+{:index 417, :time 5801421178, :type :invoke, :process 2, :f :read, :value nil}
+{:index 418, :time 5801872306, :type :fail, :process 5, :f :cas, :value [2 4], :error [:precondition-failed "precondition failed"]}
+{:index 419, :time 5802263435, :type :ok, :process 1, :f :read, :value 1}
+{:index 420, :time 5802584688, :type :fail, :process 4, :f :cas, :value [0 3], :error [:precondition-failed "lock contention failure"]}
+{:index 421, :time 5829885583, :type :invoke, :process 4, :f :cas, :value [4 3]}
+{:index 422, :time 5851438468, :type :invoke, :process 1, :f :read, :value nil}
+{:index 423, :time 5854846221, :type :ok, :process 0, :f :read, :value 1}
+{:index 424, :time 5861052632, :type :fail, :process 3, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 425, :time 5861993173, :type :invoke, :process 5, :f :cas, :value [1 4]}
+{:index 426, :time 5887420067, :type :invoke, :process 0, :f :read, :value nil}
+{:index 427, :time 5894012737, :type :invoke, :process 3, :f :write, :value 4}
+{:index 428, :time 5904973525, :type :ok, :process 2, :f :read, :value 1}
+{:index 429, :time 5911010336, :type :invoke, :process 2, :f :read, :value nil}
+{:index 430, :time 5955524686, :type :ok, :process 1, :f :read, :value 1}
+{:index 431, :time 5955647924, :type :invoke, :process 1, :f :read, :value nil}
+{:index 432, :time 6004230161, :type :fail, :process 5, :f :cas, :value [1 4], :error [:precondition-failed "lock contention failure"]}
+{:index 433, :time 6004452756, :type :invoke, :process 5, :f :cas, :value [2 3]}
+{:index 434, :time 6005031938, :type :ok, :process 0, :f :read, :value 1}
+{:index 435, :time 6005708555, :type :fail, :process 3, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 436, :time 6042839076, :type :invoke, :process 3, :f :write, :value 2}
+{:index 437, :time 6053690322, :type :fail, :process 4, :f :cas, :value [4 3], :error [:precondition-failed "precondition failed"]}
+{:index 438, :time 6054051410, :type :ok, :process 2, :f :read, :value 1}
+{:index 439, :time 6061849863, :type :invoke, :process 4, :f :cas, :value [3 0]}
+{:index 440, :time 6094521506, :type :invoke, :process 0, :f :read, :value nil}
+{:index 441, :time 6103850183, :type :ok, :process 1, :f :read, :value 1}
+{:index 442, :time 6120681854, :type :invoke, :process 1, :f :read, :value nil}
+{:index 443, :time 6131365337, :type :invoke, :process 2, :f :read, :value nil}
+{:index 444, :time 6155098423, :type :fail, :process 3, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 445, :time 6155350331, :type :fail, :process 5, :f :cas, :value [2 3], :error [:precondition-failed "lock contention failure"]}
+{:index 446, :time 6170850217, :type :invoke, :process 3, :f :cas, :value [4 0]}
+{:index 447, :time 6205229570, :type :ok, :process 0, :f :read, :value 1}
+{:index 448, :time 6205812480, :type :fail, :process 4, :f :cas, :value [3 0], :error [:precondition-failed "lock contention failure"]}
+{:index 449, :time 6210264658, :type :invoke, :process 0, :f :read, :value nil}
+{:index 450, :time 6240452946, :type :invoke, :process 4, :f :cas, :value [4 1]}
+{:index 451, :time 6250923263, :type :invoke, :process 5, :f :cas, :value [1 0]}
+{:index 452, :time 6254348416, :type :ok, :process 2, :f :read, :value 1}
+{:index 453, :time 6254409363, :type :ok, :process 1, :f :read, :value 1}
+{:index 454, :time 6280318618, :type :invoke, :process 1, :f :read, :value nil}
+{:index 455, :time 6287862004, :type :invoke, :process 2, :f :read, :value nil}
+{:index 456, :time 6305961301, :type :fail, :process 3, :f :cas, :value [4 0], :error [:precondition-failed "lock contention failure"]}
+{:index 457, :time 6306668396, :type :invoke, :process 3, :f :write, :value 1}
+{:index 458, :time 6356324678, :type :fail, :process 5, :f :cas, :value [1 0], :error [:precondition-failed "lock contention failure"]}
+{:index 459, :time 6356518134, :type :invoke, :process 5, :f :cas, :value [2 2]}
+{:index 460, :time 6357019657, :type :ok, :process 0, :f :read, :value 1}
+{:index 461, :time 6358437069, :type :invoke, :process 0, :f :read, :value nil}
+{:index 462, :time 6406261134, :type :ok, :process 1, :f :read, :value 1}
+{:index 463, :time 6406408572, :type :ok, :process 2, :f :read, :value 1}
+{:index 464, :time 6406439878, :type :invoke, :process 1, :f :read, :value nil}
+{:index 465, :time 6420557875, :type :invoke, :process 2, :f :read, :value nil}
+{:index 466, :time 6457649220, :type :fail, :process 4, :f :cas, :value [4 1], :error [:precondition-failed "precondition failed"]}
+{:index 467, :time 6457776376, :type :invoke, :process 4, :f :cas, :value [0 1]}
+{:index 468, :time 6458364684, :type :fail, :process 3, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 469, :time 6469455707, :type :invoke, :process 3, :f :cas, :value [1 0]}
+{:index 470, :time 6507601373, :type :ok, :process 0, :f :read, :value 1}
+{:index 471, :time 6507744003, :type :invoke, :process 0, :f :read, :value nil}
+{:index 472, :time 6557773450, :type :ok, :process 2, :f :read, :value 1}
+{:index 473, :time 6557964251, :type :invoke, :process 2, :f :read, :value nil}
+{:index 474, :time 6558506653, :type :ok, :process 1, :f :read, :value 1}
+{:index 475, :time 6587934819, :type :invoke, :process 1, :f :read, :value nil}
+{:index 476, :time 6608523939, :type :fail, :process 3, :f :cas, :value [1 0], :error [:precondition-failed "lock contention failure"]}
+{:index 477, :time 6608631787, :type :invoke, :process 3, :f :cas, :value [0 1]}
+{:index 478, :time 6608958161, :type :fail, :process 4, :f :cas, :value [0 1], :error [:precondition-failed "lock contention failure"]}
+{:index 479, :time 6608989011, :type :fail, :process 5, :f :cas, :value [2 2], :error [:precondition-failed "precondition failed"]}
+{:index 480, :time 6635911435, :type :invoke, :process 4, :f :cas, :value [4 3]}
+{:index 481, :time 6645423622, :type :invoke, :process 5, :f :cas, :value [1 4]}
+{:index 482, :time 6659232447, :type :ok, :process 0, :f :read, :value 1}
+{:index 483, :time 6672797488, :type :invoke, :process 0, :f :read, :value nil}
+{:index 484, :time 6708774039, :type :ok, :process 1, :f :read, :value 1}
+{:index 485, :time 6708925606, :type :ok, :process 2, :f :read, :value 1}
+{:index 486, :time 6708987827, :type :invoke, :process 1, :f :read, :value nil}
+{:index 487, :time 6718583781, :type :invoke, :process 2, :f :read, :value nil}
+{:index 488, :time 6759810657, :type :fail, :process 3, :f :cas, :value [0 1], :error [:precondition-failed "lock contention failure"]}
+{:index 489, :time 6759947183, :type :invoke, :process 3, :f :cas, :value [3 4]}
+{:index 490, :time 6760379318, :type :fail, :process 4, :f :cas, :value [4 3], :error [:precondition-failed "lock contention failure"]}
+{:index 491, :time 6775829574, :type :invoke, :process 4, :f :cas, :value [1 0]}
+{:index 492, :time 6809816846, :type :ok, :process 0, :f :read, :value 1}
+{:index 493, :time 6809972263, :type :invoke, :process 0, :f :read, :value nil}
+{:index 494, :time 6860033683, :type :ok, :process 1, :f :read, :value 1}
+{:index 495, :time 6860192017, :type :invoke, :process 1, :f :read, :value nil}
+{:index 496, :time 6860824100, :type :ok, :process 2, :f :read, :value 1}
+{:index 497, :time 6892378825, :type :invoke, :process 2, :f :read, :value nil}
+{:index 498, :time 6910471379, :type :fail, :process 3, :f :cas, :value [3 4], :error [:precondition-failed "lock contention failure"]}
+{:index 499, :time 6910972521, :type :fail, :process 4, :f :cas, :value [1 0], :error [:precondition-failed "lock contention failure"]}
+{:index 500, :time 6917231842, :type :invoke, :process 3, :f :cas, :value [0 1]}
+{:index 501, :time 6957292712, :type :invoke, :process 4, :f :cas, :value [1 3]}
+{:index 502, :time 6960163015, :type :ok, :process 5, :f :cas, :value [1 4]}
+{:index 503, :time 6960313242, :type :ok, :process 0, :f :read, :value 4}
+{:index 504, :time 6971144239, :type :invoke, :process 0, :f :read, :value nil}
+{:index 505, :time 7010676932, :type :ok, :process 1, :f :read, :value 4}
+{:index 506, :time 7010822718, :type :invoke, :process 5, :f :cas, :value [0 0]}
+{:index 507, :time 7011240065, :type :ok, :process 2, :f :read, :value 4}
+{:index 508, :time 7018270180, :type :invoke, :process 1, :f :read, :value nil}
+{:index 509, :time 7054500973, :type :invoke, :process 2, :f :read, :value nil}
+{:index 510, :time 7061859776, :type :fail, :process 3, :f :cas, :value [0 1], :error [:precondition-failed "lock contention failure"]}
+{:index 511, :time 7086434075, :type :invoke, :process 3, :f :cas, :value [4 1]}
+{:index 512, :time 7112083064, :type :ok, :process 0, :f :read, :value 4}
+{:index 513, :time 7125246628, :type :invoke, :process 0, :f :read, :value nil}
+{:index 514, :time 7161499719, :type :ok, :process 2, :f :read, :value 4}
+{:index 515, :time 7161664242, :type :ok, :process 1, :f :read, :value 4}
+{:index 516, :time 7161770865, :type :invoke, :process 1, :f :read, :value nil}
+{:index 517, :time 7162250057, :type :fail, :process 5, :f :cas, :value [0 0], :error [:precondition-failed "lock contention failure"]}
+{:index 518, :time 7162319517, :type :fail, :process 4, :f :cas, :value [1 3], :error [:precondition-failed "precondition failed"]}
+{:index 519, :time 7173705950, :type :invoke, :process 2, :f :read, :value nil}
+{:index 520, :time 7176133322, :type :invoke, :process 4, :f :cas, :value [4 3]}
+{:index 521, :time 7184088749, :type :invoke, :process 5, :f :cas, :value [3 2]}
+{:index 522, :time 7229231392, :type :ok, :process 0, :f :read, :value 4}
+{:index 523, :time 7229541319, :type :invoke, :process 0, :f :read, :value nil}
+{:index 524, :time 7278893704, :type :ok, :process 2, :f :read, :value 4}
+{:index 525, :time 7279034546, :type :invoke, :process 2, :f :read, :value nil}
+{:index 526, :time 7279441864, :type :ok, :process 1, :f :read, :value 4}
+{:index 527, :time 7279963997, :type :fail, :process 4, :f :cas, :value [4 3], :error [:precondition-failed "lock contention failure"]}
+{:index 528, :time 7287100282, :type :invoke, :process 4, :f :write, :value 2}
+{:index 529, :time 7289255746, :type :invoke, :process 1, :f :read, :value nil}
+{:index 530, :time 7329691850, :type :fail, :process 5, :f :cas, :value [3 2], :error [:precondition-failed "lock contention failure"]}
+{:index 531, :time 7329788334, :type :invoke, :process 5, :f :cas, :value [2 0]}
+{:index 532, :time 7379426377, :type :ok, :process 0, :f :read, :value 4}
+{:index 533, :time 7379542315, :type :invoke, :process 0, :f :read, :value nil}
+{:index 534, :time 7415666163, :type :ok, :process 3, :f :cas, :value [4 1]}
+{:index 535, :time 7415732672, :type :invoke, :process 3, :f :cas, :value [1 0]}
+{:index 536, :time 7429659997, :type :ok, :process 2, :f :read, :value 1}
+{:index 537, :time 7429760568, :type :invoke, :process 2, :f :read, :value nil}
+{:index 538, :time 7430916191, :type :ok, :process 1, :f :read, :value 1}
+{:index 539, :time 7431144226, :type :fail, :process 4, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 540, :time 7466853580, :type :fail, :process 5, :f :cas, :value [2 0], :error [:precondition-failed "lock contention failure"]}
+{:index 541, :time 7466987653, :type :invoke, :process 4, :f :cas, :value [0 2]}
+{:index 542, :time 7479789974, :type :invoke, :process 5, :f :write, :value 4}
+{:index 543, :time 7499708709, :type :invoke, :process 1, :f :read, :value nil}
+{:index 544, :time 7517999886, :type :ok, :process 0, :f :read, :value 1}
+{:index 545, :time 7518383251, :type :invoke, :process 0, :f :read, :value nil}
+{:index 546, :time 7567223176, :type :ok, :process 2, :f :read, :value 1}
+{:index 547, :time 7567351405, :type :invoke, :process 2, :f :read, :value nil}
+{:index 548, :time 7582854258, :type :fail, :process 5, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 549, :time 7597709179, :type :invoke, :process 5, :f :write, :value 3}
+{:index 550, :time 7618239631, :type :ok, :process 1, :f :read, :value 1}
+{:index 551, :time 7618700329, :type :fail, :process 4, :f :cas, :value [0 2], :error [:precondition-failed "lock contention failure"]}
+{:index 552, :time 7623729962, :type :invoke, :process 4, :f :cas, :value [3 3]}
+{:index 553, :time 7633275518, :type :ok, :process 0, :f :read, :value 1}
+{:index 554, :time 7657797084, :type :invoke, :process 0, :f :read, :value nil}
+{:index 555, :time 7684152465, :type :ok, :process 2, :f :read, :value 0}
+{:index 556, :time 7693584122, :type :invoke, :process 1, :f :read, :value nil}
+{:index 557, :time 7701801920, :type :fail, :process 5, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 558, :time 7720071980, :type :ok, :process 3, :f :cas, :value [1 0]}
+{:index 559, :time 7725764553, :type :invoke, :process 2, :f :read, :value nil}
+{:index 560, :time 7735340314, :type :fail, :process 4, :f :cas, :value [3 3], :error [:precondition-failed "lock contention failure"]}
+{:index 561, :time 7758129734, :type :invoke, :process 3, :f :write, :value 1}
+{:index 562, :time 7786018408, :type :ok, :process 0, :f :read, :value 0}
+{:index 563, :time 7787756293, :type :invoke, :process 0, :f :read, :value nil}
+{:index 564, :time 7825900218, :type :invoke, :process 4, :f :write, :value 2}
+{:index 565, :time 7833729118, :type :invoke, :process 5, :f :cas, :value [0 4]}
+{:index 566, :time 7836171502, :type :ok, :process 1, :f :read, :value 0}
+{:index 567, :time 7836718812, :type :ok, :process 2, :f :read, :value 0}
+{:index 568, :time 7856703751, :type :invoke, :process 1, :f :read, :value nil}
+{:index 569, :time 7882219065, :type :invoke, :process 2, :f :read, :value nil}
+{:index 570, :time 7887895759, :type :fail, :process 3, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 571, :time 7887986586, :type :invoke, :process 3, :f :cas, :value [4 4]}
+{:index 572, :time 7922028053, :type :ok, :process 0, :f :read, :value 0}
+{:index 573, :time 7922133061, :type :invoke, :process 0, :f :read, :value nil}
+{:index 574, :time 7938055115, :type :fail, :process 5, :f :cas, :value [0 4], :error [:precondition-failed "lock contention failure"]}
+{:index 575, :time 7938457485, :type :fail, :process 4, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 576, :time 7956947487, :type :invoke, :process 4, :f :cas, :value [2 3]}
+{:index 577, :time 7974500588, :type :ok, :process 1, :f :read, :value 0}
+{:index 578, :time 7987576992, :type :invoke, :process 1, :f :read, :value nil}
+{:index 579, :time 7988360713, :type :ok, :process 2, :f :read, :value 0}
+{:index 580, :time 8006392372, :type :invoke, :process 5, :f :cas, :value [3 3]}
+{:index 581, :time 8024495940, :type :invoke, :process 2, :f :read, :value nil}
+{:index 582, :time 8039961353, :type :ok, :process 0, :f :read, :value 0}
+{:index 583, :time 8040177743, :type :invoke, :process 0, :f :read, :value nil}
+{:index 584, :time 8075071820, :type :fail, :process 4, :f :cas, :value [2 3], :error [:precondition-failed "lock contention failure"]}
+{:index 585, :time 8075245142, :type :invoke, :process 4, :f :write, :value 1}
+{:index 586, :time 8090884839, :type :ok, :process 1, :f :read, :value 0}
+{:index 587, :time 8091037420, :type :invoke, :process 1, :f :read, :value nil}
+{:index 588, :time 8126772203, :type :fail, :process 5, :f :cas, :value [3 3], :error [:precondition-failed "lock contention failure"]}
+{:index 589, :time 8126907400, :type :fail, :process 3, :f :cas, :value [4 4], :error [:precondition-failed "precondition failed"]}
+{:index 590, :time 8126948512, :type :invoke, :process 3, :f :cas, :value [1 0]}
+{:index 591, :time 8141470065, :type :ok, :process 2, :f :read, :value 0}
+{:index 592, :time 8154819185, :type :invoke, :process 5, :f :write, :value 1}
+{:index 593, :time 8160659099, :type :invoke, :process 2, :f :read, :value nil}
+{:index 594, :time 8177005409, :type :ok, :process 0, :f :read, :value 0}
+{:index 595, :time 8192319789, :type :fail, :process 4, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 596, :time 8196311780, :type :invoke, :process 0, :f :read, :value nil}
+{:index 597, :time 8209705072, :type :invoke, :process 4, :f :cas, :value [0 4]}
+{:index 598, :time 8228417058, :type :ok, :process 1, :f :read, :value 0}
+{:index 599, :time 8242817599, :type :invoke, :process 1, :f :read, :value nil}
+{:index 600, :time 8278165789, :type :fail, :process 5, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 601, :time 8278265552, :type :invoke, :process 5, :f :write, :value 1}
+{:index 602, :time 8279236539, :type :ok, :process 2, :f :read, :value 0}
+{:index 603, :time 8287414284, :type :invoke, :process 2, :f :read, :value nil}
+{:index 604, :time 8327651235, :type :ok, :process 0, :f :read, :value 0}
+{:index 605, :time 8327799589, :type :invoke, :process 0, :f :read, :value nil}
+{:index 606, :time 8329480925, :type :fail, :process 4, :f :cas, :value [0 4], :error [:precondition-failed "lock contention failure"]}
+{:index 607, :time 8329531008, :type :invoke, :process 4, :f :cas, :value [4 2]}
+{:index 608, :time 8343084773, :type :fail, :process 3, :f :cas, :value [1 0], :error [:precondition-failed "precondition failed"]}
+{:index 609, :time 8363077226, :type :invoke, :process 3, :f :cas, :value [4 4]}
+{:index 610, :time 8377770019, :type :ok, :process 1, :f :read, :value 0}
+{:index 611, :time 8393515478, :type :ok, :process 2, :f :read, :value 0}
+{:index 612, :time 8394013216, :type :fail, :process 5, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 613, :time 8399451652, :type :invoke, :process 5, :f :write, :value 2}
+{:index 614, :time 8423146522, :type :invoke, :process 1, :f :read, :value nil}
+{:index 615, :time 8443877138, :type :ok, :process 0, :f :read, :value 0}
+{:index 616, :time 8444885452, :type :fail, :process 4, :f :cas, :value [4 2], :error [:precondition-failed "lock contention failure"]}
+{:index 617, :time 8461065663, :type :invoke, :process 4, :f :cas, :value [4 4]}
+{:index 618, :time 8493160290, :type :invoke, :process 0, :f :read, :value nil}
+{:index 619, :time 8494411009, :type :invoke, :process 2, :f :read, :value nil}
+{:index 620, :time 8531436712, :type :ok, :process 1, :f :read, :value 0}
+{:index 621, :time 8531596879, :type :invoke, :process 1, :f :read, :value nil}
+{:index 622, :time 8531978184, :type :fail, :process 5, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 623, :time 8554917933, :type :invoke, :process 5, :f :write, :value 2}
+{:index 624, :time 8582174958, :type :fail, :process 4, :f :cas, :value [4 4], :error [:precondition-failed "lock contention failure"]}
+{:index 625, :time 8582341612, :type :fail, :process 3, :f :cas, :value [4 4], :error [:precondition-failed "precondition failed"]}
+{:index 626, :time 8582391404, :type :invoke, :process 3, :f :write, :value 1}
+{:index 627, :time 8613790357, :type :invoke, :process 4, :f :cas, :value [4 0]}
+{:index 628, :time 8632151304, :type :ok, :process 0, :f :read, :value 0}
+{:index 629, :time 8633300448, :type :ok, :process 2, :f :read, :value 0}
+{:index 630, :time 8647099320, :type :ok, :process 1, :f :read, :value 0}
+{:index 631, :time 8650583801, :type :invoke, :process 2, :f :read, :value nil}
+{:index 632, :time 8667745110, :type :invoke, :process 0, :f :read, :value nil}
+{:index 633, :time 8683714555, :type :fail, :process 5, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 634, :time 8694857130, :type :invoke, :process 1, :f :read, :value nil}
+{:index 635, :time 8714256410, :type :invoke, :process 5, :f :cas, :value [2 3]}
+{:index 636, :time 8734526259, :type :fail, :process 4, :f :cas, :value [4 0], :error [:precondition-failed "lock contention failure"]}
+{:index 637, :time 8734647924, :type :invoke, :process 4, :f :write, :value 3}
+{:index 638, :time 8784501379, :type :ok, :process 2, :f :read, :value 1}
+{:index 639, :time 8784615477, :type :ok, :process 0, :f :read, :value 0}
+{:index 640, :time 8784672073, :type :invoke, :process 0, :f :read, :value nil}
+{:index 641, :time 8799475887, :type :ok, :process 3, :f :write, :value 1}
+{:index 642, :time 8821368424, :type :invoke, :process 2, :f :read, :value nil}
+{:index 643, :time 8834820599, :type :ok, :process 1, :f :read, :value 1}
+{:index 644, :time 8835797097, :type :fail, :process 5, :f :cas, :value [2 3], :error [:precondition-failed "lock contention failure"]}
+{:index 645, :time 8850650962, :type :fail, :process 4, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 646, :time 8859761170, :type :invoke, :process 1, :f :read, :value nil}
+{:index 647, :time 8882424499, :type :invoke, :process 3, :f :cas, :value [3 4]}
+{:index 648, :time 8900502396, :type :invoke, :process 4, :f :cas, :value [3 2]}
+{:index 649, :time 8902245138, :type :ok, :process 0, :f :read, :value 1}
+{:index 650, :time 8919371329, :type :invoke, :process 5, :f :write, :value 3}
+{:index 651, :time 8932319371, :type :invoke, :process 0, :f :read, :value nil}
+{:index 652, :time 8936178320, :type :ok, :process 2, :f :read, :value 1}
+{:index 653, :time 8963769737, :type :invoke, :process 2, :f :read, :value nil}
+{:index 654, :time 8986479663, :type :ok, :process 1, :f :read, :value 1}
+{:index 655, :time 8986645226, :type :invoke, :process 1, :f :read, :value nil}
+{:index 656, :time 8987342098, :type :fail, :process 3, :f :cas, :value [3 4], :error [:precondition-failed "lock contention failure"]}
+{:index 657, :time 8989030894, :type :invoke, :process 3, :f :cas, :value [1 3]}
+{:index 658, :time 9036171285, :type :ok, :process 0, :f :read, :value 1}
+{:index 659, :time 9036269163, :type :invoke, :process 0, :f :read, :value nil}
+{:index 660, :time 9036852422, :type :fail, :process 4, :f :cas, :value [3 2], :error [:precondition-failed "lock contention failure"]}
+{:index 661, :time 9069527375, :type :invoke, :process 4, :f :cas, :value [4 1]}
+{:index 662, :time 9086976560, :type :ok, :process 2, :f :read, :value 1}
+{:index 663, :time 9099966286, :type :invoke, :process 2, :f :read, :value nil}
+{:index 664, :time 9137390668, :type :ok, :process 1, :f :read, :value 3}
+{:index 665, :time 9137532038, :type :ok, :process 5, :f :write, :value 3}
+{:index 666, :time 9137552696, :type :invoke, :process 1, :f :read, :value nil}
+{:index 667, :time 9138004808, :type :fail, :process 3, :f :cas, :value [1 3], :error [:precondition-failed "lock contention failure"]}
+{:index 668, :time 9157293139, :type :invoke, :process 3, :f :write, :value 3}
+{:index 669, :time 9173676024, :type :invoke, :process 5, :f :write, :value 4}
+{:index 670, :time 9187801198, :type :ok, :process 0, :f :read, :value 3}
+{:index 671, :time 9188390202, :type :fail, :process 4, :f :cas, :value [4 1], :error [:precondition-failed "lock contention failure"]}
+{:index 672, :time 9207535502, :type :invoke, :process 0, :f :read, :value nil}
+{:index 673, :time 9218144612, :type :invoke, :process 4, :f :cas, :value [2 0]}
+{:index 674, :time 9238710354, :type :ok, :process 2, :f :read, :value 3}
+{:index 675, :time 9238807555, :type :invoke, :process 2, :f :read, :value nil}
+{:index 676, :time 9289388953, :type :ok, :process 1, :f :read, :value 3}
+{:index 677, :time 9289554900, :type :invoke, :process 1, :f :read, :value nil}
+{:index 678, :time 9289868508, :type :fail, :process 3, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 679, :time 9295585037, :type :invoke, :process 3, :f :write, :value 2}
+{:index 680, :time 9329885105, :type :ok, :process 0, :f :read, :value 3}
+{:index 681, :time 9330079469, :type :invoke, :process 0, :f :read, :value nil}
+{:index 682, :time 9330684120, :type :fail, :process 4, :f :cas, :value [2 0], :error [:precondition-failed "lock contention failure"]}
+{:index 683, :time 9365968171, :type :invoke, :process 4, :f :cas, :value [1 2]}
+{:index 684, :time 9379885935, :type :ok, :process 2, :f :read, :value 3}
+{:index 685, :time 9380009934, :type :ok, :process 5, :f :write, :value 4}
+{:index 686, :time 9402421735, :type :invoke, :process 2, :f :read, :value nil}
+{:index 687, :time 9430095207, :type :ok, :process 1, :f :read, :value 4}
+{:index 688, :time 9430669775, :type :fail, :process 3, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 689, :time 9440056682, :type :invoke, :process 1, :f :read, :value nil}
+{:index 690, :time 9463415100, :type :invoke, :process 5, :f :cas, :value [4 1]}
+{:index 691, :time 9481488034, :type :ok, :process 0, :f :read, :value 4}
+{:index 692, :time 9481677727, :type :fail, :process 4, :f :cas, :value [1 2], :error [:precondition-failed "lock contention failure"]}
+{:index 693, :time 9489367612, :type :invoke, :process 3, :f :cas, :value [2 4]}
+{:index 694, :time 9524053132, :type :invoke, :process 4, :f :write, :value 0}
+{:index 695, :time 9532058767, :type :ok, :process 2, :f :read, :value 4}
+{:index 696, :time 9532250849, :type :invoke, :process 0, :f :read, :value nil}
+{:index 697, :time 9569389680, :type :invoke, :process 2, :f :read, :value nil}
+{:index 698, :time 9582052455, :type :ok, :process 1, :f :read, :value 4}
+{:index 699, :time 9582174835, :type :invoke, :process 1, :f :read, :value nil}
+{:index 700, :time 9582719286, :type :fail, :process 5, :f :cas, :value [4 1], :error [:precondition-failed "lock contention failure"]}
+{:index 701, :time 9596235277, :type :invoke, :process 5, :f :write, :value 4}
+{:index 702, :time 9632962166, :type :fail, :process 4, :f :write, :value 0, :error [:precondition-failed "lock contention failure"]}
+{:index 703, :time 9633061965, :type :invoke, :process 4, :f :cas, :value [1 2]}
+{:index 704, :time 9681947777, :type :ok, :process 0, :f :read, :value 4}
+{:index 705, :time 9682022683, :type :ok, :process 2, :f :read, :value 4}
+{:index 706, :time 9682039569, :type :invoke, :process 0, :f :read, :value nil}
+{:index 707, :time 9719494413, :type :invoke, :process 2, :f :read, :value nil}
+{:index 708, :time 9733290106, :type :ok, :process 1, :f :read, :value 4}
+{:index 709, :time 9733927524, :type :fail, :process 3, :f :cas, :value [2 4], :error [:precondition-failed "precondition failed"]}
+{:index 710, :time 9734022574, :type :fail, :process 5, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 711, :time 9757709188, :type :invoke, :process 3, :f :cas, :value [2 1]}
+{:index 712, :time 9758551840, :type :invoke, :process 1, :f :read, :value nil}
+{:index 713, :time 9759944816, :type :invoke, :process 5, :f :write, :value 1}
+{:index 714, :time 9783724969, :type :ok, :process 0, :f :read, :value 4}
+{:index 715, :time 9793513160, :type :invoke, :process 0, :f :read, :value nil}
+{:index 716, :time 9833429893, :type :ok, :process 2, :f :read, :value 4}
+{:index 717, :time 9833550902, :type :invoke, :process 2, :f :read, :value nil}
+{:index 718, :time 9884318871, :type :ok, :process 1, :f :read, :value 4}
+{:index 719, :time 9884457201, :type :fail, :process 4, :f :cas, :value [1 2], :error [:precondition-failed "precondition failed"]}
+{:index 720, :time 9884493978, :type :invoke, :process 4, :f :write, :value 4}
+{:index 721, :time 9884788756, :type :fail, :process 3, :f :cas, :value [2 1], :error [:precondition-failed "lock contention failure"]}
+{:index 722, :time 9884807570, :type :fail, :process 5, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 723, :time 9918592180, :type :invoke, :process 3, :f :cas, :value [3 0]}
+{:index 724, :time 9934431768, :type :ok, :process 0, :f :read, :value 4}
+{:index 725, :time 9945134458, :type :invoke, :process 5, :f :cas, :value [0 4]}
+{:index 726, :time 9979474289, :type :invoke, :process 1, :f :read, :value nil}
+{:index 727, :time 9980906347, :type :invoke, :process 0, :f :read, :value nil}
+{:index 728, :time 9984626302, :type :ok, :process 2, :f :read, :value 4}
+{:index 729, :time 10018305729, :type :invoke, :process 2, :f :read, :value nil}
+{:index 730, :time 10035480749, :type :fail, :process 3, :f :cas, :value [3 0], :error [:precondition-failed "lock contention failure"]}
+{:index 731, :time 10055660871, :type :invoke, :process 3, :f :write, :value 3}
+{:index 732, :time 10085465270, :type :ok, :process 1, :f :read, :value 4}
+{:index 733, :time 10085587154, :type :invoke, :process 1, :f :read, :value nil}
+{:index 734, :time 10086286537, :type :ok, :process 0, :f :read, :value 4}
+{:index 735, :time 10086618531, :type :fail, :process 5, :f :cas, :value [0 4], :error [:precondition-failed "lock contention failure"]}
+{:index 736, :time 10096265262, :type :invoke, :process 5, :f :cas, :value [2 4]}
+{:index 737, :time 10112667275, :type :invoke, :process 0, :f :read, :value nil}
+{:index 738, :time 10136817762, :type :ok, :process 2, :f :read, :value 4}
+{:index 739, :time 10136960682, :type :ok, :process 4, :f :write, :value 4}
+{:index 740, :time 10136985612, :type :invoke, :process 2, :f :read, :value nil}
+{:index 741, :time 10144843794, :type :invoke, :process 4, :f :write, :value 3}
+{:index 742, :time 10187438450, :type :fail, :process 3, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 743, :time 10187563508, :type :invoke, :process 3, :f :cas, :value [1 0]}
+{:index 744, :time 10216037969, :type :ok, :process 0, :f :read, :value 4}
+{:index 745, :time 10216321634, :type :invoke, :process 0, :f :read, :value nil}
+{:index 746, :time 10237840696, :type :fail, :process 5, :f :cas, :value [2 4], :error [:precondition-failed "lock contention failure"]}
+{:index 747, :time 10238335170, :type :ok, :process 1, :f :read, :value 4}
+{:index 748, :time 10243582824, :type :invoke, :process 1, :f :read, :value nil}
+{:index 749, :time 10253560550, :type :invoke, :process 5, :f :cas, :value [4 4]}
+{:index 750, :time 10267156220, :type :ok, :process 2, :f :read, :value 4}
+{:index 751, :time 10267652942, :type :fail, :process 4, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 752, :time 10293473583, :type :invoke, :process 4, :f :write, :value 1}
+{:index 753, :time 10318945479, :type :ok, :process 0, :f :read, :value 4}
+{:index 754, :time 10327072036, :type :invoke, :process 2, :f :read, :value nil}
+{:index 755, :time 10343667162, :type :invoke, :process 0, :f :read, :value nil}
+{:index 756, :time 10367700161, :type :ok, :process 1, :f :read, :value 4}
+{:index 757, :time 10367813870, :type :invoke, :process 1, :f :read, :value nil}
+{:index 758, :time 10368815707, :type :fail, :process 5, :f :cas, :value [4 4], :error [:precondition-failed "lock contention failure"]}
+{:index 759, :time 10393303073, :type :invoke, :process 5, :f :write, :value 4}
+{:index 760, :time 10418983611, :type :fail, :process 3, :f :cas, :value [1 0], :error [:precondition-failed "precondition failed"]}
+{:index 761, :time 10419097178, :type :invoke, :process 3, :f :cas, :value [1 4]}
+{:index 762, :time 10419512096, :type :fail, :process 4, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 763, :time 10453238011, :type :invoke, :process 4, :f :cas, :value [2 0]}
+{:index 764, :time 10468931275, :type :ok, :process 0, :f :read, :value 4}
+{:index 765, :time 10469054687, :type :ok, :process 2, :f :read, :value 4}
+{:index 766, :time 10483095902, :type :invoke, :process 0, :f :read, :value nil}
+{:index 767, :time 10490169816, :type :invoke, :process 2, :f :read, :value nil}
+{:index 768, :time 10519147537, :type :ok, :process 1, :f :read, :value 4}
+{:index 769, :time 10520331931, :type :fail, :process 5, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 770, :time 10520936704, :type :invoke, :process 5, :f :cas, :value [4 1]}
+{:index 771, :time 10533732820, :type :invoke, :process 1, :f :read, :value nil}
+{:index 772, :time 10570417384, :type :fail, :process 3, :f :cas, :value [1 4], :error [:precondition-failed "lock contention failure"]}
+{:index 773, :time 10570531878, :type :invoke, :process 3, :f :cas, :value [3 3]}
+{:index 774, :time 10618649120, :type :ok, :process 2, :f :read, :value 4}
+{:index 775, :time 10618693652, :type :invoke, :process 2, :f :read, :value nil}
+{:index 776, :time 10618853110, :type :ok, :process 0, :f :read, :value 4}
+{:index 777, :time 10623403794, :type :invoke, :process 0, :f :read, :value nil}
+{:index 778, :time 10670467432, :type :fail, :process 5, :f :cas, :value [4 1], :error [:precondition-failed "lock contention failure"]}
+{:index 779, :time 10670546340, :type :invoke, :process 5, :f :write, :value 1}
+{:index 780, :time 10670738939, :type :fail, :process 4, :f :cas, :value [2 0], :error [:precondition-failed "precondition failed"]}
+{:index 781, :time 10670860201, :type :ok, :process 1, :f :read, :value 4}
+{:index 782, :time 10702030175, :type :invoke, :process 4, :f :cas, :value [2 4]}
+{:index 783, :time 10719718776, :type :ok, :process 2, :f :read, :value 4}
+{:index 784, :time 10720125060, :type :fail, :process 3, :f :cas, :value [3 3], :error [:precondition-failed "lock contention failure"]}
+{:index 785, :time 10722734590, :type :invoke, :process 2, :f :read, :value nil}
+{:index 786, :time 10725890566, :type :invoke, :process 3, :f :cas, :value [4 0]}
+{:index 787, :time 10761924931, :type :invoke, :process 1, :f :read, :value nil}
+{:index 788, :time 10770074023, :type :ok, :process 0, :f :read, :value 4}
+{:index 789, :time 10797568085, :type :invoke, :process 0, :f :read, :value nil}
+{:index 790, :time 10820663901, :type :fail, :process 5, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 791, :time 10820766747, :type :invoke, :process 5, :f :cas, :value [1 4]}
+{:index 792, :time 10869977691, :type :ok, :process 1, :f :read, :value 4}
+{:index 793, :time 10870025702, :type :ok, :process 2, :f :read, :value 4}
+{:index 794, :time 10870037505, :type :invoke, :process 1, :f :read, :value nil}
+{:index 795, :time 10871012588, :type :fail, :process 3, :f :cas, :value [4 0], :error [:precondition-failed "lock contention failure"]}
+{:index 796, :time 10877316972, :type :invoke, :process 3, :f :cas, :value [3 1]}
+{:index 797, :time 10882421900, :type :invoke, :process 2, :f :read, :value nil}
+{:index 798, :time 10920429180, :type :ok, :process 0, :f :read, :value 4}
+{:index 799, :time 10920518211, :type :invoke, :process 0, :f :read, :value nil}
+{:index 800, :time 10920972825, :type :fail, :process 4, :f :cas, :value [2 4], :error [:precondition-failed "precondition failed"]}
+{:index 801, :time 10954807459, :type :invoke, :process 4, :f :write, :value 0}
+{:index 802, :time 10971179055, :type :ok, :process 1, :f :read, :value 4}
+{:index 803, :time 10971386345, :type :invoke, :process 1, :f :read, :value nil}
+{:index 804, :time 10971962885, :type :fail, :process 5, :f :cas, :value [1 4], :error [:precondition-failed "lock contention failure"]}
+{:index 805, :time 10997871339, :type :invoke, :process 5, :f :write, :value 0}
+{:index 806, :time 11022028943, :type :ok, :process 2, :f :read, :value 4}
+{:index 807, :time 11033359425, :type :invoke, :process 2, :f :read, :value nil}
+{:index 808, :time 11073100861, :type :ok, :process 0, :f :read, :value 4}
+{:index 809, :time 11073235620, :type :invoke, :process 0, :f :read, :value nil}
+{:index 810, :time 11073581143, :type :fail, :process 4, :f :write, :value 0, :error [:precondition-failed "lock contention failure"]}
+{:index 811, :time 11091157711, :type :invoke, :process 4, :f :cas, :value [0 2]}
+{:index 812, :time 11123210148, :type :ok, :process 1, :f :read, :value 4}
+{:index 813, :time 11123454183, :type :invoke, :process 1, :f :read, :value nil}
+{:index 814, :time 11123958649, :type :fail, :process 3, :f :cas, :value [3 1], :error [:precondition-failed "precondition failed"]}
+{:index 815, :time 11124022262, :type :fail, :process 5, :f :write, :value 0, :error [:precondition-failed "lock contention failure"]}
+{:index 816, :time 11151964036, :type :invoke, :process 5, :f :cas, :value [4 3]}
+{:index 817, :time 11161132180, :type :invoke, :process 3, :f :cas, :value [0 4]}
+{:index 818, :time 11174419509, :type :ok, :process 2, :f :read, :value 4}
+{:index 819, :time 11196255031, :type :invoke, :process 2, :f :read, :value nil}
+{:index 820, :time 11224888869, :type :ok, :process 0, :f :read, :value 4}
+{:index 821, :time 11225015961, :type :invoke, :process 0, :f :read, :value nil}
+{:index 822, :time 11225308186, :type :fail, :process 4, :f :cas, :value [0 2], :error [:precondition-failed "lock contention failure"]}
+{:index 823, :time 11242334821, :type :invoke, :process 4, :f :cas, :value [0 0]}
+{:index 824, :time 11274008983, :type :ok, :process 1, :f :read, :value 4}
+{:index 825, :time 11274075539, :type :invoke, :process 1, :f :read, :value nil}
+{:index 826, :time 11274242122, :type :fail, :process 3, :f :cas, :value [0 4], :error [:precondition-failed "lock contention failure"]}
+{:index 827, :time 11299223725, :type :invoke, :process 3, :f :write, :value 4}
+{:index 828, :time 11323818704, :type :ok, :process 2, :f :read, :value 4}
+{:index 829, :time 11323934295, :type :invoke, :process 2, :f :read, :value nil}
+{:index 830, :time 11374018787, :type :ok, :process 0, :f :read, :value 4}
+{:index 831, :time 11374107121, :type :invoke, :process 0, :f :read, :value nil}
+{:index 832, :time 11375229238, :type :fail, :process 4, :f :cas, :value [0 0], :error [:precondition-failed "lock contention failure"]}
+{:index 833, :time 11404971951, :type :invoke, :process 4, :f :write, :value 0}
+{:index 834, :time 11424313765, :type :ok, :process 1, :f :read, :value 4}
+{:index 835, :time 11424428081, :type :invoke, :process 1, :f :read, :value nil}
+{:index 836, :time 11425432966, :type :fail, :process 3, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 837, :time 11448278635, :type :invoke, :process 3, :f :write, :value 3}
+{:index 838, :time 11474778785, :type :ok, :process 5, :f :cas, :value [4 3]}
+{:index 839, :time 11474840361, :type :invoke, :process 5, :f :write, :value 4}
+{:index 840, :time 11475075322, :type :ok, :process 2, :f :read, :value 3}
+{:index 841, :time 11496060917, :type :invoke, :process 2, :f :read, :value nil}
+{:index 842, :time 11523375574, :type :ok, :process 0, :f :read, :value 3}
+{:index 843, :time 11523677503, :type :fail, :process 4, :f :write, :value 0, :error [:precondition-failed "lock contention failure"]}
+{:index 844, :time 11531312818, :type :invoke, :process 4, :f :cas, :value [4 0]}
+{:index 845, :time 11544813423, :type :invoke, :process 0, :f :read, :value nil}
+{:index 846, :time 11574588139, :type :ok, :process 1, :f :read, :value 3}
+{:index 847, :time 11574680027, :type :invoke, :process 1, :f :read, :value nil}
+{:index 848, :time 11575232006, :type :fail, :process 3, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 849, :time 11605250371, :type :invoke, :process 3, :f :cas, :value [0 1]}
+{:index 850, :time 11625500847, :type :ok, :process 2, :f :read, :value 3}
+{:index 851, :time 11625615014, :type :invoke, :process 2, :f :read, :value nil}
+{:index 852, :time 11675766764, :type :ok, :process 0, :f :read, :value 3}
+{:index 853, :time 11675892023, :type :invoke, :process 0, :f :read, :value nil}
+{:index 854, :time 11676741746, :type :fail, :process 4, :f :cas, :value [4 0], :error [:precondition-failed "lock contention failure"]}
+{:index 855, :time 11678052218, :type :ok, :process 5, :f :write, :value 4}
+{:index 856, :time 11703922194, :type :invoke, :process 4, :f :write, :value 1}
+{:index 857, :time 11720323607, :type :invoke, :process 5, :f :cas, :value [3 4]}
+{:index 858, :time 11725865277, :type :ok, :process 1, :f :read, :value 4}
+{:index 859, :time 11726597933, :type :fail, :process 3, :f :cas, :value [0 1], :error [:precondition-failed "lock contention failure"]}
+{:index 860, :time 11730147603, :type :invoke, :process 3, :f :cas, :value [1 0]}
+{:index 861, :time 11759725136, :type :invoke, :process 1, :f :read, :value nil}
+{:index 862, :time 11776629392, :type :ok, :process 2, :f :read, :value 4}
+{:index 863, :time 11790930943, :type :invoke, :process 2, :f :read, :value nil}
+{:index 864, :time 11826735253, :type :fail, :process 4, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 865, :time 11826844882, :type :invoke, :process 4, :f :cas, :value [0 0]}
+{:index 866, :time 11827170585, :type :ok, :process 0, :f :read, :value 4}
+{:index 867, :time 11850287542, :type :invoke, :process 0, :f :read, :value nil}
+{:index 868, :time 11874245046, :type :ok, :process 1, :f :read, :value 4}
+{:index 869, :time 11875310884, :type :fail, :process 3, :f :cas, :value [1 0], :error [:precondition-failed "lock contention failure"]}
+{:index 870, :time 11877663787, :type :invoke, :process 3, :f :cas, :value [4 0]}
+{:index 871, :time 11899440960, :type :invoke, :process 1, :f :read, :value nil}
+{:index 872, :time 11925875740, :type :ok, :process 2, :f :read, :value 4}
+{:index 873, :time 11925974905, :type :invoke, :process 2, :f :read, :value nil}
+{:index 874, :time 11926257062, :type :fail, :process 5, :f :cas, :value [3 4], :error [:precondition-failed "precondition failed"]}
+{:index 875, :time 11938024065, :type :invoke, :process 5, :f :write, :value 4}
+{:index 876, :time 11975209159, :type :ok, :process 0, :f :read, :value 4}
+{:index 877, :time 11975335780, :type :invoke, :process 0, :f :read, :value nil}
+{:index 878, :time 11975611353, :type :fail, :process 4, :f :cas, :value [0 0], :error [:precondition-failed "lock contention failure"]}
+{:index 879, :time 11985492514, :type :invoke, :process 4, :f :write, :value 1}
+{:index 880, :time 12026324692, :type :fail, :process 3, :f :cas, :value [4 0], :error [:precondition-failed "lock contention failure"]}
+{:index 881, :time 12026476215, :type :invoke, :process 3, :f :cas, :value [4 2]}
+{:index 882, :time 12026757604, :type :ok, :process 1, :f :read, :value 4}
+{:index 883, :time 12043605710, :type :invoke, :process 1, :f :read, :value nil}
+{:index 884, :time 12076288032, :type :ok, :process 2, :f :read, :value 4}
+{:index 885, :time 12078028016, :type :fail, :process 5, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 886, :time 12080378208, :type :invoke, :process 5, :f :cas, :value [3 4]}
+{:index 887, :time 12105005446, :type :invoke, :process 2, :f :read, :value nil}
+{:index 888, :time 12125701676, :type :ok, :process 0, :f :read, :value 4}
+{:index 889, :time 12144008266, :type :invoke, :process 0, :f :read, :value nil}
+{:index 890, :time 12175498385, :type :ok, :process 1, :f :read, :value 4}
+{:index 891, :time 12176045191, :type :fail, :process 3, :f :cas, :value [4 2], :error [:precondition-failed "lock contention failure"]}
+{:index 892, :time 12181341308, :type :invoke, :process 1, :f :read, :value nil}
+{:index 893, :time 12199705438, :type :invoke, :process 3, :f :cas, :value [4 1]}
+{:index 894, :time 12226878140, :type :ok, :process 2, :f :read, :value 4}
+{:index 895, :time 12227451294, :type :ok, :process 4, :f :write, :value 1}
+{:index 896, :time 12227534786, :type :fail, :process 5, :f :cas, :value [3 4], :error [:precondition-failed "lock contention failure"]}
+{:index 897, :time 12236280590, :type :invoke, :process 2, :f :read, :value nil}
+{:index 898, :time 12256005953, :type :invoke, :process 4, :f :cas, :value [1 3]}
+{:index 899, :time 12260472532, :type :invoke, :process 5, :f :cas, :value [1 1]}
+{:index 900, :time 12276469818, :type :ok, :process 0, :f :read, :value 1}
+{:index 901, :time 12279685508, :type :invoke, :process 0, :f :read, :value nil}
+{:index 902, :time 12304924733, :type :fail, :process 3, :f :cas, :value [4 1], :error [:precondition-failed "lock contention failure"]}
+{:index 903, :time 12309980026, :type :invoke, :process 3, :f :cas, :value [4 3]}
+{:index 904, :time 12326809822, :type :ok, :process 1, :f :read, :value 1}
+{:index 905, :time 12349683296, :type :invoke, :process 1, :f :read, :value nil}
+{:index 906, :time 12355478482, :type :ok, :process 2, :f :read, :value 1}
+{:index 907, :time 12360291015, :type :invoke, :process 2, :f :read, :value nil}
+{:index 908, :time 12378297938, :type :fail, :process 5, :f :cas, :value [1 1], :error [:precondition-failed "lock contention failure"]}
+{:index 909, :time 12378450622, :type :invoke, :process 5, :f :cas, :value [3 1]}
+{:index 910, :time 12404314923, :type :ok, :process 0, :f :read, :value 1}
+{:index 911, :time 12404366209, :type :invoke, :process 0, :f :read, :value nil}
+{:index 912, :time 12404532549, :type :fail, :process 4, :f :cas, :value [1 3], :error [:precondition-failed "lock contention failure"]}
+{:index 913, :time 12428165538, :type :fail, :process 3, :f :cas, :value [4 3], :error [:precondition-failed "lock contention failure"]}
+{:index 914, :time 12437348231, :type :invoke, :process 4, :f :write, :value 2}
+{:index 915, :time 12454133680, :type :ok, :process 1, :f :read, :value 1}
+{:index 916, :time 12465856917, :type :invoke, :process 1, :f :read, :value nil}
+{:index 917, :time 12474506996, :type :invoke, :process 3, :f :write, :value 3}
+{:index 918, :time 12478962638, :type :ok, :process 2, :f :read, :value 1}
+{:index 919, :time 12505353470, :type :fail, :process 5, :f :cas, :value [3 1], :error [:precondition-failed "lock contention failure"]}
+{:index 920, :time 12505794846, :type :ok, :process 0, :f :read, :value 1}
+{:index 921, :time 12512873184, :type :invoke, :process 5, :f :cas, :value [2 3]}
+{:index 922, :time 12536338291, :type :invoke, :process 2, :f :read, :value nil}
+{:index 923, :time 12542002344, :type :invoke, :process 0, :f :read, :value nil}
+{:index 924, :time 12555555889, :type :fail, :process 4, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 925, :time 12555652598, :type :invoke, :process 4, :f :cas, :value [1 0]}
+{:index 926, :time 12580276153, :type :ok, :process 1, :f :read, :value 1}
+{:index 927, :time 12580423133, :type :invoke, :process 1, :f :read, :value nil}
+{:index 928, :time 12606997171, :type :fail, :process 3, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 929, :time 12607151891, :type :invoke, :process 3, :f :cas, :value [3 1]}
+{:index 930, :time 12631755856, :type :fail, :process 5, :f :cas, :value [2 3], :error [:precondition-failed "lock contention failure"]}
+{:index 931, :time 12646384408, :type :invoke, :process 5, :f :cas, :value [3 4]}
+{:index 932, :time 12657656062, :type :ok, :process 0, :f :read, :value 1}
+{:index 933, :time 12658141205, :type :ok, :process 2, :f :read, :value 1}
+{:index 934, :time 12682690813, :type :fail, :process 4, :f :cas, :value [1 0], :error [:precondition-failed "lock contention failure"]}
+{:index 935, :time 12683229167, :type :invoke, :process 4, :f :cas, :value [3 4]}
+{:index 936, :time 12708783582, :type :ok, :process 1, :f :read, :value 1}
+{:index 937, :time 12712255414, :type :invoke, :process 1, :f :read, :value nil}
+{:index 938, :time 12732884209, :type :fail, :process 3, :f :cas, :value [3 1], :error [:precondition-failed "lock contention failure"]}
+{:index 939, :time 12746167246, :type :invoke, :process 3, :f :cas, :value [1 4]}
+{:index 940, :time 12753385101, :type :invoke, :process 0, :f :read, :value nil}
+{:index 941, :time 12759530976, :type :fail, :process 5, :f :cas, :value [3 4], :error [:precondition-failed "lock contention failure"]}
+{:index 942, :time 12783159792, :type :invoke, :process 5, :f :write, :value 4}
+{:index 943, :time 12810988869, :type :fail, :process 4, :f :cas, :value [3 4], :error [:precondition-failed "lock contention failure"]}
+{:index 944, :time 12814083404, :type :invoke, :process 4, :f :cas, :value [4 1]}
+{:index 945, :time 12815438565, :type :ok, :process 1, :f :read, :value 1}
+{:index 946, :time 12818145833, :type :invoke, :process 1, :f :read, :value nil}
+{:index 947, :time 12856235719, :type :invoke, :process 2, :f :read, :value nil}
+{:index 948, :time 12860601870, :type :ok, :process 0, :f :read, :value 1}
+{:index 949, :time 12860803610, :type :fail, :process 3, :f :cas, :value [1 4], :error [:precondition-failed "lock contention failure"]}
+{:index 950, :time 12862770139, :type :invoke, :process 0, :f :read, :value nil}
+{:index 951, :time 12872310485, :type :invoke, :process 3, :f :write, :value 1}
+{:index 952, :time 12911228609, :type :fail, :process 5, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 953, :time 12911303068, :type :invoke, :process 5, :f :cas, :value [2 0]}
+{:index 954, :time 12961069673, :type :ok, :process 2, :f :read, :value 1}
+{:index 955, :time 12961233170, :type :invoke, :process 2, :f :read, :value nil}
+{:index 956, :time 12961825266, :type :ok, :process 1, :f :read, :value 1}
+{:index 957, :time 12962486422, :type :fail, :process 4, :f :cas, :value [4 1], :error [:precondition-failed "lock contention failure"]}
+{:index 958, :time 12968431269, :type :invoke, :process 4, :f :cas, :value [4 0]}
+{:index 959, :time 13003705245, :type :invoke, :process 1, :f :read, :value nil}
+{:index 960, :time 13011802574, :type :ok, :process 0, :f :read, :value 1}
+{:index 961, :time 13012721007, :type :fail, :process 3, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 962, :time 13016864721, :type :invoke, :process 3, :f :write, :value 0}
+{:index 963, :time 13019414344, :type :invoke, :process 0, :f :read, :value nil}
+{:index 964, :time 13062510185, :type :fail, :process 5, :f :cas, :value [2 0], :error [:precondition-failed "lock contention failure"]}
+{:index 965, :time 13062606639, :type :invoke, :process 5, :f :cas, :value [0 2]}
+{:index 966, :time 13112076875, :type :ok, :process 2, :f :read, :value 1}
+{:index 967, :time 13112215596, :type :invoke, :process 2, :f :read, :value nil}
+{:index 968, :time 13112514528, :type :ok, :process 1, :f :read, :value 1}
+{:index 969, :time 13113221213, :type :fail, :process 4, :f :cas, :value [4 0], :error [:precondition-failed "lock contention failure"]}
+{:index 970, :time 13148969983, :type :invoke, :process 1, :f :read, :value nil}
+{:index 971, :time 13157440052, :type :invoke, :process 4, :f :cas, :value [2 4]}
+{:index 972, :time 13163614409, :type :ok, :process 0, :f :read, :value 1}
+{:index 973, :time 13164101749, :type :fail, :process 3, :f :write, :value 0, :error [:precondition-failed "lock contention failure"]}
+{:index 974, :time 13192866832, :type :invoke, :process 0, :f :read, :value nil}
+{:index 975, :time 13204392824, :type :invoke, :process 3, :f :cas, :value [1 1]}
+{:index 976, :time 13213478598, :type :fail, :process 5, :f :cas, :value [0 2], :error [:precondition-failed "lock contention failure"]}
+{:index 977, :time 13243555347, :type :invoke, :process 5, :f :cas, :value [1 2]}
+{:index 978, :time 13263279789, :type :ok, :process 2, :f :read, :value 1}
+{:index 979, :time 13263649795, :type :ok, :process 1, :f :read, :value 1}
+{:index 980, :time 13265235620, :type :fail, :process 4, :f :cas, :value [2 4], :error [:precondition-failed "lock contention failure"]}
+{:index 981, :time 13272427492, :type :invoke, :process 2, :f :read, :value nil}
+{:index 982, :time 13272915241, :type :invoke, :process 1, :f :read, :value nil}
+{:index 983, :time 13291753496, :type :invoke, :process 4, :f :cas, :value [2 4]}
+{:index 984, :time 13314865746, :type :ok, :process 0, :f :read, :value 1}
+{:index 985, :time 13314974990, :type :invoke, :process 0, :f :read, :value nil}
+{:index 986, :time 13315903308, :type :fail, :process 3, :f :cas, :value [1 1], :error [:precondition-failed "lock contention failure"]}
+{:index 987, :time 13344208158, :type :invoke, :process 3, :f :cas, :value [1 1]}
+{:index 988, :time 13366048293, :type :fail, :process 5, :f :cas, :value [1 2], :error [:precondition-failed "lock contention failure"]}
+{:index 989, :time 13366150923, :type :invoke, :process 5, :f :cas, :value [0 4]}
+{:index 990, :time 13415702678, :type :ok, :process 2, :f :read, :value 1}
+{:index 991, :time 13415904203, :type :invoke, :process 2, :f :read, :value nil}
+{:index 992, :time 13416477231, :type :ok, :process 1, :f :read, :value 1}
+{:index 993, :time 13416999034, :type :invoke, :process 1, :f :read, :value nil}
+{:index 994, :time 13417205411, :type :fail, :process 4, :f :cas, :value [2 4], :error [:precondition-failed "lock contention failure"]}
+{:index 995, :time 13448048896, :type :invoke, :process 4, :f :cas, :value [2 3]}
+{:index 996, :time 13466920728, :type :ok, :process 0, :f :read, :value 1}
+{:index 997, :time 13467935901, :type :fail, :process 3, :f :cas, :value [1 1], :error [:precondition-failed "lock contention failure"]}
+{:index 998, :time 13488238401, :type :invoke, :process 3, :f :write, :value 4}
+{:index 999, :time 13489503827, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1000, :time 13516955449, :type :fail, :process 5, :f :cas, :value [0 4], :error [:precondition-failed "lock contention failure"]}
+{:index 1001, :time 13517042491, :type :invoke, :process 5, :f :cas, :value [0 2]}
+{:index 1002, :time 13567156278, :type :ok, :process 2, :f :read, :value 1}
+{:index 1003, :time 13567289754, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1004, :time 13567654007, :type :ok, :process 1, :f :read, :value 1}
+{:index 1005, :time 13568404476, :type :fail, :process 4, :f :cas, :value [2 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1006, :time 13570022781, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1007, :time 13571367626, :type :invoke, :process 4, :f :write, :value 1}
+{:index 1008, :time 13618807828, :type :ok, :process 0, :f :read, :value 1}
+{:index 1009, :time 13618954718, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1010, :time 13619292182, :type :fail, :process 3, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 1011, :time 13638377423, :type :invoke, :process 3, :f :cas, :value [2 2]}
+{:index 1012, :time 13668814797, :type :fail, :process 5, :f :cas, :value [0 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1013, :time 13668911929, :type :invoke, :process 5, :f :cas, :value [4 0]}
+{:index 1014, :time 13717897656, :type :ok, :process 2, :f :read, :value 1}
+{:index 1015, :time 13717991604, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1016, :time 13718706196, :type :ok, :process 1, :f :read, :value 1}
+{:index 1017, :time 13719177476, :type :fail, :process 4, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 1018, :time 13748970827, :type :invoke, :process 4, :f :write, :value 1}
+{:index 1019, :time 13769489147, :type :ok, :process 0, :f :read, :value 1}
+{:index 1020, :time 13769598694, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1021, :time 13770245076, :type :fail, :process 3, :f :cas, :value [2 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1022, :time 13788253964, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1023, :time 13811875610, :type :invoke, :process 3, :f :write, :value 4}
+{:index 1024, :time 13819955652, :type :fail, :process 5, :f :cas, :value [4 0], :error [:precondition-failed "lock contention failure"]}
+{:index 1025, :time 13821401424, :type :invoke, :process 5, :f :cas, :value [2 4]}
+{:index 1026, :time 13869067422, :type :ok, :process 2, :f :read, :value 1}
+{:index 1027, :time 13869169047, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1028, :time 13870743399, :type :fail, :process 4, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 1029, :time 13877233950, :type :invoke, :process 4, :f :write, :value 3}
+{:index 1030, :time 13920426009, :type :ok, :process 0, :f :read, :value 1}
+{:index 1031, :time 13920560525, :type :ok, :process 1, :f :read, :value 1}
+{:index 1032, :time 13920588616, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1033, :time 13921006143, :type :fail, :process 3, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 1034, :time 13949200573, :type :invoke, :process 3, :f :cas, :value [3 0]}
+{:index 1035, :time 13957624272, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1036, :time 13971627918, :type :fail, :process 5, :f :cas, :value [2 4], :error [:precondition-failed "lock contention failure"]}
+{:index 1037, :time 13995170266, :type :invoke, :process 5, :f :write, :value 1}
+{:index 1038, :time 14020615449, :type :ok, :process 2, :f :read, :value 1}
+{:index 1039, :time 14021029490, :type :fail, :process 4, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 1040, :time 14021104429, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1041, :time 14035399607, :type :invoke, :process 4, :f :cas, :value [0 1]}
+{:index 1042, :time 14071247476, :type :ok, :process 0, :f :read, :value 1}
+{:index 1043, :time 14071364840, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1044, :time 14071622668, :type :ok, :process 1, :f :read, :value 1}
+{:index 1045, :time 14071737929, :type :fail, :process 3, :f :cas, :value [3 0], :error [:precondition-failed "lock contention failure"]}
+{:index 1046, :time 14097513131, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1047, :time 14114191002, :type :invoke, :process 3, :f :write, :value 4}
+{:index 1048, :time 14122595933, :type :fail, :process 5, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 1049, :time 14150843304, :type :invoke, :process 5, :f :cas, :value [0 4]}
+{:index 1050, :time 14172819253, :type :ok, :process 2, :f :read, :value 1}
+{:index 1051, :time 14173296269, :type :fail, :process 4, :f :cas, :value [0 1], :error [:precondition-failed "lock contention failure"]}
+{:index 1052, :time 14179748041, :type :invoke, :process 4, :f :cas, :value [4 2]}
+{:index 1053, :time 14211780418, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1054, :time 14222135581, :type :ok, :process 0, :f :read, :value 1}
+{:index 1055, :time 14222458862, :type :ok, :process 1, :f :read, :value 1}
+{:index 1056, :time 14223573293, :type :fail, :process 3, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 1057, :time 14251391550, :type :invoke, :process 3, :f :cas, :value [2 2]}
+{:index 1058, :time 14260452841, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1059, :time 14273558347, :type :fail, :process 5, :f :cas, :value [0 4], :error [:precondition-failed "lock contention failure"]}
+{:index 1060, :time 14287477014, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1061, :time 14302804976, :type :invoke, :process 5, :f :cas, :value [3 1]}
+{:index 1062, :time 14323656447, :type :ok, :process 2, :f :read, :value 1}
+{:index 1063, :time 14324294245, :type :fail, :process 4, :f :cas, :value [4 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1064, :time 14327085560, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1065, :time 14352191077, :type :invoke, :process 4, :f :cas, :value [4 0]}
+{:index 1066, :time 14374142138, :type :ok, :process 0, :f :read, :value 1}
+{:index 1067, :time 14374595414, :type :fail, :process 3, :f :cas, :value [2 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1068, :time 14390282542, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1069, :time 14413242607, :type :invoke, :process 3, :f :write, :value 0}
+{:index 1070, :time 14424106540, :type :ok, :process 1, :f :read, :value 1}
+{:index 1071, :time 14424291610, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1072, :time 14424687807, :type :fail, :process 5, :f :cas, :value [3 1], :error [:precondition-failed "lock contention failure"]}
+{:index 1073, :time 14455533007, :type :invoke, :process 5, :f :write, :value 2}
+{:index 1074, :time 14474611586, :type :ok, :process 2, :f :read, :value 1}
+{:index 1075, :time 14474739263, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1076, :time 14475529766, :type :fail, :process 4, :f :cas, :value [4 0], :error [:precondition-failed "lock contention failure"]}
+{:index 1077, :time 14503725137, :type :invoke, :process 4, :f :cas, :value [0 3]}
+{:index 1078, :time 14525569427, :type :ok, :process 0, :f :read, :value 1}
+{:index 1079, :time 14526066297, :type :fail, :process 3, :f :write, :value 0, :error [:precondition-failed "lock contention failure"]}
+{:index 1080, :time 14532761228, :type :invoke, :process 3, :f :cas, :value [3 0]}
+{:index 1081, :time 14545815975, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1082, :time 14575435389, :type :ok, :process 1, :f :read, :value 1}
+{:index 1083, :time 14575807353, :type :fail, :process 5, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 1084, :time 14577552242, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1085, :time 14601071987, :type :invoke, :process 5, :f :cas, :value [2 3]}
+{:index 1086, :time 14625816994, :type :ok, :process 2, :f :read, :value 1}
+{:index 1087, :time 14625935589, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1088, :time 14627288451, :type :fail, :process 4, :f :cas, :value [0 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1089, :time 14633577301, :type :invoke, :process 4, :f :cas, :value [2 2]}
+{:index 1090, :time 14676860680, :type :fail, :process 3, :f :cas, :value [3 0], :error [:precondition-failed "lock contention failure"]}
+{:index 1091, :time 14676985190, :type :invoke, :process 3, :f :write, :value 1}
+{:index 1092, :time 14677277417, :type :ok, :process 0, :f :read, :value 1}
+{:index 1093, :time 14683176294, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1094, :time 14726363954, :type :ok, :process 1, :f :read, :value 1}
+{:index 1095, :time 14726482249, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1096, :time 14727087424, :type :fail, :process 5, :f :cas, :value [2 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1097, :time 14747846664, :type :invoke, :process 5, :f :cas, :value [2 1]}
+{:index 1098, :time 14776804655, :type :ok, :process 2, :f :read, :value 1}
+{:index 1099, :time 14776915551, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1100, :time 14777136534, :type :fail, :process 4, :f :cas, :value [2 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1101, :time 14778590454, :type :invoke, :process 4, :f :write, :value 4}
+{:index 1102, :time 14827403502, :type :ok, :process 0, :f :read, :value 1}
+{:index 1103, :time 14827490054, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1104, :time 14827688351, :type :fail, :process 3, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 1105, :time 14863861964, :type :invoke, :process 3, :f :cas, :value [4 0]}
+{:index 1106, :time 14876885009, :type :ok, :process 1, :f :read, :value 1}
+{:index 1107, :time 14877341790, :type :fail, :process 5, :f :cas, :value [2 1], :error [:precondition-failed "lock contention failure"]}
+{:index 1108, :time 14895376197, :type :invoke, :process 5, :f :write, :value 1}
+{:index 1109, :time 14926872109, :type :ok, :process 2, :f :read, :value 1}
+{:index 1110, :time 14926986948, :type :fail, :process 4, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 1111, :time 14930319317, :type :invoke, :process 4, :f :write, :value 2}
+{:index 1112, :time 14937347691, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1113, :time 14950650205, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1114, :time 14977213783, :type :ok, :process 0, :f :read, :value 1}
+{:index 1115, :time 14977340964, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1116, :time 14977857426, :type :fail, :process 3, :f :cas, :value [4 0], :error [:precondition-failed "lock contention failure"]}
+{:index 1117, :time 15004430757, :type :invoke, :process 3, :f :cas, :value [0 3]}
+{:index 1118, :time 15028009738, :type :fail, :process 5, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 1119, :time 15028138390, :type :invoke, :process 5, :f :cas, :value [4 3]}
+{:index 1120, :time 15078064112, :type :ok, :process 2, :f :read, :value 1}
+{:index 1121, :time 15078206958, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1122, :time 15078713525, :type :ok, :process 1, :f :read, :value 1}
+{:index 1123, :time 15078945201, :type :fail, :process 4, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 1124, :time 15083791334, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1125, :time 15085858732, :type :invoke, :process 4, :f :cas, :value [1 1]}
+{:index 1126, :time 15127554362, :type :ok, :process 0, :f :read, :value 1}
+{:index 1127, :time 15127663280, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1128, :time 15128854288, :type :fail, :process 3, :f :cas, :value [0 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1129, :time 15141084642, :type :invoke, :process 3, :f :write, :value 3}
+{:index 1130, :time 15178900843, :type :fail, :process 5, :f :cas, :value [4 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1131, :time 15178983561, :type :invoke, :process 5, :f :write, :value 0}
+{:index 1132, :time 15228689476, :type :ok, :process 2, :f :read, :value 1}
+{:index 1133, :time 15228832775, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1134, :time 15229200219, :type :ok, :process 1, :f :read, :value 1}
+{:index 1135, :time 15229672678, :type :fail, :process 4, :f :cas, :value [1 1], :error [:precondition-failed "lock contention failure"]}
+{:index 1136, :time 15249517571, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1137, :time 15268601050, :type :invoke, :process 4, :f :write, :value 4}
+{:index 1138, :time 15279102253, :type :ok, :process 0, :f :read, :value 1}
+{:index 1139, :time 15279223759, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1140, :time 15279510594, :type :fail, :process 3, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 1141, :time 15318978393, :type :invoke, :process 3, :f :write, :value 4}
+{:index 1142, :time 15329385966, :type :fail, :process 5, :f :write, :value 0, :error [:precondition-failed "lock contention failure"]}
+{:index 1143, :time 15335771863, :type :invoke, :process 5, :f :cas, :value [0 2]}
+{:index 1144, :time 15379515264, :type :ok, :process 1, :f :read, :value 1}
+{:index 1145, :time 15379614768, :type :ok, :process 2, :f :read, :value 1}
+{:index 1146, :time 15379633289, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1147, :time 15380073691, :type :fail, :process 4, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 1148, :time 15413638983, :type :invoke, :process 4, :f :cas, :value [3 1]}
+{:index 1149, :time 15430276968, :type :ok, :process 0, :f :read, :value 1}
+{:index 1150, :time 15430461950, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1151, :time 15430882184, :type :fail, :process 3, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 1152, :time 15454876661, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1153, :time 15480203230, :type :fail, :process 5, :f :cas, :value [0 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1154, :time 15495021747, :type :invoke, :process 5, :f :cas, :value [0 1]}
+{:index 1155, :time 15500139673, :type :invoke, :process 3, :f :cas, :value [1 4]}
+{:index 1156, :time 15530455064, :type :ok, :process 1, :f :read, :value 1}
+{:index 1157, :time 15530558957, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1158, :time 15530897982, :type :fail, :process 4, :f :cas, :value [3 1], :error [:precondition-failed "lock contention failure"]}
+{:index 1159, :time 15541743422, :type :invoke, :process 4, :f :cas, :value [3 3]}
+{:index 1160, :time 15580227052, :type :ok, :process 2, :f :read, :value 1}
+{:index 1161, :time 15580330844, :type :ok, :process 0, :f :read, :value 1}
+{:index 1162, :time 15580348262, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1163, :time 15583966669, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1164, :time 15631339214, :type :ok, :process 1, :f :read, :value 1}
+{:index 1165, :time 15631428955, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1166, :time 15631604834, :type :fail, :process 5, :f :cas, :value [0 1], :error [:precondition-failed "lock contention failure"]}
+{:index 1167, :time 15631621767, :type :fail, :process 3, :f :cas, :value [1 4], :error [:precondition-failed "lock contention failure"]}
+{:index 1168, :time 15637798073, :type :invoke, :process 5, :f :write, :value 4}
+{:index 1169, :time 15660733208, :type :invoke, :process 3, :f :cas, :value [1 1]}
+{:index 1170, :time 15682039592, :type :fail, :process 4, :f :cas, :value [3 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1171, :time 15682875705, :type :invoke, :process 4, :f :cas, :value [1 3]}
+{:index 1172, :time 15731490953, :type :ok, :process 2, :f :read, :value 1}
+{:index 1173, :time 15731633126, :type :ok, :process 0, :f :read, :value 1}
+{:index 1174, :time 15731688203, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1175, :time 15763147804, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1176, :time 15781677496, :type :ok, :process 1, :f :read, :value 1}
+{:index 1177, :time 15781780439, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1178, :time 15782450039, :type :fail, :process 5, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 1179, :time 15782639345, :type :fail, :process 3, :f :cas, :value [1 1], :error [:precondition-failed "lock contention failure"]}
+{:index 1180, :time 15783936067, :type :invoke, :process 5, :f :write, :value 3}
+{:index 1181, :time 15823796807, :type :invoke, :process 3, :f :cas, :value [4 2]}
+{:index 1182, :time 15832135348, :type :fail, :process 4, :f :cas, :value [1 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1183, :time 15832227285, :type :invoke, :process 4, :f :cas, :value [3 1]}
+{:index 1184, :time 15882027179, :type :ok, :process 2, :f :read, :value 1}
+{:index 1185, :time 15882159992, :type :ok, :process 0, :f :read, :value 1}
+{:index 1186, :time 15882180732, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1187, :time 15882975607, :type :ok, :process 1, :f :read, :value 1}
+{:index 1188, :time 15920370746, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1189, :time 15931800848, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1190, :time 15933139609, :type :fail, :process 3, :f :cas, :value [4 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1191, :time 15940133615, :type :invoke, :process 3, :f :cas, :value [3 3]}
+{:index 1192, :time 15983051933, :type :fail, :process 4, :f :cas, :value [3 1], :error [:precondition-failed "lock contention failure"]}
+{:index 1193, :time 15983172836, :type :invoke, :process 4, :f :cas, :value [3 4]}
+{:index 1194, :time 16032882809, :type :ok, :process 5, :f :write, :value 3}
+{:index 1195, :time 16032972253, :type :ok, :process 0, :f :read, :value 3}
+{:index 1196, :time 16032995416, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1197, :time 16033559367, :type :ok, :process 1, :f :read, :value 3}
+{:index 1198, :time 16070285390, :type :invoke, :process 5, :f :cas, :value [4 3]}
+{:index 1199, :time 16083770921, :type :ok, :process 2, :f :read, :value 3}
+{:index 1200, :time 16084747802, :type :fail, :process 3, :f :cas, :value [3 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1201, :time 16102323187, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1202, :time 16120230367, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1203, :time 16123300007, :type :invoke, :process 3, :f :cas, :value [3 0]}
+{:index 1204, :time 16134342792, :type :fail, :process 4, :f :cas, :value [3 4], :error [:precondition-failed "lock contention failure"]}
+{:index 1205, :time 16134414884, :type :invoke, :process 4, :f :cas, :value [0 2]}
+{:index 1206, :time 16184209416, :type :ok, :process 0, :f :read, :value 3}
+{:index 1207, :time 16184313354, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1208, :time 16234377205, :type :ok, :process 2, :f :read, :value 3}
+{:index 1209, :time 16234482022, :type :ok, :process 1, :f :read, :value 3}
+{:index 1210, :time 16234512021, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1211, :time 16234837288, :type :fail, :process 3, :f :cas, :value [3 0], :error [:precondition-failed "lock contention failure"]}
+{:index 1212, :time 16242489853, :type :invoke, :process 3, :f :cas, :value [0 4]}
+{:index 1213, :time 16257820738, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1214, :time 16285349025, :type :fail, :process 4, :f :cas, :value [0 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1215, :time 16285514692, :type :fail, :process 5, :f :cas, :value [4 3], :error [:precondition-failed "precondition failed"]}
+{:index 1216, :time 16285551839, :type :invoke, :process 4, :f :cas, :value [2 3]}
+{:index 1217, :time 16317094157, :type :invoke, :process 5, :f :write, :value 0}
+{:index 1218, :time 16335045829, :type :ok, :process 0, :f :read, :value 3}
+{:index 1219, :time 16335151688, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1220, :time 16345535007, :type :fail, :process 3, :f :cas, :value [0 4], :error [:precondition-failed "lock contention failure"]}
+{:index 1221, :time 16370591726, :type :invoke, :process 3, :f :cas, :value [0 0]}
+{:index 1222, :time 16385224354, :type :ok, :process 1, :f :read, :value 3}
+{:index 1223, :time 16385594971, :type :ok, :process 2, :f :read, :value 3}
+{:index 1224, :time 16389589520, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1225, :time 16395124203, :type :fail, :process 4, :f :cas, :value [2 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1226, :time 16406165456, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1227, :time 16432502083, :type :invoke, :process 4, :f :cas, :value [2 3]}
+{:index 1228, :time 16436324214, :type :fail, :process 5, :f :write, :value 0, :error [:precondition-failed "lock contention failure"]}
+{:index 1229, :time 16445742598, :type :ok, :process 0, :f :read, :value 3}
+{:index 1230, :time 16468296021, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1231, :time 16484196804, :type :invoke, :process 5, :f :write, :value 4}
+{:index 1232, :time 16486456365, :type :fail, :process 3, :f :cas, :value [0 0], :error [:precondition-failed "lock contention failure"]}
+{:index 1233, :time 16496076989, :type :ok, :process 1, :f :read, :value 3}
+{:index 1234, :time 16517043506, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1235, :time 16536367754, :type :ok, :process 2, :f :read, :value 3}
+{:index 1236, :time 16537356500, :type :fail, :process 4, :f :cas, :value [2 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1237, :time 16549308417, :type :invoke, :process 4, :f :cas, :value [1 1]}
+{:index 1238, :time 16566325581, :type :invoke, :process 3, :f :cas, :value [2 2]}
+{:index 1239, :time 16585711418, :type :ok, :process 0, :f :read, :value 3}
+{:index 1240, :time 16586540471, :type :fail, :process 5, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 1241, :time 16594236604, :type :invoke, :process 5, :f :cas, :value [4 1]}
+{:index 1242, :time 16627872332, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1243, :time 16635748282, :type :ok, :process 1, :f :read, :value 3}
+{:index 1244, :time 16654698723, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1245, :time 16680731973, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1246, :time 16686702356, :type :fail, :process 3, :f :cas, :value [2 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1247, :time 16701792633, :type :fail, :process 5, :f :cas, :value [4 1], :error [:precondition-failed "lock contention failure"]}
+{:index 1248, :time 16702452515, :type :invoke, :process 3, :f :cas, :value [1 2]}
+{:index 1249, :time 16724120761, :type :invoke, :process 5, :f :cas, :value [0 4]}
+{:index 1250, :time 16751990927, :type :ok, :process 0, :f :read, :value 3}
+{:index 1251, :time 16752081765, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1252, :time 16752904171, :type :fail, :process 4, :f :cas, :value [1 1], :error [:precondition-failed "precondition failed"]}
+{:index 1253, :time 16777100208, :type :invoke, :process 4, :f :write, :value 0}
+{:index 1254, :time 16788238177, :type :ok, :process 2, :f :read, :value 3}
+{:index 1255, :time 16788337946, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1256, :time 16802382883, :type :ok, :process 1, :f :read, :value 3}
+{:index 1257, :time 16802475413, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1258, :time 16839372768, :type :fail, :process 3, :f :cas, :value [1 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1259, :time 16839547372, :type :invoke, :process 3, :f :cas, :value [3 0]}
+{:index 1260, :time 16853426513, :type :fail, :process 5, :f :cas, :value [0 4], :error [:precondition-failed "lock contention failure"]}
+{:index 1261, :time 16876959840, :type :invoke, :process 5, :f :write, :value 0}
+{:index 1262, :time 16902435027, :type :ok, :process 0, :f :read, :value 3}
+{:index 1263, :time 16902562062, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1264, :time 16903566491, :type :ok, :process 2, :f :read, :value 3}
+{:index 1265, :time 16926807270, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1266, :time 16953325315, :type :ok, :process 1, :f :read, :value 3}
+{:index 1267, :time 16953979751, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1268, :time 16955841611, :type :fail, :process 3, :f :cas, :value [3 0], :error [:precondition-failed "lock contention failure"]}
+{:index 1269, :time 16979715758, :type :invoke, :process 3, :f :cas, :value [2 4]}
+{:index 1270, :time 16991448835, :type :ok, :process 4, :f :write, :value 0}
+{:index 1271, :time 16991564944, :type :invoke, :process 4, :f :cas, :value [3 0]}
+{:index 1272, :time 17003745420, :type :fail, :process 5, :f :write, :value 0, :error [:precondition-failed "lock contention failure"]}
+{:index 1273, :time 17017733605, :type :invoke, :process 5, :f :cas, :value [2 2]}
+{:index 1274, :time 17041428730, :type :ok, :process 0, :f :read, :value 0}
+{:index 1275, :time 17042052630, :type :ok, :process 2, :f :read, :value 0}
+{:index 1276, :time 17046481205, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1277, :time 17068389981, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1278, :time 17092777216, :type :ok, :process 1, :f :read, :value 0}
+{:index 1279, :time 17092918863, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1280, :time 17093298805, :type :fail, :process 3, :f :cas, :value [2 4], :error [:precondition-failed "lock contention failure"]}
+{:index 1281, :time 17111776146, :type :invoke, :process 3, :f :cas, :value [0 0]}
+{:index 1282, :time 17143026621, :type :fail, :process 5, :f :cas, :value [2 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1283, :time 17143781896, :type :invoke, :process 5, :f :cas, :value [4 4]}
+{:index 1284, :time 17158044616, :type :ok, :process 0, :f :read, :value 0}
+{:index 1285, :time 17162285852, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1286, :time 17207782152, :type :ok, :process 2, :f :read, :value 0}
+{:index 1287, :time 17207904794, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1288, :time 17208250640, :type :ok, :process 1, :f :read, :value 0}
+{:index 1289, :time 17209601299, :type :fail, :process 4, :f :cas, :value [3 0], :error [:precondition-failed "precondition failed"]}
+{:index 1290, :time 17215576235, :type :invoke, :process 4, :f :write, :value 0}
+{:index 1291, :time 17220489300, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1292, :time 17258702591, :type :fail, :process 3, :f :cas, :value [0 0], :error [:precondition-failed "lock contention failure"]}
+{:index 1293, :time 17258810636, :type :invoke, :process 3, :f :write, :value 3}
+{:index 1294, :time 17260071494, :type :fail, :process 5, :f :cas, :value [4 4], :error [:precondition-failed "lock contention failure"]}
+{:index 1295, :time 17279409570, :type :invoke, :process 5, :f :write, :value 2}
+{:index 1296, :time 17309404188, :type :ok, :process 0, :f :read, :value 0}
+{:index 1297, :time 17309565585, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1298, :time 17359318031, :type :ok, :process 2, :f :read, :value 0}
+{:index 1299, :time 17359445133, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1300, :time 17359745191, :type :ok, :process 1, :f :read, :value 0}
+{:index 1301, :time 17376037229, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1302, :time 17410242091, :type :fail, :process 5, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 1303, :time 17410347513, :type :invoke, :process 5, :f :cas, :value [1 0]}
+{:index 1304, :time 17411228664, :type :fail, :process 3, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 1305, :time 17418998024, :type :invoke, :process 3, :f :cas, :value [0 1]}
+{:index 1306, :time 17460047144, :type :ok, :process 4, :f :write, :value 0}
+{:index 1307, :time 17460194258, :type :invoke, :process 4, :f :cas, :value [4 0]}
+{:index 1308, :time 17460601410, :type :ok, :process 0, :f :read, :value 0}
+{:index 1309, :time 17472015009, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1310, :time 17511317595, :type :ok, :process 1, :f :read, :value 0}
+{:index 1311, :time 17511461726, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1312, :time 17512360584, :type :ok, :process 2, :f :read, :value 0}
+{:index 1313, :time 17519574469, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1314, :time 17561652655, :type :fail, :process 5, :f :cas, :value [1 0], :error [:precondition-failed "lock contention failure"]}
+{:index 1315, :time 17561750992, :type :invoke, :process 5, :f :cas, :value [3 2]}
+{:index 1316, :time 17611741304, :type :ok, :process 0, :f :read, :value 0}
+{:index 1317, :time 17611848915, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1318, :time 17612745916, :type :fail, :process 4, :f :cas, :value [4 0], :error [:precondition-failed "lock contention failure"]}
+{:index 1319, :time 17614490697, :type :invoke, :process 4, :f :cas, :value [2 4]}
+{:index 1320, :time 17662293374, :type :ok, :process 2, :f :read, :value 0}
+{:index 1321, :time 17662420442, :type :ok, :process 1, :f :read, :value 0}
+{:index 1322, :time 17662440252, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1323, :time 17677242306, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1324, :time 17712204700, :type :fail, :process 5, :f :cas, :value [3 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1325, :time 17712313027, :type :invoke, :process 5, :f :cas, :value [3 2]}
+{:index 1326, :time 17762258756, :type :ok, :process 0, :f :read, :value 0}
+{:index 1327, :time 17762356135, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1328, :time 17763273728, :type :ok, :process 3, :f :cas, :value [0 1]}
+{:index 1329, :time 17763919404, :type :fail, :process 4, :f :cas, :value [2 4], :error [:precondition-failed "lock contention failure"]}
+{:index 1330, :time 17780908650, :type :invoke, :process 3, :f :write, :value 1}
+{:index 1331, :time 17809958700, :type :invoke, :process 4, :f :cas, :value [0 0]}
+{:index 1332, :time 17812244906, :type :ok, :process 2, :f :read, :value 1}
+{:index 1333, :time 17812609771, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1334, :time 17813671676, :type :ok, :process 1, :f :read, :value 1}
+{:index 1335, :time 17839800899, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1336, :time 17864387178, :type :fail, :process 5, :f :cas, :value [3 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1337, :time 17865422996, :type :invoke, :process 5, :f :write, :value 2}
+{:index 1338, :time 17914082645, :type :ok, :process 0, :f :read, :value 1}
+{:index 1339, :time 17914217887, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1340, :time 17914400709, :type :fail, :process 4, :f :cas, :value [0 0], :error [:precondition-failed "lock contention failure"]}
+{:index 1341, :time 17914475570, :type :fail, :process 3, :f :write, :value 1, :error [:precondition-failed "lock contention failure"]}
+{:index 1342, :time 17932493791, :type :invoke, :process 3, :f :write, :value 3}
+{:index 1343, :time 17946434571, :type :invoke, :process 4, :f :cas, :value [0 1]}
+{:index 1344, :time 17962874486, :type :ok, :process 2, :f :read, :value 1}
+{:index 1345, :time 17963793622, :type :ok, :process 1, :f :read, :value 1}
+{:index 1346, :time 17980281402, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1347, :time 18012026605, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1348, :time 18015183041, :type :fail, :process 5, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 1349, :time 18042561839, :type :invoke, :process 5, :f :write, :value 3}
+{:index 1350, :time 18064655895, :type :ok, :process 0, :f :read, :value 1}
+{:index 1351, :time 18064786795, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1352, :time 18065143738, :type :fail, :process 4, :f :cas, :value [0 1], :error [:precondition-failed "lock contention failure"]}
+{:index 1353, :time 18065408224, :type :fail, :process 3, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 1354, :time 18078784644, :type :invoke, :process 3, :f :cas, :value [0 3]}
+{:index 1355, :time 18103254313, :type :invoke, :process 4, :f :cas, :value [2 3]}
+{:index 1356, :time 18115145714, :type :ok, :process 1, :f :read, :value 1}
+{:index 1357, :time 18116377234, :type :ok, :process 2, :f :read, :value 1}
+{:index 1358, :time 18138628423, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1359, :time 18143731549, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1360, :time 18165803673, :type :fail, :process 5, :f :write, :value 3, :error [:precondition-failed "lock contention failure"]}
+{:index 1361, :time 18172616700, :type :invoke, :process 5, :f :cas, :value [2 2]}
+{:index 1362, :time 18216271602, :type :ok, :process 0, :f :read, :value 1}
+{:index 1363, :time 18216502068, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1364, :time 18216910384, :type :fail, :process 4, :f :cas, :value [2 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1365, :time 18217236657, :type :fail, :process 3, :f :cas, :value [0 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1366, :time 18249171069, :type :invoke, :process 3, :f :write, :value 0}
+{:index 1367, :time 18254807941, :type :invoke, :process 4, :f :cas, :value [4 1]}
+{:index 1368, :time 18266130125, :type :ok, :process 2, :f :read, :value 1}
+{:index 1369, :time 18266263257, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1370, :time 18266532920, :type :ok, :process 1, :f :read, :value 1}
+{:index 1371, :time 18271298919, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1372, :time 18317143654, :type :fail, :process 5, :f :cas, :value [2 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1373, :time 18317233774, :type :invoke, :process 5, :f :cas, :value [3 0]}
+{:index 1374, :time 18367191908, :type :ok, :process 0, :f :read, :value 1}
+{:index 1375, :time 18367302458, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1376, :time 18367790866, :type :fail, :process 3, :f :write, :value 0, :error [:precondition-failed "lock contention failure"]}
+{:index 1377, :time 18378041940, :type :invoke, :process 3, :f :cas, :value [2 3]}
+{:index 1378, :time 18416788428, :type :ok, :process 1, :f :read, :value 1}
+{:index 1379, :time 18416914592, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1380, :time 18417157804, :type :ok, :process 2, :f :read, :value 1}
+{:index 1381, :time 18438528246, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1382, :time 18468029174, :type :fail, :process 4, :f :cas, :value [4 1], :error [:precondition-failed "precondition failed"]}
+{:index 1383, :time 18468131606, :type :invoke, :process 4, :f :cas, :value [4 4]}
+{:index 1384, :time 18468301712, :type :fail, :process 5, :f :cas, :value [3 0], :error [:precondition-failed "lock contention failure"]}
+{:index 1385, :time 18470302227, :type :invoke, :process 5, :f :cas, :value [0 4]}
+{:index 1386, :time 18518036065, :type :ok, :process 0, :f :read, :value 1}
+{:index 1387, :time 18518164230, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1388, :time 18518557412, :type :fail, :process 3, :f :cas, :value [2 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1389, :time 18532895062, :type :invoke, :process 3, :f :cas, :value [3 4]}
+{:index 1390, :time 18568598323, :type :ok, :process 1, :f :read, :value 1}
+{:index 1391, :time 18568735343, :type :ok, :process 2, :f :read, :value 1}
+{:index 1392, :time 18568766785, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1393, :time 18572007768, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1394, :time 18619757691, :type :fail, :process 5, :f :cas, :value [0 4], :error [:precondition-failed "lock contention failure"]}
+{:index 1395, :time 18619843298, :type :invoke, :process 5, :f :write, :value 3}
+{:index 1396, :time 18669752564, :type :ok, :process 0, :f :read, :value 1}
+{:index 1397, :time 18669854063, :type :fail, :process 3, :f :cas, :value [3 4], :error [:precondition-failed "lock contention failure"]}
+{:index 1398, :time 18669873945, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1399, :time 18670856600, :type :invoke, :process 3, :f :cas, :value [4 4]}
+{:index 1400, :time 18718942169, :type :ok, :process 2, :f :read, :value 1}
+{:index 1401, :time 18719007226, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1402, :time 18719868656, :type :ok, :process 1, :f :read, :value 1}
+{:index 1403, :time 18720035589, :type :fail, :process 4, :f :cas, :value [4 4], :error [:precondition-failed "precondition failed"]}
+{:index 1404, :time 18752045620, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1405, :time 18782511770, :type :invoke, :process 4, :f :cas, :value [4 3]}
+{:index 1406, :time 18820516437, :type :ok, :process 2, :f :read, :value 1}
+{:index 1407, :time 18820655381, :type :ok, :process 0, :f :read, :value 1}
+{:index 1408, :time 18820702904, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1409, :time 18821722128, :type :fail, :process 3, :f :cas, :value [4 4], :error [:precondition-failed "lock contention failure"]}
+{:index 1410, :time 18848004163, :type :invoke, :process 3, :f :cas, :value [3 2]}
+{:index 1411, :time 18859441242, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1412, :time 18871319904, :type :ok, :process 5, :f :write, :value 3}
+{:index 1413, :time 18871434010, :type :ok, :process 1, :f :read, :value 3}
+{:index 1414, :time 18894977000, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1415, :time 18921018517, :type :fail, :process 4, :f :cas, :value [4 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1416, :time 18923351750, :type :invoke, :process 4, :f :write, :value 1}
+{:index 1417, :time 18935465178, :type :invoke, :process 5, :f :cas, :value [1 0]}
+{:index 1418, :time 18971051592, :type :ok, :process 2, :f :read, :value 3}
+{:index 1419, :time 18971995820, :type :ok, :process 0, :f :read, :value 3}
+{:index 1420, :time 18972517665, :type :fail, :process 3, :f :cas, :value [3 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1421, :time 18974858134, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1422, :time 18985841356, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1423, :time 18986450885, :type :invoke, :process 3, :f :cas, :value [3 2]}
+{:index 1424, :time 19021339315, :type :ok, :process 1, :f :read, :value 3}
+{:index 1425, :time 19021429211, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1426, :time 19071311281, :type :fail, :process 5, :f :cas, :value [1 0], :error [:precondition-failed "lock contention failure"]}
+{:index 1427, :time 19071359778, :type :invoke, :process 5, :f :write, :value 2}
+{:index 1428, :time 19088653039, :type :ok, :process 2, :f :read, :value 1}
+{:index 1429, :time 19105363650, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1430, :time 19122329968, :type :ok, :process 0, :f :read, :value 1}
+{:index 1431, :time 19123468826, :type :fail, :process 3, :f :cas, :value [3 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1432, :time 19123796181, :type :ok, :process 4, :f :write, :value 1}
+{:index 1433, :time 19124298697, :type :ok, :process 1, :f :read, :value 1}
+{:index 1434, :time 19140570613, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1435, :time 19175479247, :type :fail, :process 5, :f :write, :value 2, :error [:precondition-failed "lock contention failure"]}
+{:index 1436, :time 19178520431, :type :invoke, :process 5, :f :cas, :value [1 2]}
+{:index 1437, :time 19184505220, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1438, :time 19208486789, :type :ok, :process 2, :f :read, :value 1}
+{:index 1439, :time 19217460222, :type :invoke, :process 3, :f :cas, :value [1 0]}
+{:index 1440, :time 19238252658, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1441, :time 19257585751, :type :invoke, :process 4, :f :cas, :value [2 0]}
+{:index 1442, :time 19259455314, :type :ok, :process 0, :f :read, :value 1}
+{:index 1443, :time 19268011961, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1444, :time 19309905788, :type :ok, :process 1, :f :read, :value 1}
+{:index 1445, :time 19310049951, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1446, :time 19360202236, :type :ok, :process 2, :f :read, :value 1}
+{:index 1447, :time 19360324076, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1448, :time 19360618344, :type :fail, :process 3, :f :cas, :value [1 0], :error [:precondition-failed "lock contention failure"]}
+{:index 1449, :time 19360802753, :type :fail, :process 4, :f :cas, :value [2 0], :error [:precondition-failed "lock contention failure"]}
+{:index 1450, :time 19400219760, :type :invoke, :process 3, :f :cas, :value [3 3]}
+{:index 1451, :time 19411510795, :type :ok, :process 0, :f :read, :value 1}
+{:index 1452, :time 19437763033, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1453, :time 19462545817, :type :ok, :process 1, :f :read, :value 1}
+{:index 1454, :time 19467455715, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1455, :time 19500481113, :type :invoke, :process 4, :f :cas, :value [4 2]}
+{:index 1456, :time 19511980302, :type :ok, :process 5, :f :cas, :value [1 2]}
+{:index 1457, :time 19512358380, :type :ok, :process 2, :f :read, :value 2}
+{:index 1458, :time 19513347597, :type :fail, :process 3, :f :cas, :value [3 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1459, :time 19532724282, :type :invoke, :process 3, :f :cas, :value [4 2]}
+{:index 1460, :time 19558702976, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1461, :time 19562429608, :type :ok, :process 0, :f :read, :value 2}
+{:index 1462, :time 19581160509, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1463, :time 19598399524, :type :invoke, :process 5, :f :cas, :value [4 2]}
+{:index 1464, :time 19613565053, :type :ok, :process 1, :f :read, :value 2}
+{:index 1465, :time 19614344718, :type :fail, :process 4, :f :cas, :value [4 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1466, :time 19616771499, :type :invoke, :process 4, :f :write, :value 4}
+{:index 1467, :time 19638688873, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1468, :time 19663017077, :type :ok, :process 2, :f :read, :value 2}
+{:index 1469, :time 19663218706, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1470, :time 19713269240, :type :ok, :process 0, :f :read, :value 2}
+{:index 1471, :time 19713369162, :type :fail, :process 5, :f :cas, :value [4 2], :error [:precondition-failed "lock contention failure"]}
+{:index 1472, :time 19713391857, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1473, :time 19750797076, :type :invoke, :process 5, :f :cas, :value [1 4]}
+{:index 1474, :time 19763954868, :type :ok, :process 1, :f :read, :value 2}
+{:index 1475, :time 19764478365, :type :fail, :process 4, :f :write, :value 4, :error [:precondition-failed "lock contention failure"]}
+{:index 1476, :time 19764543226, :type :fail, :process 3, :f :cas, :value [4 2], :error [:precondition-failed "precondition failed"]}
+{:index 1477, :time 19784306426, :type :invoke, :process 3, :f :cas, :value [0 1]}
+{:index 1478, :time 19813027279, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1479, :time 19813768549, :type :ok, :process 2, :f :read, :value 2}
+{:index 1480, :time 19822734233, :type :invoke, :process 4, :f :cas, :value [0 3]}
+{:index 1481, :time 19822970370, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1482, :time 19852643303, :type :fail, :process 5, :f :cas, :value [1 4], :error [:precondition-failed "lock contention failure"]}
+{:index 1483, :time 19852762347, :type :invoke, :process 5, :f :cas, :value [2 1]}
+{:index 1484, :time 19863333431, :type :ok, :process 0, :f :read, :value 2}
+{:index 1485, :time 19870624299, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1486, :time 19951799633, :type :ok, :process 2, :f :read, :value 2}
+{:index 1487, :time 19951885084, :type :ok, :process 1, :f :read, :value 2}
+{:index 1488, :time 19951897167, :type :invoke, :process 1, :f :read, :value nil}
+{:index 1489, :time 19952331991, :type :fail, :process 4, :f :cas, :value [0 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1490, :time 19975131955, :type :invoke, :process 2, :f :read, :value nil}
+{:index 1491, :time 19984678482, :type :invoke, :process 4, :f :cas, :value [2 3]}
+{:index 1492, :time 20001548565, :type :ok, :process 0, :f :read, :value 2}
+{:index 1493, :time 20001614790, :type :invoke, :process 0, :f :read, :value nil}
+{:index 1494, :time 20002044098, :type :fail, :process 5, :f :cas, :value [2 1], :error [:precondition-failed "lock contention failure"]}
+{:index 1495, :time 20002969441, :type :fail, :process 3, :f :cas, :value [0 1], :error [:precondition-failed "precondition failed"]}
+{:index 1496, :time 20052779540, :type :ok, :process 1, :f :read, :value 2}
+{:index 1497, :time 20086255967, :type :fail, :process 4, :f :cas, :value [2 3], :error [:precondition-failed "lock contention failure"]}
+{:index 1498, :time 20101654661, :type :ok, :process 2, :f :read, :value 2}
+{:index 1499, :time 20101905912, :type :ok, :process 0, :f :read, :value 2}

@@ -1,0 +1,1887 @@
+<html><head><style>.ops        { position: absolute; }
+.op         { position: absolute; padding: 2px; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); transition: all 0.3s cubic-bezier(.25,.8,.25,1); overflow: hidden; }
+.op.invoke  { background: #eeeeee; }
+.op.ok      { background: #6DB6FE; }
+.op.info    { background: #FFAA26; }
+.op.fail    { background: #FEB5DA; }
+.op:target  { box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22); }
+</style></head><body><div><a href="/">jepsen</a> / <a href="/files/lin-kv">lin-kv</a> / <a href="/files/lin-kv/20261111T222626.350Z">20261111T222626.350Z</a> / <a href="/files/lin-kv/20261111T222626.350Z/">independent</a> / <a href="/files/lin-kv/20261111T222626.350Z/independent/0">0</a></div><h1>lin-kv key 0</h1><div class="ops"><a href="#i0"><div class="op info" id="i0" style="width:100;left:0;top:0;height:16" title="Msg: :minority-third
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:26.356Z
+
+Op:
+{:process :nemesis
+ :type :info
+ :f :start-partition
+ :index 0
+ :value :minority-third}">:nemesis start-partition <br /></div></a><a href="#i2"><div class="op info" id="i2" style="width:100;left:0;top:32;height:16" title="Msg: [:isolated {&quot;n2&quot; #{}, &quot;n1&quot; #{}, &quot;n0&quot; #{}}]
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:26.361Z
+
+Op:
+{:process :nemesis
+ :type :info
+ :f :start-partition
+ :index 2
+ :value [:isolated {&quot;n2&quot; #{}, &quot;n1&quot; #{}, &quot;n0&quot; #{}}]}">:nemesis start-partition <br /></div></a><a href="#i3"><div class="op fail" id="i3" style="width:100;left:212;top:16;height:32" title="Dur: 11 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T22:26:26.371Z
+
+Op:
+{:process 1
+ :type :fail
+ :f :read
+ :index 3
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">1 read </div></a><a href="#i5"><div class="op fail" id="i5" style="width:100;left:424;top:64;height:16" title="Dur: 7 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:26.436Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 5
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [4 1]}">3 cas [4 1]</div></a><a href="#i7"><div class="op ok" id="i7" style="width:100;left:424;top:96;height:16" title="Dur: 10 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:26.623Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 7
+ :value 4}">3 write 4</div></a><a href="#i10"><div class="op ok" id="i10" style="width:100;left:212;top:144;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:26.644Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 10
+ :value 4}">1 read <br />4</div></a><a href="#i11"><div class="op ok" id="i11" style="width:100;left:106;top:128;height:48" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:26.645Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 11
+ :value 4}">0 read <br />4</div></a><a href="#i13"><div class="op ok" id="i13" style="width:100;left:424;top:192;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:26.658Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :cas
+ :index 13
+ :value [4 3]}">3 cas [4 3]</div></a><a href="#i15"><div class="op fail" id="i15" style="width:100;left:424;top:224;height:16" title="Dur: 12 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:26.807Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 15
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [4 2]}">3 cas [4 2]</div></a><a href="#i17"><div class="op ok" id="i17" style="width:100;left:212;top:256;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:26.945Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 17
+ :value 3}">1 read <br />3</div></a><a href="#i19"><div class="op ok" id="i19" style="width:100;left:318;top:288;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:27.032Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 19
+ :value 3}">2 read <br />3</div></a><a href="#i21"><div class="op ok" id="i21" style="width:100;left:106;top:320;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:27.076Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 21
+ :value 3}">0 read <br />3</div></a><a href="#i23"><div class="op ok" id="i23" style="width:100;left:530;top:352;height:16" title="Dur: 9 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:27.252Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :write
+ :index 23
+ :value 2}">4 write 2</div></a><a href="#i25"><div class="op ok" id="i25" style="width:100;left:106;top:384;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:27.324Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 25
+ :value 2}">0 read <br />2</div></a><a href="#i27"><div class="op ok" id="i27" style="width:100;left:424;top:416;height:16" title="Dur: 10 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:27.442Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :cas
+ :index 27
+ :value [2 2]}">3 cas [2 2]</div></a><a href="#i29"><div class="op ok" id="i29" style="width:100;left:106;top:448;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:27.554Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 29
+ :value 2}">0 read <br />2</div></a><a href="#i31"><div class="op ok" id="i31" style="width:100;left:212;top:480;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:27.604Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 31
+ :value 2}">1 read <br />2</div></a><a href="#i33"><div class="op ok" id="i33" style="width:100;left:318;top:512;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:27.725Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 33
+ :value 2}">2 read <br />2</div></a><a href="#i35"><div class="op fail" id="i35" style="width:100;left:424;top:544;height:16" title="Dur: 9 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:27.897Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 35
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [4 1]}">3 cas [4 1]</div></a><a href="#i37"><div class="op ok" id="i37" style="width:100;left:106;top:576;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:28.072Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 37
+ :value 2}">0 read <br />2</div></a><a href="#i39"><div class="op fail" id="i39" style="width:100;left:636;top:608;height:16" title="Dur: 11 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:28.179Z
+
+Op:
+{:process 5
+ :type :fail
+ :f :cas
+ :index 39
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [3 4]}">5 cas [3 4]</div></a><a href="#i41"><div class="op ok" id="i41" style="width:100;left:424;top:640;height:16" title="Dur: 9 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:28.261Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 41
+ :value 1}">3 write 1</div></a><a href="#i43"><div class="op ok" id="i43" style="width:100;left:106;top:672;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:28.392Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 43
+ :value 1}">0 read <br />1</div></a><a href="#i45"><div class="op fail" id="i45" style="width:100;left:424;top:704;height:16" title="Dur: 9 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:28.465Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 45
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [0 1]}">3 cas [0 1]</div></a><a href="#i47"><div class="op ok" id="i47" style="width:100;left:318;top:736;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:28.526Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 47
+ :value 1}">2 read <br />1</div></a><a href="#i49"><div class="op ok" id="i49" style="width:100;left:424;top:768;height:16" title="Dur: 9 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:28.657Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 49
+ :value 3}">3 write 3</div></a><a href="#i51"><div class="op ok" id="i51" style="width:100;left:106;top:800;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:28.824Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 51
+ :value 3}">0 read <br />3</div></a><a href="#i53"><div class="op ok" id="i53" style="width:100;left:106;top:832;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:28.910Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 53
+ :value 3}">0 read <br />3</div></a><a href="#i55"><div class="op ok" id="i55" style="width:100;left:106;top:864;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:29.087Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 55
+ :value 3}">0 read <br />3</div></a><a href="#i57"><div class="op ok" id="i57" style="width:100;left:424;top:896;height:16" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:29.252Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 57
+ :value 2}">3 write 2</div></a><a href="#i59"><div class="op fail" id="i59" style="width:100;left:424;top:928;height:16" title="Dur: 8 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:29.292Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 59
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [1 3]}">3 cas [1 3]</div></a><a href="#i61"><div class="op fail" id="i61" style="width:100;left:424;top:960;height:16" title="Dur: 8 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:29.336Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 61
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [1 2]}">3 cas [1 2]</div></a><a href="#i63"><div class="op ok" id="i63" style="width:100;left:106;top:992;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:29.388Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 63
+ :value 2}">0 read <br />2</div></a><a href="#i65"><div class="op fail" id="i65" style="width:100;left:530;top:1024;height:16" title="Dur: 6 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:29.467Z
+
+Op:
+{:process 4
+ :type :fail
+ :f :cas
+ :index 65
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [1 0]}">4 cas [1 0]</div></a><a href="#i67"><div class="op ok" id="i67" style="width:100;left:636;top:1056;height:16" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:29.540Z
+
+Op:
+{:process 5
+ :type :ok
+ :f :write
+ :index 67
+ :value 1}">5 write 1</div></a><a href="#i69"><div class="op ok" id="i69" style="width:100;left:106;top:1088;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:29.674Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 69
+ :value 1}">0 read <br />1</div></a><a href="#i71"><div class="op ok" id="i71" style="width:100;left:106;top:1120;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:29.873Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 71
+ :value 1}">0 read <br />1</div></a><a href="#i73"><div class="op fail" id="i73" style="width:100;left:424;top:1152;height:16" title="Dur: 8 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:29.939Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 73
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [0 1]}">3 cas [0 1]</div></a><a href="#i75"><div class="op ok" id="i75" style="width:100;left:318;top:1184;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:30.033Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 75
+ :value 1}">2 read <br />1</div></a><a href="#i77"><div class="op ok" id="i77" style="width:100;left:106;top:1216;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:30.081Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 77
+ :value 1}">0 read <br />1</div></a><a href="#i78"><div class="op info" id="i78" style="width:100;left:0;top:1248;height:16" title="Msg: nil
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:30.237Z
+
+Op:
+{:process :nemesis
+ :type :info
+ :f :stop-partition
+ :index 78
+ :value }">:nemesis stop-partition </div></a><a href="#i79"><div class="op info" id="i79" style="width:100;left:0;top:1264;height:16" title="Msg: :network-healed
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:30.239Z
+
+Op:
+{:process :nemesis
+ :type :info
+ :f :stop-partition
+ :index 79
+ :value :network-healed}">:nemesis stop-partition <br /></div></a><a href="#i81"><div class="op fail" id="i81" style="width:100;left:636;top:1280;height:16" title="Dur: 8 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:30.263Z
+
+Op:
+{:process 5
+ :type :fail
+ :f :cas
+ :index 81
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [2 4]}">5 cas [2 4]</div></a><a href="#i83"><div class="op ok" id="i83" style="width:100;left:424;top:1312;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:30.270Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 83
+ :value 3}">3 write 3</div></a><a href="#i85"><div class="op ok" id="i85" style="width:100;left:106;top:1344;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:30.400Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 85
+ :value 3}">0 read <br />3</div></a><a href="#i87"><div class="op ok" id="i87" style="width:100;left:212;top:1376;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:30.454Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 87
+ :value 3}">1 read <br />3</div></a><a href="#i89"><div class="op fail" id="i89" style="width:100;left:424;top:1408;height:16" title="Dur: 9 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:30.576Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 89
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [4 2]}">3 cas [4 2]</div></a><a href="#i91"><div class="op fail" id="i91" style="width:100;left:424;top:1440;height:16" title="Dur: 8 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:30.609Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 91
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [4 1]}">3 cas [4 1]</div></a><a href="#i93"><div class="op ok" id="i93" style="width:100;left:530;top:1472;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:30.734Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :write
+ :index 93
+ :value 4}">4 write 4</div></a><a href="#i95"><div class="op ok" id="i95" style="width:100;left:636;top:1504;height:16" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:30.886Z
+
+Op:
+{:process 5
+ :type :ok
+ :f :cas
+ :index 95
+ :value [4 1]}">5 cas [4 1]</div></a><a href="#i97"><div class="op ok" id="i97" style="width:100;left:106;top:1536;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:30.986Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 97
+ :value 1}">0 read <br />1</div></a><a href="#i99"><div class="op ok" id="i99" style="width:100;left:424;top:1568;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:31.168Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 99
+ :value 1}">3 write 1</div></a><a href="#i101"><div class="op ok" id="i101" style="width:100;left:212;top:1600;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:31.202Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 101
+ :value 1}">1 read <br />1</div></a><a href="#i103"><div class="op info" id="i103" style="width:100;left:0;top:1648;height:16" title="Msg: :one
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:31.369Z
+
+Op:
+{:process :nemesis
+ :type :info
+ :f :start-partition
+ :index 103
+ :value :one}">:nemesis start-partition <br /></div></a><a href="#i104"><div class="op ok" id="i104" style="width:100;left:318;top:1632;height:32" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:31.371Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 104
+ :value 1}">2 read <br />1</div></a><a href="#i105"><div class="op info" id="i105" style="width:100;left:0;top:1680;height:16" title="Msg: [:isolated {&quot;n2&quot; #{&quot;n1&quot; &quot;n0&quot;}, &quot;n1&quot; #{&quot;n2&quot;}, &quot;n0&quot; #{&quot;n2&quot;}}]
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:31.371Z
+
+Op:
+{:process :nemesis
+ :type :info
+ :f :start-partition
+ :index 105
+ :value [:isolated {&quot;n2&quot; #{&quot;n1&quot; &quot;n0&quot;}, &quot;n1&quot; #{&quot;n2&quot;}, &quot;n0&quot; #{&quot;n2&quot;}}]}">:nemesis start-partition <br /></div></a><a href="#i107"><div class="op fail" id="i107" style="width:100;left:530;top:1696;height:16" title="Dur: 9 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:31.445Z
+
+Op:
+{:process 4
+ :type :fail
+ :f :cas
+ :index 107
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [2 0]}">4 cas [2 0]</div></a><a href="#i109"><div class="op ok" id="i109" style="width:100;left:106;top:1728;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:31.523Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 109
+ :value 1}">0 read <br />1</div></a><a href="#i111"><div class="op ok" id="i111" style="width:100;left:424;top:1760;height:16" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:31.573Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 111
+ :value 4}">3 write 4</div></a><a href="#i113"><div class="op ok" id="i113" style="width:100;left:106;top:1792;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:31.609Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 113
+ :value 4}">0 read <br />4</div></a><a href="#i115"><div class="op ok" id="i115" style="width:100;left:212;top:1824;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:31.701Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 115
+ :value 4}">1 read <br />4</div></a><a href="#i118"><div class="op ok" id="i118" style="width:100;left:424;top:1872;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:31.889Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :cas
+ :index 118
+ :value [4 3]}">3 cas [4 3]</div></a><a href="#i120"><div class="op fail" id="i120" style="width:100;left:530;top:1904;height:16" title="Dur: 2 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:31.893Z
+
+Op:
+{:process 4
+ :type :fail
+ :f :cas
+ :index 120
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [2 4]}">4 cas [2 4]</div></a><a href="#i122"><div class="op ok" id="i122" style="width:100;left:106;top:1936;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:32.014Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 122
+ :value 3}">0 read <br />3</div></a><a href="#i124"><div class="op ok" id="i124" style="width:100;left:106;top:1968;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:32.165Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 124
+ :value 3}">0 read <br />3</div></a><a href="#i126"><div class="op ok" id="i126" style="width:100;left:424;top:2000;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:32.281Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 126
+ :value 0}">3 write 0</div></a><a href="#i128"><div class="op fail" id="i128" style="width:100;left:424;top:2032;height:16" title="Dur: 8 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:32.430Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 128
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [1 2]}">3 cas [1 2]</div></a><a href="#i130"><div class="op fail" id="i130" style="width:100;left:424;top:2064;height:16" title="Dur: 7 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:32.518Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 130
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [1 4]}">3 cas [1 4]</div></a><a href="#i132"><div class="op fail" id="i132" style="width:100;left:424;top:2096;height:16" title="Dur: 5 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:32.670Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 132
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [4 3]}">3 cas [4 3]</div></a><a href="#i133"><div class="op fail" id="i133" style="width:100;left:318;top:1856;height:272" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T22:26:32.722Z
+
+Op:
+{:process 2
+ :type :fail
+ :f :read
+ :index 133
+ :error :net-timeout
+ :value }">2 read </div></a><a href="#i135"><div class="op ok" id="i135" style="width:100;left:530;top:2144;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:32.873Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :write
+ :index 135
+ :value 2}">4 write 2</div></a><a href="#i138"><div class="op ok" id="i138" style="width:100;left:106;top:2192;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:33.061Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 138
+ :value 2}">0 read <br />2</div></a><a href="#i140"><div class="op fail" id="i140" style="width:100;left:424;top:2224;height:16" title="Dur: 7 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:33.250Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 140
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [1 3]}">3 cas [1 3]</div></a><a href="#i142"><div class="op fail" id="i142" style="width:100;left:424;top:2256;height:16" title="Dur: 8 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:33.320Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 142
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [3 3]}">3 cas [3 3]</div></a><a href="#i145"><div class="op ok" id="i145" style="width:100;left:424;top:2304;height:16" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:33.429Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :cas
+ :index 145
+ :value [2 3]}">3 cas [2 3]</div></a><a href="#i147"><div class="op fail" id="i147" style="width:100;left:530;top:2336;height:16" title="Dur: 7 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:33.612Z
+
+Op:
+{:process 4
+ :type :fail
+ :f :cas
+ :index 147
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [4 4]}">4 cas [4 4]</div></a><a href="#i149"><div class="op ok" id="i149" style="width:100;left:424;top:2368;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:33.643Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 149
+ :value 2}">3 write 2</div></a><a href="#i151"><div class="op ok" id="i151" style="width:100;left:106;top:2400;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:33.720Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 151
+ :value 2}">0 read <br />2</div></a><a href="#i153"><div class="op ok" id="i153" style="width:100;left:424;top:2432;height:16" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:33.821Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 153
+ :value 3}">3 write 3</div></a><a href="#i154"><div class="op info" id="i154" style="width:100;left:636;top:2176;height:4176" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T22:26:33.896Z
+
+Op:
+{:process 5
+ :type :info
+ :f :cas
+ :index 154
+ :error :net-timeout
+ :value [0 4]}">5 cas [0 4]</div></a><a href="#i156"><div class="op fail" id="i156" style="width:100;left:424;top:2480;height:16" title="Dur: 7 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:33.944Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 156
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [1 2]}">3 cas [1 2]</div></a><a href="#i158"><div class="op ok" id="i158" style="width:100;left:106;top:2512;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:33.977Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 158
+ :value 3}">0 read <br />3</div></a><a href="#i160"><div class="op ok" id="i160" style="width:100;left:106;top:2544;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:34.055Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 160
+ :value 3}">0 read <br />3</div></a><a href="#i162"><div class="op ok" id="i162" style="width:100;left:530;top:2576;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:34.143Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :write
+ :index 162
+ :value 3}">4 write 3</div></a><a href="#i165"><div class="op ok" id="i165" style="width:100;left:106;top:2624;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:34.393Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 165
+ :value 3}">0 read <br />3</div></a><a href="#i166"><div class="op fail" id="i166" style="width:100;left:318;top:2288;height:368" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T22:26:34.415Z
+
+Op:
+{:process 2
+ :type :fail
+ :f :read
+ :index 166
+ :error :net-timeout
+ :value }">2 read </div></a><a href="#i168"><div class="op fail" id="i168" style="width:100;left:424;top:2672;height:16" title="Dur: 7 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:34.474Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 168
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [0 3]}">3 cas [0 3]</div></a><a href="#i170"><div class="op ok" id="i170" style="width:100;left:424;top:2704;height:16" title="Dur: 9 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:34.560Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :cas
+ :index 170
+ :value [3 1]}">3 cas [3 1]</div></a><a href="#i173"><div class="op ok" id="i173" style="width:100;left:424;top:2752;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:34.837Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 173
+ :value 4}">3 write 4</div></a><a href="#i175"><div class="op fail" id="i175" style="width:100;left:530;top:2784;height:16" title="Dur: 8 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:34.959Z
+
+Op:
+{:process 4
+ :type :fail
+ :f :cas
+ :index 175
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [1 2]}">4 cas [1 2]</div></a><a href="#i177"><div class="op ok" id="i177" style="width:100;left:106;top:2816;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:34.990Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 177
+ :value 4}">0 read <br />4</div></a><a href="#i179"><div class="op ok" id="i179" style="width:100;left:424;top:2848;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:35.032Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 179
+ :value 4}">3 write 4</div></a><a href="#i181"><div class="op ok" id="i181" style="width:100;left:106;top:2880;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:35.183Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 181
+ :value 4}">0 read <br />4</div></a><a href="#i182"><div class="op info" id="i182" style="width:100;left:742;top:2608;height:3744" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T22:26:35.229Z
+
+Op:
+{:process 11
+ :type :info
+ :f :cas
+ :index 182
+ :error :net-timeout
+ :value [1 2]}">11 cas [1 2]</div></a><a href="#i184"><div class="op fail" id="i184" style="width:100;left:424;top:2928;height:16" title="Dur: 7 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:35.248Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 184
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [2 0]}">3 cas [2 0]</div></a><a href="#i186"><div class="op ok" id="i186" style="width:100;left:424;top:2960;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:35.423Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 186
+ :value 2}">3 write 2</div></a><a href="#i188"><div class="op fail" id="i188" style="width:100;left:424;top:2992;height:16" title="Dur: 5 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:35.574Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 188
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [4 3]}">3 cas [4 3]</div></a><a href="#i190"><div class="op ok" id="i190" style="width:100;left:530;top:3024;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:35.586Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :write
+ :index 190
+ :value 4}">4 write 4</div></a><a href="#i191"><div class="op fail" id="i191" style="width:100;left:318;top:2736;height:320" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T22:26:35.655Z
+
+Op:
+{:process 2
+ :type :fail
+ :f :read
+ :index 191
+ :error :net-timeout
+ :value }">2 read </div></a><a href="#i194"><div class="op ok" id="i194" style="width:100;left:424;top:3088;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:35.807Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 194
+ :value 2}">3 write 2</div></a><a href="#i196"><div class="op ok" id="i196" style="width:100;left:106;top:3120;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:35.965Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 196
+ :value 2}">0 read <br />2</div></a><a href="#i198"><div class="op ok" id="i198" style="width:100;left:424;top:3152;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:36.081Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 198
+ :value 1}">3 write 1</div></a><a href="#i200"><div class="op fail" id="i200" style="width:100;left:424;top:3184;height:16" title="Dur: 7 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:36.129Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 200
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [4 3]}">3 cas [4 3]</div></a><a href="#i202"><div class="op ok" id="i202" style="width:100;left:106;top:3216;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:36.209Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 202
+ :value 1}">0 read <br />1</div></a><a href="#i204"><div class="op ok" id="i204" style="width:100;left:530;top:3248;height:16" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:36.302Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :cas
+ :index 204
+ :value [1 1]}">4 cas [1 1]</div></a><a href="#i206"><div class="op fail" id="i206" style="width:100;left:424;top:3280;height:16" title="Dur: 6 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:36.396Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 206
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [2 4]}">3 cas [2 4]</div></a><a href="#i208"><div class="op ok" id="i208" style="width:100;left:424;top:3312;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:36.408Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :cas
+ :index 208
+ :value [1 4]}">3 cas [1 4]</div></a><a href="#i210"><div class="op ok" id="i210" style="width:100;left:106;top:3344;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:36.434Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 210
+ :value 4}">0 read <br />4</div></a><a href="#i212"><div class="op fail" id="i212" style="width:100;left:424;top:3376;height:16" title="Dur: 6 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:36.608Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 212
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [1 1]}">3 cas [1 1]</div></a><a href="#i214"><div class="op fail" id="i214" style="width:100;left:424;top:3408;height:16" title="Dur: 5 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:36.617Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 214
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [2 3]}">3 cas [2 3]</div></a><a href="#i215"><div class="op info" id="i215" style="width:100;left:848;top:3072;height:3280" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T22:26:36.662Z
+
+Op:
+{:process 17
+ :type :info
+ :f :write
+ :index 215
+ :error :net-timeout
+ :value 3}">17 write 3</div></a><a href="#i217"><div class="op ok" id="i217" style="width:100;left:106;top:3456;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:36.727Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 217
+ :value 4}">0 read <br />4</div></a><a href="#i219"><div class="op fail" id="i219" style="width:100;left:530;top:3488;height:16" title="Dur: 6 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:36.919Z
+
+Op:
+{:process 4
+ :type :fail
+ :f :cas
+ :index 219
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [3 2]}">4 cas [3 2]</div></a><a href="#i222"><div class="op fail" id="i222" style="width:100;left:424;top:3536;height:16" title="Dur: 6 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:37.163Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 222
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [2 4]}">3 cas [2 4]</div></a><a href="#i224"><div class="op ok" id="i224" style="width:100;left:424;top:3568;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:37.293Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 224
+ :value 4}">3 write 4</div></a><a href="#i226"><div class="op ok" id="i226" style="width:100;left:424;top:3600;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:37.397Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 226
+ :value 1}">3 write 1</div></a><a href="#i229"><div class="op ok" id="i229" style="width:100;left:106;top:3648;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:37.668Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 229
+ :value 1}">0 read <br />1</div></a><a href="#i231"><div class="op ok" id="i231" style="width:100;left:106;top:3680;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:37.768Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 231
+ :value 1}">0 read <br />1</div></a><a href="#i233"><div class="op ok" id="i233" style="width:100;left:106;top:3712;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:37.817Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 233
+ :value 1}">0 read <br />1</div></a><a href="#i235"><div class="op ok" id="i235" style="width:100;left:106;top:3744;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:37.964Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 235
+ :value 1}">0 read <br />1</div></a><a href="#i236"><div class="op info" id="i236" style="width:100;left:954;top:3520;height:2832" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T22:26:38.025Z
+
+Op:
+{:process 23
+ :type :info
+ :f :cas
+ :index 236
+ :error :net-timeout
+ :value [0 2]}">23 cas [0 2]</div></a><a href="#i238"><div class="op fail" id="i238" style="width:100;left:424;top:3792;height:16" title="Dur: 7 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:38.164Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 238
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [4 3]}">3 cas [4 3]</div></a><a href="#i240"><div class="op ok" id="i240" style="width:100;left:424;top:3824;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:38.342Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 240
+ :value 3}">3 write 3</div></a><a href="#i242"><div class="op fail" id="i242" style="width:100;left:424;top:3856;height:16" title="Dur: 7 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:38.473Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 242
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [0 3]}">3 cas [0 3]</div></a><a href="#i243"><div class="op fail" id="i243" style="width:100;left:318;top:3632;height:256" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T22:26:38.503Z
+
+Op:
+{:process 2
+ :type :fail
+ :f :read
+ :index 243
+ :error :net-timeout
+ :value }">2 read </div></a><a href="#i245"><div class="op fail" id="i245" style="width:100;left:424;top:3904;height:16" title="Dur: 7 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:38.605Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 245
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [2 1]}">3 cas [2 1]</div></a><a href="#i247"><div class="op ok" id="i247" style="width:100;left:530;top:3936;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:38.751Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :write
+ :index 247
+ :value 1}">4 write 1</div></a><a href="#i249"><div class="op ok" id="i249" style="width:100;left:106;top:3968;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:38.883Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 249
+ :value 1}">0 read <br />1</div></a><a href="#i251"><div class="op fail" id="i251" style="width:100;left:424;top:4000;height:16" title="Dur: 6 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:38.977Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 251
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [0 3]}">3 cas [0 3]</div></a><a href="#i253"><div class="op ok" id="i253" style="width:100;left:424;top:4032;height:16" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:39.175Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :cas
+ :index 253
+ :value [1 0]}">3 cas [1 0]</div></a><a href="#i255"><div class="op ok" id="i255" style="width:100;left:212;top:4064;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:39.235Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 255
+ :value 0}">1 read <br />0</div></a><a href="#i258"><div class="op ok" id="i258" style="width:100;left:106;top:4112;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:39.371Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 258
+ :value 0}">0 read <br />0</div></a><a href="#i260"><div class="op ok" id="i260" style="width:100;left:106;top:4144;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:39.538Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 260
+ :value 0}">0 read <br />0</div></a><a href="#i263"><div class="op ok" id="i263" style="width:100;left:106;top:4192;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:39.708Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 263
+ :value 0}">0 read <br />0</div></a><a href="#i265"><div class="op ok" id="i265" style="width:100;left:424;top:4224;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:39.805Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 265
+ :value 2}">3 write 2</div></a><a href="#i267"><div class="op fail" id="i267" style="width:100;left:424;top:4256;height:16" title="Dur: 7 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:39.851Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 267
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [1 4]}">3 cas [1 4]</div></a><a href="#i269"><div class="op ok" id="i269" style="width:100;left:106;top:4288;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:39.910Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 269
+ :value 2}">0 read <br />2</div></a><a href="#i271"><div class="op ok" id="i271" style="width:100;left:424;top:4320;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:40.071Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :cas
+ :index 271
+ :value [2 4]}">3 cas [2 4]</div></a><a href="#i273"><div class="op ok" id="i273" style="width:100;left:106;top:4352;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:40.260Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 273
+ :value 4}">0 read <br />4</div></a><a href="#i274"><div class="op fail" id="i274" style="width:100;left:318;top:4096;height:288" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T22:26:40.355Z
+
+Op:
+{:process 2
+ :type :fail
+ :f :read
+ :index 274
+ :error :net-timeout
+ :value }">2 read </div></a><a href="#i276"><div class="op ok" id="i276" style="width:100;left:106;top:4400;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:40.366Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 276
+ :value 4}">0 read <br />4</div></a><a href="#i278"><div class="op ok" id="i278" style="width:100;left:106;top:4432;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:40.480Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 278
+ :value 4}">0 read <br />4</div></a><a href="#i280"><div class="op ok" id="i280" style="width:100;left:106;top:4464;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:40.522Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 280
+ :value 4}">0 read <br />4</div></a><a href="#i282"><div class="op info" id="i282" style="width:100;left:1060;top:4176;height:2176" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T22:26:40.603Z
+
+Op:
+{:process 29
+ :type :info
+ :f :write
+ :index 282
+ :error :net-timeout
+ :value 3}">29 write 3</div></a><a href="#i283"><div class="op ok" id="i283" style="width:100;left:212;top:4496;height:32" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:40.605Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 283
+ :value 4}">1 read <br />4</div></a><a href="#i285"><div class="op fail" id="i285" style="width:100;left:424;top:4544;height:16" title="Dur: 8 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:40.720Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 285
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [0 2]}">3 cas [0 2]</div></a><a href="#i287"><div class="op ok" id="i287" style="width:100;left:424;top:4576;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:40.804Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 287
+ :value 3}">3 write 3</div></a><a href="#i289"><div class="op ok" id="i289" style="width:100;left:530;top:4608;height:16" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:40.907Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :cas
+ :index 289
+ :value [3 2]}">4 cas [3 2]</div></a><a href="#i292"><div class="op fail" id="i292" style="width:100;left:424;top:4656;height:16" title="Dur: 7 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:41.200Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 292
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [4 3]}">3 cas [4 3]</div></a><a href="#i294"><div class="op fail" id="i294" style="width:100;left:424;top:4688;height:16" title="Dur: 6 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:41.363Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 294
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [0 1]}">3 cas [0 1]</div></a><a href="#i296"><div class="op ok" id="i296" style="width:100;left:424;top:4720;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:41.545Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 296
+ :value 4}">3 write 4</div></a><a href="#i299"><div class="op ok" id="i299" style="width:100;left:424;top:4768;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:41.765Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 299
+ :value 2}">3 write 2</div></a><a href="#i301"><div class="op ok" id="i301" style="width:100;left:106;top:4800;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:41.781Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 301
+ :value 2}">0 read <br />2</div></a><a href="#i303"><div class="op ok" id="i303" style="width:100;left:106;top:4832;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:41.982Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 303
+ :value 2}">0 read <br />2</div></a><a href="#i305"><div class="op fail" id="i305" style="width:100;left:424;top:4864;height:16" title="Dur: 6 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:41.996Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 305
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [4 1]}">3 cas [4 1]</div></a><a href="#i306"><div class="op info" id="i306" style="width:100;left:1166;top:4640;height:1712" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T22:26:42.019Z
+
+Op:
+{:process 35
+ :type :info
+ :f :write
+ :index 306
+ :error :net-timeout
+ :value 3}">35 write 3</div></a><a href="#i307"><div class="op info" id="i307" style="width:100;left:0;top:4912;height:16" title="Msg: nil
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:42.035Z
+
+Op:
+{:process :nemesis
+ :type :info
+ :f :stop-partition
+ :index 307
+ :value }">:nemesis stop-partition </div></a><a href="#i308"><div class="op info" id="i308" style="width:100;left:0;top:4928;height:16" title="Msg: :network-healed
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:42.036Z
+
+Op:
+{:process :nemesis
+ :type :info
+ :f :stop-partition
+ :index 308
+ :value :network-healed}">:nemesis stop-partition <br /></div></a><a href="#i310"><div class="op fail" id="i310" style="width:100;left:424;top:4944;height:16" title="Dur: 3 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:42.042Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 310
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [1 4]}">3 cas [1 4]</div></a><a href="#i312"><div class="op ok" id="i312" style="width:100;left:106;top:4976;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:42.215Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 312
+ :value 2}">0 read <br />2</div></a><a href="#i314"><div class="op ok" id="i314" style="width:100;left:424;top:5008;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:42.354Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 314
+ :value 1}">3 write 1</div></a><a href="#i316"><div class="op fail" id="i316" style="width:100;left:530;top:5040;height:16" title="Dur: 6 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:42.406Z
+
+Op:
+{:process 4
+ :type :fail
+ :f :cas
+ :index 316
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [4 2]}">4 cas [4 2]</div></a><a href="#i318"><div class="op ok" id="i318" style="width:100;left:106;top:5072;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:42.486Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 318
+ :value 1}">0 read <br />1</div></a><a href="#i320"><div class="op ok" id="i320" style="width:100;left:106;top:5104;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:42.560Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 320
+ :value 1}">0 read <br />1</div></a><a href="#i321"><div class="op fail" id="i321" style="width:100;left:318;top:4752;height:384" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T22:26:42.631Z
+
+Op:
+{:process 2
+ :type :fail
+ :f :read
+ :index 321
+ :error :net-timeout
+ :value }">2 read </div></a><a href="#i323"><div class="op ok" id="i323" style="width:100;left:106;top:5152;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:42.679Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 323
+ :value 1}">0 read <br />1</div></a><a href="#i325"><div class="op fail" id="i325" style="width:100;left:424;top:5184;height:16" title="Dur: 7 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:42.852Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 325
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [0 0]}">3 cas [0 0]</div></a><a href="#i327"><div class="op ok" id="i327" style="width:100;left:424;top:5216;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:42.979Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 327
+ :value 3}">3 write 3</div></a><a href="#i329"><div class="op ok" id="i329" style="width:100;left:106;top:5248;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:43.039Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 329
+ :value 3}">0 read <br />3</div></a><a href="#i331"><div class="op ok" id="i331" style="width:100;left:530;top:5280;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:43.100Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :write
+ :index 331
+ :value 0}">4 write 0</div></a><a href="#i333"><div class="op ok" id="i333" style="width:100;left:106;top:5312;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:43.166Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 333
+ :value 0}">0 read <br />0</div></a><a href="#i335"><div class="op ok" id="i335" style="width:100;left:106;top:5344;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:43.305Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 335
+ :value 0}">0 read <br />0</div></a><a href="#i337"><div class="op ok" id="i337" style="width:100;left:424;top:5376;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:43.445Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 337
+ :value 2}">3 write 2</div></a><a href="#i339"><div class="op ok" id="i339" style="width:100;left:424;top:5408;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:43.611Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 339
+ :value 4}">3 write 4</div></a><a href="#i341"><div class="op fail" id="i341" style="width:100;left:424;top:5440;height:16" title="Dur: 3 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:43.667Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 341
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [2 2]}">3 cas [2 2]</div></a><a href="#i343"><div class="op ok" id="i343" style="width:100;left:424;top:5472;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:43.693Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 343
+ :value 2}">3 write 2</div></a><a href="#i345"><div class="op fail" id="i345" style="width:100;left:530;top:5504;height:16" title="Dur: 6 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:43.780Z
+
+Op:
+{:process 4
+ :type :fail
+ :f :cas
+ :index 345
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [4 4]}">4 cas [4 4]</div></a><a href="#i347"><div class="op ok" id="i347" style="width:100;left:106;top:5536;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:43.965Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 347
+ :value 2}">0 read <br />2</div></a><a href="#i349"><div class="op ok" id="i349" style="width:100;left:424;top:5568;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:44.155Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 349
+ :value 1}">3 write 1</div></a><a href="#i351"><div class="op ok" id="i351" style="width:100;left:424;top:5600;height:16" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:44.223Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :cas
+ :index 351
+ :value [1 4]}">3 cas [1 4]</div></a><a href="#i353"><div class="op ok" id="i353" style="width:100;left:212;top:5632;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:44.320Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 353
+ :value 4}">1 read <br />4</div></a><a href="#i355"><div class="op ok" id="i355" style="width:100;left:424;top:5664;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:44.520Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 355
+ :value 3}">3 write 3</div></a><a href="#i357"><div class="op ok" id="i357" style="width:100;left:106;top:5696;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:44.628Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 357
+ :value 3}">0 read <br />3</div></a><a href="#i359"><div class="op fail" id="i359" style="width:100;left:530;top:5728;height:16" title="Dur: 6 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:44.746Z
+
+Op:
+{:process 4
+ :type :fail
+ :f :cas
+ :index 359
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [1 3]}">4 cas [1 3]</div></a><a href="#i361"><div class="op ok" id="i361" style="width:100;left:106;top:5760;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:44.847Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 361
+ :value 3}">0 read <br />3</div></a><a href="#i363"><div class="op ok" id="i363" style="width:100;left:106;top:5792;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:44.951Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 363
+ :value 3}">0 read <br />3</div></a><a href="#i365"><div class="op ok" id="i365" style="width:100;left:106;top:5824;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:45.022Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 365
+ :value 3}">0 read <br />3</div></a><a href="#i367"><div class="op ok" id="i367" style="width:100;left:424;top:5856;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:45.123Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 367
+ :value 1}">3 write 1</div></a><a href="#i369"><div class="op ok" id="i369" style="width:100;left:318;top:5888;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:45.284Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 369
+ :value 1}">2 read <br />1</div></a><a href="#i371"><div class="op ok" id="i371" style="width:100;left:424;top:5920;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:45.386Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 371
+ :value 2}">3 write 2</div></a><a href="#i373"><div class="op ok" id="i373" style="width:100;left:530;top:5952;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:45.472Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :write
+ :index 373
+ :value 4}">4 write 4</div></a><a href="#i375"><div class="op ok" id="i375" style="width:100;left:106;top:5984;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:45.652Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 375
+ :value 4}">0 read <br />4</div></a><a href="#i377"><div class="op ok" id="i377" style="width:100;left:424;top:6016;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:45.669Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 377
+ :value 1}">3 write 1</div></a><a href="#i379"><div class="op ok" id="i379" style="width:100;left:106;top:6048;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:45.700Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 379
+ :value 1}">0 read <br />1</div></a><a href="#i381"><div class="op fail" id="i381" style="width:100;left:424;top:6080;height:16" title="Dur: 6 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:45.753Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 381
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [2 0]}">3 cas [2 0]</div></a><a href="#i383"><div class="op ok" id="i383" style="width:100;left:318;top:6112;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:45.788Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 383
+ :value 1}">2 read <br />1</div></a><a href="#i385"><div class="op ok" id="i385" style="width:100;left:424;top:6144;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:45.969Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 385
+ :value 4}">3 write 4</div></a><a href="#i387"><div class="op ok" id="i387" style="width:100;left:530;top:6176;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:46.138Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :cas
+ :index 387
+ :value [4 4]}">4 cas [4 4]</div></a><a href="#i389"><div class="op ok" id="i389" style="width:100;left:1272;top:6208;height:16" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:46.199Z
+
+Op:
+{:process 41
+ :type :ok
+ :f :cas
+ :index 389
+ :value [4 2]}">41 cas [4 2]</div></a><a href="#i392"><div class="op ok" id="i392" style="width:100;left:106;top:6256;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:46.292Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 392
+ :value 2}">0 read <br />2</div></a><a href="#i393"><div class="op fail" id="i393" style="width:100;left:424;top:6240;height:48" title="Dur: 6 ms
+Err: [:precondition-failed &quot;precondition failed&quot;]
+Wall-clock Time: 2026-11-11T22:26:46.294Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :cas
+ :index 393
+ :error [:precondition-failed &quot;precondition failed&quot;]
+ :value [4 1]}">3 cas [4 1]</div></a><a href="#i395"><div class="op ok" id="i395" style="width:100;left:424;top:6304;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T22:26:46.346Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :write
+ :index 395
+ :value 0}">3 write 0</div></a></div></body></html>

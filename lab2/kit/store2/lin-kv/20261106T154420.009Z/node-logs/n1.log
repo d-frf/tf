@@ -1,0 +1,18 @@
+INFO:root:node n1 initialized, QR=2 QW=2
+TRACE {"t": 1793979861.282866, "node": "n1", "event": "write_start", "key": 0, "value": 0, "client": "c8"}
+TRACE {"t": 1793979861.286554, "node": "n1", "event": "write_done", "key": 0, "value": 0, "acks": 2}
+TRACE {"t": 1793979861.77309, "node": "n1", "event": "write_start", "key": 0, "value": 2, "client": "c8"}
+TRACE {"t": 1793979861.776097, "node": "n1", "event": "write_done", "key": 0, "value": 2, "acks": 2}
+TRACE {"t": 1793979863.710093, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 0], ["n0", 0]], "chosen": 0}
+TRACE {"t": 1793979865.090966, "node": "n1", "event": "write_start", "key": 0, "value": 1, "client": "c8"}
+TRACE {"t": 1793979865.092256, "node": "n1", "event": "write_done", "key": 0, "value": 1, "acks": 2}
+TRACE {"t": 1793979867.383733, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 0], ["n0", 0]], "chosen": 0}
+TRACE {"t": 1793979868.768026, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 3], ["n0", 3]], "chosen": 3}
+TRACE {"t": 1793979870.534081, "node": "n1", "event": "write_start", "key": 0, "value": 3, "client": "c8"}
+TRACE {"t": 1793979870.536621, "node": "n1", "event": "write_done", "key": 0, "value": 3, "acks": 2}
+TRACE {"t": 1793979870.840399, "node": "n1", "event": "write_start", "key": 0, "value": 3, "client": "c8"}
+TRACE {"t": 1793979870.843114, "node": "n1", "event": "write_done", "key": 0, "value": 3, "acks": 2}
+TRACE {"t": 1793979876.113522, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 0], ["n0", 0]], "chosen": 0}
+TRACE {"t": 1793979876.496542, "node": "n1", "event": "write_start", "key": 0, "value": 2, "client": "c8"}
+TRACE {"t": 1793979876.499276, "node": "n1", "event": "write_done", "key": 0, "value": 2, "acks": 2}
+TRACE {"t": 1793979877.864956, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 4], ["n0", 4]], "chosen": 4}

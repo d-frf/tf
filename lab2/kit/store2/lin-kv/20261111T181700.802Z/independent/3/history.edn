@@ -1,0 +1,4 @@
+{:index 349, :time 19903365237, :type :invoke, :process 0, :f :read, :value nil}
+{:index 350, :time 19905319581, :type :fail, :process 0, :f :read, :value nil, :error [:key-does-not-exist "key does not exist"]}
+{:index 351, :time 19992808465, :type :invoke, :process 0, :f :read, :value nil}
+{:index 352, :time 19996329678, :type :fail, :process 0, :f :read, :value nil, :error [:key-does-not-exist "key does not exist"]}

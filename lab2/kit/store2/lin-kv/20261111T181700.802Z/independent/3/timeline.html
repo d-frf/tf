@@ -1,0 +1,28 @@
+<html><head><style>.ops        { position: absolute; }
+.op         { position: absolute; padding: 2px; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); transition: all 0.3s cubic-bezier(.25,.8,.25,1); overflow: hidden; }
+.op.invoke  { background: #eeeeee; }
+.op.ok      { background: #6DB6FE; }
+.op.info    { background: #FFAA26; }
+.op.fail    { background: #FEB5DA; }
+.op:target  { box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22); }
+</style></head><body><div><a href="/">jepsen</a> / <a href="/files/lin-kv">lin-kv</a> / <a href="/files/lin-kv/20261111T181700.802Z">20261111T181700.802Z</a> / <a href="/files/lin-kv/20261111T181700.802Z/">independent</a> / <a href="/files/lin-kv/20261111T181700.802Z/independent/3">3</a></div><h1>lin-kv key 3</h1><div class="ops"><a href="#i350"><div class="op fail" id="i350" style="width:100;left:0;top:0;height:16" title="Dur: 1 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T18:17:20.707Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 350
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">0 read </div></a><a href="#i352"><div class="op fail" id="i352" style="width:100;left:0;top:32;height:16" title="Dur: 3 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T18:17:20.798Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 352
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">0 read </div></a></div></body></html>

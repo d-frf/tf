@@ -1,0 +1,8 @@
+A sua entrega foi successful!
+Curso: 2627.ME78ME7800006091_1, [26-27] Tolerância a Faltas [MEI]
+Avaliação: Entrega Lab 2
+
+Data de entrega: 04/12/26, 15:56 (WET)
+Tamanho da entrega: 8,8 MB
+Requerente: David Filipe Rocha Figueiredo .
+Número de confirmação: bb8c44f29a854c2e8df005928f74ed17

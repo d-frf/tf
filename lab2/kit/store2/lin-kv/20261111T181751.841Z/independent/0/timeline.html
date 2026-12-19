@@ -1,0 +1,1976 @@
+<html><head><style>.ops        { position: absolute; }
+.op         { position: absolute; padding: 2px; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); transition: all 0.3s cubic-bezier(.25,.8,.25,1); overflow: hidden; }
+.op.invoke  { background: #eeeeee; }
+.op.ok      { background: #6DB6FE; }
+.op.info    { background: #FFAA26; }
+.op.fail    { background: #FEB5DA; }
+.op:target  { box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22); }
+</style></head><body><div><a href="/">jepsen</a> / <a href="/files/lin-kv">lin-kv</a> / <a href="/files/lin-kv/20261111T181751.841Z">20261111T181751.841Z</a> / <a href="/files/lin-kv/20261111T181751.841Z/">independent</a> / <a href="/files/lin-kv/20261111T181751.841Z/independent/0">0</a></div><h1>lin-kv key 0</h1><div class="ops"><a href="#i1"><div class="op info" id="i1" style="width:100;left:0;top:16;height:16" title="Msg: :majority
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:51.852Z
+
+Op:
+{:process :nemesis
+ :type :info
+ :f :start-partition
+ :index 1
+ :value :majority}">:nemesis start-partition <br /></div></a><a href="#i2"><div class="op info" id="i2" style="width:100;left:0;top:32;height:16" title="Msg: [:isolated {&quot;n4&quot; #{&quot;n2&quot; &quot;n1&quot; &quot;n3&quot;}, &quot;n0&quot; #{&quot;n2&quot; &quot;n1&quot; &quot;n3&quot;}, &quot;n2&quot; #{&quot;n4&quot; &quot;n0&quot;}, &quot;n1&quot; #{&quot;n4&quot; &quot;n0&quot;}, &quot;n3&quot; #{&quot;n4&quot; &quot;n0&quot;}}]
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:51.856Z
+
+Op:
+{:process :nemesis
+ :type :info
+ :f :start-partition
+ :index 2
+ :value [:isolated {&quot;n4&quot; #{&quot;n2&quot; &quot;n1&quot; &quot;n3&quot;}, &quot;n0&quot; #{&quot;n2&quot; &quot;n1&quot; &quot;n3&quot;}, &quot;n2&quot; #{&quot;n4&quot; &quot;n0&quot;}, &quot;n1&quot; #{&quot;n4&quot; &quot;n0&quot;}, &quot;n3&quot; #{&quot;n4&quot; &quot;n0&quot;}}]}">:nemesis start-partition <br /></div></a><a href="#i4"><div class="op fail" id="i4" style="width:100;left:636;top:48;height:16" title="Dur: 8 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:51.892Z
+
+Op:
+{:process 5
+ :type :fail
+ :f :cas
+ :index 4
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 0]}">5 cas [3 0]</div></a><a href="#i6"><div class="op fail" id="i6" style="width:100;left:424;top:80;height:16" title="Dur: 6 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T18:17:51.969Z
+
+Op:
+{:process 3
+ :type :fail
+ :f :read
+ :index 6
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">3 read </div></a><a href="#i9"><div class="op fail" id="i9" style="width:100;left:212;top:128;height:16" title="Dur: 6 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T18:17:52.105Z
+
+Op:
+{:process 1
+ :type :fail
+ :f :read
+ :index 9
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">1 read </div></a><a href="#i11"><div class="op fail" id="i11" style="width:100;left:742;top:160;height:16" title="Dur: 6 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:52.234Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 11
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 2]}">6 cas [1 2]</div></a><a href="#i13"><div class="op fail" id="i13" style="width:100;left:212;top:192;height:16" title="Dur: 7 ms
+Err: [:key-does-not-exist &quot;key does not exist&quot;]
+Wall-clock Time: 2026-11-11T18:17:52.260Z
+
+Op:
+{:process 1
+ :type :fail
+ :f :read
+ :index 13
+ :error [:key-does-not-exist &quot;key does not exist&quot;]
+ :value }">1 read </div></a><a href="#i15"><div class="op ok" id="i15" style="width:100;left:954;top:224;height:16" title="Dur: 10 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:52.425Z
+
+Op:
+{:process 8
+ :type :ok
+ :f :write
+ :index 15
+ :value 3}">8 write 3</div></a><a href="#i17"><div class="op fail" id="i17" style="width:100;left:1060;top:256;height:16" title="Dur: 7 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:52.622Z
+
+Op:
+{:process 9
+ :type :fail
+ :f :cas
+ :index 17
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [0 0]}">9 cas [0 0]</div></a><a href="#i19"><div class="op ok" id="i19" style="width:100;left:212;top:288;height:16" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:52.710Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 19
+ :value 3}">1 read <br />3</div></a><a href="#i21"><div class="op fail" id="i21" style="width:100;left:636;top:320;height:16" title="Dur: 5 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:52.806Z
+
+Op:
+{:process 5
+ :type :fail
+ :f :cas
+ :index 21
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [2 4]}">5 cas [2 4]</div></a><a href="#i22"><div class="op fail" id="i22" style="width:100;left:106;top:0;height:352" title="Dur: 1010 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:17:52.858Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 22
+ :error :net-timeout
+ :value }">0 read </div></a><a href="#i24"><div class="op ok" id="i24" style="width:100;left:212;top:368;height:16" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:52.910Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 24
+ :value 3}">1 read <br />3</div></a><a href="#i25"><div class="op fail" id="i25" style="width:100;left:530;top:112;height:288" title="Dur: 1002 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:17:53.021Z
+
+Op:
+{:process 4
+ :type :fail
+ :f :read
+ :index 25
+ :error :net-timeout
+ :value }">4 read </div></a><a href="#i27"><div class="op ok" id="i27" style="width:100;left:318;top:416;height:16" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:53.034Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 27
+ :value 3}">2 read <br />3</div></a><a href="#i32"><div class="op ok" id="i32" style="width:100;left:212;top:496;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:53.558Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 32
+ :value 3}">1 read <br />3</div></a><a href="#i34"><div class="op fail" id="i34" style="width:100;left:848;top:528;height:16" title="Dur: 6 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:53.707Z
+
+Op:
+{:process 7
+ :type :fail
+ :f :cas
+ :index 34
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 0]}">7 cas [1 0]</div></a><a href="#i36"><div class="op fail" id="i36" style="width:100;left:954;top:560;height:16" title="Dur: 5 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:53.811Z
+
+Op:
+{:process 8
+ :type :fail
+ :f :cas
+ :index 36
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [2 4]}">8 cas [2 4]</div></a><a href="#i38"><div class="op ok" id="i38" style="width:100;left:212;top:592;height:16" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:53.849Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 38
+ :value 3}">1 read <br />3</div></a><a href="#i40"><div class="op fail" id="i40" style="width:100;left:742;top:624;height:16" title="Dur: 5 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:53.948Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 40
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 1]}">6 cas [1 1]</div></a><a href="#i42"><div class="op ok" id="i42" style="width:100;left:742;top:656;height:16" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:54.113Z
+
+Op:
+{:process 6
+ :type :ok
+ :f :write
+ :index 42
+ :value 3}">6 write 3</div></a><a href="#i45"><div class="op ok" id="i45" style="width:100;left:212;top:688;height:32" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:54.149Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 45
+ :value 3}">1 read <br />3</div></a><a href="#i46"><div class="op info" id="i46" style="width:100;left:636;top:448;height:6064" title="Dur: 1002 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:17:54.151Z
+
+Op:
+{:process 5
+ :type :info
+ :f :write
+ :index 46
+ :error :net-timeout
+ :value 2}">5 write 2</div></a><a href="#i47"><div class="op ok" id="i47" style="width:100;left:318;top:704;height:48" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:54.151Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 47
+ :value 3}">2 read <br />3</div></a><a href="#i49"><div class="op ok" id="i49" style="width:100;left:424;top:768;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:54.245Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 49
+ :value 3}">3 read <br />3</div></a><a href="#i51"><div class="op ok" id="i51" style="width:100;left:212;top:800;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:54.261Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 51
+ :value 3}">1 read <br />3</div></a><a href="#i52"><div class="op fail" id="i52" style="width:100;left:530;top:464;height:368" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:17:54.281Z
+
+Op:
+{:process 4
+ :type :fail
+ :f :read
+ :index 52
+ :error :net-timeout
+ :value }">4 read </div></a><a href="#i53"><div class="op fail" id="i53" style="width:100;left:106;top:480;height:368" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:17:54.368Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 53
+ :error :net-timeout
+ :value }">0 read </div></a><a href="#i56"><div class="op fail" id="i56" style="width:100;left:742;top:880;height:16" title="Dur: 1 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:54.548Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 56
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 1]}">6 cas [1 1]</div></a><a href="#i58"><div class="op ok" id="i58" style="width:100;left:212;top:912;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:54.625Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 58
+ :value 3}">1 read <br />3</div></a><a href="#i60"><div class="op ok" id="i60" style="width:100;left:212;top:944;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:54.800Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 60
+ :value 3}">1 read <br />3</div></a><a href="#i64"><div class="op ok" id="i64" style="width:100;left:212;top:1008;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:55.295Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 64
+ :value 3}">1 read <br />3</div></a><a href="#i66"><div class="op ok" id="i66" style="width:100;left:212;top:1040;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:55.324Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 66
+ :value 3}">1 read <br />3</div></a><a href="#i68"><div class="op ok" id="i68" style="width:100;left:742;top:1072;height:16" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:55.365Z
+
+Op:
+{:process 6
+ :type :ok
+ :f :write
+ :index 68
+ :value 0}">6 write 0</div></a><a href="#i70"><div class="op fail" id="i70" style="width:100;left:106;top:864;height:256" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:17:55.434Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 70
+ :error :net-timeout
+ :value }">0 read </div></a><a href="#i71"><div class="op ok" id="i71" style="width:100;left:742;top:1104;height:32" title="Dur: 8 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:55.440Z
+
+Op:
+{:process 6
+ :type :ok
+ :f :write
+ :index 71
+ :value 2}">6 write 2</div></a><a href="#i73"><div class="op fail" id="i73" style="width:100;left:742;top:1152;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:55.502Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 73
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 0]}">6 cas [4 0]</div></a><a href="#i76"><div class="op ok" id="i76" style="width:100;left:212;top:1200;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:55.787Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 76
+ :value 2}">1 read <br />2</div></a><a href="#i78"><div class="op fail" id="i78" style="width:100;left:848;top:1232;height:16" title="Dur: 5 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:55.861Z
+
+Op:
+{:process 7
+ :type :fail
+ :f :cas
+ :index 78
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [2 4]}">7 cas [2 4]</div></a><a href="#i80"><div class="op ok" id="i80" style="width:100;left:212;top:1264;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:55.942Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 80
+ :value 2}">1 read <br />2</div></a><a href="#i81"><div class="op info" id="i81" style="width:100;left:1060;top:976;height:5536" title="Dur: 1002 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:17:55.942Z
+
+Op:
+{:process 9
+ :type :info
+ :f :write
+ :index 81
+ :error :net-timeout
+ :value 1}">9 write 1</div></a><a href="#i83"><div class="op ok" id="i83" style="width:100;left:212;top:1312;height:16" title="Dur: 7 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:56.121Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 83
+ :value 2}">1 read <br />2</div></a><a href="#i84"><div class="op info" id="i84" style="width:100;left:1166;top:992;height:5520" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:17:56.137Z
+
+Op:
+{:process 15
+ :type :info
+ :f :write
+ :index 84
+ :error :net-timeout
+ :value 3}">15 write 3</div></a><a href="#i86"><div class="op ok" id="i86" style="width:100;left:212;top:1360;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:56.244Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 86
+ :value 2}">1 read <br />2</div></a><a href="#i88"><div class="op fail" id="i88" style="width:100;left:1378;top:1392;height:16" title="Dur: 4 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:56.322Z
+
+Op:
+{:process 25
+ :type :fail
+ :f :cas
+ :index 88
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 3]}">25 cas [4 3]</div></a><a href="#i90"><div class="op ok" id="i90" style="width:100;left:212;top:1424;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:56.365Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 90
+ :value 2}">1 read <br />2</div></a><a href="#i93"><div class="op ok" id="i93" style="width:100;left:424;top:1472;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:56.664Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 93
+ :value 2}">3 read <br />2</div></a><a href="#i94"><div class="op fail" id="i94" style="width:100;left:106;top:1184;height:320" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:17:56.681Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 94
+ :error :net-timeout
+ :value }">0 read </div></a><a href="#i96"><div class="op fail" id="i96" style="width:100;left:742;top:1520;height:16" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:56.692Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 96
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 0]}">6 cas [3 0]</div></a><a href="#i99"><div class="op fail" id="i99" style="width:100;left:742;top:1568;height:16" title="Dur: 4 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:57.047Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 99
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 0]}">6 cas [4 0]</div></a><a href="#i101"><div class="op fail" id="i101" style="width:100;left:848;top:1600;height:16" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:57.072Z
+
+Op:
+{:process 7
+ :type :fail
+ :f :cas
+ :index 101
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [2 2]}">7 cas [2 2]</div></a><a href="#i103"><div class="op ok" id="i103" style="width:100;left:212;top:1632;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:57.126Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 103
+ :value 2}">1 read <br />2</div></a><a href="#i105"><div class="op ok" id="i105" style="width:100;left:212;top:1664;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:57.220Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 105
+ :value 2}">1 read <br />2</div></a><a href="#i107"><div class="op ok" id="i107" style="width:100;left:212;top:1696;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:57.346Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 107
+ :value 2}">1 read <br />2</div></a><a href="#i109"><div class="op fail" id="i109" style="width:100;left:742;top:1728;height:16" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:57.460Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 109
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 4]}">6 cas [4 4]</div></a><a href="#i110"><div class="op info" id="i110" style="width:100;left:1378;top:1456;height:5056" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:17:57.542Z
+
+Op:
+{:process 25
+ :type :info
+ :f :write
+ :index 110
+ :error :net-timeout
+ :value 0}">25 write 0</div></a><a href="#i113"><div class="op fail" id="i113" style="width:100;left:742;top:1792;height:16" title="Dur: 4 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:57.750Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 113
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 2]}">6 cas [3 2]</div></a><a href="#i114"><div class="op fail" id="i114" style="width:100;left:106;top:1552;height:272" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:17:57.867Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 114
+ :error :net-timeout
+ :value }">0 read </div></a><a href="#i116"><div class="op ok" id="i116" style="width:100;left:424;top:1840;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:57.869Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 116
+ :value 2}">3 read <br />2</div></a><a href="#i120"><div class="op ok" id="i120" style="width:100;left:212;top:1904;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:58.163Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 120
+ :value 2}">1 read <br />2</div></a><a href="#i122"><div class="op fail" id="i122" style="width:100;left:848;top:1936;height:16" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:58.359Z
+
+Op:
+{:process 7
+ :type :fail
+ :f :cas
+ :index 122
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 0]}">7 cas [4 0]</div></a><a href="#i124"><div class="op fail" id="i124" style="width:100;left:954;top:1968;height:16" title="Dur: 1 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:58.438Z
+
+Op:
+{:process 8
+ :type :fail
+ :f :cas
+ :index 124
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 3]}">8 cas [4 3]</div></a><a href="#i126"><div class="op ok" id="i126" style="width:100;left:212;top:2000;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:58.465Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 126
+ :value 2}">1 read <br />2</div></a><a href="#i127"><div class="op info" id="i127" style="width:100;left:1484;top:1776;height:4736" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:17:58.576Z
+
+Op:
+{:process 35
+ :type :info
+ :f :write
+ :index 127
+ :error :net-timeout
+ :value 3}">35 write 3</div></a><a href="#i129"><div class="op fail" id="i129" style="width:100;left:1590;top:2048;height:16" title="Dur: 1 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:58.605Z
+
+Op:
+{:process 45
+ :type :fail
+ :f :cas
+ :index 129
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 1]}">45 cas [1 1]</div></a><a href="#i132"><div class="op ok" id="i132" style="width:100;left:742;top:2096;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:58.637Z
+
+Op:
+{:process 6
+ :type :ok
+ :f :write
+ :index 132
+ :value 4}">6 write 4</div></a><a href="#i134"><div class="op ok" id="i134" style="width:100;left:318;top:2128;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:58.697Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 134
+ :value 4}">2 read <br />4</div></a><a href="#i136"><div class="op fail" id="i136" style="width:100;left:742;top:2160;height:16" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:58.885Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 136
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [0 0]}">6 cas [0 0]</div></a><a href="#i138"><div class="op fail" id="i138" style="width:100;left:742;top:2192;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:58.889Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 138
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 1]}">6 cas [4 1]</div></a><a href="#i139"><div class="op fail" id="i139" style="width:100;left:530;top:1872;height:352" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:17:58.890Z
+
+Op:
+{:process 4
+ :type :fail
+ :f :read
+ :index 139
+ :error :net-timeout
+ :value }">4 read </div></a><a href="#i140"><div class="op fail" id="i140" style="width:100;left:106;top:1888;height:352" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:17:58.966Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 140
+ :error :net-timeout
+ :value }">0 read </div></a><a href="#i142"><div class="op ok" id="i142" style="width:100;left:742;top:2256;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:59.074Z
+
+Op:
+{:process 6
+ :type :ok
+ :f :write
+ :index 142
+ :value 1}">6 write 1</div></a><a href="#i144"><div class="op ok" id="i144" style="width:100;left:742;top:2288;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:59.177Z
+
+Op:
+{:process 6
+ :type :ok
+ :f :write
+ :index 144
+ :value 3}">6 write 3</div></a><a href="#i147"><div class="op ok" id="i147" style="width:100;left:212;top:2336;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:59.392Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 147
+ :value 3}">1 read <br />3</div></a><a href="#i149"><div class="op fail" id="i149" style="width:100;left:1272;top:2368;height:16" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:59.442Z
+
+Op:
+{:process 19
+ :type :fail
+ :f :cas
+ :index 149
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 2]}">19 cas [1 2]</div></a><a href="#i151"><div class="op ok" id="i151" style="width:100;left:212;top:2400;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:59.574Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 151
+ :value 3}">1 read <br />3</div></a><a href="#i152"><div class="op info" id="i152" style="width:100;left:1590;top:2080;height:4432" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:17:59.608Z
+
+Op:
+{:process 45
+ :type :info
+ :f :write
+ :index 152
+ :error :net-timeout
+ :value 4}">45 write 4</div></a><a href="#i154"><div class="op ok" id="i154" style="width:100;left:212;top:2448;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:59.739Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 154
+ :value 3}">1 read <br />3</div></a><a href="#i156"><div class="op ok" id="i156" style="width:100;left:212;top:2480;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:17:59.790Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 156
+ :value 3}">1 read <br />3</div></a><a href="#i158"><div class="op fail" id="i158" style="width:100;left:1696;top:2512;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:17:59.952Z
+
+Op:
+{:process 55
+ :type :fail
+ :f :cas
+ :index 158
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [0 2]}">55 cas [0 2]</div></a><a href="#i162"><div class="op fail" id="i162" style="width:100;left:742;top:2576;height:16" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:00.232Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 162
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 3]}">6 cas [4 3]</div></a><a href="#i164"><div class="op fail" id="i164" style="width:100;left:742;top:2608;height:16" title="Dur: 1 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:00.246Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 164
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 3]}">6 cas [4 3]</div></a><a href="#i165"><div class="op fail" id="i165" style="width:100;left:106;top:2320;height:320" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:18:00.267Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 165
+ :error :net-timeout
+ :value }">0 read </div></a><a href="#i167"><div class="op fail" id="i167" style="width:100;left:848;top:2656;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:00.389Z
+
+Op:
+{:process 7
+ :type :fail
+ :f :cas
+ :index 167
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 3]}">7 cas [4 3]</div></a><a href="#i170"><div class="op fail" id="i170" style="width:100;left:1272;top:2704;height:16" title="Dur: 1 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:00.548Z
+
+Op:
+{:process 19
+ :type :fail
+ :f :cas
+ :index 170
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [2 1]}">19 cas [2 1]</div></a><a href="#i172"><div class="op ok" id="i172" style="width:100;left:212;top:2736;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:00.582Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 172
+ :value 3}">1 read <br />3</div></a><a href="#i174"><div class="op fail" id="i174" style="width:100;left:742;top:2768;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:00.738Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 174
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [0 4]}">6 cas [0 4]</div></a><a href="#i176"><div class="op fail" id="i176" style="width:100;left:742;top:2800;height:16" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:00.869Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 176
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [0 1]}">6 cas [0 1]</div></a><a href="#i177"><div class="op info" id="i177" style="width:100;left:1696;top:2544;height:3968" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:18:01.046Z
+
+Op:
+{:process 55
+ :type :info
+ :f :write
+ :index 177
+ :error :net-timeout
+ :value 0}">55 write 0</div></a><a href="#i179"><div class="op fail" id="i179" style="width:100;left:1802;top:2848;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:01.048Z
+
+Op:
+{:process 65
+ :type :fail
+ :f :cas
+ :index 179
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 0]}">65 cas [1 0]</div></a><a href="#i180"><div class="op fail" id="i180" style="width:100;left:530;top:2560;height:320" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:18:01.181Z
+
+Op:
+{:process 4
+ :type :fail
+ :f :read
+ :index 180
+ :error :net-timeout
+ :value }">4 read </div></a><a href="#i182"><div class="op ok" id="i182" style="width:100;left:424;top:2896;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:01.241Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 182
+ :value 3}">3 read <br />3</div></a><a href="#i185"><div class="op ok" id="i185" style="width:100;left:212;top:2944;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:01.400Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 185
+ :value 3}">1 read <br />3</div></a><a href="#i186"><div class="op fail" id="i186" style="width:100;left:106;top:2688;height:288" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:18:01.463Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 186
+ :error :net-timeout
+ :value }">0 read </div></a><a href="#i188"><div class="op fail" id="i188" style="width:100;left:742;top:2992;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:01.506Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 188
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 1]}">6 cas [3 1]</div></a><a href="#i190"><div class="op fail" id="i190" style="width:100;left:848;top:3024;height:16" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:01.565Z
+
+Op:
+{:process 7
+ :type :fail
+ :f :cas
+ :index 190
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 4]}">7 cas [1 4]</div></a><a href="#i193"><div class="op fail" id="i193" style="width:100;left:1272;top:3072;height:16" title="Dur: 1 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:01.793Z
+
+Op:
+{:process 19
+ :type :fail
+ :f :cas
+ :index 193
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 4]}">19 cas [1 4]</div></a><a href="#i196"><div class="op ok" id="i196" style="width:100;left:212;top:3120;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:02.070Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 196
+ :value 3}">1 read <br />3</div></a><a href="#i198"><div class="op ok" id="i198" style="width:100;left:742;top:3152;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:02.202Z
+
+Op:
+{:process 6
+ :type :ok
+ :f :write
+ :index 198
+ :value 4}">6 write 4</div></a><a href="#i200"><div class="op ok" id="i200" style="width:100;left:318;top:3184;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:02.287Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 200
+ :value 4}">2 read <br />4</div></a><a href="#i202"><div class="op ok" id="i202" style="width:100;left:424;top:3216;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:02.343Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 202
+ :value 4}">3 read <br />4</div></a><a href="#i203"><div class="op fail" id="i203" style="width:100;left:530;top:2928;height:320" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:18:02.354Z
+
+Op:
+{:process 4
+ :type :fail
+ :f :read
+ :index 203
+ :error :net-timeout
+ :value }">4 read </div></a><a href="#i205"><div class="op fail" id="i205" style="width:100;left:742;top:3264;height:16" title="Dur: 4 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:02.400Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 205
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [2 2]}">6 cas [2 2]</div></a><a href="#i207"><div class="op ok" id="i207" style="width:100;left:212;top:3296;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:02.570Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 207
+ :value 4}">1 read <br />4</div></a><a href="#i209"><div class="op ok" id="i209" style="width:100;left:212;top:3328;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:02.579Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 209
+ :value 4}">1 read <br />4</div></a><a href="#i211"><div class="op ok" id="i211" style="width:100;left:212;top:3360;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:02.668Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 211
+ :value 4}">1 read <br />4</div></a><a href="#i213"><div class="op fail" id="i213" style="width:100;left:106;top:3056;height:352" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:18:02.756Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 213
+ :error :net-timeout
+ :value }">0 read </div></a><a href="#i214"><div class="op fail" id="i214" style="width:100;left:954;top:3392;height:32" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:02.759Z
+
+Op:
+{:process 8
+ :type :fail
+ :f :cas
+ :index 214
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [2 2]}">8 cas [2 2]</div></a><a href="#i217"><div class="op fail" id="i217" style="width:100;left:742;top:3456;height:16" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:02.951Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 217
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 2]}">6 cas [3 2]</div></a><a href="#i218"><div class="op info" id="i218" style="width:100;left:1802;top:3104;height:3408" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:18:02.958Z
+
+Op:
+{:process 65
+ :type :info
+ :f :write
+ :index 218
+ :error :net-timeout
+ :value 2}">65 write 2</div></a><a href="#i220"><div class="op ok" id="i220" style="width:100;left:212;top:3504;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:03.088Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 220
+ :value 4}">1 read <br />4</div></a><a href="#i222"><div class="op fail" id="i222" style="width:100;left:1908;top:3536;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:03.268Z
+
+Op:
+{:process 75
+ :type :fail
+ :f :cas
+ :index 222
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [2 0]}">75 cas [2 0]</div></a><a href="#i224"><div class="op ok" id="i224" style="width:100;left:318;top:3568;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:03.447Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 224
+ :value 4}">2 read <br />4</div></a><a href="#i226"><div class="op ok" id="i226" style="width:100;left:424;top:3600;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:03.582Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 226
+ :value 4}">3 read <br />4</div></a><a href="#i229"><div class="op fail" id="i229" style="width:100;left:1908;top:3648;height:16" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:03.841Z
+
+Op:
+{:process 75
+ :type :fail
+ :f :cas
+ :index 229
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [0 4]}">75 cas [0 4]</div></a><a href="#i231"><div class="op fail" id="i231" style="width:100;left:106;top:3440;height:256" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:18:03.858Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 231
+ :error :net-timeout
+ :value }">0 read </div></a><a href="#i232"><div class="op fail" id="i232" style="width:100;left:742;top:3680;height:32" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:03.859Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 232
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 0]}">6 cas [4 0]</div></a><a href="#i235"><div class="op ok" id="i235" style="width:100;left:212;top:3744;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:04.012Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 235
+ :value 4}">1 read <br />4</div></a><a href="#i237"><div class="op fail" id="i237" style="width:100;left:1272;top:3776;height:16" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:04.053Z
+
+Op:
+{:process 19
+ :type :fail
+ :f :cas
+ :index 237
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 0]}">19 cas [4 0]</div></a><a href="#i239"><div class="op ok" id="i239" style="width:100;left:212;top:3808;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:04.222Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 239
+ :value 4}">1 read <br />4</div></a><a href="#i241"><div class="op ok" id="i241" style="width:100;left:212;top:3840;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:04.261Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 241
+ :value 4}">1 read <br />4</div></a><a href="#i243"><div class="op fail" id="i243" style="width:100;left:1908;top:3872;height:16" title="Dur: 1 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:04.369Z
+
+Op:
+{:process 75
+ :type :fail
+ :f :cas
+ :index 243
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [0 3]}">75 cas [0 3]</div></a><a href="#i245"><div class="op fail" id="i245" style="width:100;left:1908;top:3904;height:16" title="Dur: 1 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:04.394Z
+
+Op:
+{:process 75
+ :type :fail
+ :f :cas
+ :index 245
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [2 2]}">75 cas [2 2]</div></a><a href="#i247"><div class="op fail" id="i247" style="width:100;left:1908;top:3936;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:04.423Z
+
+Op:
+{:process 75
+ :type :fail
+ :f :cas
+ :index 247
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [2 0]}">75 cas [2 0]</div></a><a href="#i249"><div class="op ok" id="i249" style="width:100;left:212;top:3968;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:04.525Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 249
+ :value 4}">1 read <br />4</div></a><a href="#i251"><div class="op ok" id="i251" style="width:100;left:212;top:4000;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:04.559Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 251
+ :value 4}">1 read <br />4</div></a><a href="#i252"><div class="op fail" id="i252" style="width:100;left:530;top:3632;height:400" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:18:04.693Z
+
+Op:
+{:process 4
+ :type :fail
+ :f :read
+ :index 252
+ :error :net-timeout
+ :value }">4 read </div></a><a href="#i254"><div class="op fail" id="i254" style="width:100;left:742;top:4048;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:04.719Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 254
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [2 3]}">6 cas [2 3]</div></a><a href="#i256"><div class="op fail" id="i256" style="width:100;left:848;top:4080;height:16" title="Dur: 1 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:04.734Z
+
+Op:
+{:process 7
+ :type :fail
+ :f :cas
+ :index 256
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 3]}">7 cas [3 3]</div></a><a href="#i258"><div class="op fail" id="i258" style="width:100;left:954;top:4112;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:04.843Z
+
+Op:
+{:process 8
+ :type :fail
+ :f :cas
+ :index 258
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 0]}">8 cas [3 0]</div></a><a href="#i259"><div class="op fail" id="i259" style="width:100;left:106;top:3728;height:416" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:18:04.979Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 259
+ :error :net-timeout
+ :value }">0 read </div></a><a href="#i261"><div class="op fail" id="i261" style="width:100;left:1272;top:4160;height:16" title="Dur: 1 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:05.005Z
+
+Op:
+{:process 19
+ :type :fail
+ :f :cas
+ :index 261
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 2]}">19 cas [3 2]</div></a><a href="#i263"><div class="op info" id="i263" style="width:100;left:0;top:4208;height:16" title="Msg: nil
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:05.189Z
+
+Op:
+{:process :nemesis
+ :type :info
+ :f :stop-partition
+ :index 263
+ :value }">:nemesis stop-partition </div></a><a href="#i264"><div class="op info" id="i264" style="width:100;left:0;top:4224;height:16" title="Msg: :network-healed
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:05.189Z
+
+Op:
+{:process :nemesis
+ :type :info
+ :f :stop-partition
+ :index 264
+ :value :network-healed}">:nemesis stop-partition <br /></div></a><a href="#i266"><div class="op fail" id="i266" style="width:100;left:1908;top:4240;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:05.195Z
+
+Op:
+{:process 75
+ :type :fail
+ :f :cas
+ :index 266
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 2]}">75 cas [1 2]</div></a><a href="#i268"><div class="op ok" id="i268" style="width:100;left:318;top:4272;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:05.226Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 268
+ :value 4}">2 read <br />4</div></a><a href="#i270"><div class="op ok" id="i270" style="width:100;left:424;top:4304;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:05.313Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 270
+ :value 4}">3 read <br />4</div></a><a href="#i272"><div class="op fail" id="i272" style="width:100;left:1908;top:4336;height:16" title="Dur: 1 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:05.403Z
+
+Op:
+{:process 75
+ :type :fail
+ :f :cas
+ :index 272
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 3]}">75 cas [1 3]</div></a><a href="#i274"><div class="op fail" id="i274" style="width:100;left:1908;top:4368;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:05.584Z
+
+Op:
+{:process 75
+ :type :fail
+ :f :cas
+ :index 274
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 4]}">75 cas [3 4]</div></a><a href="#i276"><div class="op fail" id="i276" style="width:100;left:742;top:4400;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:05.611Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 276
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 3]}">6 cas [1 3]</div></a><a href="#i278"><div class="op ok" id="i278" style="width:100;left:212;top:4432;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:05.705Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 278
+ :value 4}">1 read <br />4</div></a><a href="#i280"><div class="op fail" id="i280" style="width:100;left:954;top:4464;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:05.884Z
+
+Op:
+{:process 8
+ :type :fail
+ :f :cas
+ :index 280
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [0 1]}">8 cas [0 1]</div></a><a href="#i282"><div class="op ok" id="i282" style="width:100;left:212;top:4496;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:06.070Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 282
+ :value 4}">1 read <br />4</div></a><a href="#i284"><div class="op ok" id="i284" style="width:100;left:212;top:4528;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:06.078Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 284
+ :value 4}">1 read <br />4</div></a><a href="#i286"><div class="op ok" id="i286" style="width:100;left:212;top:4560;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:06.097Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 286
+ :value 4}">1 read <br />4</div></a><a href="#i287"><div class="op fail" id="i287" style="width:100;left:106;top:4192;height:400" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:18:06.160Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 287
+ :error :net-timeout
+ :value }">0 read </div></a><a href="#i289"><div class="op fail" id="i289" style="width:100;left:1908;top:4608;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:06.290Z
+
+Op:
+{:process 75
+ :type :fail
+ :f :cas
+ :index 289
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 0]}">75 cas [1 0]</div></a><a href="#i291"><div class="op fail" id="i291" style="width:100;left:1908;top:4640;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:06.490Z
+
+Op:
+{:process 75
+ :type :fail
+ :f :cas
+ :index 291
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 2]}">75 cas [1 2]</div></a><a href="#i293"><div class="op ok" id="i293" style="width:100;left:424;top:4672;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:06.582Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 293
+ :value 4}">3 read <br />4</div></a><a href="#i295"><div class="op fail" id="i295" style="width:100;left:1908;top:4704;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:06.648Z
+
+Op:
+{:process 75
+ :type :fail
+ :f :cas
+ :index 295
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 4]}">75 cas [4 4]</div></a><a href="#i297"><div class="op ok" id="i297" style="width:100;left:1908;top:4736;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:06.694Z
+
+Op:
+{:process 75
+ :type :ok
+ :f :write
+ :index 297
+ :value 1}">75 write 1</div></a><a href="#i299"><div class="op ok" id="i299" style="width:100;left:106;top:4768;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:06.866Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 299
+ :value 1}">0 read <br />1</div></a><a href="#i301"><div class="op ok" id="i301" style="width:100;left:106;top:4800;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:07.008Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 301
+ :value 1}">0 read <br />1</div></a><a href="#i303"><div class="op ok" id="i303" style="width:100;left:106;top:4832;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:07.072Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 303
+ :value 1}">0 read <br />1</div></a><a href="#i305"><div class="op ok" id="i305" style="width:100;left:106;top:4864;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:07.102Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 305
+ :value 1}">0 read <br />1</div></a><a href="#i306"><div class="op info" id="i306" style="width:100;left:0;top:4896;height:16" title="Msg: :one
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:07.109Z
+
+Op:
+{:process :nemesis
+ :type :info
+ :f :start-partition
+ :index 306
+ :value :one}">:nemesis start-partition <br /></div></a><a href="#i307"><div class="op info" id="i307" style="width:100;left:0;top:4912;height:16" title="Msg: [:isolated {&quot;n0&quot; #{&quot;n2&quot; &quot;n1&quot; &quot;n4&quot; &quot;n3&quot;}, &quot;n2&quot; #{&quot;n0&quot;}, &quot;n1&quot; #{&quot;n0&quot;}, &quot;n4&quot; #{&quot;n0&quot;}, &quot;n3&quot; #{&quot;n0&quot;}}]
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:07.113Z
+
+Op:
+{:process :nemesis
+ :type :info
+ :f :start-partition
+ :index 307
+ :value [:isolated {&quot;n0&quot; #{&quot;n2&quot; &quot;n1&quot; &quot;n4&quot; &quot;n3&quot;}, &quot;n2&quot; #{&quot;n0&quot;}, &quot;n1&quot; #{&quot;n0&quot;}, &quot;n4&quot; #{&quot;n0&quot;}, &quot;n3&quot; #{&quot;n0&quot;}}]}">:nemesis start-partition <br /></div></a><a href="#i309"><div class="op fail" id="i309" style="width:100;left:1908;top:4928;height:16" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:07.196Z
+
+Op:
+{:process 75
+ :type :fail
+ :f :cas
+ :index 309
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [2 3]}">75 cas [2 3]</div></a><a href="#i311"><div class="op ok" id="i311" style="width:100;left:212;top:4960;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:07.346Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 311
+ :value 1}">1 read <br />1</div></a><a href="#i313"><div class="op ok" id="i313" style="width:100;left:318;top:4992;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:07.435Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 313
+ :value 1}">2 read <br />1</div></a><a href="#i315"><div class="op ok" id="i315" style="width:100;left:424;top:5024;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:07.486Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 315
+ :value 1}">3 read <br />1</div></a><a href="#i317"><div class="op ok" id="i317" style="width:100;left:530;top:5056;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:07.514Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :read
+ :index 317
+ :value 1}">4 read <br />1</div></a><a href="#i319"><div class="op fail" id="i319" style="width:100;left:1908;top:5088;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:07.643Z
+
+Op:
+{:process 75
+ :type :fail
+ :f :cas
+ :index 319
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [0 0]}">75 cas [0 0]</div></a><a href="#i321"><div class="op fail" id="i321" style="width:100;left:742;top:5120;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:07.653Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 321
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [0 2]}">6 cas [0 2]</div></a><a href="#i324"><div class="op ok" id="i324" style="width:100;left:954;top:5168;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:07.919Z
+
+Op:
+{:process 8
+ :type :ok
+ :f :write
+ :index 324
+ :value 1}">8 write 1</div></a><a href="#i326"><div class="op ok" id="i326" style="width:100;left:212;top:5200;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:07.975Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 326
+ :value 1}">1 read <br />1</div></a><a href="#i328"><div class="op fail" id="i328" style="width:100;left:1908;top:5232;height:16" title="Dur: 1 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:08.111Z
+
+Op:
+{:process 75
+ :type :fail
+ :f :cas
+ :index 328
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 0]}">75 cas [3 0]</div></a><a href="#i330"><div class="op fail" id="i330" style="width:100;left:1908;top:5264;height:16" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:08.268Z
+
+Op:
+{:process 75
+ :type :fail
+ :f :cas
+ :index 330
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 1]}">75 cas [1 1]</div></a><a href="#i332"><div class="op fail" id="i332" style="width:100;left:1908;top:5296;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:08.334Z
+
+Op:
+{:process 75
+ :type :fail
+ :f :cas
+ :index 332
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 3]}">75 cas [1 3]</div></a><a href="#i334"><div class="op ok" id="i334" style="width:100;left:318;top:5328;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:08.458Z
+
+Op:
+{:process 2
+ :type :ok
+ :f :read
+ :index 334
+ :value 1}">2 read <br />1</div></a><a href="#i336"><div class="op ok" id="i336" style="width:100;left:424;top:5360;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:08.619Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 336
+ :value 1}">3 read <br />1</div></a><a href="#i338"><div class="op fail" id="i338" style="width:100;left:106;top:5152;height:256" title="Dur: 1001 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:18:08.828Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 338
+ :error :net-timeout
+ :value }">0 read </div></a><a href="#i340"><div class="op ok" id="i340" style="width:100;left:742;top:5424;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:08.858Z
+
+Op:
+{:process 6
+ :type :ok
+ :f :write
+ :index 340
+ :value 2}">6 write 2</div></a><a href="#i343"><div class="op ok" id="i343" style="width:100;left:212;top:5472;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:09.023Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 343
+ :value 2}">1 read <br />2</div></a><a href="#i344"><div class="op info" id="i344" style="width:100;left:0;top:5504;height:16" title="Msg: nil
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:09.027Z
+
+Op:
+{:process :nemesis
+ :type :info
+ :f :stop-partition
+ :index 344
+ :value }">:nemesis stop-partition </div></a><a href="#i345"><div class="op info" id="i345" style="width:100;left:0;top:5520;height:16" title="Msg: :network-healed
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:09.028Z
+
+Op:
+{:process :nemesis
+ :type :info
+ :f :stop-partition
+ :index 345
+ :value :network-healed}">:nemesis stop-partition <br /></div></a><a href="#i347"><div class="op ok" id="i347" style="width:100;left:212;top:5536;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:09.139Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 347
+ :value 2}">1 read <br />2</div></a><a href="#i349"><div class="op fail" id="i349" style="width:100;left:742;top:5568;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:09.165Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 349
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 1]}">6 cas [4 1]</div></a><a href="#i351"><div class="op ok" id="i351" style="width:100;left:212;top:5600;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:09.296Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 351
+ :value 2}">1 read <br />2</div></a><a href="#i353"><div class="op fail" id="i353" style="width:100;left:742;top:5632;height:16" title="Dur: 1 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:09.323Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 353
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 4]}">6 cas [3 4]</div></a><a href="#i355"><div class="op fail" id="i355" style="width:100;left:742;top:5664;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:09.399Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 355
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [0 0]}">6 cas [0 0]</div></a><a href="#i357"><div class="op ok" id="i357" style="width:100;left:742;top:5696;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:09.480Z
+
+Op:
+{:process 6
+ :type :ok
+ :f :write
+ :index 357
+ :value 1}">6 write 1</div></a><a href="#i359"><div class="op fail" id="i359" style="width:100;left:742;top:5728;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:09.549Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 359
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [1 0]}">6 cas [1 0]</div></a><a href="#i361"><div class="op ok" id="i361" style="width:100;left:212;top:5760;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:09.738Z
+
+Op:
+{:process 1
+ :type :ok
+ :f :read
+ :index 361
+ :value 1}">1 read <br />1</div></a><a href="#i362"><div class="op info" id="i362" style="width:100;left:1908;top:5392;height:1120" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:18:09.738Z
+
+Op:
+{:process 75
+ :type :info
+ :f :write
+ :index 362
+ :error :net-timeout
+ :value 1}">75 write 1</div></a><a href="#i363"><div class="op fail" id="i363" style="width:100;left:106;top:5456;height:352" title="Dur: 1000 ms
+Err: :net-timeout
+Wall-clock Time: 2026-11-11T18:18:09.869Z
+
+Op:
+{:process 0
+ :type :fail
+ :f :read
+ :index 363
+ :error :net-timeout
+ :value }">0 read </div></a><a href="#i365"><div class="op ok" id="i365" style="width:100;left:742;top:5824;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:09.918Z
+
+Op:
+{:process 6
+ :type :ok
+ :f :write
+ :index 365
+ :value 0}">6 write 0</div></a><a href="#i368"><div class="op ok" id="i368" style="width:100;left:106;top:5856;height:32" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:09.972Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 368
+ :value 0}">0 read <br />0</div></a><a href="#i369"><div class="op ok" id="i369" style="width:100;left:954;top:5872;height:32" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:09.973Z
+
+Op:
+{:process 8
+ :type :ok
+ :f :write
+ :index 369
+ :value 2}">8 write 2</div></a><a href="#i371"><div class="op ok" id="i371" style="width:100;left:106;top:5920;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:10.065Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 371
+ :value 2}">0 read <br />2</div></a><a href="#i373"><div class="op fail" id="i373" style="width:100;left:2014;top:5952;height:16" title="Dur: 3 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:10.198Z
+
+Op:
+{:process 85
+ :type :fail
+ :f :cas
+ :index 373
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 3]}">85 cas [4 3]</div></a><a href="#i375"><div class="op fail" id="i375" style="width:100;left:2014;top:5984;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:10.274Z
+
+Op:
+{:process 85
+ :type :fail
+ :f :cas
+ :index 375
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 1]}">85 cas [3 1]</div></a><a href="#i377"><div class="op fail" id="i377" style="width:100;left:2014;top:6016;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:10.438Z
+
+Op:
+{:process 85
+ :type :fail
+ :f :cas
+ :index 377
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 1]}">85 cas [3 1]</div></a><a href="#i379"><div class="op fail" id="i379" style="width:100;left:2014;top:6048;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:10.536Z
+
+Op:
+{:process 85
+ :type :fail
+ :f :cas
+ :index 379
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [2 4]}">85 cas [2 4]</div></a><a href="#i381"><div class="op ok" id="i381" style="width:100;left:424;top:6080;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:10.728Z
+
+Op:
+{:process 3
+ :type :ok
+ :f :read
+ :index 381
+ :value 2}">3 read <br />2</div></a><a href="#i383"><div class="op ok" id="i383" style="width:100;left:530;top:6112;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:10.880Z
+
+Op:
+{:process 4
+ :type :ok
+ :f :read
+ :index 383
+ :value 2}">4 read <br />2</div></a><a href="#i385"><div class="op ok" id="i385" style="width:100;left:106;top:6144;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:10.963Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 385
+ :value 2}">0 read <br />2</div></a><a href="#i387"><div class="op fail" id="i387" style="width:100;left:742;top:6176;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:10.994Z
+
+Op:
+{:process 6
+ :type :fail
+ :f :cas
+ :index 387
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 4]}">6 cas [3 4]</div></a><a href="#i389"><div class="op ok" id="i389" style="width:100;left:106;top:6208;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:11.011Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 389
+ :value 2}">0 read <br />2</div></a><a href="#i391"><div class="op ok" id="i391" style="width:100;left:106;top:6240;height:16" title="Dur: 6 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:11.167Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 391
+ :value 2}">0 read <br />2</div></a><a href="#i393"><div class="op ok" id="i393" style="width:100;left:1272;top:6272;height:16" title="Dur: 4 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:11.282Z
+
+Op:
+{:process 19
+ :type :ok
+ :f :write
+ :index 393
+ :value 0}">19 write 0</div></a><a href="#i395"><div class="op ok" id="i395" style="width:100;left:106;top:6304;height:16" title="Dur: 5 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:11.296Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 395
+ :value 0}">0 read <br />0</div></a><a href="#i397"><div class="op ok" id="i397" style="width:100;left:106;top:6336;height:16" title="Dur: 2 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:11.337Z
+
+Op:
+{:process 0
+ :type :ok
+ :f :read
+ :index 397
+ :value 0}">0 read <br />0</div></a><a href="#i399"><div class="op ok" id="i399" style="width:100;left:2014;top:6368;height:16" title="Dur: 3 ms
+Err: nil
+Wall-clock Time: 2026-11-11T18:18:11.427Z
+
+Op:
+{:process 85
+ :type :ok
+ :f :write
+ :index 399
+ :value 1}">85 write 1</div></a><a href="#i401"><div class="op fail" id="i401" style="width:100;left:2014;top:6400;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:11.620Z
+
+Op:
+{:process 85
+ :type :fail
+ :f :cas
+ :index 401
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 3]}">85 cas [4 3]</div></a><a href="#i403"><div class="op fail" id="i403" style="width:100;left:2014;top:6432;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:11.682Z
+
+Op:
+{:process 85
+ :type :fail
+ :f :cas
+ :index 403
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [4 3]}">85 cas [4 3]</div></a><a href="#i405"><div class="op fail" id="i405" style="width:100;left:2014;top:6464;height:16" title="Dur: 2 ms
+Err: [:not-supported &quot;cas not supported&quot;]
+Wall-clock Time: 2026-11-11T18:18:11.780Z
+
+Op:
+{:process 85
+ :type :fail
+ :f :cas
+ :index 405
+ :error [:not-supported &quot;cas not supported&quot;]
+ :value [3 0]}">85 cas [3 0]</div></a></div></body></html>

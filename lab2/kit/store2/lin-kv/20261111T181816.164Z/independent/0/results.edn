@@ -1,0 +1,21 @@
+{:linearizable
+ {:valid? true,
+  :configs
+  ({:model {:value 1},
+    :last-op
+    {:process 0,
+     :type :ok,
+     :f :read,
+     :value 1,
+     :index 397,
+     :time 19771170459},
+    :pending
+    [{:process 15,
+      :type :invoke,
+      :f :write,
+      :value 4,
+      :index 398,
+      :time 19811325180}]}),
+  :final-paths ()},
+ :timeline {:valid? true},
+ :valid? true}

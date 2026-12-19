@@ -1,0 +1,20 @@
+INFO:root:node n1 initialized, QR=1 QW=3
+TRACE {"t": 1793979836.224595, "node": "n1", "event": "write_start", "key": 0, "value": 2, "client": "c8"}
+TRACE {"t": 1793979836.227819, "node": "n1", "event": "write_done", "key": 0, "value": 2, "acks": 3}
+TRACE {"t": 1793979837.342764, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 4]], "chosen": 4}
+TRACE {"t": 1793979837.898733, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 4]], "chosen": 4}
+TRACE {"t": 1793979838.561099, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 1]], "chosen": 1}
+TRACE {"t": 1793979838.920939, "node": "n1", "event": "write_start", "key": 0, "value": 2, "client": "c8"}
+TRACE {"t": 1793979838.924369, "node": "n1", "event": "write_done", "key": 0, "value": 2, "acks": 3}
+TRACE {"t": 1793979839.390465, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 2]], "chosen": 2}
+TRACE {"t": 1793979840.029843, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 1]], "chosen": 1}
+TRACE {"t": 1793979841.172354, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 1]], "chosen": 1}
+TRACE {"t": 1793979845.662447, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 2]], "chosen": 2}
+TRACE {"t": 1793979845.869844, "node": "n1", "event": "write_start", "key": 0, "value": 2, "client": "c8"}
+TRACE {"t": 1793979845.872327, "node": "n1", "event": "write_done", "key": 0, "value": 2, "acks": 3}
+TRACE {"t": 1793979846.361643, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 4]], "chosen": 4}
+TRACE {"t": 1793979847.101553, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 4]], "chosen": 4}
+TRACE {"t": 1793979848.515433, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 1]], "chosen": 1}
+TRACE {"t": 1793979853.946747, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 2]], "chosen": 2}
+TRACE {"t": 1793979854.409309, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 2]], "chosen": 2}
+TRACE {"t": 1793979855.056526, "node": "n1", "event": "read_done", "key": 0, "answers": [["n1", 2]], "chosen": 2}

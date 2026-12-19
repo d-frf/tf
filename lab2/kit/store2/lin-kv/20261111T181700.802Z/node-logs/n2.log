@@ -1,0 +1,16 @@
+INFO:root:node n2 initialized, QR=1 QW=5
+TRACE {"t": 1794421022.00782, "node": "n2", "event": "put_compare", "key": 0, "value": 1, "incoming": 1, "writer": "n0", "current": 0, "applied": true}
+TRACE {"t": 1794421022.194351, "node": "n2", "event": "read_done", "key": 0, "answers": [["n2", 1, 1, "n0"]], "chosen": 1, "version": 1, "writer": "n0", "from_server": "n2"}
+TRACE {"t": 1794421022.341364, "node": "n2", "event": "put_compare", "key": 0, "value": 0, "incoming": 2, "writer": "n1", "current": 1, "applied": true}
+TRACE {"t": 1794421022.759804, "node": "n2", "event": "put_compare", "key": 0, "value": 2, "incoming": 3, "writer": "n3", "current": 2, "applied": true}
+TRACE {"t": 1794421023.257563, "node": "n2", "event": "read_done", "key": 0, "answers": [["n2", 2, 3, "n3"]], "chosen": 2, "version": 3, "writer": "n3", "from_server": "n2"}
+TRACE {"t": 1794421023.280926, "node": "n2", "event": "put_compare", "key": 0, "value": 3, "incoming": 4, "writer": "n0", "current": 3, "applied": true}
+TRACE {"t": 1794421023.695656, "node": "n2", "event": "put_compare", "key": 0, "value": 3, "incoming": 5, "writer": "n1", "current": 4, "applied": true}
+TRACE {"t": 1794421023.825692, "node": "n2", "event": "version_created", "key": 0, "value": 4, "version": 6, "writer": "n2", "client": "c16"}
+TRACE {"t": 1794421023.825891, "node": "n2", "event": "put_compare", "key": 0, "value": 4, "incoming": 6, "writer": "n2", "current": 5, "applied": true}
+TRACE {"t": 1794421023.829376, "node": "n2", "event": "write_done", "key": 0, "value": 4, "version": 6, "writer": "n2", "acks": 5}
+TRACE {"t": 1794421024.571292, "node": "n2", "event": "read_done", "key": 0, "answers": [["n2", 4, 6, "n2"]], "chosen": 4, "version": 6, "writer": "n2", "from_server": "n2"}
+TRACE {"t": 1794421024.835638, "node": "n2", "event": "put_compare", "key": 0, "value": 4, "incoming": 7, "writer": "n0", "current": 6, "applied": true}
+TRACE {"t": 1794421025.013399, "node": "n2", "event": "put_compare", "key": 0, "value": 0, "incoming": 8, "writer": "n1", "current": 7, "applied": true}
+TRACE {"t": 1794421026.031135, "node": "n2", "event": "read_done", "key": 0, "answers": [["n2", 0, 8, "n1"]], "chosen": 0, "version": 8, "writer": "n1", "from_server": "n2"}
+TRACE {"t": 1794421026.797597, "node": "n2", "event": "crash"}

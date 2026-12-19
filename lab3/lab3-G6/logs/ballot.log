@@ -1,0 +1,2202 @@
+    0.000  p3       invoke           write [0 0] -> n0
+    0.002  n0       lock_granted     key=0 ballot=[1, "n0"]
+    0.027  p4       invoke           cas [0 [2 2]] -> n1
+    0.029  p2       invoke           read [0 nil] -> n2
+    0.045  p5       invoke           cas [0 [0 4]] -> n2
+    0.056  n2       lock_granted     key=0 ballot=[1, "n0"]
+    0.056  n1       lock_granted     key=0 ballot=[1, "n0"]
+    0.057  n1       lock_taken_over  key=0 ballot=[2, "n1"] previous=[1, "n0"]
+    0.057  p0       invoke           read [0 nil] -> n0
+    0.057  n2       lock_taken_over  key=0 ballot=[2, "n2"] previous=[1, "n0"]
+    0.058  p1       invoke           read [0 nil] -> n1
+    0.107  n0       lock_quorum      key=0 ballot=[1, "n0"]
+    0.110  n1       lock_taken_over  key=0 ballot=[2, "n2"] previous=[2, "n1"]
+    0.111  n0       lock_taken_over  key=0 ballot=[2, "n1"] previous=[1, "n0"]
+    0.111  n0       lock_taken_over  key=0 ballot=[2, "n2"] previous=[2, "n1"]
+    0.161  n2       read             key=0 replies=[[null, [0, ""]], [null, [0, ""]]]
+    0.163  n2       lock_quorum      key=0 ballot=[2, "n2"]
+    0.163  n1       lock_quorum      key=0 ballot=[2, "n1"]
+    0.171  p2       invoke           read [0 nil] -> n2
+    0.171  p2       fail             read [0 nil] [:key-does-not-exist "does not exist"]
+    0.213  n0       write            key=0 value=0 version=[1, "n0"] ballot=[1, "n0"]
+    0.213  n1       read             key=0 replies=[[null, [0, ""]], [null, [0, ""]]]
+    0.213  n0       put              key=0 value=0 version=[1, "n0"] ballot=[1, "n0"]
+    0.214  n0       read             key=0 replies=[[null, [0, ""]], [null, [0, ""]]]
+    0.215  p1       fail             read [0 nil] [:key-does-not-exist "does not exist"]
+    0.216  p1       invoke           read [0 nil] -> n1
+    0.216  p0       fail             read [0 nil] [:key-does-not-exist "does not exist"]
+    0.253  p0       invoke           read [0 nil] -> n0
+    0.265  n1       put              key=0 value=0 version=[1, "n0"] ballot=[1, "n0"]
+    0.265  n2       put              key=0 value=0 version=[1, "n0"] ballot=[1, "n0"]
+    0.267  n2       lock_released    key=0 ballot=[2, "n2"]
+    0.270  p4       invoke           cas [0 [4 0]] -> n1
+    0.270  p4       fail             cas [0 [2 2]] [:key-does-not-exist "does not exist"]
+    0.270  p5       fail             cas [0 [0 4]] [:key-does-not-exist "does not exist"]
+    0.292  p5       invoke           cas [0 [3 1]] -> n2
+    0.318  n2       lock_granted     key=0 ballot=[3, "n2"]
+    0.318  n0       lock_released    key=0 ballot=[2, "n2"]
+    0.319  n1       lock_released    key=0 ballot=[2, "n2"]
+    0.320  n2       read             key=0 replies=[[null, [0, ""]], [0, [1, "n0"]]]
+    0.320  n1       lock_granted     key=0 ballot=[3, "n1"]
+    0.319  p3       ok               write [0 0]
+    0.321  p3       invoke           cas [0 [1 2]] -> n0
+    0.321  p2       ok               read [0 0]
+    0.341  p2       invoke           read [0 nil] -> n2
+    0.369  n0       lock_granted     key=0 ballot=[3, "n2"]
+    0.371  n0       lock_taken_over  key=0 ballot=[4, "n0"] previous=[3, "n2"]
+    0.371  n1       read             key=0 replies=[[0, [1, "n0"]], [0, [1, "n0"]]]
+    0.371  n1       lock_taken_over  key=0 ballot=[3, "n2"] previous=[3, "n1"]
+    0.372  n0       read             key=0 replies=[[0, [1, "n0"]], [0, [1, "n0"]]]
+    0.372  p1       ok               read [0 0]
+    0.373  p1       invoke           read [0 nil] -> n1
+    0.373  p0       ok               read [0 0]
+    0.395  p0       invoke           read [0 nil] -> n0
+    0.421  n2       lock_quorum      key=0 ballot=[3, "n2"]
+    0.422  n1       lock_taken_over  key=0 ballot=[4, "n0"] previous=[3, "n2"]
+    0.423  n2       lock_taken_over  key=0 ballot=[4, "n0"] previous=[3, "n2"]
+    0.424  n1       lock_refused     key=0 ballot=[3, "n1"]
+    0.427  p4       fail             cas [0 [4 0]] [:temporarily-unavailable "key is locked"]
+    0.431  p4       invoke           cas [0 [3 0]] -> n1
+    0.474  n1       lock_taken_over  key=0 ballot=[5, "n1"] previous=[4, "n0"]
+    0.475  n0       lock_quorum      key=0 ballot=[4, "n0"]
+    0.475  n2       read             key=0 replies=[[0, [1, "n0"]], [0, [1, "n0"]]]
+    0.476  p2       ok               read [0 0]
+    0.477  p2       invoke           read [0 nil] -> n2
+    0.526  n0       read             key=0 replies=[[0, [1, "n0"]], [0, [1, "n0"]]]
+    0.527  n0       lock_taken_over  key=0 ballot=[5, "n1"] previous=[4, "n0"]
+    0.528  n1       read             key=0 replies=[[0, [1, "n0"]], [0, [1, "n0"]]]
+    0.528  n2       lock_taken_over  key=0 ballot=[5, "n1"] previous=[4, "n0"]
+    0.528  p0       ok               read [0 0]
+    0.529  p0       invoke           read [0 nil] -> n0
+    0.529  p1       ok               read [0 0]
+    0.530  p5       fail             cas [0 [3 1]] [:precondition-failed "does not match"]
+    0.567  p5       invoke           cas [0 [3 3]] -> n2
+    0.569  n2       lock_taken_over  key=0 ballot=[6, "n2"] previous=[5, "n1"]
+    0.579  n1       lock_quorum      key=0 ballot=[5, "n1"]
+    0.581  p3       fail             cas [0 [1 2]] [:precondition-failed "does not match"]
+    0.605  p3       invoke           cas [0 [2 2]] -> n0
+    0.619  p1       invoke           read [0 nil] -> n1
+    0.620  n1       lock_taken_over  key=0 ballot=[6, "n2"] previous=[5, "n1"]
+    0.620  n0       lock_taken_over  key=0 ballot=[6, "n2"] previous=[5, "n1"]
+    0.620  n0       lock_taken_over  key=0 ballot=[7, "n0"] previous=[6, "n2"]
+    0.632  n2       read             key=0 replies=[[0, [1, "n0"]], [0, [1, "n0"]]]
+    0.633  p2       ok               read [0 0]
+    0.659  p2       invoke           read [0 nil] -> n2
+    0.671  n1       lock_taken_over  key=0 ballot=[7, "n0"] previous=[6, "n2"]
+    0.672  n2       lock_quorum      key=0 ballot=[6, "n2"]
+    0.673  n2       lock_taken_over  key=0 ballot=[7, "n0"] previous=[6, "n2"]
+    0.681  n0       read             key=0 replies=[[0, [1, "n0"]], [0, [1, "n0"]]]
+    0.681  p0       invoke           read [0 nil] -> n0
+    0.681  p0       ok               read [0 0]
+    0.682  p4       fail             cas [0 [3 0]] [:precondition-failed "does not match"]
+    0.688  p4       invoke           write [0 3] -> n1
+    0.722  n0       lock_quorum      key=0 ballot=[7, "n0"]
+    0.725  n1       lock_taken_over  key=0 ballot=[8, "n1"] previous=[7, "n0"]
+    0.733  n1       read             key=0 replies=[[0, [1, "n0"]], [0, [1, "n0"]]]
+    0.733  p1       invoke           read [0 nil] -> n1
+    0.733  p1       ok               read [0 0]
+    0.775  n0       lock_taken_over  key=0 ballot=[8, "n1"] previous=[7, "n0"]
+    0.775  n2       read             key=0 replies=[[0, [1, "n0"]], [0, [1, "n0"]]]
+    0.776  n2       lock_taken_over  key=0 ballot=[8, "n1"] previous=[7, "n0"]
+    0.777  p2       ok               read [0 0]
+    0.777  p5       fail             cas [0 [3 3]] [:precondition-failed "does not match"]
+    0.778  p2       invoke           read [0 nil] -> n2
+    0.783  n0       read             key=0 replies=[[0, [1, "n0"]], [0, [1, "n0"]]]
+    0.784  p0       ok               read [0 0]
+    0.787  p0       invoke           read [0 nil] -> n0
+    0.796  p5       invoke           cas [0 [0 4]] -> n2
+    0.825  n2       lock_taken_over  key=0 ballot=[9, "n2"] previous=[8, "n1"]
+    0.826  n1       lock_quorum      key=0 ballot=[8, "n1"]
+    0.826  p3       fail             cas [0 [2 2]] [:precondition-failed "does not match"]
+    0.828  p3       invoke           cas [0 [4 1]] -> n0
+    0.875  n1       read             key=0 replies=[[0, [1, "n0"]], [0, [1, "n0"]]]
+    0.876  n0       lock_taken_over  key=0 ballot=[9, "n0"] previous=[8, "n1"]
+    0.877  n0       lock_taken_over  key=0 ballot=[9, "n2"] previous=[9, "n0"]
+    0.876  p1       ok               read [0 0]
+    0.877  p1       invoke           read [0 nil] -> n1
+    0.877  n1       lock_taken_over  key=0 ballot=[9, "n2"] previous=[8, "n1"]
+    0.926  n2       read             key=0 replies=[[0, [1, "n0"]], [0, [1, "n0"]]]
+    0.928  n0       read             key=0 replies=[[0, [1, "n0"]], [0, [1, "n0"]]]
+    0.929  n1       write            key=0 value=3 version=[2, "n1"] ballot=[8, "n1"]
+    0.928  p2       ok               read [0 0]
+    0.928  p0       ok               read [0 0]
+    0.929  n1       put              key=0 value=3 version=[2, "n1"] ballot=[8, "n1"]
+    0.929  n2       lock_quorum      key=0 ballot=[9, "n2"]
+    0.930  p2       invoke           read [0 nil] -> n2
+    0.947  p0       invoke           read [0 nil] -> n0
+    0.980  n0       lock_refused     key=0 ballot=[9, "n0"]
+    0.980  n0       put              key=0 value=3 version=[2, "n1"] ballot=[8, "n1"]
+    0.981  n2       put              key=0 value=3 version=[2, "n1"] ballot=[8, "n1"]
+    0.981  p3       invoke           cas [0 [4 0]] -> n0
+    0.981  p3       fail             cas [0 [4 1]] [:temporarily-unavailable "key is locked"]
+    1.028  n1       read             key=0 replies=[[0, [1, "n0"]], [0, [1, "n0"]]]
+    1.029  p1       invoke           read [0 nil] -> n1
+    1.029  n0       lock_taken_over  key=0 ballot=[10, "n0"] previous=[9, "n2"]
+    1.029  p1       ok               read [0 0]
+    1.031  n2       lock_released    key=0 ballot=[9, "n2"]
+    1.032  p4       ok               write [0 3]
+    1.033  p5       fail             cas [0 [0 4]] [:precondition-failed "does not match"]
+    1.055  p4       invoke           cas [0 [2 3]] -> n1
+    1.079  n0       read             key=0 replies=[[0, [1, "n0"]], [3, [2, "n1"]]]
+    1.080  n2       read             key=0 replies=[[0, [1, "n0"]], [3, [2, "n1"]]]
+    1.081  n1       lock_taken_over  key=0 ballot=[10, "n0"] previous=[9, "n2"]
+    1.081  n2       lock_granted     key=0 ballot=[10, "n0"]
+    1.080  p0       ok               read [0 3]
+    1.080  p2       ok               read [0 3]
+    1.081  n1       lock_taken_over  key=0 ballot=[11, "n1"] previous=[10, "n0"]
+    1.083  p5       invoke           write [0 4] -> n2
+    1.101  p2       invoke           read [0 nil] -> n2
+    1.110  p0       invoke           read [0 nil] -> n0
+    1.133  n0       lock_quorum      key=0 ballot=[10, "n0"]
+    1.133  n2       lock_taken_over  key=0 ballot=[11, "n1"] previous=[10, "n0"]
+    1.133  n1       read             key=0 replies=[[3, [2, "n1"]], [3, [2, "n1"]]]
+    1.134  n0       lock_taken_over  key=0 ballot=[11, "n1"] previous=[10, "n0"]
+    1.134  n2       lock_taken_over  key=0 ballot=[12, "n2"] previous=[11, "n1"]
+    1.134  p1       ok               read [0 3]
+    1.145  p1       invoke           read [0 nil] -> n1
+    1.184  n0       lock_taken_over  key=0 ballot=[12, "n2"] previous=[11, "n1"]
+    1.185  n1       lock_quorum      key=0 ballot=[11, "n1"]
+    1.186  n1       lock_taken_over  key=0 ballot=[12, "n2"] previous=[11, "n1"]
+    1.235  n2       lock_quorum      key=0 ballot=[12, "n2"]
+    1.235  n0       read             key=0 replies=[[3, [2, "n1"]], [3, [2, "n1"]]]
+    1.235  n2       read             key=0 replies=[[3, [2, "n1"]], [3, [2, "n1"]]]
+    1.236  p2       ok               read [0 3]
+    1.237  p2       invoke           read [0 nil] -> n2
+    1.237  p0       ok               read [0 3]
+    1.237  p3       fail             cas [0 [4 0]] [:precondition-failed "does not match"]
+    1.239  p0       invoke           read [0 nil] -> n0
+    1.244  p3       invoke           cas [0 [3 3]] -> n0
+    1.288  n1       read             key=0 replies=[[3, [2, "n1"]], [3, [2, "n1"]]]
+    1.288  n0       lock_taken_over  key=0 ballot=[13, "n0"] previous=[12, "n2"]
+    1.289  p1       invoke           read [0 nil] -> n1
+    1.289  p1       ok               read [0 3]
+    1.290  p4       fail             cas [0 [2 3]] [:precondition-failed "does not match"]
+    1.325  p4       invoke           cas [0 [2 1]] -> n1
+    1.339  n2       write            key=0 value=4 version=[3, "n2"] ballot=[12, "n2"]
+    1.339  n2       put              key=0 value=4 version=[3, "n2"] ballot=[12, "n2"]
+    1.339  n1       lock_taken_over  key=0 ballot=[13, "n1"] previous=[12, "n2"]
+    1.340  n2       lock_taken_over  key=0 ballot=[13, "n0"] previous=[12, "n2"]
+    1.390  n2       read             key=0 replies=[[3, [2, "n1"]], [3, [2, "n1"]]]
+    1.390  n0       put              key=0 value=4 version=[3, "n2"] ballot=[12, "n2"]
+    1.391  n1       put              key=0 value=4 version=[3, "n2"] ballot=[12, "n2"]
+    1.392  n2       lock_taken_over  key=0 ballot=[13, "n1"] previous=[13, "n0"]
+    1.392  p2       invoke           read [0 nil] -> n2
+    1.392  p2       ok               read [0 3]
+    1.393  n0       read             key=0 replies=[[3, [2, "n1"]], [4, [3, "n2"]]]
+    1.393  n0       lock_quorum      key=0 ballot=[13, "n0"]
+    1.394  n0       lock_taken_over  key=0 ballot=[13, "n1"] previous=[13, "n0"]
+    1.394  p0       ok               read [0 4]
+    1.421  p0       invoke           read [0 nil] -> n0
+    1.442  n1       read             key=0 replies=[[3, [2, "n1"]], [4, [3, "n2"]]]
+    1.442  p1       ok               read [0 4]
+    1.442  p5       ok               write [0 4]
+    1.443  p1       invoke           read [0 nil] -> n1
+    1.443  n1       lock_quorum      key=0 ballot=[13, "n1"]
+    1.449  p5       invoke           cas [0 [1 2]] -> n2
+    1.474  n2       lock_taken_over  key=0 ballot=[14, "n2"] previous=[13, "n1"]
+    1.498  p3       fail             cas [0 [3 3]] [:precondition-failed "does not match"]
+    1.499  p3       invoke           write [0 2] -> n0
+    1.524  n0       read             key=0 replies=[[4, [3, "n2"]], [4, [3, "n2"]]]
+    1.524  n1       lock_taken_over  key=0 ballot=[14, "n2"] previous=[13, "n1"]
+    1.525  n0       lock_taken_over  key=0 ballot=[14, "n0"] previous=[13, "n1"]
+    1.525  p0       invoke           read [0 nil] -> n0
+    1.525  n0       lock_taken_over  key=0 ballot=[14, "n2"] previous=[14, "n0"]
+    1.525  p0       ok               read [0 4]
+    1.544  n2       read             key=0 replies=[[4, [3, "n2"]], [4, [3, "n2"]]]
+    1.545  p2       ok               read [0 4]
+    1.546  p2       invoke           read [0 nil] -> n2
+    1.549  n1       read             key=0 replies=[[4, [3, "n2"]], [4, [3, "n2"]]]
+    1.549  p1       ok               read [0 4]
+    1.550  p4       fail             cas [0 [2 1]] [:precondition-failed "does not match"]
+    1.569  p4       invoke           cas [0 [1 0]] -> n1
+    1.575  n2       lock_quorum      key=0 ballot=[14, "n2"]
+    1.576  n1       lock_taken_over  key=0 ballot=[15, "n1"] previous=[14, "n2"]
+    1.605  p1       invoke           read [0 nil] -> n1
+    1.628  n2       lock_taken_over  key=0 ballot=[15, "n1"] previous=[14, "n2"]
+    1.629  n0       lock_taken_over  key=0 ballot=[15, "n1"] previous=[14, "n2"]
+    1.629  n0       lock_refused     key=0 ballot=[14, "n0"]
+    1.629  n0       read             key=0 replies=[[4, [3, "n2"]], [4, [3, "n2"]]]
+    1.630  p0       ok               read [0 4]
+    1.630  p3       fail             write [0 2] [:temporarily-unavailable "key is locked"]
+    1.644  p3       invoke           write [0 1] -> n0
+    1.678  n0       lock_taken_over  key=0 ballot=[16, "n0"] previous=[15, "n1"]
+    1.679  n2       read             key=0 replies=[[4, [3, "n2"]], [4, [3, "n2"]]]
+    1.679  n1       lock_quorum      key=0 ballot=[15, "n1"]
+    1.680  p2       ok               read [0 4]
+    1.680  p5       fail             cas [0 [1 2]] [:precondition-failed "does not match"]
+    1.682  p5       invoke           write [0 0] -> n2
+    1.696  p0       invoke           read [0 nil] -> n0
+    1.702  p2       invoke           read [0 nil] -> n2
+    1.729  n2       lock_taken_over  key=0 ballot=[16, "n0"] previous=[15, "n1"]
+    1.730  n1       read             key=0 replies=[[4, [3, "n2"]], [4, [3, "n2"]]]
+    1.730  n2       lock_taken_over  key=0 ballot=[17, "n2"] previous=[16, "n0"]
+    1.731  n1       lock_taken_over  key=0 ballot=[16, "n0"] previous=[15, "n1"]
+    1.730  p1       ok               read [0 4]
+    1.734  p1       invoke           read [0 nil] -> n1
+    1.781  n0       lock_quorum      key=0 ballot=[16, "n0"]
+    1.781  n0       lock_taken_over  key=0 ballot=[17, "n2"] previous=[16, "n0"]
+    1.783  n1       lock_taken_over  key=0 ballot=[17, "n2"] previous=[16, "n0"]
+    1.783  p4       invoke           cas [0 [3 0]] -> n1
+    1.783  p4       fail             cas [0 [1 0]] [:precondition-failed "does not match"]
+    1.832  n1       lock_taken_over  key=0 ballot=[18, "n1"] previous=[17, "n2"]
+    1.832  n0       read             key=0 replies=[[4, [3, "n2"]], [4, [3, "n2"]]]
+    1.832  n2       lock_quorum      key=0 ballot=[17, "n2"]
+    1.833  p0       invoke           read [0 nil] -> n0
+    1.834  n2       read             key=0 replies=[[4, [3, "n2"]], [4, [3, "n2"]]]
+    1.833  p0       ok               read [0 4]
+    1.834  p2       ok               read [0 4]
+    1.850  p2       invoke           read [0 nil] -> n2
+    1.883  n2       lock_taken_over  key=0 ballot=[18, "n1"] previous=[17, "n2"]
+    1.883  n1       read             key=0 replies=[[4, [3, "n2"]], [4, [3, "n2"]]]
+    1.883  n0       write            key=0 value=1 version=[4, "n0"] ballot=[16, "n0"]
+    1.883  n0       put              key=0 value=1 version=[4, "n0"] ballot=[16, "n0"]
+    1.884  n0       lock_taken_over  key=0 ballot=[18, "n1"] previous=[17, "n2"]
+    1.884  p1       ok               read [0 4]
+    1.885  p1       invoke           read [0 nil] -> n1
+    1.935  n2       put              key=0 value=1 version=[4, "n0"] ballot=[16, "n0"]
+    1.935  n1       lock_quorum      key=0 ballot=[18, "n1"]
+    1.935  n2       write            key=0 value=0 version=[4, "n2"] ballot=[17, "n2"]
+    1.935  n2       put              key=0 value=0 version=[4, "n2"] ballot=[17, "n2"]
+    1.936  n1       put              key=0 value=1 version=[4, "n0"] ballot=[16, "n0"]
+    1.985  n2       read             key=0 replies=[[4, [3, "n2"]], [1, [4, "n0"]]]
+    1.986  n1       put              key=0 value=0 version=[4, "n2"] ballot=[17, "n2"]
+    1.986  p2       ok               read [0 1]
+    1.987  p2       invoke           read [0 nil] -> n2
+    1.987  n0       put              key=0 value=0 version=[4, "n2"] ballot=[17, "n2"]
+    1.988  n0       read             key=0 replies=[[1, [4, "n0"]], [0, [4, "n2"]]]
+    1.987  p3       ok               write [0 1]
+    1.988  p0       ok               read [0 0]
+    1.996  p0       invoke           read [0 nil] -> n0
+    2.016  p3       invoke           cas [0 [2 2]] -> n0
+    2.018  n0       lock_taken_over  key=0 ballot=[19, "n0"] previous=[18, "n1"]
+    2.037  n1       lock_released    key=0 ballot=[18, "n1"]
+    2.038  n1       read             key=0 replies=[[4, [3, "n2"]], [0, [4, "n2"]]]
+    2.039  p5       ok               write [0 0]
+    2.039  p4       fail             cas [0 [3 0]] [:precondition-failed "does not match"]
+    2.039  p1       ok               read [0 0]
+    2.054  p1       invoke           read [0 nil] -> n1
+    2.068  n1       lock_granted     key=0 ballot=[19, "n0"]
+    2.068  n2       lock_taken_over  key=0 ballot=[19, "n0"] previous=[18, "n1"]
+    2.079  p4       invoke           write [0 2] -> n1
+    2.088  n1       lock_taken_over  key=0 ballot=[20, "n1"] previous=[19, "n0"]
+    2.098  n0       read             key=0 replies=[[0, [4, "n2"]], [0, [4, "n2"]]]
+    2.098  p0       ok               read [0 0]
+    2.104  p0       invoke           read [0 nil] -> n0
+    2.118  n0       lock_quorum      key=0 ballot=[19, "n0"]
+    2.124  p5       invoke           cas [0 [4 3]] -> n2
+    2.138  n0       lock_taken_over  key=0 ballot=[20, "n1"] previous=[19, "n0"]
+    2.139  n2       lock_taken_over  key=0 ballot=[20, "n2"] previous=[19, "n0"]
+    2.140  n2       read             key=0 replies=[[0, [4, "n2"]], [0, [4, "n2"]]]
+    2.140  p2       ok               read [0 0]
+    2.143  p2       invoke           read [0 nil] -> n2
+    2.170  n1       read             key=0 replies=[[0, [4, "n2"]], [0, [4, "n2"]]]
+    2.171  p1       ok               read [0 0]
+    2.172  p1       invoke           read [0 nil] -> n1
+    2.189  n1       lock_quorum      key=0 ballot=[20, "n1"]
+    2.190  n0       lock_taken_over  key=0 ballot=[20, "n2"] previous=[20, "n1"]
+    2.191  n1       lock_taken_over  key=0 ballot=[20, "n2"] previous=[20, "n1"]
+    2.223  n0       read             key=0 replies=[[0, [4, "n2"]], [0, [4, "n2"]]]
+    2.224  p0       invoke           read [0 nil] -> n0
+    2.224  p0       ok               read [0 0]
+    2.224  p3       fail             cas [0 [2 2]] [:precondition-failed "does not match"]
+    2.240  n2       lock_quorum      key=0 ballot=[20, "n2"]
+    2.257  p3       invoke           write [0 2] -> n0
+    2.273  n2       read             key=0 replies=[[0, [4, "n2"]], [0, [4, "n2"]]]
+    2.274  p2       invoke           read [0 nil] -> n2
+    2.274  p2       ok               read [0 0]
+    2.291  n0       lock_taken_over  key=0 ballot=[21, "n0"] previous=[20, "n2"]
+    2.292  n1       write            key=0 value=2 version=[5, "n1"] ballot=[20, "n1"]
+    2.292  n1       put              key=0 value=2 version=[5, "n1"] ballot=[20, "n1"]
+    2.292  n1       read             key=0 replies=[[0, [4, "n2"]], [0, [4, "n2"]]]
+    2.293  p1       ok               read [0 0]
+    2.294  p1       invoke           read [0 nil] -> n1
+    2.342  n2       lock_released    key=0 ballot=[20, "n2"]
+    2.343  n1       lock_taken_over  key=0 ballot=[21, "n0"] previous=[20, "n2"]
+    2.343  n2       lock_granted     key=0 ballot=[21, "n0"]
+    2.343  n0       read             key=0 replies=[[0, [4, "n2"]], [0, [4, "n2"]]]
+    2.344  n2       put              key=0 value=2 version=[5, "n1"] ballot=[20, "n1"]
+    2.344  n0       put              key=0 value=2 version=[5, "n1"] ballot=[20, "n1"]
+    2.344  p5       invoke           cas [0 [1 3]] -> n2
+    2.344  p5       fail             cas [0 [4 3]] [:precondition-failed "does not match"]
+    2.344  p0       ok               read [0 0]
+    2.373  p0       invoke           read [0 nil] -> n0
+    2.394  n0       lock_quorum      key=0 ballot=[21, "n0"]
+    2.395  n2       lock_taken_over  key=0 ballot=[22, "n2"] previous=[21, "n0"]
+    2.394  p4       ok               write [0 2]
+    2.395  p4       invoke           cas [0 [0 4]] -> n1
+    2.395  n2       read             key=0 replies=[[0, [4, "n2"]], [2, [5, "n1"]]]
+    2.395  p2       ok               read [0 2]
+    2.403  p2       invoke           read [0 nil] -> n2
+    2.444  n1       lock_taken_over  key=0 ballot=[22, "n1"] previous=[21, "n0"]
+    2.445  n0       lock_taken_over  key=0 ballot=[22, "n2"] previous=[21, "n0"]
+    2.446  n1       read             key=0 replies=[[2, [5, "n1"]], [2, [5, "n1"]]]
+    2.446  n1       lock_taken_over  key=0 ballot=[22, "n2"] previous=[22, "n1"]
+    2.446  p1       ok               read [0 2]
+    2.447  p1       invoke           read [0 nil] -> n1
+    2.495  n0       read             key=0 replies=[[2, [5, "n1"]], [2, [5, "n1"]]]
+    2.496  n2       lock_quorum      key=0 ballot=[22, "n2"]
+    2.496  p0       invoke           read [0 nil] -> n0
+    2.496  n0       write            key=0 value=2 version=[6, "n0"] ballot=[21, "n0"]
+    2.496  n0       put              key=0 value=2 version=[6, "n0"] ballot=[21, "n0"]
+    2.496  p0       ok               read [0 2]
+    2.546  n2       read             key=0 replies=[[2, [5, "n1"]], [2, [5, "n1"]]]
+    2.546  p2       invoke           read [0 nil] -> n2
+    2.546  n1       lock_refused     key=0 ballot=[22, "n1"]
+    2.547  n2       put              key=0 value=2 version=[6, "n0"] ballot=[21, "n0"]
+    2.547  n1       put              key=0 value=2 version=[6, "n0"] ballot=[21, "n0"]
+    2.546  p2       ok               read [0 2]
+    2.547  p4       fail             cas [0 [0 4]] [:temporarily-unavailable "key is locked"]
+    2.584  p4       invoke           cas [0 [4 2]] -> n1
+    2.596  n1       read             key=0 replies=[[2, [5, "n1"]], [2, [6, "n0"]]]
+    2.597  n1       lock_taken_over  key=0 ballot=[23, "n1"] previous=[22, "n2"]
+    2.597  n2       lock_released    key=0 ballot=[22, "n2"]
+    2.597  p1       ok               read [0 2]
+    2.598  p3       ok               write [0 2]
+    2.598  p5       fail             cas [0 [1 3]] [:precondition-failed "does not match"]
+    2.605  p3       invoke           cas [0 [2 3]] -> n0
+    2.642  p5       invoke           cas [0 [1 0]] -> n2
+    2.647  n0       lock_taken_over  key=0 ballot=[23, "n1"] previous=[22, "n2"]
+    2.647  n2       lock_granted     key=0 ballot=[23, "n1"]
+    2.647  n2       lock_taken_over  key=0 ballot=[24, "n2"] previous=[23, "n1"]
+    2.647  n0       lock_taken_over  key=0 ballot=[24, "n0"] previous=[23, "n1"]
+    2.647  n0       read             key=0 replies=[[2, [6, "n0"]], [2, [6, "n0"]]]
+    2.647  p0       ok               read [0 2]
+    2.648  n2       read             key=0 replies=[[2, [6, "n0"]], [2, [6, "n0"]]]
+    2.648  p2       ok               read [0 2]
+    2.655  p1       invoke           read [0 nil] -> n1
+    2.672  p2       invoke           read [0 nil] -> n2
+    2.682  p0       invoke           read [0 nil] -> n0
+    2.697  n0       lock_taken_over  key=0 ballot=[24, "n2"] previous=[24, "n0"]
+    2.697  n1       lock_quorum      key=0 ballot=[23, "n1"]
+    2.699  n1       lock_taken_over  key=0 ballot=[24, "n0"] previous=[23, "n1"]
+    2.699  n1       lock_taken_over  key=0 ballot=[24, "n2"] previous=[24, "n0"]
+    2.748  n2       lock_quorum      key=0 ballot=[24, "n2"]
+    2.749  n0       lock_quorum      key=0 ballot=[24, "n0"]
+    2.799  n2       read             key=0 replies=[[2, [6, "n0"]], [2, [6, "n0"]]]
+    2.799  n0       read             key=0 replies=[[2, [6, "n0"]], [2, [6, "n0"]]]
+    2.799  p2       ok               read [0 2]
+    2.799  p0       ok               read [0 2]
+    2.800  p0       invoke           read [0 nil] -> n0
+    2.800  n1       read             key=0 replies=[[2, [6, "n0"]], [2, [6, "n0"]]]
+    2.800  p4       fail             cas [0 [4 2]] [:precondition-failed "does not match"]
+    2.800  p1       ok               read [0 2]
+    2.804  p1       invoke           read [0 nil] -> n1
+    2.836  p2       invoke           read [0 nil] -> n2
+    2.850  n2       lock_released    key=0 ballot=[24, "n2"]
+    2.850  p4       invoke           cas [0 [0 1]] -> n1
+    2.850  n0       cas              key=0 read=2 value=3 version=[7, "n0"] ballot=[24, "n0"]
+    2.851  n0       put              key=0 value=3 version=[7, "n0"] ballot=[24, "n0"]
+    2.851  p5       fail             cas [0 [1 0]] [:precondition-failed "does not match"]
+    2.854  p5       invoke           write [0 3] -> n2
+    2.856  n2       lock_granted     key=0 ballot=[25, "n2"]
+    2.899  n1       lock_taken_over  key=0 ballot=[25, "n1"] previous=[24, "n2"]
+    2.900  n0       lock_released    key=0 ballot=[24, "n2"]
+    2.901  n1       put              key=0 value=3 version=[7, "n0"] ballot=[24, "n0"]
+    2.901  n2       put              key=0 value=3 version=[7, "n0"] ballot=[24, "n0"]
+    2.906  n1       read             key=0 replies=[[2, [6, "n0"]], [3, [7, "n0"]]]
+    2.906  p1       invoke           read [0 nil] -> n1
+    2.906  n0       lock_granted     key=0 ballot=[25, "n2"]
+    2.907  n1       lock_taken_over  key=0 ballot=[25, "n2"] previous=[25, "n1"]
+    2.906  p1       ok               read [0 3]
+    2.950  n0       read             key=0 replies=[[2, [6, "n0"]], [2, [6, "n0"]]]
+    2.951  p0       invoke           read [0 nil] -> n0
+    2.951  n2       read             key=0 replies=[[2, [6, "n0"]], [2, [6, "n0"]]]
+    2.951  p0       ok               read [0 2]
+    2.951  p2       ok               read [0 2]
+    2.952  p3       ok               cas [0 [2 3]]
+    2.956  n2       lock_quorum      key=0 ballot=[25, "n2"]
+    2.973  p2       invoke           read [0 nil] -> n2
+    3.001  n1       lock_refused     key=0 ballot=[25, "n1"]
+    3.002  p4       fail             cas [0 [0 1]] [:temporarily-unavailable "key is locked"]
+    3.006  p3       invoke           cas [0 [2 4]] -> n0
+    3.008  n1       read             key=0 replies=[[3, [7, "n0"]], [3, [7, "n0"]]]
+    3.008  p1       ok               read [0 3]
+    3.033  p1       invoke           read [0 nil] -> n1
+    3.044  p4       invoke           cas [0 [2 1]] -> n1
+    3.052  n0       lock_taken_over  key=0 ballot=[26, "n0"] previous=[25, "n2"]
+    3.053  n1       lock_taken_over  key=0 ballot=[26, "n1"] previous=[25, "n2"]
+    3.056  n2       write            key=0 value=3 version=[8, "n2"] ballot=[25, "n2"]
+    3.056  n2       put              key=0 value=3 version=[8, "n2"] ballot=[25, "n2"]
+    3.058  n0       read             key=0 replies=[[3, [7, "n0"]], [3, [7, "n0"]]]
+    3.058  p0       invoke           read [0 nil] -> n0
+    3.058  p0       ok               read [0 3]
+    3.104  n2       lock_taken_over  key=0 ballot=[26, "n0"] previous=[25, "n2"]
+    3.104  n2       read             key=0 replies=[[3, [7, "n0"]], [3, [7, "n0"]]]
+    3.105  n2       lock_taken_over  key=0 ballot=[26, "n1"] previous=[26, "n0"]
+    3.105  p2       invoke           read [0 nil] -> n2
+    3.105  n0       lock_taken_over  key=0 ballot=[26, "n1"] previous=[26, "n0"]
+    3.105  p2       ok               read [0 3]
+    3.107  n0       put              key=0 value=3 version=[8, "n2"] ballot=[25, "n2"]
+    3.107  n1       put              key=0 value=3 version=[8, "n2"] ballot=[25, "n2"]
+    3.155  n0       lock_quorum      key=0 ballot=[26, "n0"]
+    3.155  n1       read             key=0 replies=[[3, [7, "n0"]], [3, [7, "n0"]]]
+    3.156  p1       invoke           read [0 nil] -> n1
+    3.156  n1       lock_quorum      key=0 ballot=[26, "n1"]
+    3.156  p1       ok               read [0 3]
+    3.158  p5       ok               write [0 3]
+    3.191  p5       invoke           cas [0 [2 2]] -> n2
+    3.207  n2       lock_taken_over  key=0 ballot=[27, "n2"] previous=[26, "n1"]
+    3.207  n0       read             key=0 replies=[[3, [7, "n0"]], [3, [8, "n2"]]]
+    3.207  p0       ok               read [0 3]
+    3.208  p0       invoke           read [0 nil] -> n0
+    3.258  n1       lock_taken_over  key=0 ballot=[27, "n2"] previous=[26, "n1"]
+    3.258  n2       read             key=0 replies=[[3, [8, "n2"]], [3, [8, "n2"]]]
+    3.260  n0       lock_taken_over  key=0 ballot=[27, "n2"] previous=[26, "n1"]
+    3.260  p2       ok               read [0 3]
+    3.261  p2       invoke           read [0 nil] -> n2
+    3.261  p4       fail             cas [0 [2 1]] [:precondition-failed "does not match"]
+    3.261  p3       fail             cas [0 [2 4]] [:precondition-failed "does not match"]
+    3.264  p3       invoke           cas [0 [2 4]] -> n0
+    3.268  p4       invoke           write [0 2] -> n1
+    3.309  n1       read             key=0 replies=[[3, [8, "n2"]], [3, [8, "n2"]]]
+    3.310  n2       lock_quorum      key=0 ballot=[27, "n2"]
+    3.310  n1       lock_taken_over  key=0 ballot=[28, "n1"] previous=[27, "n2"]
+    3.311  n0       lock_taken_over  key=0 ballot=[28, "n0"] previous=[27, "n2"]
+    3.310  p1       ok               read [0 3]
+    3.311  p1       invoke           read [0 nil] -> n1
+    3.360  n0       lock_taken_over  key=0 ballot=[28, "n1"] previous=[28, "n0"]
+    3.361  n2       lock_taken_over  key=0 ballot=[28, "n1"] previous=[27, "n2"]
+    3.363  n0       read             key=0 replies=[[3, [8, "n2"]], [3, [8, "n2"]]]
+    3.364  p0       invoke           read [0 nil] -> n0
+    3.364  p0       ok               read [0 3]
+    3.411  n1       lock_quorum      key=0 ballot=[28, "n1"]
+    3.413  n0       lock_refused     key=0 ballot=[28, "n0"]
+    3.414  n2       read             key=0 replies=[[3, [8, "n2"]], [3, [8, "n2"]]]
+    3.413  p5       fail             cas [0 [2 2]] [:precondition-failed "does not match"]
+    3.414  p5       invoke           cas [0 [0 3]] -> n2
+    3.414  p3       fail             cas [0 [2 4]] [:temporarily-unavailable "key is locked"]
+    3.414  p2       ok               read [0 3]
+    3.431  p3       invoke           write [0 1] -> n0
+    3.438  p2       invoke           read [0 nil] -> n2
+    3.462  n0       lock_taken_over  key=0 ballot=[29, "n0"] previous=[28, "n1"]
+    3.463  n1       read             key=0 replies=[[3, [8, "n2"]], [3, [8, "n2"]]]
+    3.463  n2       lock_taken_over  key=0 ballot=[29, "n2"] previous=[28, "n1"]
+    3.463  p1       ok               read [0 3]
+    3.464  p1       invoke           read [0 nil] -> n1
+    3.513  n1       write            key=0 value=2 version=[9, "n1"] ballot=[28, "n1"]
+    3.513  n0       lock_taken_over  key=0 ballot=[29, "n2"] previous=[29, "n0"]
+    3.513  n1       put              key=0 value=2 version=[9, "n1"] ballot=[28, "n1"]
+    3.514  n1       lock_taken_over  key=0 ballot=[29, "n0"] previous=[28, "n1"]
+    3.514  n1       lock_taken_over  key=0 ballot=[29, "n2"] previous=[29, "n0"]
+    3.515  n0       read             key=0 replies=[[3, [8, "n2"]], [3, [8, "n2"]]]
+    3.515  p0       ok               read [0 3]
+    3.516  p0       invoke           read [0 nil] -> n0
+    3.565  n2       lock_quorum      key=0 ballot=[29, "n2"]
+    3.565  n0       put              key=0 value=2 version=[9, "n1"] ballot=[28, "n1"]
+    3.565  n2       put              key=0 value=2 version=[9, "n1"] ballot=[28, "n1"]
+    3.565  n0       lock_quorum      key=0 ballot=[29, "n0"]
+    3.565  n2       read             key=0 replies=[[3, [8, "n2"]], [3, [8, "n2"]]]
+    3.565  p2       ok               read [0 3]
+    3.566  p2       invoke           read [0 nil] -> n2
+    3.616  n1       read             key=0 replies=[[2, [9, "n1"]], [2, [9, "n1"]]]
+    3.616  p4       ok               write [0 2]
+    3.616  p1       ok               read [0 2]
+    3.617  p1       invoke           read [0 nil] -> n1
+    3.658  p4       invoke           cas [0 [2 4]] -> n1
+    3.666  n2       lock_released    key=0 ballot=[29, "n2"]
+    3.666  n0       read             key=0 replies=[[3, [8, "n2"]], [2, [9, "n1"]]]
+    3.667  n0       write            key=0 value=1 version=[10, "n0"] ballot=[29, "n0"]
+    3.667  n0       put              key=0 value=1 version=[10, "n0"] ballot=[29, "n0"]
+    3.667  n1       lock_taken_over  key=0 ballot=[30, "n1"] previous=[29, "n2"]
+    3.667  p0       ok               read [0 2]
+    3.667  p5       fail             cas [0 [0 3]] [:precondition-failed "does not match"]
+    3.670  p0       invoke           read [0 nil] -> n0
+    3.697  p5       invoke           cas [0 [2 2]] -> n2
+    3.717  n0       lock_released    key=0 ballot=[29, "n2"]
+    3.717  n2       read             key=0 replies=[[2, [9, "n1"]], [2, [9, "n1"]]]
+    3.718  n1       put              key=0 value=1 version=[10, "n0"] ballot=[29, "n0"]
+    3.718  n2       lock_granted     key=0 ballot=[30, "n2"]
+    3.718  n0       lock_granted     key=0 ballot=[30, "n1"]
+    3.718  p2       ok               read [0 2]
+    3.719  n2       put              key=0 value=1 version=[10, "n0"] ballot=[29, "n0"]
+    3.729  p2       invoke           read [0 nil] -> n2
+    3.768  n1       read             key=0 replies=[[2, [9, "n1"]], [1, [10, "n0"]]]
+    3.769  n1       lock_quorum      key=0 ballot=[30, "n1"]
+    3.769  p1       ok               read [0 1]
+    3.770  p1       invoke           read [0 nil] -> n1
+    3.770  n0       lock_taken_over  key=0 ballot=[30, "n2"] previous=[30, "n1"]
+    3.770  n1       lock_taken_over  key=0 ballot=[30, "n2"] previous=[30, "n1"]
+    3.770  p3       ok               write [0 1]
+    3.803  p3       invoke           cas [0 [1 4]] -> n0
+    3.819  n0       read             key=0 replies=[[1, [10, "n0"]], [1, [10, "n0"]]]
+    3.819  n0       lock_taken_over  key=0 ballot=[31, "n0"] previous=[30, "n2"]
+    3.820  p0       invoke           read [0 nil] -> n0
+    3.820  p0       ok               read [0 1]
+    3.821  n2       lock_quorum      key=0 ballot=[30, "n2"]
+    3.870  n1       lock_taken_over  key=0 ballot=[31, "n0"] previous=[30, "n2"]
+    3.871  n2       read             key=0 replies=[[1, [10, "n0"]], [1, [10, "n0"]]]
+    3.871  n2       lock_taken_over  key=0 ballot=[31, "n0"] previous=[30, "n2"]
+    3.872  p2       invoke           read [0 nil] -> n2
+    3.872  p2       ok               read [0 1]
+    3.873  p4       fail             cas [0 [2 4]] [:precondition-failed "does not match"]
+    3.909  p4       invoke           write [0 1] -> n1
+    3.921  n0       lock_quorum      key=0 ballot=[31, "n0"]
+    3.921  n1       read             key=0 replies=[[1, [10, "n0"]], [1, [10, "n0"]]]
+    3.922  n1       lock_taken_over  key=0 ballot=[32, "n1"] previous=[31, "n0"]
+    3.922  p1       ok               read [0 1]
+    3.923  p1       invoke           read [0 nil] -> n1
+    3.925  p5       fail             cas [0 [2 2]] [:precondition-failed "does not match"]
+    3.933  p5       invoke           cas [0 [0 4]] -> n2
+    3.973  n0       read             key=0 replies=[[1, [10, "n0"]], [1, [10, "n0"]]]
+    3.974  n2       lock_taken_over  key=0 ballot=[32, "n2"] previous=[31, "n0"]
+    3.974  p0       ok               read [0 1]
+    3.975  n0       lock_taken_over  key=0 ballot=[32, "n1"] previous=[31, "n0"]
+    3.976  p0       invoke           read [0 nil] -> n0
+    4.024  n2       read             key=0 replies=[[1, [10, "n0"]], [1, [10, "n0"]]]
+    4.025  n0       cas              key=0 read=1 value=4 version=[11, "n0"] ballot=[31, "n0"]
+    4.025  n0       put              key=0 value=4 version=[11, "n0"] ballot=[31, "n0"]
+    4.026  n1       lock_taken_over  key=0 ballot=[32, "n2"] previous=[32, "n1"]
+    4.025  p2       ok               read [0 1]
+    4.026  p2       invoke           read [0 nil] -> n2
+    4.027  n1       lock_quorum      key=0 ballot=[32, "n1"]
+    4.027  n0       lock_taken_over  key=0 ballot=[32, "n2"] previous=[32, "n1"]
+    4.076  n2       put              key=0 value=4 version=[11, "n0"] ballot=[31, "n0"]
+    4.076  n1       read             key=0 replies=[[1, [10, "n0"]], [1, [10, "n0"]]]
+    4.077  n1       put              key=0 value=4 version=[11, "n0"] ballot=[31, "n0"]
+    4.077  n2       lock_quorum      key=0 ballot=[32, "n2"]
+    4.077  p1       ok               read [0 1]
+    4.078  p1       invoke           read [0 nil] -> n1
+    4.128  n1       write            key=0 value=1 version=[12, "n1"] ballot=[32, "n1"]
+    4.128  n1       put              key=0 value=1 version=[12, "n1"] ballot=[32, "n1"]
+    4.127  p3       ok               cas [0 [1 4]]
+    4.128  n0       read             key=0 replies=[[4, [11, "n0"]], [4, [11, "n0"]]]
+    4.128  p0       ok               read [0 4]
+    4.153  p0       invoke           read [0 nil] -> n0
+    4.153  p3       invoke           cas [0 [1 2]] -> n0
+    4.177  p2       invoke           read [0 nil] -> n2
+    4.177  n2       read             key=0 replies=[[4, [11, "n0"]], [4, [11, "n0"]]]
+    4.177  n0       lock_taken_over  key=0 ballot=[33, "n0"] previous=[32, "n2"]
+    4.178  n0       put              key=0 value=1 version=[12, "n1"] ballot=[32, "n1"]
+    4.177  p2       ok               read [0 4]
+    4.178  n2       put              key=0 value=1 version=[12, "n1"] ballot=[32, "n1"]
+    4.178  n2       lock_released    key=0 ballot=[32, "n2"]
+    4.178  p5       fail             cas [0 [0 4]] [:precondition-failed "does not match"]
+    4.179  p5       invoke           write [0 1] -> n2
+    4.227  n1       read             key=0 replies=[[4, [11, "n0"]], [4, [11, "n0"]]]
+    4.227  p1       invoke           read [0 nil] -> n1
+    4.227  n2       lock_granted     key=0 ballot=[33, "n2"]
+    4.228  n1       lock_taken_over  key=0 ballot=[33, "n0"] previous=[32, "n2"]
+    4.227  p1       ok               read [0 4]
+    4.228  p4       ok               write [0 1]
+    4.233  p4       invoke           cas [0 [1 3]] -> n1
+    4.277  n0       read             key=0 replies=[[4, [11, "n0"]], [1, [12, "n1"]]]
+    4.277  n1       lock_taken_over  key=0 ballot=[33, "n2"] previous=[33, "n0"]
+    4.278  n0       lock_taken_over  key=0 ballot=[33, "n2"] previous=[33, "n0"]
+    4.278  n1       lock_taken_over  key=0 ballot=[34, "n1"] previous=[33, "n2"]
+    4.278  n2       read             key=0 replies=[[1, [12, "n1"]], [1, [12, "n1"]]]
+    4.277  p0       ok               read [0 1]
+    4.278  p0       invoke           read [0 nil] -> n0
+    4.278  p2       ok               read [0 1]
+    4.279  n0       lock_quorum      key=0 ballot=[33, "n0"]
+    4.285  p2       invoke           read [0 nil] -> n2
+    4.327  n2       lock_quorum      key=0 ballot=[33, "n2"]
+    4.327  n2       lock_taken_over  key=0 ballot=[34, "n1"] previous=[33, "n2"]
+    4.328  n1       read             key=0 replies=[[1, [12, "n1"]], [1, [12, "n1"]]]
+    4.328  n0       lock_taken_over  key=0 ballot=[34, "n1"] previous=[33, "n2"]
+    4.327  p1       ok               read [0 1]
+    4.328  p1       invoke           read [0 nil] -> n1
+    4.379  n0       cas              key=0 read=1 value=2 version=[13, "n0"] ballot=[33, "n0"]
+    4.379  n0       put              key=0 value=2 version=[13, "n0"] ballot=[33, "n0"]
+    4.379  n1       lock_quorum      key=0 ballot=[34, "n1"]
+    4.380  n0       read             key=0 replies=[[1, [12, "n1"]], [1, [12, "n1"]]]
+    4.381  p0       invoke           read [0 nil] -> n0
+    4.381  p0       ok               read [0 1]
+    4.428  n2       write            key=0 value=1 version=[13, "n2"] ballot=[33, "n2"]
+    4.428  n2       put              key=0 value=1 version=[13, "n2"] ballot=[33, "n2"]
+    4.428  n2       read             key=0 replies=[[1, [12, "n1"]], [1, [12, "n1"]]]
+    4.429  p2       invoke           read [0 nil] -> n2
+    4.429  n1       put              key=0 value=2 version=[13, "n0"] ballot=[33, "n0"]
+    4.430  n2       put              key=0 value=2 version=[13, "n0"] ballot=[33, "n0"]
+    4.429  p2       ok               read [0 1]
+    4.430  n1       read             key=0 replies=[[1, [12, "n1"]], [1, [12, "n1"]]]
+    4.430  p1       ok               read [0 1]
+    4.434  p1       invoke           read [0 nil] -> n1
+    4.479  n0       put              key=0 value=1 version=[13, "n2"] ballot=[33, "n2"]
+    4.479  n1       put              key=0 value=1 version=[13, "n2"] ballot=[33, "n2"]
+    4.481  n1       lock_released    key=0 ballot=[34, "n1"]
+    4.480  p3       ok               cas [0 [1 2]]
+    4.481  p3       invoke           cas [0 [3 0]] -> n0
+    4.482  p4       fail             cas [0 [1 3]] [:precondition-failed "does not match"]
+    4.511  p4       invoke           cas [0 [0 3]] -> n1
+    4.530  n1       lock_granted     key=0 ballot=[35, "n1"]
+    4.530  p5       ok               write [0 1]
+    4.531  p5       invoke           cas [0 [3 4]] -> n2
+    4.531  n0       lock_taken_over  key=0 ballot=[35, "n0"] previous=[34, "n1"]
+    4.532  n2       lock_released    key=0 ballot=[34, "n1"]
+    4.532  n0       read             key=0 replies=[[2, [13, "n0"]], [1, [13, "n2"]]]
+    4.533  n2       read             key=0 replies=[[1, [13, "n2"]], [1, [13, "n2"]]]
+    4.533  p0       ok               read [0 1]
+    4.533  p2       ok               read [0 1]
+    4.558  p0       invoke           read [0 nil] -> n0
+    4.580  n1       read             key=0 replies=[[1, [13, "n2"]], [1, [13, "n2"]]]
+    4.581  n0       lock_taken_over  key=0 ballot=[35, "n1"] previous=[35, "n0"]
+    4.581  n2       lock_granted     key=0 ballot=[35, "n1"]
+    4.582  n2       lock_taken_over  key=0 ballot=[36, "n2"] previous=[35, "n1"]
+    4.581  p1       ok               read [0 1]
+    4.591  p1       invoke           read [0 nil] -> n1
+    4.623  p2       invoke           read [0 nil] -> n2
+    4.632  n0       lock_taken_over  key=0 ballot=[36, "n2"] previous=[35, "n1"]
+    4.632  n1       lock_quorum      key=0 ballot=[35, "n1"]
+    4.633  n1       lock_taken_over  key=0 ballot=[36, "n2"] previous=[35, "n1"]
+    4.633  n0       lock_refused     key=0 ballot=[35, "n0"]
+    4.634  p3       fail             cas [0 [3 0]] [:temporarily-unavailable "key is locked"]
+    4.647  p3       invoke           write [0 3] -> n0
+    4.682  n0       read             key=0 replies=[[1, [13, "n2"]], [1, [13, "n2"]]]
+    4.682  n0       lock_taken_over  key=0 ballot=[37, "n0"] previous=[36, "n2"]
+    4.683  n2       lock_quorum      key=0 ballot=[36, "n2"]
+    4.682  p0       ok               read [0 1]
+    4.683  p0       invoke           read [0 nil] -> n0
+    4.732  n1       read             key=0 replies=[[1, [13, "n2"]], [1, [13, "n2"]]]
+    4.732  n2       read             key=0 replies=[[1, [13, "n2"]], [1, [13, "n2"]]]
+    4.732  n1       lock_taken_over  key=0 ballot=[37, "n0"] previous=[36, "n2"]
+    4.732  p1       ok               read [0 1]
+    4.732  p2       ok               read [0 1]
+    4.733  n2       lock_taken_over  key=0 ballot=[37, "n0"] previous=[36, "n2"]
+    4.734  p1       invoke           read [0 nil] -> n1
+    4.736  p4       fail             cas [0 [0 3]] [:precondition-failed "does not match"]
+    4.755  p2       invoke           read [0 nil] -> n2
+    4.760  p4       invoke           write [0 3] -> n1
+    4.783  n0       lock_quorum      key=0 ballot=[37, "n0"]
+    4.784  p5       fail             cas [0 [3 4]] [:precondition-failed "does not match"]
+    4.785  n1       lock_taken_over  key=0 ballot=[38, "n1"] previous=[37, "n0"]
+    4.795  p5       invoke           cas [0 [3 4]] -> n2
+    4.835  n2       lock_taken_over  key=0 ballot=[38, "n2"] previous=[37, "n0"]
+    4.836  n0       read             key=0 replies=[[1, [13, "n2"]], [1, [13, "n2"]]]
+    4.837  n0       lock_taken_over  key=0 ballot=[38, "n1"] previous=[37, "n0"]
+    4.836  p0       ok               read [0 1]
+    4.837  p0       invoke           read [0 nil] -> n0
+    4.885  n0       write            key=0 value=3 version=[14, "n0"] ballot=[37, "n0"]
+    4.885  n0       put              key=0 value=3 version=[14, "n0"] ballot=[37, "n0"]
+    4.885  n1       lock_taken_over  key=0 ballot=[38, "n2"] previous=[38, "n1"]
+    4.886  n2       read             key=0 replies=[[1, [13, "n2"]], [1, [13, "n2"]]]
+    4.886  p2       invoke           read [0 nil] -> n2
+    4.886  n0       lock_taken_over  key=0 ballot=[38, "n2"] previous=[38, "n1"]
+    4.887  n1       read             key=0 replies=[[1, [13, "n2"]], [1, [13, "n2"]]]
+    4.887  n1       lock_quorum      key=0 ballot=[38, "n1"]
+    4.886  p2       ok               read [0 1]
+    4.887  p1       ok               read [0 1]
+    4.889  p1       invoke           read [0 nil] -> n1
+    4.935  n1       put              key=0 value=3 version=[14, "n0"] ballot=[37, "n0"]
+    4.935  n2       put              key=0 value=3 version=[14, "n0"] ballot=[37, "n0"]
+    4.936  n2       lock_quorum      key=0 ballot=[38, "n2"]
+    4.982  n1       crash            
+    4.986  n0       read             key=0 replies=[[3, [14, "n0"]], [3, [14, "n0"]]]
+    4.986  p0       invoke           read [0 nil] -> n0
+    4.986  p0       ok               read [0 3]
+    4.986  p3       ok               write [0 3]
+    5.026  p3       invoke           write [0 1] -> n0
+    5.027  n0       lock_taken_over  key=0 ballot=[39, "n0"] previous=[38, "n2"]
+    5.036  n2       read             key=0 replies=[[3, [14, "n0"]], [3, [14, "n0"]]]
+    5.036  n2       cas              key=0 read=3 value=4 version=[15, "n2"] ballot=[38, "n2"]
+    5.036  n2       put              key=0 value=4 version=[15, "n2"] ballot=[38, "n2"]
+    5.036  p2       invoke           read [0 nil] -> n2
+    5.036  p2       ok               read [0 3]
+    5.078  n2       lock_taken_over  key=0 ballot=[39, "n0"] previous=[38, "n2"]
+    5.086  n0       put              key=0 value=4 version=[15, "n2"] ballot=[38, "n2"]
+    5.087  n0       read             key=0 replies=[[3, [14, "n0"]], [4, [15, "n2"]]]
+    5.088  p0       invoke           read [0 nil] -> n0
+    5.088  p0       ok               read [0 4]
+    5.130  n0       lock_quorum      key=0 ballot=[39, "n0"]
+    5.138  p5       ok               cas [0 [3 4]]
+    5.139  p5       invoke           cas [0 [3 1]] -> n2
+    5.182  n2       lock_taken_over  key=0 ballot=[40, "n2"] previous=[39, "n0"]
+    5.182  n2       read             key=0 replies=[[4, [15, "n2"]], [4, [15, "n2"]]]
+    5.182  p2       ok               read [0 4]
+    5.183  p2       invoke           read [0 nil] -> n2
+    5.233  n0       write            key=0 value=1 version=[16, "n0"] ballot=[39, "n0"]
+    5.233  n0       put              key=0 value=1 version=[16, "n0"] ballot=[39, "n0"]
+    5.234  n0       lock_taken_over  key=0 ballot=[40, "n2"] previous=[39, "n0"]
+    5.234  n0       read             key=0 replies=[[4, [15, "n2"]], [4, [15, "n2"]]]
+    5.234  p0       ok               read [0 4]
+    5.235  p0       invoke           read [0 nil] -> n0
+    5.285  n2       put              key=0 value=1 version=[16, "n0"] ballot=[39, "n0"]
+    5.285  n2       lock_quorum      key=0 ballot=[40, "n2"]
+    5.286  n2       read             key=0 replies=[[4, [15, "n2"]], [1, [16, "n0"]]]
+    5.287  p2       invoke           read [0 nil] -> n2
+    5.287  p2       ok               read [0 1]
+    5.337  p3       invoke           cas [0 [3 4]] -> n0
+    5.338  n0       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+    5.337  p3       ok               write [0 1]
+    5.338  p0       ok               read [0 1]
+    5.340  n0       lock_taken_over  key=0 ballot=[41, "n0"] previous=[40, "n2"]
+    5.353  p0       invoke           read [0 nil] -> n0
+    5.387  n2       lock_released    key=0 ballot=[40, "n2"]
+    5.388  p5       fail             cas [0 [3 1]] [:precondition-failed "does not match"]
+    5.390  n2       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+    5.390  n2       lock_granted     key=0 ballot=[41, "n0"]
+    5.390  p2       ok               read [0 1]
+    5.392  p2       invoke           read [0 nil] -> n2
+    5.399  p5       invoke           cas [0 [3 2]] -> n2
+    5.406  n2       lock_taken_over  key=0 ballot=[42, "n2"] previous=[41, "n0"]
+    5.441  n0       lock_quorum      key=0 ballot=[41, "n0"]
+    5.456  n0       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+    5.456  p0       invoke           read [0 nil] -> n0
+    5.457  n0       lock_taken_over  key=0 ballot=[42, "n2"] previous=[41, "n0"]
+    5.456  p0       ok               read [0 1]
+    5.506  n2       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+    5.507  p2       invoke           read [0 nil] -> n2
+    5.507  n2       lock_quorum      key=0 ballot=[42, "n2"]
+    5.507  p2       ok               read [0 1]
+    5.544  p3       invoke           cas [0 [2 1]] -> n0
+    5.544  p3       fail             cas [0 [3 4]] [:precondition-failed "does not match"]
+    5.559  n0       lock_taken_over  key=0 ballot=[43, "n0"] previous=[42, "n2"]
+    5.560  n0       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+    5.560  p0       ok               read [0 1]
+    5.585  p0       invoke           read [0 nil] -> n0
+    5.609  n2       lock_released    key=0 ballot=[42, "n2"]
+    5.610  n2       lock_granted     key=0 ballot=[43, "n0"]
+    5.610  n2       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+    5.610  p5       fail             cas [0 [3 2]] [:precondition-failed "does not match"]
+    5.610  p2       ok               read [0 1]
+    5.620  p5       invoke           cas [0 [0 4]] -> n2
+    5.637  n2       lock_taken_over  key=0 ballot=[44, "n2"] previous=[43, "n0"]
+    5.650  p2       invoke           read [0 nil] -> n2
+    5.661  n0       lock_quorum      key=0 ballot=[43, "n0"]
+    5.688  n0       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+    5.689  n0       lock_taken_over  key=0 ballot=[44, "n2"] previous=[43, "n0"]
+    5.690  p0       ok               read [0 1]
+    5.691  p0       invoke           read [0 nil] -> n0
+    5.741  n2       lock_quorum      key=0 ballot=[44, "n2"]
+    5.754  n2       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+    5.755  p2       ok               read [0 1]
+    5.756  p2       invoke           read [0 nil] -> n2
+    5.760  p10      invoke           write [0 0] -> n1
+    5.760  p4       info             write [0 3] :net-timeout
+    5.762  p3       fail             cas [0 [2 1]] [:precondition-failed "does not match"]
+    5.791  p3       invoke           cas [0 [3 2]] -> n0
+    5.806  n0       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+    5.806  n0       lock_taken_over  key=0 ballot=[45, "n0"] previous=[44, "n2"]
+    5.807  p0       invoke           read [0 nil] -> n0
+    5.807  p0       ok               read [0 1]
+    5.842  n2       lock_released    key=0 ballot=[44, "n2"]
+    5.843  p5       invoke           cas [0 [4 3]] -> n2
+    5.843  p5       fail             cas [0 [0 4]] [:precondition-failed "does not match"]
+    5.857  n2       lock_granted     key=0 ballot=[45, "n0"]
+    5.857  n2       lock_taken_over  key=0 ballot=[46, "n2"] previous=[45, "n0"]
+    5.859  n2       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+    5.860  p2       invoke           read [0 nil] -> n2
+    5.860  p2       ok               read [0 1]
+    5.889  p1       fail             read [0 nil] :net-timeout
+    5.893  p1       invoke           read [0 nil] -> n1
+    5.908  n0       lock_quorum      key=0 ballot=[45, "n0"]
+    5.908  n0       lock_taken_over  key=0 ballot=[46, "n2"] previous=[45, "n0"]
+    5.911  n0       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+    5.911  p0       ok               read [0 1]
+    5.925  p0       invoke           read [0 nil] -> n0
+    5.960  n2       lock_quorum      key=0 ballot=[46, "n2"]
+    5.962  n2       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+    5.963  p2       ok               read [0 1]
+    5.964  p2       invoke           read [0 nil] -> n2
+    6.011  p3       fail             cas [0 [3 2]] [:precondition-failed "does not match"]
+    6.012  p3       invoke           cas [0 [1 3]] -> n0
+    6.028  n0       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+    6.029  n0       lock_taken_over  key=0 ballot=[47, "n0"] previous=[46, "n2"]
+    6.029  p0       ok               read [0 1]
+    6.040  p0       invoke           read [0 nil] -> n0
+    6.061  n2       lock_released    key=0 ballot=[46, "n2"]
+    6.061  p5       fail             cas [0 [4 3]] [:precondition-failed "does not match"]
+    6.078  p5       invoke           cas [0 [4 4]] -> n2
+    6.080  n2       lock_granted     key=0 ballot=[47, "n0"]
+    6.080  n2       lock_taken_over  key=0 ballot=[48, "n2"] previous=[47, "n0"]
+    6.080  n2       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+    6.080  p2       ok               read [0 1]
+    6.081  p2       invoke           read [0 nil] -> n2
+    6.130  n0       lock_quorum      key=0 ballot=[47, "n0"]
+    6.131  n0       lock_taken_over  key=0 ballot=[48, "n2"] previous=[47, "n0"]
+    6.143  n0       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+    6.143  p0       ok               read [0 1]
+    6.144  p0       invoke           read [0 nil] -> n0
+    6.182  n2       lock_quorum      key=0 ballot=[48, "n2"]
+    6.194  n2       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+    6.194  p2       ok               read [0 1]
+    6.195  p2       invoke           read [0 nil] -> n2
+    6.233  n0       cas              key=0 read=1 value=3 version=[17, "n0"] ballot=[47, "n0"]
+    6.233  n0       put              key=0 value=3 version=[17, "n0"] ballot=[47, "n0"]
+    6.247  n0       read             key=0 replies=[[1, [16, "n0"]], [1, [16, "n0"]]]
+    6.248  p0       invoke           read [0 nil] -> n0
+    6.248  p0       ok               read [0 1]
+    6.284  n2       put              key=0 value=3 version=[17, "n0"] ballot=[47, "n0"]
+    6.285  n2       lock_released    key=0 ballot=[48, "n2"]
+    6.287  p5       invoke           write [0 2] -> n2
+    6.287  p5       fail             cas [0 [4 4]] [:precondition-failed "does not match"]
+    6.299  n2       read             key=0 replies=[[1, [16, "n0"]], [3, [17, "n0"]]]
+    6.300  n2       lock_granted     key=0 ballot=[49, "n2"]
+    6.300  p2       ok               read [0 3]
+    6.301  p2       invoke           read [0 nil] -> n2
+    6.337  n0       lock_released    key=0 ballot=[48, "n2"]
+    6.336  p3       ok               cas [0 [1 3]]
+    6.337  p3       invoke           cas [0 [4 1]] -> n0
+    6.352  n0       lock_granted     key=0 ballot=[49, "n2"]
+    6.352  n0       lock_taken_over  key=0 ballot=[50, "n0"] previous=[49, "n2"]
+    6.352  n0       read             key=0 replies=[[3, [17, "n0"]], [3, [17, "n0"]]]
+    6.352  p0       ok               read [0 3]
+    6.374  p0       invoke           read [0 nil] -> n0
+    6.403  n2       lock_quorum      key=0 ballot=[49, "n2"]
+    6.404  n2       lock_taken_over  key=0 ballot=[50, "n0"] previous=[49, "n2"]
+    6.404  n2       read             key=0 replies=[[3, [17, "n0"]], [3, [17, "n0"]]]
+    6.405  p2       invoke           read [0 nil] -> n2
+    6.405  p2       ok               read [0 3]
+    6.455  n0       lock_quorum      key=0 ballot=[50, "n0"]
+    6.477  n0       read             key=0 replies=[[3, [17, "n0"]], [3, [17, "n0"]]]
+    6.477  p0       ok               read [0 3]
+    6.478  p0       invoke           read [0 nil] -> n0
+    6.506  n2       write            key=0 value=2 version=[18, "n2"] ballot=[49, "n2"]
+    6.506  n2       put              key=0 value=2 version=[18, "n2"] ballot=[49, "n2"]
+    6.528  n2       read             key=0 replies=[[3, [17, "n0"]], [3, [17, "n0"]]]
+    6.528  p2       ok               read [0 3]
+    6.529  p2       invoke           read [0 nil] -> n2
+    6.557  n0       put              key=0 value=2 version=[18, "n2"] ballot=[49, "n2"]
+    6.557  n0       lock_released    key=0 ballot=[50, "n0"]
+    6.558  p3       fail             cas [0 [4 1]] [:precondition-failed "does not match"]
+    6.561  p3       invoke           write [0 3] -> n0
+    6.581  n0       read             key=0 replies=[[3, [17, "n0"]], [2, [18, "n2"]]]
+    6.581  n0       lock_granted     key=0 ballot=[51, "n0"]
+    6.581  p0       ok               read [0 2]
+    6.582  p0       invoke           read [0 nil] -> n0
+    6.608  n2       lock_released    key=0 ballot=[50, "n0"]
+    6.608  p5       invoke           cas [0 [2 3]] -> n2
+    6.608  p5       ok               write [0 2]
+    6.632  n2       lock_granted     key=0 ballot=[51, "n0"]
+    6.632  n2       lock_taken_over  key=0 ballot=[52, "n2"] previous=[51, "n0"]
+    6.632  n2       read             key=0 replies=[[2, [18, "n2"]], [2, [18, "n2"]]]
+    6.632  p2       ok               read [0 2]
+    6.642  p2       invoke           read [0 nil] -> n2
+    6.682  n0       lock_quorum      key=0 ballot=[51, "n0"]
+    6.683  n0       lock_taken_over  key=0 ballot=[52, "n2"] previous=[51, "n0"]
+    6.685  n0       read             key=0 replies=[[2, [18, "n2"]], [2, [18, "n2"]]]
+    6.685  p0       ok               read [0 2]
+    6.686  p0       invoke           read [0 nil] -> n0
+    6.735  n2       lock_quorum      key=0 ballot=[52, "n2"]
+    6.745  n2       read             key=0 replies=[[2, [18, "n2"]], [2, [18, "n2"]]]
+    6.746  p2       invoke           read [0 nil] -> n2
+    6.746  p2       ok               read [0 2]
+    6.760  p10      info             write [0 0] :net-timeout
+    6.783  p16      invoke           cas [0 [1 4]] -> n1
+    6.785  n0       write            key=0 value=3 version=[19, "n0"] ballot=[51, "n0"]
+    6.785  n0       put              key=0 value=3 version=[19, "n0"] ballot=[51, "n0"]
+    6.796  n0       read             key=0 replies=[[2, [18, "n2"]], [2, [18, "n2"]]]
+    6.796  p0       ok               read [0 2]
+    6.797  p0       invoke           read [0 nil] -> n0
+    6.836  n2       put              key=0 value=3 version=[19, "n0"] ballot=[51, "n0"]
+    6.836  n2       lock_released    key=0 ballot=[52, "n2"]
+    6.837  p5       fail             cas [0 [2 3]] [:precondition-failed "does not match"]
+    6.838  p5       invoke           cas [0 [2 0]] -> n2
+    6.849  n2       read             key=0 replies=[[2, [18, "n2"]], [3, [19, "n0"]]]
+    6.850  n2       lock_granted     key=0 ballot=[53, "n2"]
+    6.850  p2       ok               read [0 3]
+    6.865  p2       invoke           read [0 nil] -> n2
+    6.887  n0       lock_released    key=0 ballot=[52, "n2"]
+    6.887  p3       ok               write [0 3]
+    6.894  p1       fail             read [0 nil] :net-timeout
+    6.901  n0       lock_granted     key=0 ballot=[53, "n2"]
+    6.901  n0       read             key=0 replies=[[3, [19, "n0"]], [3, [19, "n0"]]]
+    6.901  p0       ok               read [0 3]
+    6.902  p3       invoke           cas [0 [4 4]] -> n0
+    6.904  p0       invoke           read [0 nil] -> n0
+    6.911  p1       invoke           read [0 nil] -> n1
+    6.918  n0       lock_taken_over  key=0 ballot=[54, "n0"] previous=[53, "n2"]
+    6.951  n2       lock_quorum      key=0 ballot=[53, "n2"]
+    6.968  p2       invoke           read [0 nil] -> n2
+    6.968  n2       read             key=0 replies=[[3, [19, "n0"]], [3, [19, "n0"]]]
+    6.968  n2       lock_taken_over  key=0 ballot=[54, "n0"] previous=[53, "n2"]
+    6.968  p2       ok               read [0 3]
+    7.019  n0       lock_quorum      key=0 ballot=[54, "n0"]
+    7.019  p0       invoke           read [0 nil] -> n0
+    7.019  n0       read             key=0 replies=[[3, [19, "n0"]], [3, [19, "n0"]]]
+    7.019  p0       ok               read [0 3]
+    7.053  p5       invoke           cas [0 [0 1]] -> n2
+    7.053  p5       fail             cas [0 [2 0]] [:precondition-failed "does not match"]
+    7.071  n2       lock_taken_over  key=0 ballot=[55, "n2"] previous=[54, "n0"]
+    7.071  n2       read             key=0 replies=[[3, [19, "n0"]], [3, [19, "n0"]]]
+    7.071  p2       invoke           read [0 nil] -> n2
+    7.071  p2       ok               read [0 3]
+    7.122  n0       lock_released    key=0 ballot=[54, "n0"]
+    7.123  n0       lock_granted     key=0 ballot=[55, "n2"]
+    7.123  n0       read             key=0 replies=[[3, [19, "n0"]], [3, [19, "n0"]]]
+    7.123  p0       ok               read [0 3]
+    7.124  p0       invoke           read [0 nil] -> n0
+    7.124  p3       fail             cas [0 [4 4]] [:precondition-failed "does not match"]
+    7.132  p3       invoke           write [0 1] -> n0
+    7.133  n0       lock_taken_over  key=0 ballot=[56, "n0"] previous=[55, "n2"]
+    7.174  n2       lock_quorum      key=0 ballot=[55, "n2"]
+    7.175  n2       read             key=0 replies=[[3, [19, "n0"]], [3, [19, "n0"]]]
+    7.175  p2       invoke           read [0 nil] -> n2
+    7.175  p2       ok               read [0 3]
+    7.184  n2       lock_taken_over  key=0 ballot=[56, "n0"] previous=[55, "n2"]
+    7.227  n0       read             key=0 replies=[[3, [19, "n0"]], [3, [19, "n0"]]]
+    7.227  p0       ok               read [0 3]
+    7.228  p0       invoke           read [0 nil] -> n0
+    7.236  n0       lock_quorum      key=0 ballot=[56, "n0"]
+    7.276  p5       fail             cas [0 [0 1]] [:precondition-failed "does not match"]
+    7.277  p5       invoke           write [0 3] -> n2
+    7.288  n2       lock_taken_over  key=0 ballot=[57, "n2"] previous=[56, "n0"]
+    7.289  n2       read             key=0 replies=[[3, [19, "n0"]], [3, [19, "n0"]]]
+    7.289  p2       ok               read [0 3]
+    7.307  p2       invoke           read [0 nil] -> n2
+    7.338  n0       write            key=0 value=1 version=[20, "n0"] ballot=[56, "n0"]
+    7.338  n0       put              key=0 value=1 version=[20, "n0"] ballot=[56, "n0"]
+    7.339  n0       lock_taken_over  key=0 ballot=[57, "n2"] previous=[56, "n0"]
+    7.340  n0       read             key=0 replies=[[3, [19, "n0"]], [3, [19, "n0"]]]
+    7.340  p0       ok               read [0 3]
+    7.341  p0       invoke           read [0 nil] -> n0
+    7.390  n2       put              key=0 value=1 version=[20, "n0"] ballot=[56, "n0"]
+    7.390  n2       lock_quorum      key=0 ballot=[57, "n2"]
+    7.410  n2       read             key=0 replies=[[3, [19, "n0"]], [1, [20, "n0"]]]
+    7.410  p2       ok               read [0 1]
+    7.411  p2       invoke           read [0 nil] -> n2
+    7.441  p3       invoke           cas [0 [1 2]] -> n0
+    7.441  p3       ok               write [0 1]
+    7.461  n0       read             key=0 replies=[[1, [20, "n0"]], [1, [20, "n0"]]]
+    7.461  n0       lock_taken_over  key=0 ballot=[58, "n0"] previous=[57, "n2"]
+    7.461  p0       ok               read [0 1]
+    7.462  p0       invoke           read [0 nil] -> n0
+    7.490  n2       write            key=0 value=3 version=[21, "n2"] ballot=[57, "n2"]
+    7.491  n2       put              key=0 value=3 version=[21, "n2"] ballot=[57, "n2"]
+    7.512  n2       lock_taken_over  key=0 ballot=[58, "n0"] previous=[57, "n2"]
+    7.513  n2       read             key=0 replies=[[1, [20, "n0"]], [1, [20, "n0"]]]
+    7.513  p2       invoke           read [0 nil] -> n2
+    7.513  p2       ok               read [0 1]
+    7.541  n0       put              key=0 value=3 version=[21, "n2"] ballot=[57, "n2"]
+    7.562  n0       lock_quorum      key=0 ballot=[58, "n0"]
+    7.563  n0       read             key=0 replies=[[1, [20, "n0"]], [3, [21, "n2"]]]
+    7.564  p0       invoke           read [0 nil] -> n0
+    7.564  p0       ok               read [0 3]
+    7.592  p5       ok               write [0 3]
+    7.602  p5       invoke           write [0 0] -> n2
+    7.614  n2       lock_taken_over  key=0 ballot=[59, "n2"] previous=[58, "n0"]
+    7.614  n2       read             key=0 replies=[[3, [21, "n2"]], [3, [21, "n2"]]]
+    7.615  p2       ok               read [0 3]
+    7.634  p2       invoke           read [0 nil] -> n2
+    7.664  n0       lock_released    key=0 ballot=[58, "n0"]
+    7.665  n0       lock_granted     key=0 ballot=[59, "n2"]
+    7.665  p3       invoke           cas [0 [0 3]] -> n0
+    7.665  p3       fail             cas [0 [1 2]] [:precondition-failed "does not match"]
+    7.667  n0       read             key=0 replies=[[3, [21, "n2"]], [3, [21, "n2"]]]
+    7.668  n0       lock_taken_over  key=0 ballot=[60, "n0"] previous=[59, "n2"]
+    7.668  p0       ok               read [0 3]
+    7.701  p0       invoke           read [0 nil] -> n0
+    7.715  n2       lock_quorum      key=0 ballot=[59, "n2"]
+    7.718  n2       lock_taken_over  key=0 ballot=[60, "n0"] previous=[59, "n2"]
+    7.736  n2       read             key=0 replies=[[3, [21, "n2"]], [3, [21, "n2"]]]
+    7.736  p2       ok               read [0 3]
+    7.737  p2       invoke           read [0 nil] -> n2
+    7.769  n0       lock_quorum      key=0 ballot=[60, "n0"]
+    7.783  p16      info             cas [0 [1 4]] :net-timeout
+    7.784  p22      invoke           write [0 0] -> n1
+    7.804  n0       read             key=0 replies=[[3, [21, "n2"]], [3, [21, "n2"]]]
+    7.804  p0       ok               read [0 3]
+    7.805  p0       invoke           read [0 nil] -> n0
+    7.816  n2       write            key=0 value=0 version=[22, "n2"] ballot=[59, "n2"]
+    7.816  n2       put              key=0 value=0 version=[22, "n2"] ballot=[59, "n2"]
+    7.855  n2       read             key=0 replies=[[3, [21, "n2"]], [3, [21, "n2"]]]
+    7.856  p2       ok               read [0 3]
+    7.857  p2       invoke           read [0 nil] -> n2
+    7.867  n0       put              key=0 value=0 version=[22, "n2"] ballot=[59, "n2"]
+    7.870  n0       cas              key=0 read=0 value=3 version=[23, "n0"] ballot=[60, "n0"]
+    7.870  n0       put              key=0 value=3 version=[23, "n0"] ballot=[60, "n0"]
+    7.908  n0       read             key=0 replies=[[3, [21, "n2"]], [0, [22, "n2"]]]
+    7.909  p0       ok               read [0 0]
+    7.910  p0       invoke           read [0 nil] -> n0
+    7.910  p1       fail             read [0 nil] :net-timeout
+    7.918  p5       ok               write [0 0]
+    7.921  n2       put              key=0 value=3 version=[23, "n0"] ballot=[60, "n0"]
+    7.945  p5       invoke           cas [0 [4 2]] -> n2
+    7.960  n2       read             key=0 replies=[[0, [22, "n2"]], [3, [23, "n0"]]]
+    7.961  n2       lock_taken_over  key=0 ballot=[61, "n2"] previous=[60, "n0"]
+    7.961  p2       ok               read [0 3]
+    7.972  n0       lock_released    key=0 ballot=[60, "n0"]
+    7.973  p3       ok               cas [0 [0 3]]
+    7.978  p3       invoke           cas [0 [0 1]] -> n0
+    8.011  n0       lock_granted     key=0 ballot=[61, "n2"]
+    8.011  n0       lock_taken_over  key=0 ballot=[62, "n0"] previous=[61, "n2"]
+    8.011  n0       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    8.011  p0       ok               read [0 3]
+    8.018  p1       invoke           read [0 nil] -> n1
+    8.049  p2       invoke           read [0 nil] -> n2
+    8.062  n2       lock_quorum      key=0 ballot=[61, "n2"]
+    8.062  n2       lock_taken_over  key=0 ballot=[62, "n0"] previous=[61, "n2"]
+    8.070  p0       invoke           read [0 nil] -> n0
+    8.112  n0       lock_quorum      key=0 ballot=[62, "n0"]
+    8.163  n2       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    8.163  p2       invoke           read [0 nil] -> n2
+    8.163  p2       ok               read [0 3]
+    8.163  p5       fail             cas [0 [4 2]] [:precondition-failed "does not match"]
+    8.173  n0       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    8.173  p0       ok               read [0 3]
+    8.193  p5       invoke           cas [0 [2 2]] -> n2
+    8.194  n2       lock_taken_over  key=0 ballot=[63, "n2"] previous=[62, "n0"]
+    8.199  p0       invoke           read [0 nil] -> n0
+    8.214  n0       lock_released    key=0 ballot=[62, "n0"]
+    8.214  p3       fail             cas [0 [0 1]] [:precondition-failed "does not match"]
+    8.216  p3       invoke           cas [0 [1 0]] -> n0
+    8.245  n0       lock_granted     key=0 ballot=[63, "n2"]
+    8.245  n0       lock_taken_over  key=0 ballot=[64, "n0"] previous=[63, "n2"]
+    8.265  n2       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    8.266  p2       ok               read [0 3]
+    8.267  p2       invoke           read [0 nil] -> n2
+    8.296  n2       lock_quorum      key=0 ballot=[63, "n2"]
+    8.296  n2       lock_taken_over  key=0 ballot=[64, "n0"] previous=[63, "n2"]
+    8.315  n0       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    8.315  p0       invoke           read [0 nil] -> n0
+    8.315  p0       ok               read [0 3]
+    8.347  n0       lock_quorum      key=0 ballot=[64, "n0"]
+    8.398  n2       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    8.398  p2       ok               read [0 3]
+    8.398  p5       fail             cas [0 [2 2]] [:precondition-failed "does not match"]
+    8.399  p2       invoke           read [0 nil] -> n2
+    8.435  p5       invoke           cas [0 [2 1]] -> n2
+    8.436  n2       lock_taken_over  key=0 ballot=[65, "n2"] previous=[64, "n0"]
+    8.449  n0       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    8.449  n0       lock_released    key=0 ballot=[64, "n0"]
+    8.449  p0       ok               read [0 3]
+    8.450  p0       invoke           read [0 nil] -> n0
+    8.450  p3       fail             cas [0 [1 0]] [:precondition-failed "does not match"]
+    8.464  p3       invoke           cas [0 [0 1]] -> n0
+    8.487  n0       lock_granted     key=0 ballot=[65, "n2"]
+    8.488  n0       lock_taken_over  key=0 ballot=[66, "n0"] previous=[65, "n2"]
+    8.500  n2       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    8.500  p2       ok               read [0 3]
+    8.501  p2       invoke           read [0 nil] -> n2
+    8.538  n2       lock_quorum      key=0 ballot=[65, "n2"]
+    8.539  n2       lock_taken_over  key=0 ballot=[66, "n0"] previous=[65, "n2"]
+    8.589  n0       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    8.590  n0       lock_quorum      key=0 ballot=[66, "n0"]
+    8.589  p0       ok               read [0 3]
+    8.590  p0       invoke           read [0 nil] -> n0
+    8.640  n2       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    8.641  p2       invoke           read [0 nil] -> n2
+    8.641  p2       ok               read [0 3]
+    8.641  p5       fail             cas [0 [2 1]] [:precondition-failed "does not match"]
+    8.651  p5       invoke           cas [0 [0 3]] -> n2
+    8.652  n2       lock_taken_over  key=0 ballot=[67, "n2"] previous=[66, "n0"]
+    8.691  n0       lock_released    key=0 ballot=[66, "n0"]
+    8.692  p3       invoke           cas [0 [4 3]] -> n0
+    8.693  n0       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    8.692  p3       fail             cas [0 [0 1]] [:precondition-failed "does not match"]
+    8.693  p0       ok               read [0 3]
+    8.702  n0       lock_granted     key=0 ballot=[67, "n2"]
+    8.702  n0       lock_taken_over  key=0 ballot=[68, "n0"] previous=[67, "n2"]
+    8.710  p0       invoke           read [0 nil] -> n0
+    8.743  n2       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    8.743  p2       ok               read [0 3]
+    8.744  p2       invoke           read [0 nil] -> n2
+    8.752  n2       lock_quorum      key=0 ballot=[67, "n2"]
+    8.753  n2       lock_taken_over  key=0 ballot=[68, "n0"] previous=[67, "n2"]
+    8.784  p22      info             write [0 0] :net-timeout
+    8.785  p28      invoke           write [0 1] -> n1
+    8.804  n0       lock_quorum      key=0 ballot=[68, "n0"]
+    8.812  n0       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    8.812  p0       invoke           read [0 nil] -> n0
+    8.812  p0       ok               read [0 3]
+    8.855  n2       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    8.856  p2       invoke           read [0 nil] -> n2
+    8.856  p2       ok               read [0 3]
+    8.856  p5       fail             cas [0 [0 3]] [:precondition-failed "does not match"]
+    8.884  p5       invoke           write [0 2] -> n2
+    8.886  n2       lock_taken_over  key=0 ballot=[69, "n2"] previous=[68, "n0"]
+    8.906  n0       lock_released    key=0 ballot=[68, "n0"]
+    8.906  p3       fail             cas [0 [4 3]] [:precondition-failed "does not match"]
+    8.908  p3       invoke           cas [0 [2 3]] -> n0
+    8.913  n0       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    8.914  n0       lock_granted     key=0 ballot=[69, "n0"]
+    8.914  p0       ok               read [0 3]
+    8.918  p0       invoke           read [0 nil] -> n0
+    8.937  n0       lock_taken_over  key=0 ballot=[69, "n2"] previous=[69, "n0"]
+    8.964  p2       invoke           read [0 nil] -> n2
+    8.964  n2       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    8.964  p2       ok               read [0 3]
+    8.987  n2       lock_quorum      key=0 ballot=[69, "n2"]
+    9.018  p1       invoke           read [0 nil] -> n1
+    9.018  p1       fail             read [0 nil] :net-timeout
+    9.037  p0       invoke           read [0 nil] -> n0
+    9.037  n0       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    9.037  p0       ok               read [0 3]
+    9.088  n2       write            key=0 value=2 version=[24, "n2"] ballot=[69, "n2"]
+    9.088  n2       put              key=0 value=2 version=[24, "n2"] ballot=[69, "n2"]
+    9.088  n2       read             key=0 replies=[[3, [23, "n0"]], [3, [23, "n0"]]]
+    9.089  p2       invoke           read [0 nil] -> n2
+    9.089  p2       ok               read [0 3]
+    9.139  n0       put              key=0 value=2 version=[24, "n2"] ballot=[69, "n2"]
+    9.140  n0       read             key=0 replies=[[3, [23, "n0"]], [2, [24, "n2"]]]
+    9.140  p0       ok               read [0 2]
+    9.141  p0       invoke           read [0 nil] -> n0
+    9.190  n2       lock_released    key=0 ballot=[69, "n2"]
+    9.190  p5       ok               write [0 2]
+    9.191  p5       invoke           cas [0 [1 1]] -> n2
+    9.192  n2       read             key=0 replies=[[2, [24, "n2"]], [2, [24, "n2"]]]
+    9.193  n2       lock_granted     key=0 ballot=[70, "n2"]
+    9.192  p2       ok               read [0 2]
+    9.199  p2       invoke           read [0 nil] -> n2
+    9.240  n0       lock_released    key=0 ballot=[69, "n2"]
+    9.243  p0       invoke           read [0 nil] -> n0
+    9.243  n0       read             key=0 replies=[[2, [24, "n2"]], [2, [24, "n2"]]]
+    9.243  n0       lock_granted     key=0 ballot=[70, "n2"]
+    9.243  p0       ok               read [0 2]
+    9.293  n2       lock_quorum      key=0 ballot=[70, "n2"]
+    9.301  n2       read             key=0 replies=[[2, [24, "n2"]], [2, [24, "n2"]]]
+    9.302  p2       ok               read [0 2]
+    9.303  p2       invoke           read [0 nil] -> n2
+    9.353  n0       read             key=0 replies=[[2, [24, "n2"]], [2, [24, "n2"]]]
+    9.353  p0       ok               read [0 2]
+    9.355  p0       invoke           read [0 nil] -> n0
+    9.395  n2       lock_released    key=0 ballot=[70, "n2"]
+    9.396  p5       fail             cas [0 [1 1]] [:precondition-failed "does not match"]
+    9.397  p5       invoke           cas [0 [2 1]] -> n2
+    9.406  n2       read             key=0 replies=[[2, [24, "n2"]], [2, [24, "n2"]]]
+    9.406  n2       lock_granted     key=0 ballot=[71, "n2"]
+    9.406  p2       ok               read [0 2]
+    9.412  p2       invoke           read [0 nil] -> n2
+    9.445  n0       lock_released    key=0 ballot=[70, "n2"]
+    9.457  n0       lock_granted     key=0 ballot=[71, "n2"]
+    9.457  n0       read             key=0 replies=[[2, [24, "n2"]], [2, [24, "n2"]]]
+    9.456  p0       ok               read [0 2]
+    9.457  p0       invoke           read [0 nil] -> n0
+    9.507  n2       lock_quorum      key=0 ballot=[71, "n2"]
+    9.514  n2       read             key=0 replies=[[2, [24, "n2"]], [2, [24, "n2"]]]
+    9.515  p2       invoke           read [0 nil] -> n2
+    9.515  p2       ok               read [0 2]
+    9.565  n0       read             key=0 replies=[[2, [24, "n2"]], [2, [24, "n2"]]]
+    9.565  p0       invoke           read [0 nil] -> n0
+    9.565  p0       ok               read [0 2]
+    9.607  n2       cas              key=0 read=2 value=1 version=[25, "n2"] ballot=[71, "n2"]
+    9.607  n2       put              key=0 value=1 version=[25, "n2"] ballot=[71, "n2"]
+    9.617  n2       read             key=0 replies=[[2, [24, "n2"]], [2, [24, "n2"]]]
+    9.617  p2       invoke           read [0 nil] -> n2
+    9.617  p2       ok               read [0 2]
+    9.657  n0       put              key=0 value=1 version=[25, "n2"] ballot=[71, "n2"]
+    9.667  n0       read             key=0 replies=[[2, [24, "n2"]], [1, [25, "n2"]]]
+    9.668  p0       ok               read [0 1]
+    9.669  p0       invoke           read [0 nil] -> n0
+    9.707  n2       lock_released    key=0 ballot=[71, "n2"]
+    9.708  p5       invoke           cas [0 [3 0]] -> n2
+    9.708  p5       ok               cas [0 [2 1]]
+    9.720  n2       read             key=0 replies=[[1, [25, "n2"]], [1, [25, "n2"]]]
+    9.721  n2       lock_granted     key=0 ballot=[72, "n2"]
+    9.721  p2       ok               read [0 1]
+    9.722  p2       invoke           read [0 nil] -> n2
+    9.758  n0       lock_released    key=0 ballot=[71, "n2"]
+    9.772  n0       lock_granted     key=0 ballot=[72, "n2"]
+    9.773  n0       read             key=0 replies=[[1, [25, "n2"]], [1, [25, "n2"]]]
+    9.773  p0       invoke           read [0 nil] -> n0
+    9.773  p0       ok               read [0 1]
+    9.785  p28      info             write [0 1] :net-timeout
+    9.805  p34      invoke           cas [0 [0 1]] -> n1
+    9.823  n2       lock_quorum      key=0 ballot=[72, "n2"]
+    9.824  n2       read             key=0 replies=[[1, [25, "n2"]], [1, [25, "n2"]]]
+    9.824  p2       ok               read [0 1]
+    9.843  p2       invoke           read [0 nil] -> n2
+    9.875  n0       read             key=0 replies=[[1, [25, "n2"]], [1, [25, "n2"]]]
+    9.875  p0       invoke           read [0 nil] -> n0
+    9.875  p0       ok               read [0 1]
+    9.908  p3       info             cas [0 [2 3]] :net-timeout
+    9.911  p9       invoke           cas [0 [3 4]] -> n0
+    9.912  n0       lock_taken_over  key=0 ballot=[73, "n0"] previous=[72, "n2"]
+    9.925  n2       lock_released    key=0 ballot=[72, "n2"]
+    9.925  p5       fail             cas [0 [3 0]] [:precondition-failed "does not match"]
+    9.941  p5       invoke           cas [0 [3 4]] -> n2
+    9.946  n2       read             key=0 replies=[[1, [25, "n2"]], [1, [25, "n2"]]]
+    9.946  n2       lock_granted     key=0 ballot=[73, "n2"]
+    9.946  p2       invoke           read [0 nil] -> n2
+    9.946  p2       ok               read [0 1]
+    9.996  n0       lock_taken_over  key=0 ballot=[73, "n2"] previous=[73, "n0"]
+    9.997  n0       read             key=0 replies=[[1, [25, "n2"]], [1, [25, "n2"]]]
+    9.997  p0       ok               read [0 1]
+    9.998  p0       invoke           read [0 nil] -> n0
+   10.018  p1       fail             read [0 nil] :net-timeout
+   10.023  p1       invoke           read [0 nil] -> n1
+   10.048  n2       lock_quorum      key=0 ballot=[73, "n2"]
+   10.065  n2       read             key=0 replies=[[1, [25, "n2"]], [1, [25, "n2"]]]
+   10.066  p2       invoke           read [0 nil] -> n2
+   10.066  p2       ok               read [0 1]
+   10.117  n0       read             key=0 replies=[[1, [25, "n2"]], [1, [25, "n2"]]]
+   10.117  p0       ok               read [0 1]
+   10.118  p0       invoke           read [0 nil] -> n0
+   10.149  n2       lock_released    key=0 ballot=[73, "n2"]
+   10.150  p5       fail             cas [0 [3 4]] [:precondition-failed "does not match"]
+   10.151  p5       invoke           write [0 3] -> n2
+   10.170  n2       read             key=0 replies=[[1, [25, "n2"]], [1, [25, "n2"]]]
+   10.170  n2       lock_granted     key=0 ballot=[74, "n2"]
+   10.170  p2       ok               read [0 1]
+   10.182  p2       invoke           read [0 nil] -> n2
+   10.200  n0       lock_released    key=0 ballot=[73, "n2"]
+   10.221  n0       lock_granted     key=0 ballot=[74, "n2"]
+   10.221  n0       read             key=0 replies=[[1, [25, "n2"]], [1, [25, "n2"]]]
+   10.221  p0       invoke           read [0 nil] -> n0
+   10.221  p0       ok               read [0 1]
+   10.271  n2       lock_quorum      key=0 ballot=[74, "n2"]
+   10.287  n2       read             key=0 replies=[[1, [25, "n2"]], [1, [25, "n2"]]]
+   10.287  p2       invoke           read [0 nil] -> n2
+   10.287  p2       ok               read [0 1]
+   10.338  n0       read             key=0 replies=[[1, [25, "n2"]], [1, [25, "n2"]]]
+   10.338  p0       ok               read [0 1]
+   10.339  p0       invoke           read [0 nil] -> n0
+   10.372  n2       write            key=0 value=3 version=[26, "n2"] ballot=[74, "n2"]
+   10.372  n2       put              key=0 value=3 version=[26, "n2"] ballot=[74, "n2"]
+   10.389  n2       read             key=0 replies=[[1, [25, "n2"]], [1, [25, "n2"]]]
+   10.389  p2       invoke           read [0 nil] -> n2
+   10.389  p2       ok               read [0 1]
+   10.422  n0       put              key=0 value=3 version=[26, "n2"] ballot=[74, "n2"]
+   10.441  n0       read             key=0 replies=[[1, [25, "n2"]], [3, [26, "n2"]]]
+   10.442  p0       invoke           read [0 nil] -> n0
+   10.442  p0       ok               read [0 3]
+   10.472  n2       lock_released    key=0 ballot=[74, "n2"]
+   10.472  p5       ok               write [0 3]
+   10.473  p5       invoke           cas [0 [1 3]] -> n2
+   10.492  n2       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   10.493  n2       lock_granted     key=0 ballot=[75, "n2"]
+   10.492  p2       ok               read [0 3]
+   10.493  p2       invoke           read [0 nil] -> n2
+   10.522  n0       lock_released    key=0 ballot=[74, "n2"]
+   10.543  n0       lock_granted     key=0 ballot=[75, "n2"]
+   10.545  n0       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   10.546  p0       invoke           read [0 nil] -> n0
+   10.546  p0       ok               read [0 3]
+   10.594  n2       lock_quorum      key=0 ballot=[75, "n2"]
+   10.596  n2       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   10.597  p2       ok               read [0 3]
+   10.598  p2       invoke           read [0 nil] -> n2
+   10.649  n0       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   10.649  p0       ok               read [0 3]
+   10.650  p0       invoke           read [0 nil] -> n0
+   10.696  n2       lock_released    key=0 ballot=[75, "n2"]
+   10.697  p5       fail             cas [0 [1 3]] [:precondition-failed "does not match"]
+   10.698  p5       invoke           cas [0 [0 0]] -> n2
+   10.701  n2       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   10.702  n2       lock_granted     key=0 ballot=[76, "n2"]
+   10.702  p2       ok               read [0 3]
+   10.721  p2       invoke           read [0 nil] -> n2
+   10.747  n0       lock_released    key=0 ballot=[75, "n2"]
+   10.753  n0       lock_granted     key=0 ballot=[76, "n2"]
+   10.753  n0       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   10.754  p0       ok               read [0 3]
+   10.758  p0       invoke           read [0 nil] -> n0
+   10.804  n2       lock_quorum      key=0 ballot=[76, "n2"]
+   10.805  p34      info             cas [0 [0 1]] :net-timeout
+   10.806  p40      invoke           write [0 1] -> n1
+   10.825  n2       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   10.825  p2       ok               read [0 3]
+   10.844  p2       invoke           read [0 nil] -> n2
+   10.875  n0       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   10.876  p0       ok               read [0 3]
+   10.881  p0       invoke           read [0 nil] -> n0
+   10.905  n2       lock_released    key=0 ballot=[76, "n2"]
+   10.906  p5       fail             cas [0 [0 0]] [:precondition-failed "does not match"]
+   10.907  p5       invoke           cas [0 [1 0]] -> n2
+   10.911  p9       info             cas [0 [3 4]] :net-timeout
+   10.914  p15      invoke           cas [0 [1 1]] -> n0
+   10.947  n2       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   10.947  n2       lock_granted     key=0 ballot=[77, "n2"]
+   10.947  p2       ok               read [0 3]
+   10.948  p2       invoke           read [0 nil] -> n2
+   10.955  n0       lock_released    key=0 ballot=[76, "n2"]
+   10.955  n0       lock_granted     key=0 ballot=[77, "n0"]
+   10.997  p0       invoke           read [0 nil] -> n0
+   10.997  n0       lock_taken_over  key=0 ballot=[77, "n2"] previous=[77, "n0"]
+   10.998  n0       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   10.997  p0       ok               read [0 3]
+   11.023  p1       fail             read [0 nil] :net-timeout
+   11.033  p1       invoke           read [0 nil] -> n1
+   11.048  n2       lock_quorum      key=0 ballot=[77, "n2"]
+   11.049  n2       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   11.049  p2       ok               read [0 3]
+   11.050  p2       invoke           read [0 nil] -> n2
+   11.100  n0       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   11.100  p0       ok               read [0 3]
+   11.101  p0       invoke           read [0 nil] -> n0
+   11.150  n2       lock_released    key=0 ballot=[77, "n2"]
+   11.152  p5       invoke           cas [0 [1 2]] -> n2
+   11.152  p5       fail             cas [0 [1 0]] [:precondition-failed "does not match"]
+   11.153  n2       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   11.154  n2       lock_granted     key=0 ballot=[78, "n2"]
+   11.154  p2       ok               read [0 3]
+   11.177  p2       invoke           read [0 nil] -> n2
+   11.201  n0       lock_released    key=0 ballot=[77, "n2"]
+   11.204  n0       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   11.204  n0       lock_granted     key=0 ballot=[78, "n2"]
+   11.205  p0       ok               read [0 3]
+   11.216  p0       invoke           read [0 nil] -> n0
+   11.256  n2       lock_quorum      key=0 ballot=[78, "n2"]
+   11.281  n2       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   11.282  p2       ok               read [0 3]
+   11.283  p2       invoke           read [0 nil] -> n2
+   11.333  n0       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   11.334  p0       ok               read [0 3]
+   11.335  p0       invoke           read [0 nil] -> n0
+   11.357  n2       lock_released    key=0 ballot=[78, "n2"]
+   11.359  p5       fail             cas [0 [1 2]] [:precondition-failed "does not match"]
+   11.360  p5       invoke           write [0 3] -> n2
+   11.387  n2       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   11.387  n2       lock_granted     key=0 ballot=[79, "n2"]
+   11.388  p2       invoke           read [0 nil] -> n2
+   11.388  p2       ok               read [0 3]
+   11.408  n0       lock_released    key=0 ballot=[78, "n2"]
+   11.439  n0       lock_granted     key=0 ballot=[79, "n2"]
+   11.439  n0       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   11.439  p0       ok               read [0 3]
+   11.440  p0       invoke           read [0 nil] -> n0
+   11.490  n2       lock_quorum      key=0 ballot=[79, "n2"]
+   11.491  n2       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   11.491  p2       invoke           read [0 nil] -> n2
+   11.491  p2       ok               read [0 3]
+   11.542  n0       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   11.542  p0       ok               read [0 3]
+   11.543  p0       invoke           read [0 nil] -> n0
+   11.591  n2       write            key=0 value=3 version=[27, "n2"] ballot=[79, "n2"]
+   11.591  n2       put              key=0 value=3 version=[27, "n2"] ballot=[79, "n2"]
+   11.594  n2       read             key=0 replies=[[3, [26, "n2"]], [3, [26, "n2"]]]
+   11.594  p2       invoke           read [0 nil] -> n2
+   11.594  p2       ok               read [0 3]
+   11.642  n0       put              key=0 value=3 version=[27, "n2"] ballot=[79, "n2"]
+   11.645  n0       read             key=0 replies=[[3, [26, "n2"]], [3, [27, "n2"]]]
+   11.646  p0       invoke           read [0 nil] -> n0
+   11.646  p0       ok               read [0 3]
+   11.693  n2       lock_released    key=0 ballot=[79, "n2"]
+   11.693  p5       invoke           cas [0 [2 1]] -> n2
+   11.693  p5       ok               write [0 3]
+   11.697  n2       read             key=0 replies=[[3, [27, "n2"]], [3, [27, "n2"]]]
+   11.697  n2       lock_granted     key=0 ballot=[80, "n2"]
+   11.697  p2       ok               read [0 3]
+   11.719  p2       invoke           read [0 nil] -> n2
+   11.743  n0       lock_released    key=0 ballot=[79, "n2"]
+   11.748  n0       lock_granted     key=0 ballot=[80, "n2"]
+   11.749  n0       read             key=0 replies=[[3, [27, "n2"]], [3, [27, "n2"]]]
+   11.749  p0       ok               read [0 3]
+   11.750  p0       invoke           read [0 nil] -> n0
+   11.798  n2       lock_quorum      key=0 ballot=[80, "n2"]
+   11.806  p40      info             write [0 1] :net-timeout
+   11.807  p46      invoke           write [0 1] -> n1
+   11.822  n2       read             key=0 replies=[[3, [27, "n2"]], [3, [27, "n2"]]]
+   11.822  p2       ok               read [0 3]
+   11.823  p2       invoke           read [0 nil] -> n2
+   11.873  n0       read             key=0 replies=[[3, [27, "n2"]], [3, [27, "n2"]]]
+   11.874  p0       invoke           read [0 nil] -> n0
+   11.874  p0       ok               read [0 3]
+   11.900  n2       lock_released    key=0 ballot=[80, "n2"]
+   11.901  p5       invoke           cas [0 [4 4]] -> n2
+   11.901  p5       fail             cas [0 [2 1]] [:precondition-failed "does not match"]
+   11.913  p15      info             cas [0 [1 1]] :net-timeout
+   11.923  p21      invoke           write [0 2] -> n0
+   11.925  n2       read             key=0 replies=[[3, [27, "n2"]], [3, [27, "n2"]]]
+   11.925  n2       lock_granted     key=0 ballot=[81, "n2"]
+   11.925  p2       ok               read [0 3]
+   11.950  n0       lock_released    key=0 ballot=[80, "n2"]
+   11.950  n0       lock_granted     key=0 ballot=[81, "n0"]
+   11.953  p2       invoke           read [0 nil] -> n2
+   11.977  n0       lock_taken_over  key=0 ballot=[81, "n2"] previous=[81, "n0"]
+   11.977  n0       read             key=0 replies=[[3, [27, "n2"]], [3, [27, "n2"]]]
+   11.977  p0       ok               read [0 3]
+   11.978  p0       invoke           read [0 nil] -> n0
+   12.028  n2       lock_quorum      key=0 ballot=[81, "n2"]
+   12.033  p1       fail             read [0 nil] :net-timeout
+   12.034  p1       invoke           read [0 nil] -> n1
+   12.080  n0       read             key=0 replies=[[3, [27, "n2"]], [3, [27, "n2"]]]
+   12.081  p0       invoke           read [0 nil] -> n0
+   12.081  p0       ok               read [0 3]
+   12.102  n2       read             key=0 replies=[[3, [27, "n2"]], [3, [27, "n2"]]]
+   12.102  p2       ok               read [0 3]
+   12.103  p2       invoke           read [0 nil] -> n2
+   12.131  n2       lock_released    key=0 ballot=[81, "n2"]
+   12.132  p5       fail             cas [0 [4 4]] [:precondition-failed "does not match"]
+   12.137  p5       invoke           cas [0 [1 3]] -> n2
+   12.138  n2       lock_granted     key=0 ballot=[82, "n2"]
+   12.182  n0       lock_released    key=0 ballot=[81, "n2"]
+   12.184  n0       read             key=0 replies=[[3, [27, "n2"]], [3, [27, "n2"]]]
+   12.184  p0       ok               read [0 3]
+   12.185  p0       invoke           read [0 nil] -> n0
+   12.189  n0       lock_granted     key=0 ballot=[82, "n2"]
+   12.234  n2       read             key=0 replies=[[3, [27, "n2"]], [3, [27, "n2"]]]
+   12.234  p2       ok               read [0 3]
+   12.235  p2       invoke           read [0 nil] -> n2
+   12.240  n2       lock_quorum      key=0 ballot=[82, "n2"]
+   12.291  n0       read             key=0 replies=[[3, [27, "n2"]], [3, [27, "n2"]]]
+   12.291  p0       ok               read [0 3]
+   12.292  p0       invoke           read [0 nil] -> n0
+   12.342  n2       lock_released    key=0 ballot=[82, "n2"]
+   12.342  n2       read             key=0 replies=[[3, [27, "n2"]], [3, [27, "n2"]]]
+   12.342  p2       ok               read [0 3]
+   12.343  p2       invoke           read [0 nil] -> n2
+   12.343  p5       fail             cas [0 [1 3]] [:precondition-failed "does not match"]
+   12.354  p5       invoke           write [0 2] -> n2
+   12.356  n2       lock_granted     key=0 ballot=[83, "n2"]
+   12.393  n0       lock_released    key=0 ballot=[82, "n2"]
+   12.394  n0       read             key=0 replies=[[3, [27, "n2"]], [3, [27, "n2"]]]
+   12.394  p0       ok               read [0 3]
+   12.395  p0       invoke           read [0 nil] -> n0
+   12.406  n0       lock_granted     key=0 ballot=[83, "n2"]
+   12.446  n2       read             key=0 replies=[[3, [27, "n2"]], [3, [27, "n2"]]]
+   12.447  p2       invoke           read [0 nil] -> n2
+   12.447  p2       ok               read [0 3]
+   12.457  n2       lock_quorum      key=0 ballot=[83, "n2"]
+   12.508  n0       read             key=0 replies=[[3, [27, "n2"]], [3, [27, "n2"]]]
+   12.508  p0       ok               read [0 3]
+   12.509  p0       invoke           read [0 nil] -> n0
+   12.558  n2       write            key=0 value=2 version=[28, "n2"] ballot=[83, "n2"]
+   12.559  n2       put              key=0 value=2 version=[28, "n2"] ballot=[83, "n2"]
+   12.559  n2       read             key=0 replies=[[3, [27, "n2"]], [3, [27, "n2"]]]
+   12.559  p2       invoke           read [0 nil] -> n2
+   12.559  p2       ok               read [0 3]
+   12.609  n0       put              key=0 value=2 version=[28, "n2"] ballot=[83, "n2"]
+   12.611  n0       read             key=0 replies=[[3, [27, "n2"]], [2, [28, "n2"]]]
+   12.612  p0       invoke           read [0 nil] -> n0
+   12.612  p0       ok               read [0 2]
+   12.660  n2       lock_released    key=0 ballot=[83, "n2"]
+   12.660  p5       ok               write [0 2]
+   12.661  p5       invoke           cas [0 [2 4]] -> n2
+   12.662  n2       read             key=0 replies=[[2, [28, "n2"]], [2, [28, "n2"]]]
+   12.662  p2       ok               read [0 2]
+   12.664  n2       lock_granted     key=0 ballot=[84, "n2"]
+   12.692  p2       invoke           read [0 nil] -> n2
+   12.710  n0       lock_released    key=0 ballot=[83, "n2"]
+   12.715  n0       read             key=0 replies=[[2, [28, "n2"]], [2, [28, "n2"]]]
+   12.715  n0       lock_granted     key=0 ballot=[84, "n2"]
+   12.715  p0       ok               read [0 2]
+   12.732  p0       invoke           read [0 nil] -> n0
+   12.766  n2       lock_quorum      key=0 ballot=[84, "n2"]
+   12.797  n2       read             key=0 replies=[[2, [28, "n2"]], [2, [28, "n2"]]]
+   12.797  p2       ok               read [0 2]
+   12.798  p2       invoke           read [0 nil] -> n2
+   12.807  p46      info             write [0 1] :net-timeout
+   12.821  p52      invoke           write [0 3] -> n1
+   12.847  n0       read             key=0 replies=[[2, [28, "n2"]], [2, [28, "n2"]]]
+   12.848  p0       invoke           read [0 nil] -> n0
+   12.848  p0       ok               read [0 2]
+   12.867  n2       cas              key=0 read=2 value=4 version=[29, "n2"] ballot=[84, "n2"]
+   12.868  n2       put              key=0 value=4 version=[29, "n2"] ballot=[84, "n2"]
+   12.901  n2       read             key=0 replies=[[2, [28, "n2"]], [2, [28, "n2"]]]
+   12.902  p2       invoke           read [0 nil] -> n2
+   12.902  p2       ok               read [0 2]
+   12.918  n0       put              key=0 value=4 version=[29, "n2"] ballot=[84, "n2"]
+   12.923  p27      invoke           write [0 1] -> n0
+   12.923  p21      info             write [0 2] :net-timeout
+   12.952  n0       read             key=0 replies=[[2, [28, "n2"]], [4, [29, "n2"]]]
+   12.952  p0       invoke           read [0 nil] -> n0
+   12.952  n0       lock_taken_over  key=0 ballot=[85, "n0"] previous=[84, "n2"]
+   12.952  p0       ok               read [0 4]
+   12.968  n2       lock_released    key=0 ballot=[84, "n2"]
+   12.967  p5       ok               cas [0 [2 4]]
+   12.968  p5       invoke           cas [0 [3 3]] -> n2
+   13.003  n2       lock_granted     key=0 ballot=[85, "n0"]
+   13.003  n2       lock_taken_over  key=0 ballot=[86, "n2"] previous=[85, "n0"]
+   13.004  n2       read             key=0 replies=[[4, [29, "n2"]], [4, [29, "n2"]]]
+   13.004  p2       invoke           read [0 nil] -> n2
+   13.004  p2       ok               read [0 4]
+   13.034  p1       invoke           read [0 nil] -> n1
+   13.034  p1       fail             read [0 nil] :net-timeout
+   13.053  n0       lock_quorum      key=0 ballot=[85, "n0"]
+   13.053  n0       lock_taken_over  key=0 ballot=[86, "n2"] previous=[85, "n0"]
+   13.054  n0       read             key=0 replies=[[4, [29, "n2"]], [4, [29, "n2"]]]
+   13.054  p0       ok               read [0 4]
+   13.068  p0       invoke           read [0 nil] -> n0
+   13.104  n2       lock_quorum      key=0 ballot=[86, "n2"]
+   13.105  n2       read             key=0 replies=[[4, [29, "n2"]], [4, [29, "n2"]]]
+   13.105  p2       invoke           read [0 nil] -> n2
+   13.105  p2       ok               read [0 4]
+   13.154  n0       write            key=0 value=1 version=[30, "n0"] ballot=[85, "n0"]
+   13.154  n0       put              key=0 value=1 version=[30, "n0"] ballot=[85, "n0"]
+   13.172  n0       read             key=0 replies=[[4, [29, "n2"]], [4, [29, "n2"]]]
+   13.172  p0       invoke           read [0 nil] -> n0
+   13.172  p0       ok               read [0 4]
+   13.205  n2       put              key=0 value=1 version=[30, "n0"] ballot=[85, "n0"]
+   13.205  n2       lock_released    key=0 ballot=[86, "n2"]
+   13.205  p5       invoke           write [0 0] -> n2
+   13.205  p5       fail             cas [0 [3 3]] [:precondition-failed "does not match"]
+   13.222  n2       read             key=0 replies=[[4, [29, "n2"]], [1, [30, "n0"]]]
+   13.222  n2       lock_granted     key=0 ballot=[87, "n2"]
+   13.222  p2       ok               read [0 1]
+   13.223  p2       invoke           read [0 nil] -> n2
+   13.256  n0       lock_released    key=0 ballot=[86, "n2"]
+   13.255  p27      ok               write [0 1]
+   13.256  p27      invoke           cas [0 [1 3]] -> n0
+   13.273  n0       lock_granted     key=0 ballot=[87, "n2"]
+   13.273  n0       lock_taken_over  key=0 ballot=[88, "n0"] previous=[87, "n2"]
+   13.274  n0       read             key=0 replies=[[1, [30, "n0"]], [1, [30, "n0"]]]
+   13.274  p0       ok               read [0 1]
+   13.295  p0       invoke           read [0 nil] -> n0
+   13.324  n2       lock_quorum      key=0 ballot=[87, "n2"]
+   13.326  n2       lock_taken_over  key=0 ballot=[88, "n0"] previous=[87, "n2"]
+   13.326  n2       read             key=0 replies=[[1, [30, "n0"]], [1, [30, "n0"]]]
+   13.326  p2       ok               read [0 1]
+   13.327  p2       invoke           read [0 nil] -> n2
+   13.376  n0       lock_quorum      key=0 ballot=[88, "n0"]
+   13.399  n0       read             key=0 replies=[[1, [30, "n0"]], [1, [30, "n0"]]]
+   13.399  p0       ok               read [0 1]
+   13.400  p0       invoke           read [0 nil] -> n0
+   13.426  n2       write            key=0 value=0 version=[31, "n2"] ballot=[87, "n2"]
+   13.426  n2       put              key=0 value=0 version=[31, "n2"] ballot=[87, "n2"]
+   13.451  n2       read             key=0 replies=[[1, [30, "n0"]], [1, [30, "n0"]]]
+   13.452  p2       invoke           read [0 nil] -> n2
+   13.452  p2       ok               read [0 1]
+   13.477  n0       put              key=0 value=0 version=[31, "n2"] ballot=[87, "n2"]
+   13.478  n0       lock_released    key=0 ballot=[88, "n0"]
+   13.479  p27      invoke           cas [0 [4 3]] -> n0
+   13.479  p27      fail             cas [0 [1 3]] [:precondition-failed "does not match"]
+   13.504  n0       read             key=0 replies=[[1, [30, "n0"]], [0, [31, "n2"]]]
+   13.504  n0       lock_granted     key=0 ballot=[89, "n0"]
+   13.504  p0       invoke           read [0 nil] -> n0
+   13.504  p0       ok               read [0 0]
+   13.528  p5       invoke           write [0 0] -> n2
+   13.529  n2       lock_released    key=0 ballot=[88, "n0"]
+   13.528  p5       ok               write [0 0]
+   13.555  n2       lock_granted     key=0 ballot=[89, "n0"]
+   13.555  n2       lock_taken_over  key=0 ballot=[90, "n2"] previous=[89, "n0"]
+   13.555  n2       read             key=0 replies=[[0, [31, "n2"]], [0, [31, "n2"]]]
+   13.555  p2       ok               read [0 0]
+   13.556  p2       invoke           read [0 nil] -> n2
+   13.606  n0       lock_quorum      key=0 ballot=[89, "n0"]
+   13.606  n0       lock_taken_over  key=0 ballot=[90, "n2"] previous=[89, "n0"]
+   13.607  n0       read             key=0 replies=[[0, [31, "n2"]], [0, [31, "n2"]]]
+   13.607  p0       invoke           read [0 nil] -> n0
+   13.607  p0       ok               read [0 0]
+   13.657  n2       lock_quorum      key=0 ballot=[90, "n2"]
+   13.658  n2       read             key=0 replies=[[0, [31, "n2"]], [0, [31, "n2"]]]
+   13.658  p2       invoke           read [0 nil] -> n2
+   13.658  p2       ok               read [0 0]
+   13.708  p27      fail             cas [0 [4 3]] [:precondition-failed "does not match"]
+   13.709  p27      invoke           write [0 3] -> n0
+   13.710  n0       read             key=0 replies=[[0, [31, "n2"]], [0, [31, "n2"]]]
+   13.710  n0       lock_taken_over  key=0 ballot=[91, "n0"] previous=[90, "n2"]
+   13.710  p0       ok               read [0 0]
+   13.713  p0       invoke           read [0 nil] -> n0
+   13.759  n2       write            key=0 value=0 version=[32, "n2"] ballot=[90, "n2"]
+   13.759  n2       put              key=0 value=0 version=[32, "n2"] ballot=[90, "n2"]
+   13.761  n2       read             key=0 replies=[[0, [31, "n2"]], [0, [31, "n2"]]]
+   13.761  n2       lock_taken_over  key=0 ballot=[91, "n0"] previous=[90, "n2"]
+   13.761  p2       invoke           read [0 nil] -> n2
+   13.761  p2       ok               read [0 0]
+   13.809  n0       put              key=0 value=0 version=[32, "n2"] ballot=[90, "n2"]
+   13.811  n0       lock_quorum      key=0 ballot=[91, "n0"]
+   13.816  n0       read             key=0 replies=[[0, [31, "n2"]], [0, [32, "n2"]]]
+   13.817  p0       invoke           read [0 nil] -> n0
+   13.817  p0       ok               read [0 0]
+   13.822  p52      info             write [0 3] :net-timeout
+   13.854  p58      invoke           cas [0 [3 1]] -> n1
+   13.860  p5       ok               write [0 0]
+   13.867  n2       read             key=0 replies=[[0, [32, "n2"]], [0, [32, "n2"]]]
+   13.868  p2       ok               read [0 0]
+   13.874  p5       invoke           cas [0 [0 2]] -> n2
+   13.874  n2       lock_taken_over  key=0 ballot=[92, "n2"] previous=[91, "n0"]
+   13.906  p2       invoke           read [0 nil] -> n2
+   13.912  n0       write            key=0 value=3 version=[33, "n0"] ballot=[91, "n0"]
+   13.912  n0       put              key=0 value=3 version=[33, "n0"] ballot=[91, "n0"]
+   13.920  n0       read             key=0 replies=[[0, [32, "n2"]], [0, [32, "n2"]]]
+   13.920  p0       ok               read [0 0]
+   13.925  n0       lock_taken_over  key=0 ballot=[92, "n2"] previous=[91, "n0"]
+   13.930  p0       invoke           read [0 nil] -> n0
+   13.964  n2       put              key=0 value=3 version=[33, "n0"] ballot=[91, "n0"]
+   13.976  n2       lock_quorum      key=0 ballot=[92, "n2"]
+   14.009  n2       read             key=0 replies=[[0, [32, "n2"]], [3, [33, "n0"]]]
+   14.009  p2       ok               read [0 3]
+   14.010  p2       invoke           read [0 nil] -> n2
+   14.015  p27      invoke           write [0 2] -> n0
+   14.015  p27      ok               write [0 3]
+   14.028  n0       lock_taken_over  key=0 ballot=[93, "n0"] previous=[92, "n2"]
+   14.034  p1       fail             read [0 nil] :net-timeout
+   14.043  p1       invoke           read [0 nil] -> n1
+   14.060  n0       read             key=0 replies=[[3, [33, "n0"]], [3, [33, "n0"]]]
+   14.060  p0       ok               read [0 3]
+   14.061  p0       invoke           read [0 nil] -> n0
+   14.079  n2       lock_released    key=0 ballot=[92, "n2"]
+   14.080  n2       lock_granted     key=0 ballot=[93, "n0"]
+   14.080  p5       invoke           cas [0 [0 4]] -> n2
+   14.080  p5       fail             cas [0 [0 2]] [:precondition-failed "does not match"]
+   14.112  n2       read             key=0 replies=[[3, [33, "n0"]], [3, [33, "n0"]]]
+   14.112  n2       lock_taken_over  key=0 ballot=[94, "n2"] previous=[93, "n0"]
+   14.112  p2       ok               read [0 3]
+   14.113  p2       invoke           read [0 nil] -> n2
+   14.130  n0       lock_quorum      key=0 ballot=[93, "n0"]
+   14.163  n0       lock_taken_over  key=0 ballot=[94, "n2"] previous=[93, "n0"]
+   14.164  n0       read             key=0 replies=[[3, [33, "n0"]], [3, [33, "n0"]]]
+   14.165  p0       invoke           read [0 nil] -> n0
+   14.165  p0       ok               read [0 3]
+   14.214  n2       lock_quorum      key=0 ballot=[94, "n2"]
+   14.215  n2       read             key=0 replies=[[3, [33, "n0"]], [3, [33, "n0"]]]
+   14.216  p2       invoke           read [0 nil] -> n2
+   14.216  p2       ok               read [0 3]
+   14.231  n0       write            key=0 value=2 version=[34, "n0"] ballot=[93, "n0"]
+   14.231  n0       put              key=0 value=2 version=[34, "n0"] ballot=[93, "n0"]
+   14.269  n0       read             key=0 replies=[[3, [33, "n0"]], [3, [33, "n0"]]]
+   14.269  p0       invoke           read [0 nil] -> n0
+   14.269  p0       ok               read [0 3]
+   14.282  n2       put              key=0 value=2 version=[34, "n0"] ballot=[93, "n0"]
+   14.317  n2       lock_released    key=0 ballot=[94, "n2"]
+   14.318  p5       invoke           write [0 2] -> n2
+   14.318  p5       fail             cas [0 [0 4]] [:precondition-failed "does not match"]
+   14.319  n2       read             key=0 replies=[[3, [33, "n0"]], [2, [34, "n0"]]]
+   14.319  p2       ok               read [0 2]
+   14.322  n2       lock_granted     key=0 ballot=[95, "n2"]
+   14.335  p27      ok               write [0 2]
+   14.353  p2       invoke           read [0 nil] -> n2
+   14.367  n0       lock_released    key=0 ballot=[94, "n2"]
+   14.372  n0       read             key=0 replies=[[2, [34, "n0"]], [2, [34, "n0"]]]
+   14.372  n0       lock_granted     key=0 ballot=[95, "n2"]
+   14.372  p0       ok               read [0 2]
+   14.376  p0       invoke           read [0 nil] -> n0
+   14.409  p27      invoke           cas [0 [2 2]] -> n0
+   14.423  n2       lock_quorum      key=0 ballot=[95, "n2"]
+   14.434  n0       lock_taken_over  key=0 ballot=[96, "n0"] previous=[95, "n2"]
+   14.478  n0       read             key=0 replies=[[2, [34, "n0"]], [2, [34, "n0"]]]
+   14.478  p0       ok               read [0 2]
+   14.479  p0       invoke           read [0 nil] -> n0
+   14.484  n2       lock_taken_over  key=0 ballot=[96, "n0"] previous=[95, "n2"]
+   14.485  n2       read             key=0 replies=[[2, [34, "n0"]], [2, [34, "n0"]]]
+   14.485  p2       ok               read [0 2]
+   14.497  p2       invoke           read [0 nil] -> n2
+   14.525  n2       write            key=0 value=2 version=[35, "n2"] ballot=[95, "n2"]
+   14.525  n2       put              key=0 value=2 version=[35, "n2"] ballot=[95, "n2"]
+   14.535  n0       lock_quorum      key=0 ballot=[96, "n0"]
+   14.576  n0       put              key=0 value=2 version=[35, "n2"] ballot=[95, "n2"]
+   14.582  n0       read             key=0 replies=[[2, [34, "n0"]], [2, [35, "n2"]]]
+   14.583  p0       ok               read [0 2]
+   14.584  p0       invoke           read [0 nil] -> n0
+   14.629  n2       read             key=0 replies=[[2, [35, "n2"]], [2, [35, "n2"]]]
+   14.629  p5       ok               write [0 2]
+   14.629  p2       ok               read [0 2]
+   14.630  p2       invoke           read [0 nil] -> n2
+   14.635  n0       cas              key=0 read=2 value=2 version=[36, "n0"] ballot=[96, "n0"]
+   14.635  n0       put              key=0 value=2 version=[36, "n0"] ballot=[96, "n0"]
+   14.670  p5       invoke           write [0 2] -> n2
+   14.686  n2       put              key=0 value=2 version=[36, "n0"] ballot=[96, "n0"]
+   14.686  n2       lock_taken_over  key=0 ballot=[97, "n2"] previous=[96, "n0"]
+   14.686  n0       read             key=0 replies=[[2, [35, "n2"]], [2, [35, "n2"]]]
+   14.686  p0       ok               read [0 2]
+   14.708  p0       invoke           read [0 nil] -> n0
+   14.736  n0       lock_released    key=0 ballot=[96, "n0"]
+   14.737  n0       lock_granted     key=0 ballot=[97, "n2"]
+   14.737  n2       read             key=0 replies=[[2, [35, "n2"]], [2, [36, "n0"]]]
+   14.737  p27      ok               cas [0 [2 2]]
+   14.738  p2       ok               read [0 2]
+   14.740  p27      invoke           cas [0 [1 4]] -> n0
+   14.741  n0       lock_taken_over  key=0 ballot=[98, "n0"] previous=[97, "n2"]
+   14.771  p2       invoke           read [0 nil] -> n2
+   14.788  n2       lock_quorum      key=0 ballot=[97, "n2"]
+   14.792  n2       lock_taken_over  key=0 ballot=[98, "n0"] previous=[97, "n2"]
+   14.838  n0       read             key=0 replies=[[2, [36, "n0"]], [2, [36, "n0"]]]
+   14.839  p0       invoke           read [0 nil] -> n0
+   14.839  p0       ok               read [0 2]
+   14.842  n0       lock_quorum      key=0 ballot=[98, "n0"]
+   14.855  p58      info             cas [0 [3 1]] :net-timeout
+   14.868  p64      invoke           write [0 2] -> n1
+   14.888  n2       read             key=0 replies=[[2, [36, "n0"]], [2, [36, "n0"]]]
+   14.889  n2       write            key=0 value=2 version=[37, "n2"] ballot=[97, "n2"]
+   14.889  n2       put              key=0 value=2 version=[37, "n2"] ballot=[97, "n2"]
+   14.888  p2       ok               read [0 2]
+   14.901  p2       invoke           read [0 nil] -> n2
+   14.939  n0       put              key=0 value=2 version=[37, "n2"] ballot=[97, "n2"]
+   14.944  n0       lock_released    key=0 ballot=[98, "n0"]
+   14.945  n0       read             key=0 replies=[[2, [36, "n0"]], [2, [37, "n2"]]]
+   14.944  p0       ok               read [0 2]
+   14.945  p0       invoke           read [0 nil] -> n0
+   14.945  p27      fail             cas [0 [1 4]] [:precondition-failed "does not match"]
+   14.978  p27      invoke           cas [0 [2 2]] -> n0
+   14.979  n0       lock_granted     key=0 ballot=[99, "n0"]
+   14.989  p5       ok               write [0 2]
+   14.994  n2       lock_released    key=0 ballot=[98, "n0"]
+   15.004  n2       read             key=0 replies=[[2, [37, "n2"]], [2, [37, "n2"]]]
+   15.004  p2       ok               read [0 2]
+   15.015  p5       invoke           cas [0 [2 3]] -> n2
+   15.029  p2       invoke           read [0 nil] -> n2
+   15.030  n2       lock_granted     key=0 ballot=[99, "n0"]
+   15.030  n2       lock_taken_over  key=0 ballot=[100, "n2"] previous=[99, "n0"]
+   15.042  p1       fail             read [0 nil] :net-timeout
+   15.055  n0       read             key=0 replies=[[2, [37, "n2"]], [2, [37, "n2"]]]
+   15.055  p1       invoke           read [0 nil] -> n1
+   15.055  p0       ok               read [0 2]
+   15.057  p0       invoke           read [0 nil] -> n0
+   15.081  n0       lock_quorum      key=0 ballot=[99, "n0"]
+   15.082  n0       lock_taken_over  key=0 ballot=[100, "n2"] previous=[99, "n0"]
+   15.134  n2       lock_quorum      key=0 ballot=[100, "n2"]
+   15.134  n2       read             key=0 replies=[[2, [37, "n2"]], [2, [37, "n2"]]]
+   15.134  p2       ok               read [0 2]
+   15.135  p2       invoke           read [0 nil] -> n2
+   15.184  n0       cas              key=0 read=2 value=2 version=[38, "n0"] ballot=[99, "n0"]
+   15.184  n0       put              key=0 value=2 version=[38, "n0"] ballot=[99, "n0"]
+   15.185  n0       read             key=0 replies=[[2, [37, "n2"]], [2, [37, "n2"]]]
+   15.185  p0       invoke           read [0 nil] -> n0
+   15.185  p0       ok               read [0 2]
+   15.235  n2       put              key=0 value=2 version=[38, "n0"] ballot=[99, "n0"]
+   15.235  n2       cas              key=0 read=2 value=3 version=[39, "n2"] ballot=[100, "n2"]
+   15.235  n2       put              key=0 value=3 version=[39, "n2"] ballot=[100, "n2"]
+   15.238  n2       read             key=0 replies=[[2, [37, "n2"]], [2, [38, "n0"]]]
+   15.238  p2       ok               read [0 2]
+   15.239  p2       invoke           read [0 nil] -> n2
+   15.286  p27      invoke           cas [0 [1 0]] -> n0
+   15.286  n0       put              key=0 value=3 version=[39, "n2"] ballot=[100, "n2"]
+   15.286  p27      ok               cas [0 [2 2]]
+   15.289  n0       read             key=0 replies=[[2, [38, "n0"]], [3, [39, "n2"]]]
+   15.289  p0       invoke           read [0 nil] -> n0
+   15.289  n0       lock_taken_over  key=0 ballot=[101, "n0"] previous=[100, "n2"]
+   15.289  p0       ok               read [0 3]
+   15.336  n2       lock_released    key=0 ballot=[100, "n2"]
+   15.337  p5       invoke           cas [0 [4 2]] -> n2
+   15.337  p5       ok               cas [0 [2 3]]
+   15.339  n2       lock_granted     key=0 ballot=[101, "n0"]
+   15.340  n2       lock_taken_over  key=0 ballot=[102, "n2"] previous=[101, "n0"]
+   15.342  n2       read             key=0 replies=[[3, [39, "n2"]], [3, [39, "n2"]]]
+   15.342  p2       ok               read [0 3]
+   15.364  p2       invoke           read [0 nil] -> n2
+   15.390  n0       lock_quorum      key=0 ballot=[101, "n0"]
+   15.390  n0       lock_taken_over  key=0 ballot=[102, "n2"] previous=[101, "n0"]
+   15.393  n0       read             key=0 replies=[[3, [39, "n2"]], [3, [39, "n2"]]]
+   15.393  p0       ok               read [0 3]
+   15.394  p0       invoke           read [0 nil] -> n0
+   15.441  n2       lock_quorum      key=0 ballot=[102, "n2"]
+   15.467  n2       read             key=0 replies=[[3, [39, "n2"]], [3, [39, "n2"]]]
+   15.468  p2       ok               read [0 3]
+   15.469  p2       invoke           read [0 nil] -> n2
+   15.491  p27      invoke           cas [0 [1 4]] -> n0
+   15.491  p27      fail             cas [0 [1 0]] [:precondition-failed "does not match"]
+   15.519  n0       read             key=0 replies=[[3, [39, "n2"]], [3, [39, "n2"]]]
+   15.519  n0       lock_taken_over  key=0 ballot=[103, "n0"] previous=[102, "n2"]
+   15.519  p0       invoke           read [0 nil] -> n0
+   15.519  p0       ok               read [0 3]
+   15.542  n2       lock_released    key=0 ballot=[102, "n2"]
+   15.543  p5       fail             cas [0 [4 2]] [:precondition-failed "does not match"]
+   15.544  p5       invoke           cas [0 [3 3]] -> n2
+   15.570  n2       lock_granted     key=0 ballot=[103, "n0"]
+   15.570  n2       lock_taken_over  key=0 ballot=[104, "n2"] previous=[103, "n0"]
+   15.571  n2       read             key=0 replies=[[3, [39, "n2"]], [3, [39, "n2"]]]
+   15.571  p2       invoke           read [0 nil] -> n2
+   15.571  p2       ok               read [0 3]
+   15.620  n0       lock_quorum      key=0 ballot=[103, "n0"]
+   15.621  n0       lock_taken_over  key=0 ballot=[104, "n2"] previous=[103, "n0"]
+   15.621  p0       invoke           read [0 nil] -> n0
+   15.621  n0       read             key=0 replies=[[3, [39, "n2"]], [3, [39, "n2"]]]
+   15.621  p0       ok               read [0 3]
+   15.672  n2       lock_quorum      key=0 ballot=[104, "n2"]
+   15.673  n2       read             key=0 replies=[[3, [39, "n2"]], [3, [39, "n2"]]]
+   15.673  p2       invoke           read [0 nil] -> n2
+   15.673  p2       ok               read [0 3]
+   15.723  n0       read             key=0 replies=[[3, [39, "n2"]], [3, [39, "n2"]]]
+   15.723  p0       invoke           read [0 nil] -> n0
+   15.723  p27      fail             cas [0 [1 4]] [:precondition-failed "does not match"]
+   15.723  p0       ok               read [0 3]
+   15.754  p27      invoke           cas [0 [1 0]] -> n0
+   15.756  n0       lock_taken_over  key=0 ballot=[105, "n0"] previous=[104, "n2"]
+   15.772  n2       cas              key=0 read=3 value=3 version=[40, "n2"] ballot=[104, "n2"]
+   15.772  n2       put              key=0 value=3 version=[40, "n2"] ballot=[104, "n2"]
+   15.774  n2       read             key=0 replies=[[3, [39, "n2"]], [3, [39, "n2"]]]
+   15.774  p2       ok               read [0 3]
+   15.775  p2       invoke           read [0 nil] -> n2
+   15.807  n2       lock_taken_over  key=0 ballot=[105, "n0"] previous=[104, "n2"]
+   15.822  n0       put              key=0 value=3 version=[40, "n2"] ballot=[104, "n2"]
+   15.824  n0       read             key=0 replies=[[3, [39, "n2"]], [3, [40, "n2"]]]
+   15.824  p0       ok               read [0 3]
+   15.825  p0       invoke           read [0 nil] -> n0
+   15.858  n0       lock_quorum      key=0 ballot=[105, "n0"]
+   15.868  p64      info             write [0 2] :net-timeout
+   15.870  p70      invoke           write [1 2] -> n1
+   15.874  p5       ok               cas [0 [3 3]]
+   15.904  p5       invoke           cas [1 [4 0]] -> n2
+   15.910  n2       lock_granted     key=1 ballot=[106, "n2"]
+   15.911  n2       read             key=0 replies=[[3, [40, "n2"]], [3, [40, "n2"]]]
+   15.911  p2       ok               read [0 3]
+   15.944  p2       invoke           read [1 nil] -> n2
+   15.960  n0       lock_released    key=0 ballot=[105, "n0"]
+   15.961  n0       lock_granted     key=1 ballot=[106, "n2"]
+   15.962  n0       read             key=0 replies=[[3, [40, "n2"]], [3, [40, "n2"]]]
+   15.961  p27      fail             cas [0 [1 0]] [:precondition-failed "does not match"]
+   15.962  p0       ok               read [0 3]
+   15.981  p0       invoke           read [1 nil] -> n0
+   16.011  n2       lock_released    key=0 ballot=[105, "n0"]
+   16.012  n2       lock_quorum      key=1 ballot=[106, "n2"]
+   16.016  p27      invoke           write [1 0] -> n0
+   16.027  n0       lock_taken_over  key=1 ballot=[107, "n0"] previous=[106, "n2"]
+   16.055  p1       fail             read [0 nil] :net-timeout
+   16.056  p1       invoke           read [1 nil] -> n1
+   16.077  n2       read             key=1 replies=[[null, [0, ""]], [null, [0, ""]]]
+   16.077  n2       lock_taken_over  key=1 ballot=[107, "n0"] previous=[106, "n2"]
+   16.077  p2       fail             read [1 nil] [:key-does-not-exist "does not exist"]
+   16.078  p2       invoke           read [1 nil] -> n2
+   16.114  p5       invoke           cas [1 [2 1]] -> n2
+   16.115  n2       lock_taken_over  key=1 ballot=[108, "n2"] previous=[107, "n0"]
+   16.114  p5       fail             cas [1 [4 0]] [:key-does-not-exist "does not exist"]
+   16.126  n0       read             key=1 replies=[[null, [0, ""]], [null, [0, ""]]]
+   16.127  n0       lock_quorum      key=1 ballot=[107, "n0"]
+   16.127  p0       fail             read [1 nil] [:key-does-not-exist "does not exist"]
+   16.139  p0       invoke           read [1 nil] -> n0
+   16.165  n0       lock_taken_over  key=1 ballot=[108, "n2"] previous=[107, "n0"]
+   16.216  n2       read             key=1 replies=[[null, [0, ""]], [null, [0, ""]]]
+   16.216  n2       lock_quorum      key=1 ballot=[108, "n2"]
+   16.216  p2       fail             read [1 nil] [:key-does-not-exist "does not exist"]
+   16.217  p2       invoke           read [1 nil] -> n2
+   16.228  n0       write            key=1 value=0 version=[1, "n0"] ballot=[107, "n0"]
+   16.228  n0       put              key=1 value=0 version=[1, "n0"] ballot=[107, "n0"]
+   16.266  n0       read             key=1 replies=[[null, [0, ""]], [null, [0, ""]]]
+   16.267  p0       invoke           read [1 nil] -> n0
+   16.267  p0       fail             read [1 nil] [:key-does-not-exist "does not exist"]
+   16.278  n2       put              key=1 value=0 version=[1, "n0"] ballot=[107, "n0"]
+   16.318  n2       lock_released    key=1 ballot=[108, "n2"]
+   16.319  p5       invoke           cas [1 [0 2]] -> n2
+   16.319  p5       fail             cas [1 [2 1]] [:precondition-failed "does not match"]
+   16.320  n2       read             key=1 replies=[[null, [0, ""]], [0, [1, "n0"]]]
+   16.321  n2       lock_granted     key=1 ballot=[109, "n2"]
+   16.321  p2       ok               read [1 0]
+   16.331  p27      ok               write [1 0]
+   16.343  p2       invoke           read [1 nil] -> n2
+   16.368  n0       lock_released    key=1 ballot=[108, "n2"]
+   16.371  n0       read             key=1 replies=[[0, [1, "n0"]], [0, [1, "n0"]]]
+   16.371  n0       lock_granted     key=1 ballot=[109, "n2"]
+   16.371  p0       ok               read [1 0]
+   16.378  p0       invoke           read [1 nil] -> n0
+   16.392  p27      invoke           cas [1 [2 3]] -> n0
+   16.421  n2       lock_quorum      key=1 ballot=[109, "n2"]
+   16.432  n0       lock_taken_over  key=1 ballot=[110, "n0"] previous=[109, "n2"]
+   16.481  n0       read             key=1 replies=[[0, [1, "n0"]], [0, [1, "n0"]]]
+   16.481  p0       ok               read [1 0]
+   16.482  p0       invoke           read [1 nil] -> n0
+   16.482  n2       lock_taken_over  key=1 ballot=[110, "n0"] previous=[109, "n2"]
+   16.483  n2       read             key=1 replies=[[0, [1, "n0"]], [0, [1, "n0"]]]
+   16.483  p2       ok               read [1 0]
+   16.523  p2       invoke           read [1 nil] -> n2
+   16.524  n2       cas              key=1 read=0 value=2 version=[2, "n2"] ballot=[109, "n2"]
+   16.524  n2       put              key=1 value=2 version=[2, "n2"] ballot=[109, "n2"]
+   16.533  n0       lock_quorum      key=1 ballot=[110, "n0"]
+   16.575  n0       put              key=1 value=2 version=[2, "n2"] ballot=[109, "n2"]
+   16.584  n0       read             key=1 replies=[[0, [1, "n0"]], [2, [2, "n2"]]]
+   16.584  p0       ok               read [1 2]
+   16.585  p0       invoke           read [1 nil] -> n0
+   16.627  p5       ok               cas [1 [0 2]]
+   16.628  p5       invoke           write [1 0] -> n2
+   16.634  n0       cas              key=1 read=2 value=3 version=[3, "n0"] ballot=[110, "n0"]
+   16.634  n0       put              key=1 value=3 version=[3, "n0"] ballot=[110, "n0"]
+   16.635  n2       read             key=1 replies=[[2, [2, "n2"]], [2, [2, "n2"]]]
+   16.636  n2       lock_taken_over  key=1 ballot=[111, "n2"] previous=[110, "n0"]
+   16.635  p2       ok               read [1 2]
+   16.636  p2       invoke           read [1 nil] -> n2
+   16.685  n2       put              key=1 value=3 version=[3, "n0"] ballot=[110, "n0"]
+   16.686  n0       lock_taken_over  key=1 ballot=[111, "n2"] previous=[110, "n0"]
+   16.736  p0       invoke           read [1 nil] -> n0
+   16.736  n0       read             key=1 replies=[[3, [3, "n0"]], [3, [3, "n0"]]]
+   16.736  n2       lock_quorum      key=1 ballot=[111, "n2"]
+   16.736  p27      ok               cas [1 [2 3]]
+   16.736  p0       ok               read [1 3]
+   16.741  p27      invoke           write [1 0] -> n0
+   16.786  n2       read             key=1 replies=[[3, [3, "n0"]], [3, [3, "n0"]]]
+   16.787  n0       lock_taken_over  key=1 ballot=[112, "n0"] previous=[111, "n2"]
+   16.786  p2       ok               read [1 3]
+   16.787  p2       invoke           read [1 nil] -> n2
+   16.837  n2       write            key=1 value=0 version=[4, "n2"] ballot=[111, "n2"]
+   16.837  n2       put              key=1 value=0 version=[4, "n2"] ballot=[111, "n2"]
+   16.838  n2       lock_taken_over  key=1 ballot=[112, "n0"] previous=[111, "n2"]
+   16.870  p76      invoke           write [1 1] -> n1
+   16.870  p70      info             write [1 2] :net-timeout
+   16.887  n0       put              key=1 value=0 version=[4, "n2"] ballot=[111, "n2"]
+   16.888  n0       read             key=1 replies=[[3, [3, "n0"]], [0, [4, "n2"]]]
+   16.888  n0       lock_quorum      key=1 ballot=[112, "n0"]
+   16.888  p0       ok               read [1 0]
+   16.896  p0       invoke           read [1 nil] -> n0
+   16.938  n2       read             key=1 replies=[[0, [4, "n2"]], [0, [4, "n2"]]]
+   16.938  p5       ok               write [1 0]
+   16.938  p2       ok               read [1 0]
+   16.939  p2       invoke           read [1 nil] -> n2
+   16.951  p5       invoke           write [1 1] -> n2
+   16.952  n2       lock_taken_over  key=1 ballot=[113, "n2"] previous=[112, "n0"]
+   16.989  n0       write            key=1 value=0 version=[5, "n0"] ballot=[112, "n0"]
+   16.989  n0       put              key=1 value=0 version=[5, "n0"] ballot=[112, "n0"]
+   16.999  p0       invoke           read [1 nil] -> n0
+   16.999  n0       read             key=1 replies=[[0, [4, "n2"]], [0, [4, "n2"]]]
+   16.999  p0       ok               read [1 0]
+   17.002  n0       lock_taken_over  key=1 ballot=[113, "n2"] previous=[112, "n0"]
+   17.039  n2       put              key=1 value=0 version=[5, "n0"] ballot=[112, "n0"]
+   17.050  n2       read             key=1 replies=[[0, [4, "n2"]], [0, [5, "n0"]]]
+   17.050  p2       invoke           read [1 nil] -> n2
+   17.050  p2       ok               read [1 0]
+   17.053  n2       lock_quorum      key=1 ballot=[113, "n2"]
+   17.056  p1       invoke           read [1 nil] -> n1
+   17.056  p1       fail             read [1 nil] :net-timeout
+   17.091  p27      ok               write [1 0]
+   17.092  p27      invoke           cas [1 [0 0]] -> n0
+   17.104  n0       lock_taken_over  key=1 ballot=[114, "n0"] previous=[113, "n2"]
+   17.105  n0       read             key=1 replies=[[0, [5, "n0"]], [0, [5, "n0"]]]
+   17.105  p0       invoke           read [1 nil] -> n0
+   17.105  p0       ok               read [1 0]
+   17.156  n2       write            key=1 value=1 version=[6, "n2"] ballot=[113, "n2"]
+   17.156  n2       put              key=1 value=1 version=[6, "n2"] ballot=[113, "n2"]
+   17.157  n2       lock_taken_over  key=1 ballot=[114, "n0"] previous=[113, "n2"]
+   17.157  n2       read             key=1 replies=[[0, [5, "n0"]], [0, [5, "n0"]]]
+   17.157  p2       ok               read [1 0]
+   17.158  p2       invoke           read [1 nil] -> n2
+   17.208  n0       put              key=1 value=1 version=[6, "n2"] ballot=[113, "n2"]
+   17.209  n0       lock_quorum      key=1 ballot=[114, "n0"]
+   17.209  n0       read             key=1 replies=[[0, [5, "n0"]], [1, [6, "n2"]]]
+   17.209  p0       invoke           read [1 nil] -> n0
+   17.209  p0       ok               read [1 1]
+   17.260  p5       invoke           write [1 1] -> n2
+   17.260  n2       read             key=1 replies=[[1, [6, "n2"]], [1, [6, "n2"]]]
+   17.260  p5       ok               write [1 1]
+   17.260  p2       ok               read [1 1]
+   17.262  n2       lock_taken_over  key=1 ballot=[115, "n2"] previous=[114, "n0"]
+   17.294  p2       invoke           read [1 nil] -> n2
+   17.310  n0       lock_released    key=1 ballot=[114, "n0"]
+   17.310  p27      fail             cas [1 [0 0]] [:precondition-failed "does not match"]
+   17.311  p27      invoke           cas [1 [2 0]] -> n0
+   17.312  n0       read             key=1 replies=[[1, [6, "n2"]], [1, [6, "n2"]]]
+   17.313  n0       lock_granted     key=1 ballot=[115, "n0"]
+   17.313  n0       lock_taken_over  key=1 ballot=[115, "n2"] previous=[115, "n0"]
+   17.313  p0       ok               read [1 1]
+   17.328  p0       invoke           read [1 nil] -> n0
+   17.364  n2       lock_quorum      key=1 ballot=[115, "n2"]
+   17.399  n2       read             key=1 replies=[[1, [6, "n2"]], [1, [6, "n2"]]]
+   17.399  p2       ok               read [1 1]
+   17.400  p2       invoke           read [1 nil] -> n2
+   17.450  n0       read             key=1 replies=[[1, [6, "n2"]], [1, [6, "n2"]]]
+   17.450  p0       ok               read [1 1]
+   17.451  p0       invoke           read [1 nil] -> n0
+   17.465  n2       write            key=1 value=1 version=[7, "n2"] ballot=[115, "n2"]
+   17.466  n2       put              key=1 value=1 version=[7, "n2"] ballot=[115, "n2"]
+   17.502  n2       read             key=1 replies=[[1, [6, "n2"]], [1, [6, "n2"]]]
+   17.502  p2       invoke           read [1 nil] -> n2
+   17.502  p2       ok               read [1 1]
+   17.516  n0       put              key=1 value=1 version=[7, "n2"] ballot=[115, "n2"]
+   17.553  n0       read             key=1 replies=[[1, [6, "n2"]], [1, [7, "n2"]]]
+   17.554  p0       invoke           read [1 nil] -> n0
+   17.554  p0       ok               read [1 1]
+   17.567  n2       lock_released    key=1 ballot=[115, "n2"]
+   17.567  p5       ok               write [1 1]
+   17.590  p5       invoke           cas [1 [3 2]] -> n2
+   17.605  n2       read             key=1 replies=[[1, [7, "n2"]], [1, [7, "n2"]]]
+   17.605  n2       lock_granted     key=1 ballot=[116, "n2"]
+   17.605  p2       ok               read [1 1]
+   17.606  p2       invoke           read [1 nil] -> n2
+   17.617  n0       lock_released    key=1 ballot=[115, "n2"]
+   17.657  n0       lock_granted     key=1 ballot=[116, "n2"]
+   17.658  n0       read             key=1 replies=[[1, [7, "n2"]], [1, [7, "n2"]]]
+   17.658  p0       ok               read [1 1]
+   17.659  p0       invoke           read [1 nil] -> n0
+   17.708  n2       lock_quorum      key=1 ballot=[116, "n2"]
+   17.710  n2       read             key=1 replies=[[1, [7, "n2"]], [1, [7, "n2"]]]
+   17.710  p2       invoke           read [1 nil] -> n2
+   17.710  p2       ok               read [1 1]
+   17.762  n0       read             key=1 replies=[[1, [7, "n2"]], [1, [7, "n2"]]]
+   17.762  p0       ok               read [1 1]
+   17.763  p0       invoke           read [1 nil] -> n0
+   17.810  n2       lock_released    key=1 ballot=[116, "n2"]
+   17.812  p5       invoke           write [1 0] -> n2
+   17.812  p5       fail             cas [1 [3 2]] [:precondition-failed "does not match"]
+   17.814  n2       read             key=1 replies=[[1, [7, "n2"]], [1, [7, "n2"]]]
+   17.815  n2       lock_granted     key=1 ballot=[117, "n2"]
+   17.814  p2       ok               read [1 1]
+   17.827  p2       invoke           read [1 nil] -> n2
+   17.861  n0       lock_released    key=1 ballot=[116, "n2"]
+   17.866  n0       lock_granted     key=1 ballot=[117, "n2"]
+   17.866  n0       read             key=1 replies=[[1, [7, "n2"]], [1, [7, "n2"]]]
+   17.866  p0       ok               read [1 1]
+   17.867  p0       invoke           read [1 nil] -> n0
+   17.870  p76      info             write [1 1] :net-timeout
+   17.891  p82      invoke           write [1 3] -> n1
+   17.917  n2       lock_quorum      key=1 ballot=[117, "n2"]
+   17.931  n2       read             key=1 replies=[[1, [7, "n2"]], [1, [7, "n2"]]]
+   17.931  p2       invoke           read [1 nil] -> n2
+   17.931  p2       ok               read [1 1]
+   17.982  n0       read             key=1 replies=[[1, [7, "n2"]], [1, [7, "n2"]]]
+   17.983  p0       invoke           read [1 nil] -> n0
+   17.983  p0       ok               read [1 1]
+   18.018  n2       write            key=1 value=0 version=[8, "n2"] ballot=[117, "n2"]
+   18.018  n2       put              key=1 value=0 version=[8, "n2"] ballot=[117, "n2"]
+   18.034  n2       read             key=1 replies=[[1, [7, "n2"]], [1, [7, "n2"]]]
+   18.035  p2       invoke           read [1 nil] -> n2
+   18.035  p2       ok               read [1 1]
+   18.056  p1       fail             read [1 nil] :net-timeout
+   18.066  p1       invoke           read [1 nil] -> n1
+   18.069  n0       put              key=1 value=0 version=[8, "n2"] ballot=[117, "n2"]
+   18.086  n0       read             key=1 replies=[[1, [7, "n2"]], [0, [8, "n2"]]]
+   18.086  p0       ok               read [1 0]
+   18.102  p0       invoke           read [1 nil] -> n0
+   18.119  n2       lock_released    key=1 ballot=[117, "n2"]
+   18.119  p5       ok               write [1 0]
+   18.133  p5       invoke           write [1 2] -> n2
+   18.138  n2       read             key=1 replies=[[0, [8, "n2"]], [0, [8, "n2"]]]
+   18.138  n2       lock_granted     key=1 ballot=[118, "n2"]
+   18.138  p2       ok               read [1 0]
+   18.168  p2       invoke           read [1 nil] -> n2
+   18.169  n0       lock_released    key=1 ballot=[117, "n2"]
+   18.189  n0       lock_granted     key=1 ballot=[118, "n2"]
+   18.205  n0       read             key=1 replies=[[0, [8, "n2"]], [0, [8, "n2"]]]
+   18.205  p0       ok               read [1 0]
+   18.206  p0       invoke           read [1 nil] -> n0
+   18.239  n2       lock_quorum      key=1 ballot=[118, "n2"]
+   18.271  n2       read             key=1 replies=[[0, [8, "n2"]], [0, [8, "n2"]]]
+   18.271  p2       ok               read [1 0]
+   18.272  p2       invoke           read [1 nil] -> n2
+   18.311  p27      info             cas [1 [2 0]] :net-timeout
+   18.312  p33      invoke           cas [1 [4 3]] -> n0
+   18.322  n0       read             key=1 replies=[[0, [8, "n2"]], [0, [8, "n2"]]]
+   18.322  n0       lock_taken_over  key=1 ballot=[119, "n0"] previous=[118, "n2"]
+   18.322  p0       ok               read [1 0]
+   18.332  p0       invoke           read [1 nil] -> n0
+   18.341  n2       write            key=1 value=2 version=[9, "n2"] ballot=[118, "n2"]
+   18.341  n2       put              key=1 value=2 version=[9, "n2"] ballot=[118, "n2"]
+   18.373  n2       lock_taken_over  key=1 ballot=[119, "n0"] previous=[118, "n2"]
+   18.374  n2       read             key=1 replies=[[0, [8, "n2"]], [0, [8, "n2"]]]
+   18.375  p2       invoke           read [1 nil] -> n2
+   18.375  p2       ok               read [1 0]
+   18.391  n0       put              key=1 value=2 version=[9, "n2"] ballot=[118, "n2"]
+   18.425  n0       lock_quorum      key=1 ballot=[119, "n0"]
+   18.436  n0       read             key=1 replies=[[0, [8, "n2"]], [2, [9, "n2"]]]
+   18.436  p0       ok               read [1 2]
+   18.437  p0       invoke           read [1 nil] -> n0
+   18.442  p5       ok               write [1 2]
+   18.473  p5       invoke           write [1 0] -> n2
+   18.477  n2       lock_taken_over  key=1 ballot=[120, "n2"] previous=[119, "n0"]
+   18.486  n2       read             key=1 replies=[[2, [9, "n2"]], [2, [9, "n2"]]]
+   18.486  p2       ok               read [1 2]
+   18.511  p2       invoke           read [1 nil] -> n2
+   18.528  n0       lock_released    key=1 ballot=[119, "n0"]
+   18.528  n0       lock_granted     key=1 ballot=[120, "n2"]
+   18.529  p33      fail             cas [1 [4 3]] [:precondition-failed "does not match"]
+   18.534  p33      invoke           write [1 3] -> n0
+   18.539  n0       read             key=1 replies=[[2, [9, "n2"]], [2, [9, "n2"]]]
+   18.540  n0       lock_taken_over  key=1 ballot=[121, "n0"] previous=[120, "n2"]
+   18.540  p0       ok               read [1 2]
+   18.561  p0       invoke           read [1 nil] -> n0
+   18.579  n2       lock_quorum      key=1 ballot=[120, "n2"]
+   18.590  n2       lock_taken_over  key=1 ballot=[121, "n0"] previous=[120, "n2"]
+   18.641  n0       lock_quorum      key=1 ballot=[121, "n0"]
+   18.644  n2       read             key=1 replies=[[2, [9, "n2"]], [2, [9, "n2"]]]
+   18.645  p2       invoke           read [1 nil] -> n2
+   18.645  p2       ok               read [1 2]
+   18.682  n2       write            key=1 value=0 version=[10, "n2"] ballot=[120, "n2"]
+   18.682  n2       put              key=1 value=0 version=[10, "n2"] ballot=[120, "n2"]
+   18.695  n0       read             key=1 replies=[[2, [9, "n2"]], [2, [9, "n2"]]]
+   18.695  p0       ok               read [1 2]
+   18.696  p0       invoke           read [1 nil] -> n0
+   18.733  n0       put              key=1 value=0 version=[10, "n2"] ballot=[120, "n2"]
+   18.744  n0       write            key=1 value=3 version=[11, "n0"] ballot=[121, "n0"]
+   18.744  n0       put              key=1 value=3 version=[11, "n0"] ballot=[121, "n0"]
+   18.785  n2       read             key=1 replies=[[0, [10, "n2"]], [0, [10, "n2"]]]
+   18.784  p5       ok               write [1 0]
+   18.785  p5       invoke           write [1 1] -> n2
+   18.785  p2       ok               read [1 0]
+   18.796  n2       put              key=1 value=3 version=[11, "n0"] ballot=[121, "n0"]
+   18.796  n2       lock_taken_over  key=1 ballot=[122, "n2"] previous=[121, "n0"]
+   18.802  p2       invoke           read [1 nil] -> n2
+   18.835  n0       read             key=1 replies=[[0, [10, "n2"]], [0, [10, "n2"]]]
+   18.835  p0       invoke           read [1 nil] -> n0
+   18.835  p0       ok               read [1 0]
+   18.847  n0       lock_released    key=1 ballot=[121, "n0"]
+   18.848  n0       lock_granted     key=1 ballot=[122, "n2"]
+   18.848  p33      ok               write [1 3]
+   18.858  p33      invoke           write [1 0] -> n0
+   18.859  n0       lock_taken_over  key=1 ballot=[123, "n0"] previous=[122, "n2"]
+   18.892  p82      info             write [1 3] :net-timeout
+   18.893  p88      invoke           write [1 4] -> n1
+   18.899  n2       lock_quorum      key=1 ballot=[122, "n2"]
+   18.906  n2       read             key=1 replies=[[3, [11, "n0"]], [3, [11, "n0"]]]
+   18.913  n2       lock_taken_over  key=1 ballot=[123, "n0"] previous=[122, "n2"]
+   18.912  p2       ok               read [1 3]
+   18.913  p2       invoke           read [1 nil] -> n2
+   18.949  n0       read             key=1 replies=[[3, [11, "n0"]], [3, [11, "n0"]]]
+   18.949  p0       ok               read [1 3]
+   18.952  p0       invoke           read [1 nil] -> n0
+   18.963  n0       lock_quorum      key=1 ballot=[123, "n0"]
+   19.000  n2       write            key=1 value=1 version=[12, "n2"] ballot=[122, "n2"]
+   19.000  n2       put              key=1 value=1 version=[12, "n2"] ballot=[122, "n2"]
+   19.015  n2       read             key=1 replies=[[3, [11, "n0"]], [3, [11, "n0"]]]
+   19.015  p2       invoke           read [1 nil] -> n2
+   19.015  p2       ok               read [1 3]
+   19.050  n0       put              key=1 value=1 version=[12, "n2"] ballot=[122, "n2"]
+   19.063  n0       write            key=1 value=0 version=[13, "n0"] ballot=[123, "n0"]
+   19.064  n0       put              key=1 value=0 version=[13, "n0"] ballot=[123, "n0"]
+   19.064  n0       read             key=1 replies=[[3, [11, "n0"]], [1, [12, "n2"]]]
+   19.064  p0       ok               read [1 1]
+   19.065  p0       invoke           read [1 nil] -> n0
+   19.066  p1       fail             read [1 nil] :net-timeout
+   19.081  p1       invoke           read [1 nil] -> n1
+   19.100  p5       ok               write [1 1]
+   19.101  p5       invoke           write [1 0] -> n2
+   19.115  n2       put              key=1 value=0 version=[13, "n0"] ballot=[123, "n0"]
+   19.115  n2       lock_taken_over  key=1 ballot=[124, "n2"] previous=[123, "n0"]
+   19.117  n2       read             key=1 replies=[[1, [12, "n2"]], [0, [13, "n0"]]]
+   19.117  p2       ok               read [1 0]
+   19.140  p2       invoke           read [1 nil] -> n2
+   19.166  n0       lock_released    key=1 ballot=[123, "n0"]
+   19.167  n0       lock_granted     key=1 ballot=[124, "n2"]
+   19.168  n0       read             key=1 replies=[[0, [13, "n0"]], [0, [13, "n0"]]]
+   19.167  p33      ok               write [1 0]
+   19.168  p0       ok               read [1 0]
+   19.177  p33      invoke           cas [1 [4 2]] -> n0
+   19.185  p0       invoke           read [1 nil] -> n0
+   19.194  n0       lock_taken_over  key=1 ballot=[125, "n0"] previous=[124, "n2"]
+   19.218  n2       lock_quorum      key=1 ballot=[124, "n2"]
+   19.245  n2       read             key=1 replies=[[0, [13, "n0"]], [0, [13, "n0"]]]
+   19.246  n2       lock_taken_over  key=1 ballot=[125, "n0"] previous=[124, "n2"]
+   19.246  p2       invoke           read [1 nil] -> n2
+   19.246  p2       ok               read [1 0]
+   19.296  n0       lock_quorum      key=1 ballot=[125, "n0"]
+   19.298  n0       read             key=1 replies=[[0, [13, "n0"]], [0, [13, "n0"]]]
+   19.298  p0       invoke           read [1 nil] -> n0
+   19.298  p0       ok               read [1 0]
+   19.318  n2       write            key=1 value=0 version=[14, "n2"] ballot=[124, "n2"]
+   19.319  n2       put              key=1 value=0 version=[14, "n2"] ballot=[124, "n2"]
+   19.349  n2       read             key=1 replies=[[0, [13, "n0"]], [0, [13, "n0"]]]
+   19.349  p2       ok               read [1 0]
+   19.350  p2       invoke           read [1 nil] -> n2
+   19.369  n0       put              key=1 value=0 version=[14, "n2"] ballot=[124, "n2"]
+   19.399  n0       lock_released    key=1 ballot=[125, "n0"]
+   19.400  p33      invoke           cas [1 [4 4]] -> n0
+   19.401  n0       read             key=1 replies=[[0, [13, "n0"]], [0, [14, "n2"]]]
+   19.400  p33      fail             cas [1 [4 2]] [:precondition-failed "does not match"]
+   19.402  n0       lock_granted     key=1 ballot=[126, "n0"]
+   19.401  p0       ok               read [1 0]
+   19.420  p5       ok               write [1 0]
+   19.440  p5       invoke           write [1 2] -> n2
+   19.448  p0       invoke           read [1 nil] -> n0
+   19.450  n2       lock_released    key=1 ballot=[125, "n0"]
+   19.450  n2       lock_granted     key=1 ballot=[126, "n2"]
+   19.452  n2       read             key=1 replies=[[0, [14, "n2"]], [0, [14, "n2"]]]
+   19.452  p2       ok               read [1 0]
+   19.465  p2       invoke           read [1 nil] -> n2
+   19.501  n0       lock_taken_over  key=1 ballot=[126, "n2"] previous=[126, "n0"]
+   19.552  n2       lock_quorum      key=1 ballot=[126, "n2"]
+   19.568  n2       read             key=1 replies=[[0, [14, "n2"]], [0, [14, "n2"]]]
+   19.568  p2       ok               read [1 0]
+   19.569  p2       invoke           read [1 nil] -> n2
+   19.572  n0       read             key=1 replies=[[0, [14, "n2"]], [0, [14, "n2"]]]
+   19.572  p0       ok               read [1 0]
+   19.585  p0       invoke           read [1 nil] -> n0
+   19.653  n2       write            key=1 value=2 version=[15, "n2"] ballot=[126, "n2"]
+   19.653  n2       put              key=1 value=2 version=[15, "n2"] ballot=[126, "n2"]
+   19.671  n2       read             key=1 replies=[[0, [14, "n2"]], [0, [14, "n2"]]]
+   19.672  p2       invoke           read [1 nil] -> n2
+   19.672  p2       ok               read [1 0]
+   19.704  n0       put              key=1 value=2 version=[15, "n2"] ballot=[126, "n2"]
+   19.705  n0       read             key=1 replies=[[0, [14, "n2"]], [2, [15, "n2"]]]
+   19.705  p0       invoke           read [1 nil] -> n0
+   19.705  p0       ok               read [1 2]
+   19.755  n2       lock_released    key=1 ballot=[126, "n2"]
+   19.756  p5       invoke           write [1 0] -> n2
+   19.756  p5       ok               write [1 2]
+   19.775  n2       read             key=1 replies=[[2, [15, "n2"]], [2, [15, "n2"]]]
+   19.776  n2       lock_granted     key=1 ballot=[127, "n2"]
+   19.776  p2       invoke           read [1 nil] -> n2
+   19.776  p2       ok               read [1 2]
+   19.806  n0       lock_released    key=1 ballot=[126, "n2"]
+   19.827  n0       lock_granted     key=1 ballot=[127, "n2"]
+   19.828  n0       read             key=1 replies=[[2, [15, "n2"]], [2, [15, "n2"]]]
+   19.829  p0       invoke           read [1 nil] -> n0
+   19.829  p0       ok               read [1 2]
+   19.878  n2       lock_quorum      key=1 ballot=[127, "n2"]
+   19.879  n2       read             key=1 replies=[[2, [15, "n2"]], [2, [15, "n2"]]]
+   19.880  p2       invoke           read [1 nil] -> n2
+   19.880  p2       ok               read [1 2]
+   19.893  p88      info             write [1 4] :net-timeout
+   19.894  p94      invoke           write [1 4] -> n1
+   19.932  n0       read             key=1 replies=[[2, [15, "n2"]], [2, [15, "n2"]]]
+   19.933  p0       invoke           read [1 nil] -> n0
+   19.933  p0       ok               read [1 2]
+   19.980  n2       write            key=1 value=0 version=[16, "n2"] ballot=[127, "n2"]
+   19.980  n2       put              key=1 value=0 version=[16, "n2"] ballot=[127, "n2"]
+   19.991  n2       read             key=1 replies=[[2, [15, "n2"]], [2, [15, "n2"]]]
+   19.990  p2       ok               read [1 2]
+   19.991  p2       invoke           read [1 nil] -> n2
+   20.031  n0       put              key=1 value=0 version=[16, "n2"] ballot=[127, "n2"]
+   20.041  n0       read             key=1 replies=[[2, [15, "n2"]], [0, [16, "n2"]]]
+   20.042  p0       ok               read [1 0]
+   20.081  n2       lock_released    key=1 ballot=[127, "n2"]
+   20.081  p1       fail             read [1 nil] :net-timeout
+   20.082  p5       ok               write [1 0]
+   20.094  n2       read             key=1 replies=[[0, [16, "n2"]], [0, [16, "n2"]]]
+   20.095  p2       ok               read [1 0]
+   20.132  n0       lock_released    key=1 ballot=[127, "n2"]
+   20.400  p33      info             cas [1 [4 4]] :net-timeout
+   20.894  p94      info             write [1 4] :net-timeout

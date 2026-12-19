@@ -1,0 +1,88 @@
+{:linearizable
+ {:valid? false,
+  :configs
+  ({:model {:value 3},
+    :last-op
+    {:process 0,
+     :type :ok,
+     :f :read,
+     :value 3,
+     :index 249,
+     :time 2659634129},
+    :pending
+    [{:process 0,
+      :type :invoke,
+      :f :read,
+      :value 3,
+      :index 252,
+      :time 2720795045}
+     {:process 1,
+      :type :invoke,
+      :f :read,
+      :value 1,
+      :index 253,
+      :time 2731793703}]}),
+  :final-paths
+  ([{:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 3,
+      :index 249,
+      :time 2659634129},
+     :model {:value 3}}
+    {:op
+     {:process 1,
+      :type :ok,
+      :f :read,
+      :value 1,
+      :index 254,
+      :time 2734870290},
+     :model {:msg "can't read 1 from register 3"}}]
+   [{:op
+     {:process 0,
+      :type :ok,
+      :f :read,
+      :value 3,
+      :index 249,
+      :time 2659634129},
+     :model {:value 3}}
+    {:op
+     {:process 0,
+      :type :invoke,
+      :f :read,
+      :value 3,
+      :index 252,
+      :time 2720795045},
+     :model {:value 3}}
+    {:op
+     {:process 1,
+      :type :ok,
+      :f :read,
+      :value 1,
+      :index 254,
+      :time 2734870290},
+     :model {:msg "can't read 1 from register 3"}}]),
+  :previous-ok
+  {:process 0,
+   :type :ok,
+   :f :read,
+   :value 3,
+   :index 249,
+   :time 2659634129},
+  :last-op
+  {:process 0,
+   :type :ok,
+   :f :read,
+   :value 3,
+   :index 249,
+   :time 2659634129},
+  :op
+  {:process 1,
+   :type :ok,
+   :f :read,
+   :value 1,
+   :index 254,
+   :time 2734870290}},
+ :timeline {:valid? true},
+ :valid? false}
