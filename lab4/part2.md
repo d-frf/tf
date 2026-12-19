@@ -214,3 +214,115 @@ tempo
  8.431s  n2 eleito líder (term=20, log_length=1) [NO_UPTODATE=1 aceita log atrasado]
  8.531s  n2 replica [20, write(0,0)] no slot 1 -> n0 e n1 fazem OVERWRITE/LOST (commit_index=42)
 12.136s  n1 eleito líder (term=21, log_length=30) [converge para o log reescrito]
+
+
+## 3 
+
+```sh
+./timeline.py --event leader --event lost
+    0.341  n1       leader           term=1 log_length=1
+    3.887  n1       leader           term=9 log_length=11
+    9.267  n1       leader           term=16 log_length=30
+   14.144  n0       leader           term=17 log_length=46
+```
+
+O nodo n0 foi eleito porque n1 foi separado. Quando volta n1, este respondeu a
+uma leitura com um valor _stale_, que não teria sido aceite pela maioria,
+levando a uma quebra de linearização.
+
+A execução não é linearizável porque o líder passou a responder a partir do seu
+estado local sem passar pelo log. Isto viola a regra de que as leituras, ao não
+serem aceites pelo log/_quórum_, não é garantida a linearizabilidade porque permite
+leituras de dados não atualizados apartir de um líder deposto, que neste caso
+representa um líder que tenha sido isolado pela partição de rede.
+
+Para garantir que um líder ainda possa responder, poderia-se registar o index
+do commit atual, enviar uma ronda de _append\_entries_, e esperar pela
+confirmação da maioria de que ainda é líder antes de aplicar até esse indíce
+localmente.
+
+
+## 4
+
+### With fixed election timout
+
+```sh
+./timeline.py --event candidate
+    0.272  n2       candidate        term=1
+    0.272  n1       candidate        term=1
+    0.284  n3       candidate        term=1
+    0.575  n1       candidate        term=2
+    0.575  n2       candidate        term=2
+    2.444  n2       candidate        term=3
+    2.749  n2       candidate        term=4
+    3.052  n2       candidate        term=5
+    3.263  n1       candidate        term=6
+    3.815  n3       candidate        term=7
+    3.816  n4       candidate        term=7
+    4.119  n3       candidate        term=8
+    4.120  n4       candidate        term=8
+    4.421  n3       candidate        term=9
+    4.424  n4       candidate        term=9
+    4.724  n3       candidate        term=10
+    5.028  n3       candidate        term=11
+    5.030  n4       candidate        term=11
+    5.240  n1       candidate        term=12
+   10.580  n4       candidate        term=13
+   10.581  n0       candidate        term=13
+   10.633  n1       candidate        term=14
+   10.882  n4       candidate        term=14
+   10.883  n0       candidate        term=14
+   11.186  n4       candidate        term=15
+   11.186  n0       candidate        term=15
+   11.241  n1       candidate        term=16
+   11.489  n0       candidate        term=16
+   11.792  n0       candidate        term=17
+   11.850  n1       candidate        term=18
+   16.436  n0       candidate        term=19
+   16.739  n0       candidate        term=20
+   17.042  n0       candidate        term=21
+   17.345  n0       candidate        term=22
+   17.647  n0       candidate        term=23
+   17.950  n0       candidate        term=24
+   18.252  n0       candidate        term=25
+   18.555  n0       candidate        term=26
+   18.859  n0       candidate        term=27
+   19.163  n0       candidate        term=28
+   19.466  n0       candidate        term=29
+   19.770  n0       candidate        term=30
+```
+
+### Without fixed election timout
+```sh
+    0.374  n3       candidate        term=1
+    0.533  n2       candidate        term=1
+    0.989  n2       candidate        term=2
+    1.444  n2       candidate        term=3
+    1.849  n2       candidate        term=4
+    2.303  n2       candidate        term=5
+    2.758  n2       candidate        term=6
+    3.264  n2       candidate        term=7
+    3.618  n2       candidate        term=8
+    3.726  n3       candidate        term=9
+    8.568  n1       candidate        term=10
+    8.569  n2       candidate        term=10
+    8.653  n3       candidate        term=11
+    8.973  n1       candidate        term=11
+    9.326  n2       candidate        term=12
+    9.416  n3       candidate        term=13
+    9.629  n2       candidate        term=13
+   10.184  n1       candidate        term=14
+   10.184  n2       candidate        term=14
+   10.283  n3       candidate        term=15
+   15.297  n1       candidate        term=16
+   15.802  n1       candidate        term=17
+   16.407  n1       candidate        term=18
+   16.913  n1       candidate        term=19
+   17.470  n1       candidate        term=20
+   17.875  n1       candidate        term=21
+   18.431  n1       candidate        term=22
+   18.887  n1       candidate        term=23
+   19.391  n1       candidate        term=24
+   19.947  n1       candidate        term=25
+```
+
