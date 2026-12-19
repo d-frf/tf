@@ -326,3 +326,17 @@ localmente.
    19.947  n1       candidate        term=25
 ```
 
+Não é um problema de _safety_, já que o Raft continua a exigir uma maioria de
+votos por termo e as restrições de eleição/log, pelo que não deixa de garantir
+que não há dois líderes válidos a fazerem _commit_ de entradas conflituosas no
+mesmo termo.
+
+Portanto, o problema de _liveness_ deve-se ao facto da aleatoriedade dos
+_timouts_ evitar _split votes_ e _livelock_, garantindo que o _cluster_
+consegue progredir e eleger um líder. Quando todos os nodos usam o mesmo
+_timout_, tendem a exprirar em simultâneo e a gerar mais candidaturas
+concurrentes no mesmo termo.
+
+Comparando ao Lab 3 - Part 3(a), a execução corrobora a teoria de que a
+aleatoriedade do _timeout_ não é precisa para o algoritmo estar correto, mas
+garante que, na prática, um líder é eleito rapidamente.
