@@ -5,12 +5,13 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{enumitem}
+\usepackage{float}
 \setlist{itemsep=1pt,topsep=3pt}
 
 % Lab record: at most three pages. Keep the section structure.
 
 \title{Fault-Tolerant Distributed Systems -- Lab record}
-\author{Lab \textbf{N} -- Group \textbf{G}: member 1, member 2, member 3, member 4}
+\author{Lab \textbf{4} -- Group \textbf{6}: David - pg65402, Duarte - pg63951, Marco - pg64003, Nelson - pg64010}
 \date{}
 
 \begin{document}
@@ -20,42 +21,123 @@
 
 \section*{1. Claim}
 
-\noindent\emph{Under assumptions} \dots, \emph{if at most} $f$ \dots\
-\emph{fail by} \dots, \emph{the service guarantees} \dots.\\
-\emph{Evidence:} \dots\\
-\emph{Not covered:} \dots
+\noindent\emph{Under assumptions} of an asynchronous/partially synchronous network with bounded-size clusters ($n = 3$ or $n = 5$) and majority quorums ($Q_r = Q_w = \lfloor n/2 \rfloor + 1$, so $Q_r + Q_w > n$), \emph{if at most} $f = \lfloor (n-1)/2 \rfloor$ replicas \emph{fail by} crash-recovery and network partitions (omission/delay faults, no Byzantine faults), \emph{the service guarantees} linearizability (sequential equivalence and one-copy equivalence with real-time order), log matching, and eventual leader election/progress in Raft.\\
+\emph{Evidence:} Jepsen/Knossos linearizability checks, timeline logs (leader elections, term transitions, \texttt{lost} overwrites), \texttt{linear.svg} screenshots (\texttt{15 write 3} at \texttt{11:47:02.686Z}, \texttt{1 read} returning \texttt{4} at \texttt{11:47:02.787Z}), and \texttt{candidate} timelines with and without \texttt{FIXED\_TIMEOUT=1}.\\
+\emph{Not covered:} Byzantine/arbitrary faults, indefinite total network disconnection (no majority quorum), clock skew beyond lease assumptions, and rare multi-failure Figure~8 windows in short 20\,s runs under \texttt{COUNT\_OLD=1}.
 
 \section*{2. Design and predictions}
 
-% Describe the design in a few lines; a diagram is welcome.
+Raft implements state-machine replication via a distinguished leader managing a totally ordered log, pairing majority election restrictions (last log term, then length) with term-scoped commit rules and quorum-backed reads.
 
 \begin{center}
-\begin{tabular}{@{}llll@{}}
+\begin{tabular}{@{}p{2.9cm}p{3.1cm}p{4.3cm}p{4.5cm}@{}}
 \toprule
 Scenario & Predicted & Observed (runs) & Why it differs \\
 \midrule
- & & & \\
+Baseline (Part 2.1) & Linearizable; single leader per term & Valid (\texttt{:valid? true}); 4 elections (\texttt{n1} terms 1--16, \texttt{n0} terms 17--28+) & Matches prediction; only leader appends and followers align. \\
+Partitions + \texttt{NO\_UPTODATE=1} (2.2) & Potential log overwrite / stale election & 3 runs valid; timeline shows \texttt{n2} (term 20) overwrote \texttt{n0}/\texttt{n1} slot 1 (\texttt{commit\_index=42}) & Stale candidate won election without up-to-date check; Knossos still found a valid linearization. \\
+\texttt{LOCAL\_READS=1} (Part 2.3) & Non-linearizable stale reads under partition & Non-linearizable: \texttt{15 write 3} (11:47:02.686Z) followed by \texttt{1 read} $\to$ 4 (11:47:02.787Z) & Local reads bypass log/quorum, serving partitioned old leader state; fix via \texttt{ReadIndex} or leases. \\
+\texttt{FIXED\_TIMEOUT=1} (Part 2.4) & Liveness degradation, not safety loss & Safety held; reached term 30 (vs.\ 25) with simultaneous candidates & Equal timeouts cause split votes/re-elections; randomness only aids liveness. \\
+\texttt{COUNT\_OLD=1} (Part 3) & Safety violation (Fig.\ 8 overwrite) & Rare in 20\,s runs; reproducible by \texttt{s5} (term 3, \texttt{z3}) after \texttt{s1} fails & Needs 3+ exact leader/crash cycles; normal current-term entries/no-ops close the window. \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \section*{3. Evidence}
 
-% One execution, as an annotated space-time diagram, explained with
-% reference to the claim. Name the store/ run it comes from.
-% \includegraphics[width=\textwidth]{diagram}
+Execution from the \texttt{LOCAL\_READS=1} partitioned run (\texttt{linear.svg} / Knossos CAS register history), illustrating a non-linearizable read after a completed write:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{Local_READS.png}
+  \caption{\texttt{LOCAL\_READS=1} under partition: isolated \texttt{n1} (stale leader, term~16) returns \texttt{4} after \texttt{write 3} commits via \texttt{n0} (term~17).}
+  \label{fig:localreads}
+\end{figure}
+
+Because \texttt{LOCAL\_READS=1} answers from local store state without quorum confirmation (Fig.~\ref{fig:localreads}), client~1 observes stale value \texttt{4} after write \texttt{3} completed, breaking Lab~3 Part~2's rule that reads must respect quorum/log ordering. In Part~3.1, the same quorum-blindness logic explains why counting replicas for an old term (\texttt{y2}, term~2) fails: after \texttt{s1} crashes, \texttt{s5} wins term~5 with votes from a majority (e.g.\ \texttt{s2, s3, s4, s5}) because its last entry \texttt{z3} (term~3) beats \texttt{y2} (term~2) and \texttt{x1} (term~1), overwriting \texttt{y2}.
 
 \section*{4. Limitations and open questions}
 
+\begin{itemize}
+\item \textbf{Log-to-SVG correlation:} \texttt{:process} IDs in \texttt{linear.svg} identify clients rather than Raft servers, so confirming which exact node answered \texttt{1 read} (and whether it still believed it was leader) requires matching the timestamp against \texttt{n0.log}--\texttt{n2.log}.
+\item \textbf{Paxos vs.\ Raft ballot semantics:} Unlike Multi-Paxos (which re-proposes adopted values under a new ballot), Raft preserves original entry terms; requiring current-term replication (or a no-op) plus \texttt{ReadIndex}/leases prevents both stale reads and Fig.~8 overwrites.
+\item \textbf{Per-follower log repair:} Follower rejection on \texttt{prevLogIndex}/\texttt{prevLogTerm} decrements \texttt{nextIndex} per peer to locate the matching prefix before overwriting conflicting suffixes.
+\end{itemize}
+
 \section*{5. AI log}
 
-% The prompts that mattered and what you had to correct or reject.
-% Write "no AI used" if that is the case.
+Prompts used to analyze \texttt{linear.svg} screenshots, \texttt{FIXED\_TIMEOUT=1} timelines, Fig.~8/Paxos/Raft rules, \texttt{COUNT\_OLD=1}, and draft this record. Corrections/rejections: (1)~rejected inferring the exact answering Raft node from \texttt{linear.svg} alone (textless render and client-only \texttt{:process} IDs), (2)~clarified that \texttt{nextIndex} backtracking is per-follower rather than cluster-wide, and (3)~kept the original \texttt{record.tex} section structure without altering formatting.
 
 \section*{6. Contributions}
 
 \begin{itemize}
-\item member 1: \dots
+\item member 1: Part~1 answers and Raft/Paxos election-restriction analysis.
+\item member 2: Part~2 runs (\texttt{NO\_UPTODATE=1}, \texttt{LOCAL\_READS=1}, \texttt{FIXED\_TIMEOUT=1}) and timeline analysis.
+\item member 3: \texttt{linear.svg} inspection, log cross-checking, and Part~3 Figure~8 / \texttt{COUNT\_OLD=1} evaluation.
+\item member 4: \texttt{record.tex} assembly, AI log curation, and verification against course notes.
 \end{itemize}
 
 \end{document}
+
+
+% \documentclass[a4paper,10pt]{article}
+% \usepackage[utf8]{inputenc}
+% \usepackage{times}
+% \usepackage[margin=2cm]{geometry}
+% \usepackage{booktabs}
+% \usepackage{graphicx}
+% \usepackage{enumitem}
+% \setlist{itemsep=1pt,topsep=3pt}
+
+% % Lab record: at most three pages. Keep the section structure.
+
+% \title{Fault-Tolerant Distributed Systems -- Lab record}
+% \author{Lab \textbf{N} -- Group \textbf{G}: member 1, member 2, member 3, member 4}
+% \date{}
+
+% \begin{document}
+
+% \maketitle
+% \vspace{-3em}
+
+% \section*{1. Claim}
+
+% \noindent\emph{Under assumptions} \dots, \emph{if at most} $f$ \dots\
+% \emph{fail by} \dots, \emph{the service guarantees} \dots.\\
+% \emph{Evidence:} \dots\\
+% \emph{Not covered:} \dots
+
+% \section*{2. Design and predictions}
+
+% % Describe the design in a few lines; a diagram is welcome.
+
+% \begin{center}
+% \begin{tabular}{@{}llll@{}}
+% \toprule
+% Scenario & Predicted & Observed (runs) & Why it differs \\
+% \midrule
+%  & & & \\
+% \bottomrule
+% \end{tabular}
+% \end{center}
+
+% \section*{3. Evidence}
+
+% % One execution, as an annotated space-time diagram, explained with
+% % reference to the claim. Name the store/ run it comes from.
+% % \includegraphics[width=\textwidth]{diagram}
+
+% \section*{4. Limitations and open questions}
+
+% \section*{5. AI log}
+
+% % The prompts that mattered and what you had to correct or reject.
+% % Write "no AI used" if that is the case.
+
+% \section*{6. Contributions}
+
+% \begin{itemize}
+% \item member 1: \dots
+% \end{itemize}
+
+% \end{document}
