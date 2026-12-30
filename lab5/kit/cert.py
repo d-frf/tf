@@ -23,29 +23,60 @@ from db import DB
 logging.getLogger().setLevel(logging.DEBUG)
 
 db = DB()
+committed_writes = {}   # log index -> list of keys written by that committed entry
 
 def certify(index, entry):
     # Called at every node, for every committed entry, in log order.
-    # TODO: decide whether the transaction commits; if so, install it.
-    # Return the decision: it is passed to done() at the delegate.
-    pass
+    snapshot = entry.snapshot
+    reads = set(entry.reads)
+    writes = entry.writes
+    write_keys = {k for k, _ in writes}
+
+    # Check both read set and write set against all committed writes after snapshot.
+    conflicts = []
+    for j in range(snapshot + 1, index):
+        w_j = committed_writes.get(j)
+        if not w_j:
+            continue
+        r_hit = sorted(reads & w_j)
+        w_hit = sorted(write_keys & w_j)
+        if r_hit or w_hit:
+            conflicts.append({'index': j, 'read_conflicts': r_hit, 'write_conflicts': w_hit})
+
+    if conflicts:
+        trace('certify', index=index, decision='abort',
+              snapshot=snapshot, reads=sorted(reads), writes=sorted(write_keys),
+              conflicts=conflicts)
+        return False
+
+    db.install(writes)
+    if write_keys:
+        committed_writes[index] = write_keys
+    trace('certify', index=index, decision='commit',
+          snapshot=snapshot, reads=sorted(reads), writes=sorted(write_keys),
+          conflicts=[])
+    return True
 
 def on_txn(msg):
     # Called at the node the client contacted (the delegate).
+    snapshot = raftlog.applied()
     outcome = db.execute(msg.body.txn)
     if outcome is None:
         reply(msg, type='error', code=14, text='aborted')
         return
     result, reads, writes = outcome
-    # TODO: what goes in the log? Use raftlog.applied() if you need to know
-    # which state the transaction was executed on.
-    entry = None
+    entry = dict(snapshot=snapshot, reads=reads, writes=writes)
+
     def done(decision):
         # Runs here when this node certifies the entry, with what certify
         # returned; decision is None if the entry never entered the log.
         if decision is None:
             reply(msg, type='error', code=11, text='no leader')
-        # TODO: reply according to the decision
+        elif decision:
+            reply(msg, type='txn_ok', txn=result)
+        else:
+            reply(msg, type='error', code=30, text='txn-conflict')
+
     raftlog.submit(entry, done)
 
 def handle(msg):
@@ -61,3 +92,50 @@ def handle(msg):
         logging.warning('unknown message type %s', body.type)
 
 run(handle)
+
+# import logging
+# from ms import reply, run, trace
+# import raftlog
+# from db import DB
+
+# logging.getLogger().setLevel(logging.DEBUG)
+
+# db = DB()
+
+# def certify(index, entry):
+#     # Called at every node, for every committed entry, in log order.
+#     # TODO: decide whether the transaction commits; if so, install it.
+#     # Return the decision: it is passed to done() at the delegate.
+#     pass
+
+# def on_txn(msg):
+#     # Called at the node the client contacted (the delegate).
+#     outcome = db.execute(msg.body.txn)
+#     if outcome is None:
+#         reply(msg, type='error', code=14, text='aborted')
+#         return
+#     result, reads, writes = outcome
+#     # TODO: what goes in the log? Use raftlog.applied() if you need to know
+#     # which state the transaction was executed on.
+#     entry = None
+#     def done(decision):
+#         # Runs here when this node certifies the entry, with what certify
+#         # returned; decision is None if the entry never entered the log.
+#         if decision is None:
+#             reply(msg, type='error', code=11, text='no leader')
+#         # TODO: reply according to the decision
+#     raftlog.submit(entry, done)
+
+# def handle(msg):
+#     body = msg.body
+#     if body.type == 'init':
+#         raftlog.start(body.node_id, body.node_ids, certify)
+#         reply(msg, type='init_ok')
+#     elif raftlog.handle(msg):
+#         pass
+#     elif body.type == 'txn':
+#         on_txn(msg)
+#     else:
+#         logging.warning('unknown message type %s', body.type)
+
+# run(handle)

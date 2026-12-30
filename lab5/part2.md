@@ -50,5 +50,51 @@ commit da informação até ao momento.
 
 ## 4.
 
+```
+Must a transaction that only reads go through the log? What breaks if the delegate answers at once? Compare with Lab 4, LOCAL_READS.
+```
+
+1. Uma transação read-only tem de passar pelo log?
+
+Depende da garantia pretendida:
+
+Para serializabilidade estrita, sim, tem de passar pelo log.
+
+Para apenas serializabilidade simples (sem garantia de ordem em tempo real):
+não precisaria, desde que o delegado lesse de um snapshot consistente (já
+aplicado e imutável) — mas isso não garante que o cliente leia dados recentes.
+
+2. O que falha se o delegado responder imediatamente?
+
+Se o delegado executar a transação só de leitura no seu estado local e responder logo ao cliente:
+
+- Leituras obsoletas (stale reads) e violação de strict serializability: o
+  delegado pode estar atrasado em relação ao log (por ainda não ter recebido/aplicado uma entrada
+  já committed noutro nó, ou por estar isolado numa partição de rede).
+
+- Uma transação T_w pode fazer commit e responder ao cliente; logo a seguir,
+  outro cliente envia uma transação T_r (só de leitura) para um delegado
+  atrasado e recebe o estado anterior a T_w.
+<!-- No Elle (como descrito na página 1 da ficha), isto aparece como anomalias com o sufixo -realtime (ex.: G-single-realtime, G2-realtime, G1c-realtime), indicando que o ciclo de dependências precisa da ordem em tempo real para existir — ou seja, a leitura foi obsoleta. -->
+
+3. Comparação com o Lab 4 (LOCAL_READS)
+
+É exatamente o mesmo problema do LOCAL_READS no Lab 4:
+
+**Vantagem**: responder localmente evita o round-trip pelo Raft/log (menor latência e menos mensagens).
+
+**Problema**: um nó pode responder com dados antigos (por atraso na replicação ou partição).
+
+**Diferença**: no Lab 4 isso violava a linearizabilidade de uma operação individual (get), retornando um valor antigo de uma chave; no Lab 5 viola a serializabilidade estrita de transações (gerando anomalias -realtime), e exige ainda que todas as leituras da transação venham de um único snapshot consistente (não misturando estados de antes e depois de um commit concorrente).
+
+**Em resumo**: para garantir strict serializability, uma transação só de leitura deve passar pelo log (com write set vazio, não podendo entrar em conflito/abortar por escrita, mas garantindo que lê um estado atualizado e consistente), tal como no Lab 4 não se podia confiar em LOCAL_READS para garantir linearizabilidade.
 
 
+
+## Design do grupo
+
+- **Log entry**: The execution snapshot index (the last Raft log index applied when the delegate ran the transaction), the transaction's reads (read set), and its writes (key–new-value pairs from db.execute).
+
+- **Test**: At log index $i$, commit if and only if no committed entry $j$ with $\text{snapshot} < j < i$ has a write set that intersects the transaction's reads or writes; otherwise abort (do not install and do not record its writes).
+
+- **Reply to the client**: Only the delegate replies—returning the read results if the entry commits (including read-only transactions once they pass through the log), or error code 30 (conflict) if it aborts. 
