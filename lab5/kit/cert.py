@@ -19,13 +19,15 @@ import logging
 from ms import reply, run, trace
 import raftlog
 from db import DB
+import os
 
 logging.getLogger().setLevel(logging.DEBUG)
 
 db = DB()
 committed_writes = {}   # log index -> list of keys written by that committed entry
 
-CERT_MODE = 'both'  # 'both' | 'reads' | 'writes'
+# CERT_MODE = 'both'  # 'both' | 'reads' | 'writes'
+CERT_MODE = os.environ.get('CERT_MODE','both')
 
 def certify(index, entry):
     snapshot = entry.snapshot
