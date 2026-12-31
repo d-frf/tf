@@ -25,26 +25,30 @@ logging.getLogger().setLevel(logging.DEBUG)
 db = DB()
 committed_writes = {}   # log index -> list of keys written by that committed entry
 
+CERT_MODE = 'both'  # 'both' | 'reads' | 'writes'
+
 def certify(index, entry):
-    # Called at every node, for every committed entry, in log order.
     snapshot = entry.snapshot
     reads = set(entry.reads)
     writes = entry.writes
     write_keys = {k for k, _ in writes}
 
-    # Check both read set and write set against all committed writes after snapshot.
     conflicts = []
     for j in range(snapshot + 1, index):
         w_j = committed_writes.get(j)
         if not w_j:
             continue
-        r_hit = sorted(reads & w_j)
-        w_hit = sorted(write_keys & w_j)
+        r_hit = sorted(reads & w_j) if CERT_MODE in ('both', 'reads') else []
+        w_hit = sorted(write_keys & w_j) if CERT_MODE in ('both', 'writes') else []
         if r_hit or w_hit:
-            conflicts.append({'index': j, 'read_conflicts': r_hit, 'write_conflicts': w_hit})
+            conflicts.append({
+                'index': j,
+                'read_conflicts': r_hit,
+                'write_conflicts': w_hit,
+            })
 
     if conflicts:
-        trace('certify', index=index, decision='abort',
+        trace('certify', index=index, decision='abort', mode=CERT_MODE,
               snapshot=snapshot, reads=sorted(reads), writes=sorted(write_keys),
               conflicts=conflicts)
         return False
@@ -52,10 +56,42 @@ def certify(index, entry):
     db.install(writes)
     if write_keys:
         committed_writes[index] = write_keys
-    trace('certify', index=index, decision='commit',
+    trace('certify', index=index, decision='commit', mode=CERT_MODE,
           snapshot=snapshot, reads=sorted(reads), writes=sorted(write_keys),
           conflicts=[])
     return True
+    
+# def certify(index, entry):
+#     # Called at every node, for every committed entry, in log order.
+#     snapshot = entry.snapshot
+#     reads = set(entry.reads)
+#     writes = entry.writes
+#     write_keys = {k for k, _ in writes}
+
+#     # Check both read set and write set against all committed writes after snapshot.
+#     conflicts = []
+#     for j in range(snapshot + 1, index):
+#         w_j = committed_writes.get(j)
+#         if not w_j:
+#             continue
+#         r_hit = sorted(reads & w_j)
+#         w_hit = sorted(write_keys & w_j)
+#         if r_hit or w_hit:
+#             conflicts.append({'index': j, 'read_conflicts': r_hit, 'write_conflicts': w_hit})
+
+#     if conflicts:
+#         trace('certify', index=index, decision='abort',
+#               snapshot=snapshot, reads=sorted(reads), writes=sorted(write_keys),
+#               conflicts=conflicts)
+#         return False
+
+#     db.install(writes)
+#     if write_keys:
+#         committed_writes[index] = write_keys
+#     trace('certify', index=index, decision='commit',
+#           snapshot=snapshot, reads=sorted(reads), writes=sorted(write_keys),
+#           conflicts=[])
+#     return True
 
 def on_txn(msg):
     # Called at the node the client contacted (the delegate).
